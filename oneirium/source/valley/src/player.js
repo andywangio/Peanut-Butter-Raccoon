@@ -13,6 +13,10 @@ export class Walker {
     this.vel = new THREE.Vector3();
     this.yaw = world.start.yaw; // looks along (sin yaw, 0, cos yaw)
     this.pitch = 0.04; // + looks down
+    this.targetYaw = this.yaw;
+    this.targetPitch = this.pitch;
+    this.roll = 0;
+    this.smoothEyeY = this.feet.y + EYE;
     this.speed = 0; this.stride = 0; this.air = 0; this.landed = 0; this.grounded = true; this.mode = 'move';
     this.turned = new THREE.Vector2(); // how far the eye turned this frame
     // A duel's way of moving, if there is one (duel.js, RULES.move): a jump whose height is held, and another in the air.
@@ -38,9 +42,17 @@ export class Walker {
 
   update(dt, inp) {
     const w = this.world, f = this.feet;
-    this.yaw -= inp.look.x;
-    this.pitch = THREE.MathUtils.clamp(this.pitch + inp.look.y, -1.35, 1.35);
-    this.turned.set(inp.look.x, inp.look.y);
+    // Silky-smooth exponential-damped camera look (zero micro-stutter, identical feel to Small Magic!)
+    this.targetYaw -= inp.look.x;
+    this.targetPitch = THREE.MathUtils.clamp(this.targetPitch + inp.look.y, -1.35, 1.35);
+    const lookK = 1 - Math.exp(-Math.max(dt, 1 / 240) * 26);
+    const prevYaw = this.yaw, prevPitch = this.pitch;
+    this.yaw += (this.targetYaw - this.yaw) * lookK;
+    this.pitch += (this.targetPitch - this.pitch) * lookK;
+    this.turned.set(prevYaw - this.yaw, this.pitch - prevPitch);
+    // Subtle cinematic strafe bank roll
+    const wantRoll = -inp.move.x * (inp.sprint ? 0.022 : 0.013);
+    this.roll += (wantRoll - this.roll) * (1 - Math.exp(-Math.max(dt, 1 / 240) * 10));
     // where they mean to go
     const top = inp.sprint ? RUN : WALK, sy = Math.sin(this.yaw), cy = Math.cos(this.yaw);
     const wx = (inp.move.y * sy - inp.move.x * cy) * top, wz = (inp.move.y * cy + inp.move.x * sy) * top;
@@ -92,14 +104,17 @@ export class Walker {
   /** Puts the eye where theirs is. */
   look(camera) {
     const f = this.feet, s = Math.min(1, this.speed / WALK);
-    const bob = Math.sin(this.stride * BOB) * 0.028 * s, sway = Math.cos(this.stride * BOB * 0.5) * 0.016 * s;
-    camera.position.set(f.x + Math.cos(this.yaw) * sway, f.y + EYE + bob - 0.09 * this.landed, f.z - Math.sin(this.yaw) * sway);
+    const bob = Math.sin(this.stride * BOB) * 0.024 * s, sway = Math.cos(this.stride * BOB * 0.5) * 0.014 * s;
+    const goalY = f.y + EYE + bob - 0.08 * this.landed;
+    this.smoothEyeY += (goalY - this.smoothEyeY) * 0.35;
+    camera.position.set(f.x + Math.cos(this.yaw) * sway, this.smoothEyeY, f.z - Math.sin(this.yaw) * sway);
     camera.rotation.order = 'YXZ';
-    camera.rotation.set(-this.pitch, this.yaw + Math.PI, 0);
+    camera.rotation.set(-this.pitch, this.yaw + Math.PI, this.roll);
   }
 
   place(x, z, yaw) {
     this.feet.set(x, this.world.ground(x, z), z);
-    this.vel.set(0, 0, 0); this.yaw = yaw; this.grounded = true; this.speed = 0;
+    this.vel.set(0, 0, 0); this.yaw = this.targetYaw = yaw; this.grounded = true; this.speed = 0;
+    this.smoothEyeY = this.feet.y + EYE;
   }
 }

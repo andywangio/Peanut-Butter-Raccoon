@@ -158,7 +158,13 @@ export function createVfxPhysics({ scene, world, fx }) {
     flowerRed:    './props/flower_redA.glb',
     flowerYellow: './props/flower_yellowB.glb',
     bushSmall:    './props/plant_bushSmall.glb',
+    duck:         './props/duck.glb',
+    fox:          './props/fox.glb',
+    parrot:       './props/parrot.glb',
+    flamingo:     './props/flamingo.glb',
   };
+  const mixers = [];
+  const flyers = [];
 
   function addModelProp(key, x, z, { scale = 1, yaw = 0, mass = 1.6, extraY = 0, emissive = null, bouncy = false } = {}) {
     const tpl = modelTemplates.get(key);
@@ -328,10 +334,9 @@ export function createVfxPhysics({ scene, world, fx }) {
   const rxDir = -fzDir, rzDir = fxDir;
   const spot = (fwd, right) => [sx + fxDir * fwd + rxDir * right, sz + fzDir * fwd + rzDir * right];
 
-  // Immediately spawn 8 cute Meadow Star-Slimes & 4 Glowing Arcane Crystals
+  // Spawn 4 cute Meadow Star-Slimes (leaving plenty of room for non-spherical 3D foxes, ducks, birds & witchcraft props!)
   [
-    [7.2, -2.2], [8.2, 2.3], [11.0, -0.4], [13.2, -4.4],
-    [13.8, 4.6], [16.5, 0.6], [19.5, -3.2], [20.5, 3.6],
+    [8.2, 2.5], [12.4, -4.2], [15.5, 1.2], [19.5, -2.8],
   ].forEach(([f, r], i) => {
     const [x, z] = spot(f, r);
     buildSlime(x, z, i);
@@ -405,11 +410,72 @@ export function createVfxPhysics({ scene, world, fx }) {
     // 4. Mid-Far Alchemy Camp (~21m..28m) for testing Far-Range Depth Casting!
     const [fx1, fz1] = spot(22.5, 0.4);
     addModelProp('alchemyTable', fx1, fz1, { scale: 1.05, yaw: 0.1, mass: 6.5 });
-    addModelProp('potionRound', fx1 - 0.3, fz1, { scale: 1.7, extraY: 1.0, mass: 0.6, emissive: '#a07aff' });
-    addModelProp('potionGreen', fx1 + 0.35, fz1, { scale: 1.65, extraY: 1.0, mass: 0.6, emissive: '#4dffb5' });
+    addModelProp('potionRound', fx1 - 0.3, fz1, { scale: 1.2, extraY: 1.0, mass: 0.6, emissive: '#a07aff' });
+    addModelProp('potionGreen', fx1 + 0.35, fz1, { scale: 1.15, extraY: 1.0, mass: 0.6, emissive: '#4dffb5' });
     const [fx2, fz2] = spot(26.0, -3.5);
     addModelProp('chestGold', fx2, fz2, { scale: 1.0, yaw: 0.5, mass: 5.5 });
     addModelProp('shrine', fx2 + 5.5, fz2 + 2.0, { scale: 1.0, yaw: -0.4, mass: 8.5, emissive: '#ffbe66' });
+
+    // 5. Cute Non-Spherical 3D Creatures: Rubber Ducks, Animated Meadow Fox, & Overhead Flying Parrots/Flamingos!
+    [
+      [7.4, -1.0, 0.48], [9.6, 1.8, 0.42], [13.0, -2.6, 0.50],
+    ].forEach(([f, r, s]) => {
+      const [x, z] = spot(f, r);
+      addModelProp('duck', x, z, { scale: s, yaw: Math.random() * 6.28, mass: 0.9, bouncy: true });
+    });
+
+    // Animated Low-Poly Meadow Fox standing/looking curiously near the path!
+    const foxTpl = modelTemplates.get('fox');
+    if (foxTpl) {
+      const [fxx, fxz] = spot(11.4, -0.9);
+      const foxObj = foxTpl.scene;
+      foxObj.scale.setScalar(0.016);
+      foxObj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+      foxObj.updateMatrixWorld(true);
+      const box = new T.Box3().setFromObject(foxObj);
+      const sz = box.getSize(new T.Vector3()), ctr = box.getCenter(new T.Vector3());
+      const wrap = new T.Group();
+      foxObj.position.set(-ctr.x, -ctr.y, -ctr.z);
+      wrap.add(foxObj);
+      group.add(wrap);
+      const hy = Math.max(0.35, sz.y * 0.48);
+      const gy = terrainHeight(fxx, fxz);
+      const fq = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), Math.PI * 0.82);
+      const body = new CANNON.Body({
+        mass: 2.2, shape: new CANNON.Box(new CANNON.Vec3(0.35, hy, 0.55)), material: matBouncy,
+        position: new CANNON.Vec3(fxx, gy + hy, fxz),
+        quaternion: new CANNON.Quaternion(fq.x, fq.y, fq.z, fq.w),
+        linearDamping: 0.2, angularDamping: 0.4,
+      });
+      phys.addBody(body);
+      props.push({ kind: 'fox', body, mesh: wrap, halfY: hy, restitution: 0.45, friction: 0.5, initPos: [fxx, gy + hy, fxz], initQuat: [fq.x, fq.y, fq.z, fq.w] });
+      if (foxTpl.animations?.length) {
+        const mx = new T.AnimationMixer(foxObj);
+        mx.clipAction(foxTpl.animations[0]).play(); // Cute 'Survey' idle animation!
+        mixers.push(mx);
+      }
+    }
+
+    // Animated Colorful Parrots & Pink Flamingos soaring overhead above the meadow!
+    const [midX, midZ] = spot(16, 0);
+    [
+      ['parrot', 0.022, 8.5, 6.2, 0.42, 0.0],
+      ['parrot', 0.020, 11.5, 7.8, 0.36, 2.2],
+      ['flamingo', 0.024, 14.0, 9.5, -0.28, 4.1],
+    ].forEach(([key, sc, rad, alt, spd, phase]) => {
+      const tpl = modelTemplates.get(key);
+      if (!tpl) return;
+      const bird = tpl.scene.clone(true);
+      bird.scale.setScalar(sc);
+      bird.traverse((m) => { if (m.isMesh) m.castShadow = true; });
+      group.add(bird);
+      if (tpl.animations?.length) {
+        const mx = new T.AnimationMixer(bird);
+        mx.clipAction(tpl.animations[0]).play();
+        mixers.push(mx);
+      }
+      flyers.push({ obj: bird, cx: midX, cz: midZ, rad, alt, spd, phase });
+    });
   });
 
   /** Spawns a temporary physics-driven spell debris body (magma chunk, ice shard, dew orb, cleave crystal). */
@@ -771,6 +837,18 @@ export function createVfxPhysics({ scene, world, fx }) {
     }
 
     const nowT = performance.now() * 0.001;
+    // Update animated 3D creatures (Fox, Parrots, Flamingos)
+    if (dt > 0) {
+      for (const mx of mixers) mx.update(dt);
+      for (const fl of flyers) {
+        const a = nowT * fl.spd + fl.phase;
+        const x = fl.cx + Math.cos(a) * fl.rad;
+        const z = fl.cz + Math.sin(a) * fl.rad;
+        const y = terrainHeight(x, z) + fl.alt + Math.sin(nowT * 1.4 + fl.phase) * 0.85;
+        fl.obj.position.set(x, y, z);
+        fl.obj.rotation.y = Math.atan2(-Math.sin(a) * fl.spd, Math.cos(a) * fl.spd);
+      }
+    }
     for (const s of slimes) {
       const b = s.body;
       s.holder.position.set(b.position.x, b.position.y, b.position.z);

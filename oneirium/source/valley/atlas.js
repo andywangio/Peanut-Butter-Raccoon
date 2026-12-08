@@ -190,8 +190,8 @@ export function setupAtlas({ pages, spells, walker, input, cleave, time, aimCtrl
       } else if (st.handCount > 0) {
         // Gentle edge-pan camera turn when hand approaches left/right/top/bottom edges of sensor!
         const edge = (v) => (Math.abs(v) < 0.42 ? 0 : Math.sign(v) * (Math.abs(v) - 0.42));
-        walker.yaw -= edge(st.aimX) * 0.048;
-        walker.pitch = Math.max(-1.1, Math.min(1.1, walker.pitch - edge(st.aimY) * 0.032));
+        walker.targetYaw -= edge(st.aimX) * 0.048;
+        walker.targetPitch = Math.max(-1.1, Math.min(1.1, walker.targetPitch - edge(st.aimY) * 0.032));
       }
 
       if (g === 'NONE') {
