@@ -1,0 +1,17 @@
+# Prevent Antigravity / AI coding agents from burning tokens on binaries, build output, and assets
+node_modules/
+dist/
+.git/
+public/props/
+*.glb
+*.gltf
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp3
+*.ogg
+*.wav
+*.zip
+package-lock.json

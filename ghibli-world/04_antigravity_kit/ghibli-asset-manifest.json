@@ -1,0 +1,269 @@
+{
+  "version": "1.0.0",
+  "basePath": "/props/ghibli/",
+  "buildings": [
+    {
+      "id": "01_aburaya_bathhouse",
+      "title": "Aburaya Bathhouse & Red Bridge",
+      "titleZh": "油屋與朱紅拱橋",
+      "film": "Spirited Away",
+      "intactGlb": "01_aburaya_bathhouse_intact.glb",
+      "ruinedGlb": "01_aburaya_bathhouse_ruined.glb",
+      "position": [
+        0,
+        0,
+        -48
+      ],
+      "rotationY": 0.0,
+      "scale": 1.0,
+      "footprint": [
+        26,
+        20,
+        28
+      ],
+      "maxHp": 420,
+      "materialClass": "wood_masonry",
+      "destructibleNodes": [
+        "bridge_red",
+        "chimney_brick",
+        "roof_tier1",
+        "roof_tier2",
+        "pillars_front"
+      ],
+      "collapseStyle": "tiered_pancake"
+    },
+    {
+      "id": "02_howl_moving_castle",
+      "title": "Howl's Moving Castle",
+      "titleZh": "霍爾的移動城堡本體",
+      "film": "Howl's Moving Castle",
+      "intactGlb": "02_howl_moving_castle_intact.glb",
+      "ruinedGlb": "02_howl_moving_castle_ruined.glb",
+      "position": [
+        -36,
+        0,
+        -18
+      ],
+      "rotationY": 0.55,
+      "scale": 1.0,
+      "footprint": [
+        18,
+        16,
+        22
+      ],
+      "maxHp": 500,
+      "materialClass": "iron_steampunk",
+      "destructibleNodes": [
+        "leg_fl",
+        "leg_fr",
+        "leg_bl",
+        "leg_br",
+        "turret_top",
+        "cannon_mouth"
+      ],
+      "collapseStyle": "leg_topple"
+    },
+    {
+      "id": "03_spirit_street_tunnel",
+      "title": "Spirit World Street & Clocktower Tunnel",
+      "titleZh": "神明飲食街與紅磚鐘樓隧道",
+      "film": "Spirited Away",
+      "intactGlb": "03_spirit_street_tunnel_intact.glb",
+      "ruinedGlb": "03_spirit_street_tunnel_ruined.glb",
+      "position": [
+        28,
+        0,
+        -22
+      ],
+      "rotationY": -0.45,
+      "scale": 1.0,
+      "footprint": [
+        22,
+        12,
+        11
+      ],
+      "maxHp": 280,
+      "materialClass": "brick_wood",
+      "destructibleNodes": [
+        "clocktower_arch",
+        "machiya_left",
+        "machiya_right",
+        "lantern_string"
+      ],
+      "collapseStyle": "street_cavein"
+    },
+    {
+      "id": "04_hatter_hat_shop",
+      "title": "Sophie's Hatter's Hat Shop",
+      "titleZh": "蘇菲的哈特帽子店",
+      "film": "Howl's Moving Castle",
+      "intactGlb": "04_hatter_hat_shop_intact.glb",
+      "ruinedGlb": "04_hatter_hat_shop_ruined.glb",
+      "position": [
+        -24,
+        0,
+        18
+      ],
+      "rotationY": 2.35,
+      "scale": 1.0,
+      "footprint": [
+        11,
+        10,
+        12
+      ],
+      "maxHp": 200,
+      "materialClass": "half_timber",
+      "destructibleNodes": [
+        "roof_dormer",
+        "timber_upper",
+        "shop_window",
+        "stone_base"
+      ],
+      "collapseStyle": "gable_implode"
+    },
+    {
+      "id": "05_sea_railway_station",
+      "title": "Sea Railway & Sixth Station",
+      "titleZh": "海上電車與沼底第六站",
+      "film": "Spirited Away",
+      "intactGlb": "05_sea_railway_station_intact.glb",
+      "ruinedGlb": "05_sea_railway_station_ruined.glb",
+      "position": [
+        42,
+        0,
+        12
+      ],
+      "rotationY": -1.25,
+      "scale": 1.0,
+      "footprint": [
+        24,
+        10,
+        7
+      ],
+      "maxHp": 240,
+      "materialClass": "wood_stone_rail",
+      "destructibleNodes": [
+        "train_car",
+        "shelter_tin",
+        "pier_center",
+        "platform_wood"
+      ],
+      "collapseStyle": "derail_tilt"
+    },
+    {
+      "id": "06_zeniba_cottage",
+      "title": "Zeniba's Swamp Cottage",
+      "titleZh": "錢婆婆沼澤木屋",
+      "film": "Spirited Away",
+      "intactGlb": "06_zeniba_cottage_intact.glb",
+      "ruinedGlb": "06_zeniba_cottage_ruined.glb",
+      "position": [
+        -46,
+        0,
+        28
+      ],
+      "rotationY": 1.85,
+      "scale": 1.0,
+      "footprint": [
+        10,
+        9,
+        8
+      ],
+      "maxHp": 180,
+      "materialClass": "stone_timber",
+      "destructibleNodes": [
+        "chimney_red",
+        "roof_slate",
+        "porch_frame",
+        "picket_fence"
+      ],
+      "collapseStyle": "roof_cavein"
+    },
+    {
+      "id": "07_secret_garden_gazebo",
+      "title": "Howl's Secret Garden & Gazebo",
+      "titleZh": "秘密花園小屋、八角亭與石橋",
+      "film": "Howl's Moving Castle",
+      "intactGlb": "07_secret_garden_gazebo_intact.glb",
+      "ruinedGlb": "07_secret_garden_gazebo_ruined.glb",
+      "position": [
+        14,
+        0,
+        34
+      ],
+      "rotationY": 3.0,
+      "scale": 1.0,
+      "footprint": [
+        18,
+        12,
+        7
+      ],
+      "maxHp": 190,
+      "materialClass": "wood_stone",
+      "destructibleNodes": [
+        "cottage_roof",
+        "gazebo_octagon",
+        "brook_bridge"
+      ],
+      "collapseStyle": "splinter_scatter"
+    },
+    {
+      "id": "08_kingsbury_palace",
+      "title": "Kingsbury Royal Palace Pavilion",
+      "titleZh": "皇宮圓頂殿",
+      "film": "Howl's Moving Castle",
+      "intactGlb": "08_kingsbury_palace_intact.glb",
+      "ruinedGlb": "08_kingsbury_palace_ruined.glb",
+      "position": [
+        -6,
+        0,
+        -78
+      ],
+      "rotationY": 0.0,
+      "scale": 1.0,
+      "footprint": [
+        30,
+        18,
+        22
+      ],
+      "maxHp": 560,
+      "materialClass": "limestone_copper",
+      "destructibleNodes": [
+        "dome_copper",
+        "wing_left",
+        "wing_right",
+        "grand_stairs"
+      ],
+      "collapseStyle": "dome_breach"
+    },
+    {
+      "id": "09_porthaven_harbor",
+      "title": "Porthaven Harbor Clocktower & Airship Dock",
+      "titleZh": "港口鐘樓倉庫與飛船吊架",
+      "film": "Howl's Moving Castle",
+      "intactGlb": "09_porthaven_harbor_intact.glb",
+      "ruinedGlb": "09_porthaven_harbor_ruined.glb",
+      "position": [
+        52,
+        0,
+        -34
+      ],
+      "rotationY": -0.78,
+      "scale": 1.0,
+      "footprint": [
+        22,
+        14,
+        20
+      ],
+      "maxHp": 340,
+      "materialClass": "brick_iron",
+      "destructibleNodes": [
+        "clock_spire",
+        "warehouse_roof",
+        "iron_crane",
+        "wooden_pier"
+      ],
+      "collapseStyle": "crane_topple"
+    }
+  ]
+}

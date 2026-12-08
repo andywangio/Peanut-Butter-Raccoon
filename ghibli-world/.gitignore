@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.DS_Store
+01_reference_sheets/
+02_multiview_crops_for_ai3d/

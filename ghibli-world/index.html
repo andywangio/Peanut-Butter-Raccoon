@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>吉普力山谷 — 1:1 第三人稱探索世界 | Ghibli Valley TPS</title>
+  <meta name="description" content="以神隱少女與霍爾的移動城堡真實 1:1 比例建築為核心的吉普力手繪風格第三人稱 3D 探索世界。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="overlay">
+    <div class="loading-card">
+      <div class="loading-emblem">✦</div>
+      <h1>吉普力山谷</h1>
+      <p class="subtitle">GHIBLI VALLEY · 1:1 REAL-SCALE EXPLORATION</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+      <p id="loading-status" class="loading-status">正在喚醒山谷與載入 18 座建築模型...</p>
+    </div>
+  </div>
+
+  <!-- Click-to-Explore Title / Pause Overlay -->
+  <div id="start-overlay" class="overlay hidden">
+    <div class="start-card">
+      <div class="badge-row">
+        <span class="tag">1:1 實景比例</span>
+        <span class="tag">角色 1.68m</span>
+        <span class="tag">精準室內外碰撞</span>
+      </div>
+      <h2>漫步於神隱與移動城堡之間</h2>
+      <p class="start-desc">
+        在真實建築尺度的山谷中自由穿梭：走過油屋朱紅拱橋、仰望 34 公尺高的霍爾移動城堡、登臨 44 公尺皇宮圓頂殿、漫步海上電車第六站與秘密花園。
+      </p>
+      <div class="controls-grid">
+        <div class="ctrl"><kbd>W A S D</kbd><span>移動</span></div>
+        <div class="ctrl"><kbd>Shift</kbd><span>奔跑</span></div>
+        <div class="ctrl"><kbd>Space</kbd><span>跳躍</span></div>
+        <div class="ctrl"><kbd>滑鼠 / 拖曳</kbd><span>自由視角</span></div>
+        <div class="ctrl"><kbd>滾輪 / [ ]</kbd><span>鏡頭距離</span></div>
+        <div class="ctrl"><kbd>1 – 9</kbd><span>快速前往地標</span></div>
+        <div class="ctrl"><kbd>T</kbd><span>切換天色</span></div>
+        <div class="ctrl"><kbd>R</kbd><span>完整 / 遺跡</span></div>
+      </div>
+      <button id="enter-btn" class="primary-btn">進入山谷探索</button>
+      <p class="hint-text">提示：按 <kbd>ESC</kbd> 可釋放滑鼠游標操作介面，按 <kbd>H</kbd> 隱藏介面拍照</p>
+    </div>
+  </div>
+
+  <!-- Minimal In-Game HUD -->
+  <div id="hud" class="hidden">
+    <!-- Top Left: Current World & Scale Info -->
+    <div class="hud-top-left">
+      <div class="hud-pill">
+        <span class="dot-indicator"></span>
+        <span id="hud-time-label">午後晴空</span>
+        <span class="sep">·</span>
+        <span id="hud-mode-label">完整世界</span>
+      </div>
+      <div class="hud-subpill" id="hud-scale-info">
+        身高 1.68m · 鏡頭 <span id="hud-cam-dist">4.6</span>m
+      </div>
+    </div>
+
+    <!-- Top Center: Dynamic Landmark Banner -->
+    <div id="landmark-banner" class="landmark-banner hidden">
+      <div class="landmark-film" id="banner-film">SPIRITED AWAY</div>
+      <div class="landmark-title" id="banner-title">油屋與朱紅拱橋</div>
+      <div class="landmark-meta" id="banner-meta">建築總高 41.8m · 約為人物 25 倍高</div>
+    </div>
+
+    <!-- Top Right: Action Toggles & Mini Compass -->
+    <div class="hud-top-right">
+      <button id="btn-time" class="hud-btn" title="切換天色 (T)">☀ 天色</button>
+      <button id="btn-ruined" class="hud-btn" title="切換完整/遺跡 (R)">🏛 遺跡</button>
+      <button id="btn-camera" class="hud-btn" title="鏡頭遠近 (C)">🎥 遠景</button>
+      <button id="btn-help" class="hud-btn" title="操作說明 (Esc)">?</button>
+    </div>
+
+    <!-- Bottom Center: Landmark Quick-Travel Dock -->
+    <div class="hud-bottom">
+      <div id="landmark-dock" class="landmark-dock"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
