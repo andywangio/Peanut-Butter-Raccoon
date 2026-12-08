@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>霍爾的移動城堡 — 1:1 高精細 3D 模型檢視 | Howl's Moving Castle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <header class="top-bar">
+    <div class="title-block">
+      <div class="eyebrow">HOWL'S MOVING CASTLE · 1:1 SCULPTED 3D MODEL</div>
+      <h1>霍爾的移動城堡</h1>
+    </div>
+    <div class="stats-pill" id="stats-pill">高 22.8m · 細節模型載入完成</div>
+  </header>
+
+  <aside class="tool-rail">
+    <button id="btn-light" class="rail-btn">☀ 光影：攝影棚</button>
+    <button id="btn-anim" class="rail-btn active">⚙ 動態：開啟</button>
+    <button id="btn-human" class="rail-btn">🧍 1.68m 人像比例</button>
+    <button id="btn-wire" class="rail-btn">◇ 線框檢視</button>
+    <button id="btn-export" class="rail-btn export-btn">⬇ 匯出 .GLB</button>
+  </aside>
+
+  <nav class="camera-dock">
+    <button class="cam-btn active" data-view="hero">3/4 英雄視角</button>
+    <button class="cam-btn" data-view="front">正面 (Front)</button>
+    <button class="cam-btn" data-view="side">側面 (Side)</button>
+    <button class="cam-btn" data-view="back">背面 (Back)</button>
+    <button class="cam-btn" data-view="detail-face">特寫：巨口與火砲</button>
+    <button class="cam-btn" data-view="detail-houses">特寫：半木屋與齒輪</button>
+    <button class="cam-btn" data-view="scale-up">1:1 仰望視角</button>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

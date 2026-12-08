@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #d8dad9;
+  font-family: 'Plus Jakarta Sans', 'Noto Serif TC', system-ui, sans-serif;
+  color: #262320;
+  user-select: none;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.top-bar {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.title-block {
+  background: rgba(252, 249, 243, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(50, 44, 38, 0.14);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #8c4b32;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.title-block h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #241f1b;
+}
+
+.stats-pill {
+  background: rgba(34, 30, 26, 0.72);
+  color: #f9f4eb;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+
+.tool-rail {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.rail-btn {
+  appearance: none;
+  background: rgba(252, 249, 243, 0.88);
+  border: 1px solid rgba(50, 44, 38, 0.16);
+  color: #2b2622;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.rail-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 253, 248, 0.98);
+}
+
+.rail-btn.active {
+  background: #3d6b58;
+  color: #fffdf8;
+  border-color: transparent;
+}
+
+.export-btn {
+  background: #9f4631;
+  color: #fffdf8;
+  border-color: transparent;
+}
+
+.export-btn:hover {
+  background: #873926;
+}
+
+.camera-dock {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 99px;
+  background: rgba(252, 249, 243, 0.9);
+  border: 1px solid rgba(50, 44, 38, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  max-width: calc(100% - 28px);
+  overflow-x: auto;
+  z-index: 10;
+}
+
+.cam-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #36302a;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.cam-btn:hover {
+  background: rgba(61, 107, 88, 0.12);
+}
+
+.cam-btn.active {
+  background: #2f5b49;
+  color: #fff;
+}
