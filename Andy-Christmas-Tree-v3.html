@@ -10763,7 +10763,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       });
 
       // Photo Upload
-      const uploadedPhotoCanvases = [];
+      const uploadedPhotoImages = [];
       const photoInput = document.getElementById('photoFileInput');
       document.getElementById('photoUploadBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -10781,20 +10781,22 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
             const img = new Image();
             img.onload = () => {
               const cvs = document.createElement('canvas');
-              cvs.width = 512;
-              cvs.height = 512;
+              cvs.width = 1024;
+              cvs.height = 1024;
               const c = cvs.getContext('2d');
+              c.imageSmoothingEnabled = true;
+              c.imageSmoothingQuality = 'high';
               const side = Math.min(img.width, img.height);
-              c.drawImage(img, (img.width - side) * 0.5, (img.height - side) * 0.5, side, side, 0, 0, 512, 512);
+              c.drawImage(img, (img.width - side) * 0.5, (img.height - side) * 0.5, side, side, 0, 0, 1024, 1024);
               const tex = new THREE.CanvasTexture(cvs);
               tex.encoding = THREE.sRGBEncoding;
               const card = photoCards[nextUploadSlot % photoCards.length];
               nextUploadSlot += 1;
               card.photoMat.map = tex;
               card.photoMat.needsUpdate = true;
-              uploadedPhotoCanvases.push(cvs);
-              if (uploadedPhotoCanvases.length > 5) {
-                uploadedPhotoCanvases.shift();
+              uploadedPhotoImages.push(img);
+              if (uploadedPhotoImages.length > 5) {
+                uploadedPhotoImages.shift();
               }
               if (idx === 0) {
                 setSpatialMode('nebula');
@@ -10871,14 +10873,14 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         SoundEngine.playFoley('reveal');
         pulseAura();
 
-        renderer.render(scene, camera);
-        const srcCanvas = renderer.domElement;
-        const W = 900;
-        const H = 1125;
+        const W = 1800;
+        const H = 2250;
         const out = document.createElement('canvas');
         out.width = W;
         out.height = H;
         const ctx = out.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
 
         const bg = ctx.createLinearGradient(0, 0, 0, H);
         bg.addColorStop(0, '#f7f3eb');
@@ -10886,9 +10888,8 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        const hasUploadedPhotos = uploadedPhotoCanvases.length > 0;
+        const ix = 96, iy = 96, iw = W - 192, ih = H - 410, ir = 44;
         ctx.save();
-        const ix = 54, iy = 54, iw = W - 108, ih = hasUploadedPhotos ? (H - 383) : (H - 220), ir = 26;
         ctx.beginPath();
         ctx.moveTo(ix + ir, iy);
         ctx.arcTo(ix + iw, iy, ix + iw, iy + ih, ir);
@@ -10898,31 +10899,57 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ctx.closePath();
         ctx.clip();
 
-        const scale = Math.max(iw / srcCanvas.width, ih / srcCanvas.height);
-        const dw = srcCanvas.width * scale;
-        const dh = srcCanvas.height * scale;
-        ctx.drawImage(srcCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
-        ctx.restore();
+        // Render 3D scene at exact native HD poster resolution (1608x1840)
+        const prevW = window.innerWidth;
+        const prevH = window.innerHeight;
+        const prevDpr = renderer.getPixelRatio();
+        const prevAspect = camera.aspect;
+        try {
+          renderer.setPixelRatio(1);
+          renderer.setSize(iw, ih, false);
+          foliageUniforms.uPixelRatio.value = 1.5;
+          camera.aspect = iw / ih;
+          camera.updateProjectionMatrix();
+          animateNightGreetings();
+          renderer.render(scene, camera);
+          ctx.drawImage(renderer.domElement, ix, iy, iw, ih);
+        } finally {
+          renderer.setPixelRatio(prevDpr);
+          renderer.setSize(prevW, prevH, false);
+          foliageUniforms.uPixelRatio.value = prevDpr;
+          camera.aspect = prevAspect;
+          camera.updateProjectionMatrix();
+          animateNightGreetings();
+          renderer.render(scene, camera);
+        }
 
-        // Render 1-5 custom uploaded photos between the tree frame and the watermark
-        if (hasUploadedPhotos) {
-          const photos = uploadedPhotoCanvases.slice(0, 5);
+        // Render 1-5 full-resolution custom photos INSIDE the dark scene frame, directly below the Christmas tree
+        if (uploadedPhotoImages.length > 0) {
+          const photos = uploadedPhotoImages.slice(0, 5);
           const count = photos.length;
-          const cardSize = count === 1 ? 152 : (count === 5 ? 146 : 148);
-          const gap = count === 5 ? 14 : 18;
+          const cardSize = count === 1 ? 340 : (count <= 3 ? 316 : (count === 4 ? 302 : 286));
+          const gap = count === 5 ? 24 : (count === 4 ? 28 : 34);
           const totalW = count * cardSize + (count - 1) * gap;
-          const rowStartX = (W - totalW) * 0.5;
-          const stripCenterY = iy + ih + 96;
-          const cardTopY = Math.round(stripCenterY - cardSize * 0.5);
-          const pad = 6;
-          const cr = 12;
+          const rowStartX = ix + (iw - totalW) * 0.5;
+          const cardTopY = iy + ih - cardSize - 38;
+          const pad = 10;
+          const cr = 22;
 
-          photos.forEach((photoCvs, idx) => {
+          // Subtle dark bottom vignette inside the scene frame so the photos pop cleanly
+          const fadeH = cardSize + 110;
+          const fade = ctx.createLinearGradient(0, iy + ih - fadeH, 0, iy + ih);
+          fade.addColorStop(0, 'rgba(6, 9, 12, 0)');
+          fade.addColorStop(0.45, 'rgba(6, 9, 12, 0.34)');
+          fade.addColorStop(1, 'rgba(6, 9, 12, 0.62)');
+          ctx.fillStyle = fade;
+          ctx.fillRect(ix, iy + ih - fadeH, iw, fadeH);
+
+          photos.forEach((photoImg, idx) => {
             const cxCard = rowStartX + idx * (cardSize + gap);
             ctx.save();
-            ctx.shadowColor = 'rgba(36, 31, 25, 0.22)';
-            ctx.shadowBlur = 14;
-            ctx.shadowOffsetY = 5;
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+            ctx.shadowBlur = 26;
+            ctx.shadowOffsetY = 10;
             ctx.fillStyle = '#fffdf8';
             ctx.beginPath();
             ctx.moveTo(cxCard + cr, cardTopY);
@@ -10937,7 +10964,10 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
             const px = cxCard + pad;
             const py = cardTopY + pad;
             const ps = cardSize - pad * 2;
-            const pr = 8;
+            const pr = 14;
+            const side = Math.min(photoImg.naturalWidth || photoImg.width, photoImg.naturalHeight || photoImg.height);
+            const sx = ((photoImg.naturalWidth || photoImg.width) - side) * 0.5;
+            const sy = ((photoImg.naturalHeight || photoImg.height) - side) * 0.5;
             ctx.save();
             ctx.beginPath();
             ctx.moveTo(px + pr, py);
@@ -10947,41 +10977,44 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
             ctx.arcTo(px, py, px + ps, py, pr);
             ctx.closePath();
             ctx.clip();
-            ctx.drawImage(photoCvs, px, py, ps, ps);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(photoImg, sx, sy, side, side, px, py, ps, ps);
             ctx.restore();
           });
         }
+        ctx.restore();
 
         const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
         const watermarkText = 'Raccoon Christmas tree  •  AWS';
         ctx.save();
         ctx.fillStyle = '#241f19';
-        ctx.font = 'italic 500 28px Georgia, serif';
+        ctx.font = 'italic 500 54px Georgia, serif';
         ctx.textBaseline = 'middle';
         if (postcardTabbyImg.complete && postcardTabbyImg.naturalWidth > 0) {
           const tw = ctx.measureText(watermarkText).width;
-          const catH = 44;
+          const catH = 84;
           const catW = Math.round(catH * (postcardTabbyImg.naturalWidth / postcardTabbyImg.naturalHeight));
-          const gap = 10;
+          const gap = 18;
           const totalW = tw + gap + catW;
           const leftX = (W - totalW) * 0.5;
           ctx.textAlign = 'left';
-          ctx.fillText(watermarkText, leftX, H - 112);
+          ctx.fillText(watermarkText, leftX, H - 208);
           ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(postcardTabbyImg, leftX + tw + gap, H - 112 - catH * 0.56, catW, catH);
+          ctx.drawImage(postcardTabbyImg, leftX + tw + gap, H - 208 - catH * 0.56, catW, catH);
         } else {
           ctx.textAlign = 'center';
-          ctx.fillText(watermarkText, W * 0.5, H - 112);
+          ctx.fillText(watermarkText, W * 0.5, H - 208);
         }
         ctx.restore();
 
         // 5 Signature Haute-Couture Palette Dots synced with active Color World
         const swatches = activePal.swatches || ['#102E26', '#356E5E', '#E6CFA3', '#B84A58', '#F7F2E8'];
-        const startX = W * 0.5 - ((swatches.length - 1) * 40) * 0.5;
+        const startX = W * 0.5 - ((swatches.length - 1) * 76) * 0.5;
         swatches.forEach((hex, idx) => {
           ctx.fillStyle = hex;
           ctx.beginPath();
-          ctx.arc(startX + idx * 40, H - 62, 10.5, 0, Math.PI * 2);
+          ctx.arc(startX + idx * 76, H - 112, 20, 0, Math.PI * 2);
           ctx.fill();
         });
 
