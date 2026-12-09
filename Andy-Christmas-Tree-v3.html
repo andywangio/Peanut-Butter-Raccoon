@@ -26,16 +26,16 @@ SOFTWARE.
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>浣熊聖誕樹</title>
-  <meta name="description" content="用浣熊裝飾聖誕樹，寫下節日祝福，再把小貓沿著發光軌道拋出去。">
+  <title>Raccoon Christmas Tree</title>
+  <meta name="description" content="掛上墨鏡浣熊、點亮冬夜祝福，伴著阿姨的歌聲過聖誕。Decorate with cool raccoons, light up holiday wishes, and celebrate with music.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:url" content="https://andywangio.github.io/Peanut-Butter-Raccoon/Andy-Christmas-Tree%20v3.html">
-  <meta property="og:title" content="浣熊聖誕樹">
-  <meta property="og:description" content="用浣熊裝飾聖誕樹，寫下節日祝福，再把小貓沿著發光軌道拋出去。">
+  <meta property="og:url" content="https://andywangio.github.io/Peanut-Butter-Raccoon/Andy-Christmas-Tree-v3.html">
+  <meta property="og:title" content="Raccoon Christmas Tree">
+  <meta property="og:description" content="掛上墨鏡浣熊、點亮冬夜祝福，伴著阿姨的歌聲過聖誕。Decorate with cool raccoons, light up holiday wishes, and celebrate with music.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="浣熊聖誕樹">
-  <meta name="twitter:description" content="用浣熊裝飾聖誕樹，寫下節日祝福，再把小貓沿著發光軌道拋出去。">
+  <meta name="twitter:title" content="Raccoon Christmas Tree">
+  <meta name="twitter:description" content="掛上墨鏡浣熊、點亮冬夜祝福，伴著阿姨的歌聲過聖誕。Decorate with cool raccoons, light up holiday wishes, and celebrate with music.">
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -2261,7 +2261,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
   <div id="editorialPlaque" role="button" tabindex="0" data-tip="輕點觸發Q彈音浪 · 移動或拖曳滑鼠控制樹木擺動" aria-label="Raccoon Christmas tree · 觸發音浪">
     <div class="plaque-top-row">
       <span class="plaque-serif-title">Raccoon Christmas tree</span>
-      <span class="plaque-edition-tag">Andy Wang Studio</span>
+      <span class="plaque-edition-tag">AWS</span>
     </div>
     <div class="plaque-palette-label" id="plaquePaletteName">松煙香檳 · Pine Smoke &amp; Champagne</div>
     <div class="plaque-music-credit">music credit from Chaoshan Auntie Sings “Last Christmas”</div>
@@ -2690,7 +2690,6 @@ const uiLanguage = (() => {
 
   const text = (zh, en) => language === 'en' ? en : zh;
   const translations = [
-    ['浣熊聖誕樹', 'Raccoon Christmas Tree'],
     ['中文', 'Traditional Chinese'],
     ['正在舔爪的胖橘貓', 'A chubby orange cat licking its paw'],
     ['選取照片', 'Select Photos'],
@@ -9767,14 +9766,14 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       const greetingCards3D = [];
       const greetingCardHits = [];
       const CARD_TEMPLATES = [
-        { to: 'To Everyone', body: 'Andy祝各位聖誕快樂', from: 'A', paper: 'custard' },
-        { to: 'Dear Friend', body: 'Wishing you gentle days and luminous nights ahead.', from: 'A', paper: 'mint' },
+        { to: 'To Everyone', body: 'Andy wishes everyone a Merry Christmas!', from: 'A', paper: 'custard' },
+        { to: 'Dear Friends & Family', body: 'Wishing you gentle days and luminous nights ahead.', from: 'A', paper: 'mint' },
         { to: 'PS', body: 'haha', from: 'A', paper: 'velvet' }
       ];
 
       const CARD_TEMPLATES_ZH = [
         { to: '給各位', body: 'Andy祝各位聖誕快樂', from: 'A' },
-        { to: '親愛的朋友', body: '願你往後的白天溫柔，夜晚明亮。', from: 'A' },
+        { to: '親愛的朋友＆家人', body: '願你往後的白天溫柔，夜晚明亮。', from: 'A' },
         { to: '附註', body: 'haha', from: 'A' }
       ];
 
@@ -10851,6 +10850,14 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       const postcardModal = document.getElementById('postcardModal');
       const postcardImg = document.getElementById('postcardPreviewImg');
       let latestPosterDataUrl = '';
+      const postcardTabbyImg = new Image();
+      (() => {
+        const tpl = document.getElementById('introSource');
+        const tabby = tpl && tpl.content ? tpl.content.querySelector('.studio-tabby') : null;
+        if (tabby && tabby.getAttribute('src')) {
+          postcardTabbyImg.src = tabby.getAttribute('src');
+        }
+      })();
 
       document.getElementById('postcardBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -10892,10 +10899,27 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ctx.restore();
 
         const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
+        const watermarkText = 'Raccoon Christmas tree  •  AWS';
+        ctx.save();
         ctx.fillStyle = '#241f19';
         ctx.font = 'italic 500 28px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Raccoon Christmas tree  •  Andy Wang Studio', W * 0.5, H - 110);
+        ctx.textBaseline = 'middle';
+        if (postcardTabbyImg.complete && postcardTabbyImg.naturalWidth > 0) {
+          const tw = ctx.measureText(watermarkText).width;
+          const catH = 44;
+          const catW = Math.round(catH * (postcardTabbyImg.naturalWidth / postcardTabbyImg.naturalHeight));
+          const gap = 10;
+          const totalW = tw + gap + catW;
+          const leftX = (W - totalW) * 0.5;
+          ctx.textAlign = 'left';
+          ctx.fillText(watermarkText, leftX, H - 112);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(postcardTabbyImg, leftX + tw + gap, H - 112 - catH * 0.56, catW, catH);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillText(watermarkText, W * 0.5, H - 112);
+        }
+        ctx.restore();
 
         // 5 Signature Haute-Couture Palette Dots synced with active Color World
         const swatches = activePal.swatches || ['#102E26', '#356E5E', '#E6CFA3', '#B84A58', '#F7F2E8'];
@@ -10919,7 +10943,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         if (!latestPosterDataUrl) return;
         const a = document.createElement('a');
         a.href = latestPosterDataUrl;
-        a.download = `dragontree-${state.glazeEdition}.png`;
+        a.download = `raccoon-christmas-tree-${state.glazeEdition}.png`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -11828,7 +11852,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           map.needsUpdate = true;
           return;
         }
-        const fontSize = Math.min(115, 264 / lines.length);
+        const fontSize = Math.min(88, 210 / lines.length);
         const lineHeight = fontSize * 1.12;
         ink.font = 'italic 600 ' + fontSize + 'px Baskerville, Georgia, "Songti TC", serif';
         ink.letterSpacing = '2px';
@@ -11872,11 +11896,11 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           const viewHeight = 2 * greeting.depth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
           const viewWidth = viewHeight * camera.aspect;
           const portrait = camera.aspect < .85;
-          const width = Math.min(viewWidth * (fixed ? .95 : portrait ? .53 : .55),
-            viewHeight * (fixed ? 1.48 : .88));
+          const width = Math.min(viewWidth * (fixed ? .95 : portrait ? .78 : .64),
+            viewHeight * (fixed ? 1.48 : .96));
           const drift = holidayReducedMotion.matches ? 0 : Math.sin(age * .58) * .0032;
-          const y = (fixed ? .345 : (portrait ? .145 : .17)) + drift;
-          const x = fixed ? 0 : -viewWidth * (portrait ? .215 : .266);
+          const y = (fixed ? .345 : (portrait ? .215 : .205)) + drift;
+          const x = 0;
           greeting.sprite.scale.set(width, width * greeting.canvas.height / greeting.canvas.width, 1);
           greeting.sprite.position.set(x, viewHeight * y, -greeting.depth)
             .applyQuaternion(camera.quaternion).add(camera.position);
