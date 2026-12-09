@@ -10763,6 +10763,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       });
 
       // Photo Upload
+      const uploadedPhotoCanvases = [];
       const photoInput = document.getElementById('photoFileInput');
       document.getElementById('photoUploadBtn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -10791,6 +10792,10 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
               nextUploadSlot += 1;
               card.photoMat.map = tex;
               card.photoMat.needsUpdate = true;
+              uploadedPhotoCanvases.push(cvs);
+              if (uploadedPhotoCanvases.length > 5) {
+                uploadedPhotoCanvases.shift();
+              }
               if (idx === 0) {
                 setSpatialMode('nebula');
                 state.focusedPhotoCard = card;
@@ -10881,8 +10886,9 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
+        const hasUploadedPhotos = uploadedPhotoCanvases.length > 0;
         ctx.save();
-        const ix = 54, iy = 54, iw = W - 108, ih = H - 220, ir = 26;
+        const ix = 54, iy = 54, iw = W - 108, ih = hasUploadedPhotos ? (H - 383) : (H - 220), ir = 26;
         ctx.beginPath();
         ctx.moveTo(ix + ir, iy);
         ctx.arcTo(ix + iw, iy, ix + iw, iy + ih, ir);
@@ -10897,6 +10903,54 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         const dh = srcCanvas.height * scale;
         ctx.drawImage(srcCanvas, ix + (iw - dw) * 0.5, iy + (ih - dh) * 0.5, dw, dh);
         ctx.restore();
+
+        // Render 1-5 custom uploaded photos between the tree frame and the watermark
+        if (hasUploadedPhotos) {
+          const photos = uploadedPhotoCanvases.slice(0, 5);
+          const count = photos.length;
+          const cardSize = count === 1 ? 152 : (count === 5 ? 146 : 148);
+          const gap = count === 5 ? 14 : 18;
+          const totalW = count * cardSize + (count - 1) * gap;
+          const rowStartX = (W - totalW) * 0.5;
+          const stripCenterY = iy + ih + 96;
+          const cardTopY = Math.round(stripCenterY - cardSize * 0.5);
+          const pad = 6;
+          const cr = 12;
+
+          photos.forEach((photoCvs, idx) => {
+            const cxCard = rowStartX + idx * (cardSize + gap);
+            ctx.save();
+            ctx.shadowColor = 'rgba(36, 31, 25, 0.22)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 5;
+            ctx.fillStyle = '#fffdf8';
+            ctx.beginPath();
+            ctx.moveTo(cxCard + cr, cardTopY);
+            ctx.arcTo(cxCard + cardSize, cardTopY, cxCard + cardSize, cardTopY + cardSize, cr);
+            ctx.arcTo(cxCard + cardSize, cardTopY + cardSize, cxCard, cardTopY + cardSize, cr);
+            ctx.arcTo(cxCard, cardTopY + cardSize, cxCard, cardTopY, cr);
+            ctx.arcTo(cxCard, cardTopY, cxCard + cardSize, cardTopY, cr);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            const px = cxCard + pad;
+            const py = cardTopY + pad;
+            const ps = cardSize - pad * 2;
+            const pr = 8;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(px + pr, py);
+            ctx.arcTo(px + ps, py, px + ps, py + ps, pr);
+            ctx.arcTo(px + ps, py + ps, px, py + ps, pr);
+            ctx.arcTo(px, py + ps, px, py, pr);
+            ctx.arcTo(px, py, px + ps, py, pr);
+            ctx.closePath();
+            ctx.clip();
+            ctx.drawImage(photoCvs, px, py, ps, ps);
+            ctx.restore();
+          });
+        }
 
         const activePal = HAUTE_PALETTES[state.auroraIdx] || HAUTE_PALETTES[0];
         const watermarkText = 'Raccoon Christmas tree  •  AWS';
