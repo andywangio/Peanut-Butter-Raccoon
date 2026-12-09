@@ -11750,7 +11750,27 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       const customGreeting = makeSkyGreeting(46, -89);
       let pendingMessage = 0;
 
-      function paintChristmasLockup(ink, cx, cy, alpha) {
+      function drawHolidayStar(ink, cx, starY, alpha) {
+        ink.save();
+        ink.globalAlpha = alpha;
+        ink.fillStyle = '#f9e9c2';
+        ink.shadowColor = '#e8ca85';
+        ink.shadowBlur = 6;
+        ink.beginPath();
+        ink.moveTo(cx, starY - 13);
+        ink.lineTo(cx + 4, starY - 4);
+        ink.lineTo(cx + 13, starY);
+        ink.lineTo(cx + 4, starY + 4);
+        ink.lineTo(cx, starY + 13);
+        ink.lineTo(cx - 4, starY + 4);
+        ink.lineTo(cx - 13, starY);
+        ink.lineTo(cx - 4, starY - 4);
+        ink.closePath();
+        ink.fill();
+        ink.restore();
+      }
+
+      function paintChristmasLockup(ink, cx, cy, alpha, showStar = true) {
         ink.save();
         ink.globalAlpha = alpha;
         ink.textAlign = 'center';
@@ -11792,18 +11812,9 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           ink.fill();
           ink.restore();
         }
-        ink.fillStyle = '#f9e9c2';
-        ink.beginPath();
-        ink.moveTo(cx, cy + 92);
-        ink.lineTo(cx + 4, cy + 101);
-        ink.lineTo(cx + 13, cy + 105);
-        ink.lineTo(cx + 4, cy + 109);
-        ink.lineTo(cx, cy + 118);
-        ink.lineTo(cx - 4, cy + 109);
-        ink.lineTo(cx - 13, cy + 105);
-        ink.lineTo(cx - 4, cy + 101);
-        ink.closePath();
-        ink.fill();
+        if (showStar) {
+          drawHolidayStar(ink, cx, cy + 105, alpha);
+        }
         ink.restore();
       }
 
@@ -11848,12 +11859,13 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         }
 
         if (fixed) {
-          paintChristmasLockup(ink, cx, cy, .60 + energy * .29);
+          paintChristmasLockup(ink, cx, cy, .60 + energy * .29, !customGreeting.sprite.visible);
           map.needsUpdate = true;
           return;
         }
-        const fontSize = Math.min(88, 210 / lines.length);
+        const fontSize = Math.min(82, 190 / lines.length);
         const lineHeight = fontSize * 1.12;
+        const textCenterY = cy - 22;
         ink.font = 'italic 600 ' + fontSize + 'px Baskerville, Georgia, "Songti TC", serif';
         ink.letterSpacing = '2px';
         ink.textAlign = 'center';
@@ -11864,14 +11876,24 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ink.shadowBlur = 23;
         ink.lineWidth = 1.2;
         lines.forEach((line, index) => {
-          const y = cy + (index - (lines.length - 1) / 2) * lineHeight;
+          const y = textCenterY + (index - (lines.length - 1) / 2) * lineHeight;
           ink.globalAlpha = .76 + energy * .21;
           ink.fillText(line, cx, y, canvas.width - 80);
           ink.globalAlpha = .48;
           ink.strokeText(line, cx, y, canvas.width - 80);
         });
+        const bottomTextY = textCenterY + ((lines.length - 1) / 2) * lineHeight + fontSize * 0.52;
+        const starY = Math.min(canvas.height - 26, bottomTextY + 34);
+        drawHolidayStar(ink, cx, starY, .60 + energy * .29);
         ink.globalAlpha = 1;
         map.needsUpdate = true;
+      }
+
+      function refreshFixedGreetingStar() {
+        if (!fixedGreeting.sprite.visible) return;
+        const effectDuration = holidayReducedMotion.matches ? .6 : 1.65;
+        const age = Math.min(Math.max(0, (performance.now() - fixedGreeting.start) / 1000), effectDuration);
+        paintGreeting(fixedGreeting, age, true);
       }
 
       function showGreeting(greeting, lines) {
@@ -11880,6 +11902,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         greeting.lastAge = -1;
         greeting.sprite.visible = true;
         paintGreeting(greeting, 0, greeting === fixedGreeting);
+        if (greeting === customGreeting) refreshFixedGreetingStar();
       }
 
       function animateNightGreetings() {
@@ -11899,7 +11922,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           const width = Math.min(viewWidth * (fixed ? .95 : portrait ? .78 : .64),
             viewHeight * (fixed ? 1.48 : .96));
           const drift = holidayReducedMotion.matches ? 0 : Math.sin(age * .58) * .0032;
-          const y = (fixed ? .345 : (portrait ? .215 : .205)) + drift;
+          const y = (fixed ? .345 : (portrait ? .248 : .242)) + drift;
           const x = 0;
           greeting.sprite.scale.set(width, width * greeting.canvas.height / greeting.canvas.width, 1);
           greeting.sprite.position.set(x, viewHeight * y, -greeting.depth)
@@ -11936,6 +11959,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         if (!value) {
           pendingMessage++;
           customGreeting.sprite.visible = false;
+          refreshFixedGreetingStar();
           return;
         }
         const ticket = ++pendingMessage;
@@ -11959,6 +11983,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       document.getElementById('clearBackgroundMessage').addEventListener('click', () => {
         pendingMessage++;
         customGreeting.sprite.visible = false;
+        refreshFixedGreetingStar();
         messageInput.value = '';
         messageInput.focus();
       });
