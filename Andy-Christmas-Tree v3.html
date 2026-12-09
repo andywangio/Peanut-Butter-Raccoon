@@ -25,7 +25,7 @@ SOFTWARE.
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>浣熊聖誕樹</title>
   <meta name="description" content="用浣熊裝飾聖誕樹，寫下節日祝福，再把小貓沿著發光軌道拋出去。">
   <meta property="og:type" content="website">
@@ -74,11 +74,16 @@ SOFTWARE.
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #06090a;
       font-family: var(--font-sans);
       color: #f7f3eb;
       touch-action: none;
+      overscroll-behavior: none;
+    }
+    button, input[type="range"], select {
+      touch-action: manipulation;
     }
 
     @keyframes jellyPop {
@@ -1958,33 +1963,118 @@ SOFTWARE.
   .cat-portrait, .cat-portrait::after, .studio-wordmark { animation: none; }
 }
 @media (max-width: 880px) {
-  #editorialPlaque { display: flex; padding: 8px 10px; bottom: 14px; max-width: calc(100vw - 120px); }
+  #editorialPlaque {
+    display: flex;
+    padding: 7px 10px;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px);
+    max-width: calc(100vw - 108px);
+  }
   #editorialPlaque .plaque-palette-label,
   #editorialPlaque .plaque-sway-row { display: none; }
-  #editorialPlaque .plaque-serif-title { font-size: clamp(13px, 3.5vw, 18px); }
-  #editorialPlaque .plaque-music-credit { font-size: 9.5px; }
+  #editorialPlaque .plaque-serif-title { font-size: clamp(12.5px, 3.4vw, 17px); }
+  #editorialPlaque .plaque-edition-tag { font-size: 8.5px; }
+  #editorialPlaque .plaque-music-credit { font-size: 9px; line-height: 1.3; }
 }
 @media (max-width: 680px) {
-  #topRightIcons { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 24px); }
-  #gestureToggle, #photoUploadBtn, #soundToggle { min-width: 76px; min-height: 32px; padding-inline: 8px; font-size: 11px; }
-  #volumePopover { top: 100px; right: 12px; }
-  #gestureGuide { top: 99px; left: 12px; }
-  #handHud { top: 146px; }
-  .studio-wordmark { font-size: 12px; }
-  .cat-portrait { width: 65px; height: 65px; border-radius: 21px; }
+  #installationIsland {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    z-index: 22;
+  }
+  #topRightIcons {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    left: 58px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: none;
+    z-index: 21;
+  }
+  #topRightIcons .glass-glyph-btn {
+    width: 36px;
+    height: 36px;
+  }
+  #gestureToggle, #photoUploadBtn, #soundToggle {
+    width: auto;
+    min-width: 78px;
+    min-height: 36px;
+    height: 36px;
+    padding-inline: 9px;
+    font-size: 11.5px;
+  }
+  #animalTools {
+    top: calc(max(10px, env(safe-area-inset-top)) + 90px);
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 20;
+  }
+  #volumePopover, #atelierDrawer {
+    top: calc(max(10px, env(safe-area-inset-top)) + 90px);
+    right: max(10px, env(safe-area-inset-right));
+    width: min(92vw, 300px);
+    z-index: 26;
+  }
+  #gestureGuide {
+    top: calc(max(10px, env(safe-area-inset-top)) + 90px);
+    left: max(10px, env(safe-area-inset-left));
+    max-width: min(260px, calc(100vw - 24px));
+  }
+  #handHud { top: calc(max(10px, env(safe-area-inset-top)) + 144px); }
+  #couturePaletteDock {
+    left: max(6px, env(safe-area-inset-left));
+    top: 52%;
+    transform: translateY(-50%) scale(0.84);
+    transform-origin: left center;
+  }
+  #dispenserDock {
+    right: max(6px, env(safe-area-inset-right));
+    top: 52%;
+    transform: translateY(-50%) scale(0.82);
+    transform-origin: right center;
+  }
+  #spatialControlDock {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 5px 8px;
+    gap: 5px;
+    max-width: calc(100vw - 16px);
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+  #studioWatermark {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 58px);
+  }
+  .studio-wordmark { font-size: 11px; }
+  .cat-portrait { width: 58px; height: 58px; border-radius: 19px; }
+  #cardViewerSheet {
+    width: min(92vw, 380px);
+    max-height: 82dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #cardViewerModal .icon-circle-btn {
+    width: 42px;
+    height: 42px;
+  }
 }
-@media (max-width: 368px) {
-  #topRightIcons { gap: 4px; }
-  #topRightIcons .glass-glyph-btn:not(#gestureToggle):not(#photoUploadBtn):not(#soundToggle) { width: 28px; }
-  #gestureToggle, #photoUploadBtn, #soundToggle { min-width: 72px; padding-inline: 6px; font-size: 10.5px; }
+@media (pointer: coarse) {
+  .apple-slider {
+    height: 28px;
+  }
+  .volume-mute-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 380px) {
+  #topRightIcons { gap: 4px; left: 52px; }
+  #topRightIcons .glass-glyph-btn:not(#gestureToggle):not(#photoUploadBtn):not(#soundToggle) { width: 32px; height: 32px; }
+  #gestureToggle, #photoUploadBtn, #soundToggle { min-width: 72px; min-height: 32px; height: 32px; padding-inline: 7px; font-size: 11px; }
 }
 
 .animal-tools-bar { display: flex; justify-content: flex-end; gap: 6px; align-items: stretch; }
 #animalTools #interfaceLanguage { width: auto; min-height: 40px; }
-@media (max-width: 430px) {
-  #gestureGuide { top: 148px; }
-  #handHud { top: 190px; }
-}
 
   </style>
 </head>
@@ -2168,9 +2258,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
   <div id="appleHudTooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- Editorial Gallery Plaque & Live Tree Sway Telemetry -->
-  <div id="editorialPlaque" role="button" tabindex="0" data-tip="輕點觸發Q彈音浪 · 移動或拖曳滑鼠控制樹木擺動" aria-label="andy christmas tree · 觸發音浪">
+  <div id="editorialPlaque" role="button" tabindex="0" data-tip="輕點觸發Q彈音浪 · 移動或拖曳滑鼠控制樹木擺動" aria-label="Raccoon Christmas tree · 觸發音浪">
     <div class="plaque-top-row">
-      <span class="plaque-serif-title">andy christmas tree</span>
+      <span class="plaque-serif-title">Raccoon Christmas tree</span>
       <span class="plaque-edition-tag">Andy Wang Studio</span>
     </div>
     <div class="plaque-palette-label" id="plaquePaletteName">松煙香檳 · Pine Smoke &amp; Champagne</div>
@@ -2244,14 +2334,6 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
 
   <!-- Top-Right Pure Icon Glass Cluster -->
   <div id="topRightIcons">
-    <button id="topAddCardBtn" class="glass-glyph-btn" type="button" aria-label="Compose Note">
-      <svg viewBox="0 0 24 24">
-        <rect x="2" y="4" width="20" height="16" rx="2.5"/>
-        <path d="M22 6.5l-10 7-10-7"/>
-      </svg>
-      <span class="badge-dot" id="cardCountBadge">4</span>
-    </button>
-
     <button id="topReadCardsBtn" class="glass-glyph-btn" type="button" aria-label="Read Notes">
       <svg viewBox="0 0 24 24">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -2374,14 +2456,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
     </div>
     <div class="volume-row">
       <div class="volume-row-head">
-        <label for="bgmVolumeSlider">阿姨的歌声</label>
+        <label for="bgmVolumeSlider">阿姨的歌聲</label>
         <span class="volume-pct" id="bgmVolumeVal">65%</span>
       </div>
       <div class="volume-slider-line">
-        <button id="bgmMuteBtn" class="volume-mute-btn" type="button" aria-label="阿姨的歌声">
+        <button id="bgmMuteBtn" class="volume-mute-btn" type="button" aria-label="阿姨的歌聲">
           <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </button>
-        <input id="bgmVolumeSlider" type="range" min="0" max="100" value="65" class="apple-slider" aria-label="阿姨的歌声" />
+        <input id="bgmVolumeSlider" type="range" min="0" max="100" value="65" class="apple-slider" aria-label="阿姨的歌聲" />
       </div>
     </div>
   </aside>
@@ -2553,38 +2635,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
     </div>
   </nav>
 
-  <!-- Minimalist Stationery Composer Modal -->
-  <div id="cardStudioModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Note Studio">
-    <form id="cardStudioForm" class="couture-stationery" data-paper="custard">
-      <div class="wax-seal-medallion" id="composerSealPreview">✦</div>
-      <div class="paper-swatch-row">
-        <div class="paper-dots">
-          <button type="button" class="paper-dot active" data-paper-pick="custard" aria-label="Custard" style="background: #faecb8;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="blush" aria-label="Blush" style="background: #f7d6e2;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="mint" aria-label="Mint" style="background: #d4f0df;"></button>
-          <button type="button" class="paper-dot" data-paper-pick="velvet" aria-label="Night" style="background: #221e33;"></button>
-        </div>
-        <button type="button" id="cardInspireBtn" class="icon-circle-btn" aria-label="Inspire">
-          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-        </button>
-      </div>
-
-      <input id="cardToInput" class="card-input-line" type="text" maxlength="28" placeholder="♡" aria-label="Recipient" />
-      <textarea id="cardBodyInput" class="card-textarea" maxlength="160" placeholder="✦" aria-label="Message"></textarea>
-      <input id="cardFromInput" class="card-input-line" style="text-align: right;" type="text" maxlength="24" placeholder="—" aria-label="Sender" />
-
-      <div class="card-footer-actions">
-        <button type="button" id="cardStudioCloseBtn" class="icon-circle-btn" aria-label="Close">
-          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-        <button type="submit" class="icon-circle-btn primary" aria-label="Hang Note">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        </button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Minimalist Stationery Reader Modal -->
+  <!-- Minimalist Stationery Reader Modal (Read-Only) -->
   <div id="cardViewerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Note Viewer">
     <div id="cardViewerSheet" class="couture-stationery" data-paper="custard">
       <div class="wax-seal-medallion" id="viewerSealEmblem">✦</div>
@@ -2593,19 +2644,16 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
       <div id="viewerFromText" style="text-align: right; font-style: italic; margin-top: 10px; font-size: 13.5px;"></div>
 
       <div class="card-footer-actions" style="border-top: 1px solid var(--card-foil); padding-top: 12px;">
-        <div style="display: flex; align-items: center; gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
           <button type="button" id="viewerPrevBtn" class="icon-circle-btn" aria-label="Previous">
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <span id="viewerIndexText" style="font-size: 11px; font-variant-numeric: tabular-nums;">1/4</span>
+          <span id="viewerIndexText" style="font-size: 12px; font-variant-numeric: tabular-nums;">1/3</span>
           <button type="button" id="viewerNextBtn" class="icon-circle-btn" aria-label="Next">
             <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
-          <button type="button" id="viewerShareBtn" class="icon-circle-btn" aria-label="Share Link">
-            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </button>
           <button type="button" id="viewerCloseBtn" class="icon-circle-btn primary" aria-label="Close">
             <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
@@ -2648,7 +2696,7 @@ const uiLanguage = (() => {
     ['選取照片', 'Select Photos'],
     ['音量控制', 'Volume'],
     ['音效', 'Sound Effects'],
-    ['阿姨的歌声', 'Auntie’s Vocals'],
+    ['阿姨的歌聲', 'Auntie’s Vocals'],
     ['帝王翡翠與香檳', 'Imperial Emerald & Champagne'],
     ['稜彩極光', 'VisionOS Prismatic Aurora'],
     ['卡地亞紅與金', 'Cartier Rouge & Gold'],
@@ -2666,7 +2714,7 @@ const uiLanguage = (() => {
     ['✦ 點亮聖誕祝福', '✦ Light the Christmas greeting'],
     ['丟我', 'Throw me'],
     ['輕點觸發Q彈音浪 · 移動或拖曳滑鼠控制樹木擺動', 'Tap for a sound wave. Move or drag the pointer to sway the tree.'],
-    ['andy christmas tree · 觸發音浪', 'Andy Christmas Tree · Play a sound wave'],
+    ['Raccoon Christmas tree · 觸發音浪', 'Raccoon Christmas tree · Play a sound wave'],
     ['擺動', 'Sway'],
     ['松煙香檳', 'Pine Smoke & Champagne'],
     ['月白鈦金', 'Lunar Titanium & Pearl'],
@@ -9719,17 +9767,15 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       const greetingCards3D = [];
       const greetingCardHits = [];
       const CARD_TEMPLATES = [
-        { to: 'To You', body: 'May your winter stay soft, bright, and unhurried.', from: '✦', paper: 'custard' },
-        { to: '♡', body: 'Starlight on the boughs, warmth on the mirror lake.', from: 'Yours', paper: 'blush' },
-        { to: 'Dear Friend', body: 'Wishing you gentle days and luminous nights ahead.', from: 'With Warmth', paper: 'mint' },
-        { to: 'Winter Solstice', body: 'Every small light gathered in the dark shines for you.', from: '✦', paper: 'velvet' }
+        { to: 'To Everyone', body: 'Andy祝各位聖誕快樂', from: 'A', paper: 'custard' },
+        { to: 'Dear Friend', body: 'Wishing you gentle days and luminous nights ahead.', from: 'A', paper: 'mint' },
+        { to: 'PS', body: 'haha', from: 'A', paper: 'velvet' }
       ];
 
       const CARD_TEMPLATES_ZH = [
-        { to: '給你', body: '願你的冬天溫柔、明亮，從容自在。', from: '✦' },
-        { to: '♡', body: '枝頭有星光，鏡湖有暖意。', from: '想著你的人' },
-        { to: '親愛的朋友', body: '願你往後的白天溫柔，夜晚明亮。', from: '送上暖意' },
-        { to: '冬至', body: '黑暗中聚起的每一點微光，都為你閃耀。', from: '✦' }
+        { to: '給各位', body: 'Andy祝各位聖誕快樂', from: 'A' },
+        { to: '親愛的朋友', body: '願你往後的白天溫柔，夜晚明亮。', from: 'A' },
+        { to: '附註', body: 'haha', from: 'A' }
       ];
 
       function localizedCardTemplate(index) {
@@ -9795,7 +9841,6 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       }
 
       CARD_TEMPLATES.forEach((tpl, templateIndex) => create3DHangingGreetingCard({ ...tpl }, templateIndex));
-      loadUserCards().forEach((sc) => create3DHangingGreetingCard({ ...sc, userCreated: true }));
 
       // Falling Snow & Stardust Burst Pool
       const SNOW_COUNT = 820;
@@ -10017,7 +10062,6 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         if (zenTimer) clearTimeout(zenTimer);
         zenTimer = setTimeout(() => {
           if (!document.getElementById('atelierDrawer').classList.contains('open') &&
-              !document.getElementById('cardStudioModal').classList.contains('open') &&
               !document.getElementById('cardViewerModal').classList.contains('open')) {
             document.body.classList.add('zen-idle');
           }
@@ -10760,75 +10804,9 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         photoInput.value = '';
       });
 
-      // Minimalist Note Modals
-      const cardStudioModal = document.getElementById('cardStudioModal');
-      const cardStudioForm = document.getElementById('cardStudioForm');
-      const cardToInput = document.getElementById('cardToInput');
-      const cardBodyInput = document.getElementById('cardBodyInput');
-      const cardFromInput = document.getElementById('cardFromInput');
+      // Minimalist Read-Only Note Viewer Modal
       const cardViewerModal = document.getElementById('cardViewerModal');
       const cardViewerSheet = document.getElementById('cardViewerSheet');
-      let draftPaper = 'custard';
-      let inspireIdx = 0;
-
-      document.getElementById('topAddCardBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        wakeUI();
-        SoundEngine.unlockAndEnable();
-        cardViewerModal.classList.remove('open');
-        cardStudioModal.classList.add('open');
-        setTimeout(() => cardBodyInput.focus(), 70);
-      });
-
-      document.getElementById('cardStudioCloseBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        cardStudioModal.classList.remove('open');
-      });
-
-      cardStudioModal.addEventListener('click', (e) => {
-        if (e.target === cardStudioModal) cardStudioModal.classList.remove('open');
-      });
-
-      document.querySelectorAll('.paper-dot').forEach((dot) => {
-        dot.addEventListener('click', (e) => {
-          e.stopPropagation();
-          draftPaper = dot.dataset.paperPick || 'custard';
-          cardStudioForm.setAttribute('data-paper', draftPaper);
-          document.querySelectorAll('.paper-dot').forEach((d) => d.classList.toggle('active', d === dot));
-        });
-      });
-
-      document.getElementById('cardInspireBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const tpl = localizedCardTemplate(inspireIdx % CARD_TEMPLATES.length);
-        inspireIdx += 1;
-        cardToInput.value = tpl.to;
-        cardBodyInput.value = tpl.body;
-        cardFromInput.value = tpl.from;
-        SoundEngine.playFoley('click');
-      });
-
-      cardStudioForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const entry = create3DHangingGreetingCard({
-          to: cardToInput.value.trim() || '♡',
-          body: cardBodyInput.value.trim() || '✦',
-          from: cardFromInput.value.trim() || '—',
-          paper: draftPaper,
-          userCreated: true
-        });
-        saveUserCards();
-        cardToInput.value = '';
-        cardBodyInput.value = '';
-        cardFromInput.value = '';
-        cardStudioModal.classList.remove('open');
-
-        const wp = new THREE.Vector3();
-        entry.anchor.getWorldPosition(wp);
-        spawnStardustBurst(wp, 22, true);
-        SoundEngine.playFoley('reveal');
-        pulseAura();
-      });
 
       function cardText(entry) {
         return entry.templateIndex === undefined ? entry.data : localizedCardTemplate(entry.templateIndex);
@@ -10851,7 +10829,6 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         if (!greetingCards3D.length) return;
         state.activeReadingCardIdx = ((idx % greetingCards3D.length) + greetingCards3D.length) % greetingCards3D.length;
         renderCardViewer();
-        cardStudioModal.classList.remove('open');
         cardViewerModal.classList.add('open');
         SoundEngine.playFoley('celesta', 0.65);
       }
@@ -10860,7 +10837,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         e.stopPropagation();
         wakeUI();
         SoundEngine.unlockAndEnable();
-        openCardViewer(greetingCards3D.length - 1);
+        openCardViewer(0);
       });
 
       document.getElementById('viewerPrevBtn').addEventListener('click', () => openCardViewer(state.activeReadingCardIdx - 1));
@@ -10869,41 +10846,6 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       cardViewerModal.addEventListener('click', (e) => {
         if (e.target === cardViewerModal) cardViewerModal.classList.remove('open');
       });
-
-      document.getElementById('viewerShareBtn').addEventListener('click', async () => {
-        const entry = greetingCards3D[state.activeReadingCardIdx];
-        if (!entry) return;
-        const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(cardText(entry))))));
-        const shareUrl = window.location.href.split('#')[0] + `#card=${encoded}`;
-        let copied = false;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(shareUrl);
-            copied = true;
-          }
-        } catch (_) {}
-        if (!copied) {
-          const ta = document.createElement('textarea');
-          ta.value = shareUrl;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(ta);
-        }
-        pulseAura();
-      });
-
-      try {
-        if (window.location.hash.startsWith('#card=')) {
-          const parsed = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(window.location.hash.slice(6))))));
-          if (parsed && parsed.body) {
-            const added = create3DHangingGreetingCard(parsed);
-            setTimeout(() => openCardViewer(added.index), 500);
-          }
-        }
-      } catch (_) {}
 
       // Wordless Frameless Collector Artwork Poster (Exact Webpage 1 Gallery Aesthetic!)
       const postcardModal = document.getElementById('postcardModal');
@@ -10953,7 +10895,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ctx.fillStyle = '#241f19';
         ctx.font = 'italic 500 28px Georgia, serif';
         ctx.textAlign = 'center';
-        ctx.fillText('andy christmas tree  •  Andy Wang Studio', W * 0.5, H - 110);
+        ctx.fillText('Raccoon Christmas tree  •  Andy Wang Studio', W * 0.5, H - 110);
 
         // 5 Signature Haute-Couture Palette Dots synced with active Color World
         const swatches = activePal.swatches || ['#102E26', '#356E5E', '#E6CFA3', '#B84A58', '#F7F2E8'];
@@ -11412,7 +11354,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
 
       const STARTER_SPECIES = 'bandit-raccoon';
       const ANIMAL_SPECIES = [
-        { id: STARTER_SPECIES, label: ['墨鏡浣熊', 'Bandit Raccoon'], model: 'banditRaccoonModel' },
+        { id: STARTER_SPECIES, label: ['墨鏡浣熊', 'Raccoon with Sunglasses'], model: 'banditRaccoonModel' },
         { id: 'raccoon', label: ['圓尾浣熊', 'Round-Tailed Raccoon'], model: 'raccoonModel' },
         { id: 'dragon', label: ['奶龍', 'Milk Dragon'] },
         { id: 'chicken', label: ['雞', 'Chicken'], node: 'chicken001' },
@@ -11541,7 +11483,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           for (const item of dragonItems) setAnimalVisual(item, STARTER_SPECIES);
         } catch (error) {
           console.error(error);
-          setAnimalStatus('墨鏡浣熊載入失敗，可從選單重試。', 'The bandit raccoon could not load. Try again from the animal menu.');
+          setAnimalStatus('墨鏡浣熊載入失敗，可從選單重試。', 'Raccoon with Sunglasses could not load. Try again from the animal menu.');
         } finally {
           animalToggle.disabled = false;
           refreshAnimalPanel();
@@ -11797,7 +11739,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         ink.fillText('2026', cx + 6, cy - 59);
         ink.font = 'italic 600 93px Baskerville, "Times New Roman", serif';
         ink.letterSpacing = '3px';
-        ink.fillText('merry christmas', cx, cy + 29, 1000);
+        ink.fillText('Merry Christmas', cx, cy + 29, 1000);
 
         // Symmetric winter sprigs and a small star keep the year visually anchored.
         ink.shadowBlur = 6;
@@ -11954,7 +11896,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         requestAnimationFrame(() => {
           if (fixedGreeting.sprite.visible) return;
           holidayReveal.hidden = true;
-          showGreeting(fixedGreeting, ['2026 merry christmas']);
+          showGreeting(fixedGreeting, ['2026 Merry Christmas']);
           SoundEngine.playHolidayBells();
         });
       }
@@ -13141,6 +13083,10 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
       }
 
       const dragonApp = document.getElementById('dragonApp');
+      if (window.innerWidth <= 680) {
+        const islandEl = document.getElementById('installationIsland');
+        if (islandEl) islandEl.classList.add('collapsed');
+      }
       async function startDragonTree() {
         await starterAnimalsReady;
         beginHolidaySky();
