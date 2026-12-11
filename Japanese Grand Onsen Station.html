@@ -2213,41 +2213,271 @@ for(const s of [-1,1]){
 block(southGate,-.65,.91,-.55,.48,.12,.20,ink);block(southGate,-.46,.985,-.55,.18,.035,.16,gateLED);
 panel(southGate,0,2.09,.77,2.49,.50,'南口　IC 出站','TAXI  ·  南口のりば');
 block(detail,17.42,7.61,liftZ,.56,.22,2.16,ink);
+// ============================================================
+// ULTRA-DETAILED PANORAMIC GLASS ELEVATOR (Counterweight + Spinning Motor Sheave + Live Floor LEDs + Dual Synced Doors)
+// ============================================================
 const carLift=node(detail,liftX,1.15,liftZ);
-const liftGlass = toonMat(0xa6dce8, { transparent: true, opacity: 0.34, doubleSide: true });
-const shaftGlass = toonMat(0x88c8dc, { transparent: true, opacity: 0.22, doubleSide: true });
-// Cabin floor, ceiling, glowing overhead LED panel, stainless handrails & floor button panel
+const liftGlass = toonMat(0x9edef0, { transparent: true, opacity: 0.34, doubleSide: true });
+const shaftGlass = toonMat(0x88c8dc, { transparent: true, opacity: 0.20, doubleSide: true });
+// Cabin base, roof, recessed warm ceiling light, rear mirror panel, stainless handrails & illuminated floor button console
 block(carLift,0,-.076,0,2.32,.152,2.56,tile);
-block(carLift,0,2.16,0,2.32,.14,2.56,tile);
-block(carLift,0,2.06,0,1.72,.04,1.92,amber); // warm overhead cabin LED light
+block(carLift,0,2.16,0,2.32,.16,2.56,tile);
+block(carLift,0,2.05,0,1.76,.04,1.96,amber);
+addGlow(carLift, 0, 1.85, 0, 0xFFDF9E, 3.2, 0.48);
 for(const s of [-1,1])for(const q of [-1,1])block(carLift,s*1.08,1.04,q*1.18,.08,2.14,.08,brass);
-// 4-Sided Safety Glass Cabin Enclosure protecting passengers on ALL sides!
-block(carLift,-1.12,1.04, 0,   .06,2.06,2.32,liftGlass); // West glass wall
-block(carLift, 0,   1.04,-1.22,2.24,2.06,.06,liftGlass); // North glass wall
-block(carLift, 0,   1.04, 1.22,2.24,2.06,.06,liftGlass); // South glass wall
-// Stainless steel interior safety handrails around 3 sides
-block(carLift,-1.00,0.92, 0,   .05,.05,2.08,toonMat(0xdbe4ee));
-block(carLift, 0,   0.92,-1.10,1.96,.05,.05,toonMat(0xdbe4ee));
-block(carLift, 0,   0.92, 1.10,1.96,.05,.05,toonMat(0xdbe4ee));
-// Animated sliding safety glass cabin doors on East (+X) entrance side!
-const liftDoorL = block(carLift, 1.12, 1.04, -0.54, .06, 2.02, 1.06, liftGlass);
-const liftDoorR = block(carLift, 1.12, 1.04,  0.54, .06, 2.02, 1.06, liftGlass);
-// Full Panoramic Enclosed Glass Elevator Shaft with horizontal structural steel transom rings & floor LED indicators
-for(const s of [-1,1])for(const q of [-1,1])block(detail,liftX+s*1.20,5.55,liftZ+q*1.28,.12,8.90,.12,brass);
-for(const hy of [3.5, 5.5, 7.6, 9.8]) {
-  block(detail,liftX,hy,liftZ-1.28,2.44,.10,.10,ink);
-  block(detail,liftX,hy,liftZ+1.28,2.44,.10,.10,ink);
-  block(detail,liftX-1.20,hy,liftZ,.10,.10,2.56,ink);
+// 4-Sided Safety Glass Enclosure + Stainless Steel Handrails + Illuminated Button Panel
+block(carLift,-1.12,1.04, 0,   .06,2.06,2.32,liftGlass);
+block(carLift, 0,   1.04,-1.22,2.24,2.06,.06,liftGlass);
+block(carLift, 0,   1.04, 1.22,2.24,2.06,.06,liftGlass);
+block(carLift,-1.05,1.22, 0,   .03,1.25,1.35,toonMat(0xcde8f5)); // rear panoramic mirror strip
+block(carLift,-0.98,0.92, 0,   .05,.05,2.08,toonMat(0xe2e8f0));
+block(carLift, 0,   0.92,-1.10,1.96,.05,.05,toonMat(0xe2e8f0));
+block(carLift, 0,   0.92, 1.10,1.96,.05,.05,toonMat(0xe2e8f0));
+block(carLift, 0.96,1.10,-1.08,.12,.68,.18,ink); // interior control panel
+block(carLift, 0.96,1.24,-0.98,.06,.12,.04,basicMat(0x00e5ff));
+block(carLift, 0.96,1.04,-0.98,.06,.12,.04,basicMat(0xffbe55));
+// Threshold safety LED strip on cabin floor edge (cyan-green when open, amber when moving!)
+const liftThreshMat = basicMat(0x22ff99);
+block(carLift, 1.10, 0.02, 0, .08, .04, 2.12, liftThreshMat);
+// Inner Cabin Sliding Safety Glass Doors (+X side)
+const liftDoorL = block(carLift, 1.10, 1.04, -0.54, .055, 2.02, 1.06, liftGlass);
+const liftDoorR = block(carLift, 1.10, 1.04,  0.54, .055, 2.02, 1.06, liftGlass);
+// Outer Landing Shaft Doors at 1F (y=1.15) & 2F (y=7.72) synced with cabin!
+const shaftDoor1L = block(detail, liftX+1.20, 2.19, liftZ-0.54, .055, 2.02, 1.06, shaftGlass);
+const shaftDoor1R = block(detail, liftX+1.20, 2.19, liftZ+0.54, .055, 2.02, 1.06, shaftGlass);
+const shaftDoor2L = block(detail, liftX+1.20, 8.76, liftZ-0.54, .055, 2.02, 1.06, shaftGlass);
+const shaftDoor2R = block(detail, liftX+1.20, 8.76, liftZ+0.54, .055, 2.02, 1.06, shaftGlass);
+
+// Twin Vertical Steel Guide Rails + Moving Counterweight + Braided Hoist Cables!
+for(const gz of [-0.65, 0.65]) block(detail, liftX-1.16, 5.55, liftZ+gz, .06, 8.80, .06, toonMat(0x94a3b8));
+const liftCounterweight = node(detail, liftX-1.08, 7.6, liftZ);
+block(liftCounterweight, 0, 0, 0, .14, 1.85, 1.18, toonMat(0x475569));
+for(let k=-2; k<=2; k++) block(liftCounterweight, 0, k*0.32, 0, .17, .06, 1.14, toonMat(0xf5c828)); // safety yellow stripes
+// Dynamic hoist steel cables connecting cabin top to rooftop traction motor
+const liftCableA = block(detail, liftX, 8.0, liftZ-0.32, .035, 1.0, .035, toonMat(0xcbd5e1));
+const liftCableB = block(detail, liftX, 8.0, liftZ+0.32, .035, 1.0, .035, toonMat(0xcbd5e1));
+
+// Rooftop Glazed Machine Room with Spinning Red/Gold Traction Sheave Drum!
+for(const s of [-1,1])for(const q of [-1,1])block(detail,liftX+s*1.22,5.55,liftZ+q*1.28,.12,8.90,.12,brass);
+const liftStripCols = [];
+for(const s of [-1,1])for(const q of [-1,1]){
+  const sm = basicMat(0x00d4ff); liftStripCols.push(sm);
+  block(detail,liftX+s*1.27,5.55,liftZ+q*1.33,.035,8.6,.035,sm); // vertical cyan shaft accent LEDs
 }
-block(detail,liftX-1.20,5.55,liftZ,.05,8.74,2.48,shaftGlass); // West shaft glass
-block(detail,liftX,5.55,liftZ-1.28,2.36,8.74,.05,shaftGlass); // North shaft glass
-block(detail,liftX,5.55,liftZ+1.28,2.36,8.74,.05,shaftGlass); // South shaft glass
-block(detail,liftX,9.95,liftZ,2.54,.18,2.70,tile); // Shaft glass-roof cap
-panel(detail,liftX,10.35,liftZ+1.34,2.35,.56,'全景電梯','1F 月台 ⇄ 2F 通廊');
+for(const hy of [3.4, 5.5, 7.6, 9.8]) {
+  block(detail,liftX,hy,liftZ-1.28,2.48,.10,.10,ink);
+  block(detail,liftX,hy,liftZ+1.28,2.48,.10,.10,ink);
+  block(detail,liftX-1.22,hy,liftZ,.10,.10,2.56,ink);
+}
+block(detail,liftX-1.22,5.55,liftZ,.05,8.74,2.48,shaftGlass);
+block(detail,liftX,5.55,liftZ-1.28,2.38,8.74,.05,shaftGlass);
+block(detail,liftX,5.55,liftZ+1.28,2.38,8.74,.05,shaftGlass);
+block(detail,liftX,9.95,liftZ,2.58,.18,2.74,tile);
+// Glazed Rooftop Motor Housing + Rotating Traction Sheave Wheel
+block(detail,liftX,10.65,liftZ,1.95,1.20,1.95,shaftGlass);
+block(detail,liftX,11.30,liftZ,2.15,.14,2.15,tile);
+const liftMotorSheave = node(detail, liftX, 10.62, liftZ);
+column(liftMotorSheave, 0, 0, 0, .48, .48, .28, toonMat(0xdc2626), 16).rotation.x = Math.PI/2;
+block(liftMotorSheave, 0, 0, 0, .86, .10, .32, brass);
+block(liftMotorSheave, 0, 0, 0, .10, .86, .32, brass);
+
+// Live Dynamic CanvasTexture Floor Indicator LED (1F ↑ / 2F ↓ / 1F ● / 2F ●)
+const liftLedCanvas = document.createElement('canvas'); liftLedCanvas.width = 256; liftLedCanvas.height = 80;
+const liftLedCtx = liftLedCanvas.getContext('2d'), liftLedTex = new T.CanvasTexture(liftLedCanvas); liftLedTex.encoding = T.sRGBEncoding;
+let lastLiftLedKey = '';
+function updateLiftLed(y, vy) {
+  const fl = y > 4.4 ? '2F' : '1F';
+  const arr = vy > 0.08 ? '▲ UP' : (vy < -0.08 ? '▼ DN' : '● OPEN');
+  const col = Math.abs(vy) > 0.08 ? '#ffbe44' : '#33ff99';
+  const key = fl + arr;
+  if (key === lastLiftLedKey) return; lastLiftLedKey = key;
+  liftLedCtx.fillStyle = '#09101c'; liftLedCtx.fillRect(0,0,256,80);
+  liftLedCtx.strokeStyle = col; liftLedCtx.lineWidth = 6; liftLedCtx.strokeRect(4,4,248,72);
+  liftLedCtx.fillStyle = col; liftLedCtx.font = 'bold 38px monospace'; liftLedCtx.textAlign='center'; liftLedCtx.textBaseline='middle';
+  liftLedCtx.fillText(`${fl}  ${arr}`, 128, 42);
+  liftLedTex.needsUpdate = true;
+}
+updateLiftLed(1.15, 0);
+const liftLedMat = new T.MeshBasicMaterial({ map: liftLedTex, side: T.DoubleSide });
+detail.add(new T.Mesh(new T.PlaneGeometry(1.45, 0.44), liftLedMat).translateX(liftX).translateY(10.28).translateZ(liftZ + 1.36));
+detail.add(new T.Mesh(new T.PlaneGeometry(1.15, 0.34), liftLedMat).translateX(liftX + 1.24).translateY(3.45).translateZ(liftZ).rotateY(Math.PI/2));
+detail.add(new T.Mesh(new T.PlaneGeometry(1.15, 0.34), liftLedMat).translateX(liftX + 1.24).translateY(10.02).translateZ(liftZ).rotateY(Math.PI/2));
+let prevLiftY = 1.15;
 registerInteractive(carLift, 'elevator', () => {
-  AudioSys.beep(1320, 0.14, 'sine', 0.10);
-  showToast('🛗 全景無障礙透明電梯', '四面強化安全玻璃包覆＋防夾自動滑門，平穩連結 1F 月台層與 2F 湯街跨站通廊！');
+  AudioSys.beep(1480, 0.14, 'sine', 0.11);
+  showToast('🛗 全景機械透明電梯（1F ⇄ 2F）', '四面強化安全玻璃＋反向連動配重塊＋屋頂旋轉曳引機＋即時樓層 LED 指示燈＋雙層連動安全滑門！');
 });
+
+// ============================================================
+// 7 NEW ICONIC JAPANESE CULTURAL & RAILWAY DETAILS!
+// ============================================================
+
+// [NEW JP #1] 湯之原稻荷神社 (Mini Inari Shrine: 3 Cascading Torii Gates, Fox Guardians, Chozuya & Omikuji Fortune!)
+const shrine = node(detail, 34.8, 0.12, 10.6);
+block(shrine, 0, 0.14, 0, 6.2, 0.28, 5.4, toonMat(0x5a626e)); // stone terrace
+// 3 Cascading Vermilion Torii Gates leading to the sanctuary
+for (let t = 0; t < 3; t++) {
+  const tx = -2.2 + t * 1.15;
+  column(shrine, tx, 1.35, -0.78, .08, .10, 2.4, toonMat(0xc82420), 8);
+  column(shrine, tx, 1.35,  0.78, .08, .10, 2.4, toonMat(0xc82420), 8);
+  block(shrine, tx, 2.52, 0, .20, .18, 2.25, toonMat(0xc82420));
+  block(shrine, tx, 2.66, 0, .26, .10, 2.45, toonMat(0x1f2937));
+  block(shrine, tx, 2.15, 0, .10, .10, 1.75, toonMat(0xc82420));
+}
+// Wooden Sanctuary Hokora + Offertory Box (賽銭箱) + Hanging Bell Rope + Twin White Fox Statues (狛狐) with Red Bibs!
+block(shrine, 1.85, 1.25, 0, 1.8, 1.9, 2.2, toonMat(0x6b442a));
+const sRoof = new T.Mesh(new T.ConeGeometry(1.95, 1.1, 4), toonMat(0x28323e));
+sRoof.rotation.y = Math.PI/4; sRoof.position.set(1.85, 2.75, 0); shrine.add(sRoof);
+block(shrine, 0.65, 0.62, 0, 0.62, 0.68, 0.95, toonMat(0x8c5a36)); // 賽銭箱
+for (const fz of [-1.05, 1.05]) {
+  block(shrine, 0.55, 0.45, fz, 0.50, 0.45, 0.50, toonMat(0x64748b));
+  column(shrine, 0.55, 0.95, fz, 0.14, 0.20, 0.56, toonMat(0xf1f5f9), 8); // white fox body
+  block(shrine, 0.42, 1.02, fz, 0.14, 0.22, 0.22, toonMat(0xdc2626)); // red bib!
+}
+addGlow(shrine, 1.2, 1.8, 0, 0xFFAA44, 4.2, 0.52);
+const omikujiList = ['🎊 大吉：湯之原溫泉旅途一帆風順，貴人相助！', '🌸 中吉：在月台買一碗熱蕎麥麵會遇見好運！', '♨️ 小吉：泡個免費足湯舒緩身心，萬事順心！'];
+registerInteractive(shrine, 'inari_shrine', () => {
+  AudioSys.melodyOnsen();
+  showToast('⛩️ 湯之原稻荷神社（おみくじ抽籤）', `「二禮二拍手一禮」搖響鈴緒！抽出今日御神籤：${omikujiList[Math.floor(Math.random()*omikujiList.length)]}`);
+});
+
+// [NEW JP #2] Illuminated Night Sakura Cherry Blossom Trees (夜桜ライトアップ) + Drifting Pink Petals!
+function makeSakuraTree(x, y, z, sc = 1.0) {
+  const g = node(detail, x, y, z); g.scale.setScalar(sc);
+  const bark = toonMat(0x4b3528);
+  column(g, 0, 1.0, 0, .18, .28, 2.0, bark, 7);
+  makeRod([0, 1.5, 0], [ 0.55, 2.25,  0.30], 0.08, bark, g);
+  makeRod([0, 1.6, 0], [-0.52, 2.20, -0.25], 0.075, bark, g);
+  const pinkCols = [0xffb7d5, 0xff9ec7, 0xffd1e6];
+  [[0, 2.75, 0, 1.25], [0.78, 2.38, 0.42, 0.92], [-0.75, 2.42, -0.35, 0.94], [0.30, 3.15, -0.40, 0.85], [-0.42, 2.58, 0.65, 0.86]].forEach(([cx,cy,cz,cr], k) => {
+    const m = new T.Mesh(new T.IcosahedronGeometry(cr, 1), toonMat(pinkCols[k%3]));
+    m.position.set(cx, cy, cz); g.add(m);
+  });
+  addGlow(g, 0, 2.5, 0, 0xff99cc, 5.2, 0.42);
+}
+makeSakuraTree(14.5, 0.20, 22.8, 1.15);
+makeSakuraTree(-11.2, 0.24, 10.6, 0.95);
+// Drifting Pink Sakura Petals particle layer
+const SAKURA_N = 90, sakPos = new Float32Array(SAKURA_N * 3), sakData = [];
+for (let i = 0; i < SAKURA_N; i++) {
+  const cx = i < 55 ? 16.5 : -11.2, cz = i < 55 ? 23.0 : 11.0;
+  sakData.push({ ox: cx + rnd(-5, 5), oy: rnd(0.5, 5.5), oz: cz + rnd(-5, 5), ph: rnd(0, 6.28), spd: rnd(0.35, 0.75) });
+}
+const sakGeo = new T.BufferGeometry(); sakGeo.setAttribute('position', new T.BufferAttribute(sakPos, 3));
+const sakPoints = new T.Points(sakGeo, new T.PointsMaterial({ color: 0xffb7d5, size: 0.26, transparent: true, opacity: 0.88, depthWrite: false }));
+detail.add(sakPoints);
+
+// [NEW JP #3] Japanese Concrete Utility Poles (電柱) + Pole Transformers + Sagging Overhead Catenary Cables + Orange Convex Mirror (カーブミラー)!
+const utilPoles = [[-25.5, 13.5], [-25.5, 22.5], [-25.5, 31.8], [-25.5, 39.2]];
+utilPoles.forEach(([ux, uz], ui) => {
+  column(detail, ux, 3.6, uz, .13, .18, 7.2, toonMat(0x8892a0), 8);
+  // Yellow-and-black guy-wire warning sleeve + crossarms + pole-mounted transformer
+  block(detail, ux, 1.5, uz, .26, 1.15, .26, stripeGateMat);
+  block(detail, ux, 6.4, uz, 1.55, .10, .10, toonMat(0x64748b));
+  block(detail, ux, 5.9, uz, 1.25, .08, .08, toonMat(0x64748b));
+  if (ui % 2 === 0) column(detail, ux - 0.36, 5.15, uz, .26, .26, .88, toonMat(0x6e7b8b), 10); // 柱上変圧器
+  // Orange-rimmed curved traffic convex mirror (カーブミラー) at corner pole!
+  if (ui === 0) {
+    column(detail, ux + 0.45, 3.35, uz + 0.15, .36, .36, .08, toonMat(0xff6b00), 14).rotation.x = Math.PI/2;
+    column(detail, ux + 0.45, 3.35, uz + 0.19, .30, .30, .06, toonMat(0xdceeff), 14).rotation.x = Math.PI/2;
+  }
+  // Sagging quadratic overhead black power cables connecting consecutive utility poles
+  if (ui < utilPoles.length - 1) {
+    const [nx, nz] = utilPoles[ui + 1];
+    for (const off of [-0.55, 0, 0.55]) {
+      const curve = new T.QuadraticBezierCurve3(
+        new T.Vector3(ux + off, 6.42, uz),
+        new T.Vector3((ux + nx)/2 + off, 5.65, (uz + nz)/2),
+        new T.Vector3(nx + off, 6.42, nz)
+      );
+      detail.add(new T.Mesh(new T.TubeGeometry(curve, 12, 0.024, 5, false), basicMat(0x141923)));
+    }
+  }
+});
+
+// [NEW JP #4] Izakaya/Ramen Street Props: Stacked Beer Crates (ビールケース) + A-Frame Menu + 4 Fluttering Nobori Banners (のぼり旗)!
+const crateCols = [0xdc2626, 0x2563eb, 0xfacc15];
+for (let c = 0; c < 6; c++) {
+  block(detail, -26.8, 0.44 + (c % 3) * 0.38, 25.8 + Math.floor(c / 3) * 0.58, 0.48, 0.36, 0.44, toonMat(crateCols[c % 3]));
+}
+// 4 Fluttering Vertical Nobori Flags (のぼり旗)
+const noboriFlags = [];
+[[-26.2, 16.5, '薬局特売', '#0284c7'], [-26.2, 23.2, '生ビール', '#b91c1c'], [-26.2, 37.5, '深夜拉麵', '#d97706'], [29.6, 30.2, '天然温泉', '#991b1b']].forEach(([nx, nz, txt, bg], ni) => {
+  const np = node(detail, nx, 0.24, nz);
+  block(np, 0, 0.1, 0, 0.36, 0.18, 0.36, toonMat(0x334155));
+  makeRod([0, 0.15, 0], [0, 2.55, 0], 0.022, toonMat(0xe2e8f0), np);
+  makeRod([0, 2.52, 0], [0.62, 2.52, 0], 0.020, toonMat(0xe2e8f0), np);
+  const fl = node(np, 0.31, 1.68, 0);
+  const fm = makeSignMat(96, 256, (c,w,h)=>{
+    c.fillStyle=bg; c.fillRect(0,0,w,h); c.strokeStyle='#fff'; c.lineWidth=6; c.strokeRect(4,4,w-8,h-8);
+    c.fillStyle='#fff'; c.font='bold 38px "Noto Sans JP",sans-serif'; c.textAlign='center';
+    [...txt].forEach((ch,i)=>c.fillText(ch,w/2,52+i*54));
+  }, true);
+  fl.add(new T.Mesh(new T.PlaneGeometry(0.58, 1.62), fm));
+  noboriFlags.push({ fl, ph: ni * 1.4 });
+});
+
+// [NEW JP #5] Retro Japanese ID Photo Booth (証明写真機 Ki-Re-i with Flash!) + Umbrella Sharing Kiosk (アイカサ)!
+const photoBooth = node(detail, -26.8, 0.24, 14.2);
+block(photoBooth, 0, 1.12, 0, 1.25, 2.24, 1.55, toonMat(0xf1f5f9));
+block(photoBooth, 0, 2.08, 0, 1.28, 0.34, 1.58, basicMat(0xec4899));
+block(photoBooth, 0.64, 1.02, 0.15, 0.05, 1.72, 0.85, toonMat(0x1e3a8a)); // blue privacy curtain
+const photoFlashMat = basicMat(0xffffff, { transparent: true, opacity: 0.0 });
+block(photoBooth, 0.67, 1.15, 0.15, 0.06, 1.5, 0.72, photoFlashMat);
+registerInteractive(photoBooth, 'photobooth', () => {
+  AudioSys.beep(1950, 0.06, 'sine', 0.12);
+  photoFlashMat.opacity = 1.0;
+  showToast('📸 証明写真機 Ki-Re-i（¥800）', '「カシャッ！」美肌模式閃光燈亮起，30 秒立即列印日本證件照與紀念拍貼！');
+});
+// Umbrella Sharing Kiosk (アイカサ) right next to Station Entrance
+const aikasa = node(detail, -10.4, 0.24, 11.4);
+block(aikasa, 0, 0.72, 0, 1.15, 1.44, 0.52, toonMat(0x0284c7));
+block(aikasa, 0, 1.32, 0.28, 1.02, 0.34, 0.04, basicMat(0x38bdf8));
+for (let u = 0; u < 5; u++) makeRod([-0.40 + u*0.20, 0.22, 0.12], [-0.40 + u*0.20, 1.05, 0.12], 0.025, toonMat(u%2?0xfacc15:0xf472b6), aikasa);
+registerInteractive(aikasa, 'aikasa', () => {
+  AudioSys.icSuccess();
+  showToast('☂️ 共享雨傘租借站（アイカサ）', '掃碼即可借出晴雨兩用傘（1日 ¥140），可於全日本任一車站歸還，雨夜超方便！');
+});
+
+// [NEW JP #6] Platform "Train Approaching" Blinking Indicators (列車がまいります) + Conductor Mirror + Departure Melody Button!
+const approachMats = [];
+[-14.5, 14.5].forEach((ax, ai) => {
+  const am = makeSignMat(256, 64, (c,w,h)=>{
+    c.fillStyle='#1c1208'; c.fillRect(0,0,w,h); c.strokeStyle='#ff8800'; c.lineWidth=6; c.strokeRect(4,4,w-8,h-8);
+    c.fillStyle='#ffaa33'; c.font='bold 28px "Noto Sans JP",sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    c.fillText('▲ 列車がまいります ▲', w/2, h/2);
+  }, true);
+  approachMats.push(am);
+  platformGroup.add(makeBox(2.6, 0.62, 0.18, am, ax, 5.25, ai===0 ? -6.8 : 2.8, true));
+  // Conductor safety convex mirror & dual CCTV monitors at platform edge
+  platformGroup.add(makeCyl(0.28, 0.28, 0.08, toonMat(0xdceeff), ax + 2.2, 3.25, ai===0 ? -7.6 : 3.6, 12, true).rotateZ(Math.PI/2));
+});
+// Clickable Departure Melody Button Box on platform pillar
+const melodyBtn = makeBox(0.28, 0.42, 0.20, toonMat(0xf59e0b), -7.0, 2.35, -2.35, true);
+platformGroup.add(melodyBtn);
+registerInteractive(melodyBtn, 'melody_btn', () => {
+  AudioSys.melodyOnsen();
+  showToast('🎵 月台發車音樂按鈕（発車メロディ）', '月台廣播響起湯之原中央駅專屬「溫泉鄉發車旋律」♪ 請留意月台門即將關閉！');
+});
+
+// [NEW JP #7] Onsen Plaza Stone Hot-Spring Canal (湯川) with Swimming Koi Fish & Vermilion Footbridge!
+const canal = node(detail, 23.5, 0.04, 26.8);
+block(canal, 0, 0.05, 0, 14.5, 0.10, 2.2, toonMat(0x52525b)); // stone banks
+block(canal, 0, 0.09, 0, 13.8, 0.06, 1.65, basicMat(0x38b2ac, { transparent: true, opacity: 0.85 })); // warm turquoise water
+// Vermilion Lacquered Mini Footbridge arching over the canal
+block(canal, 0, 0.36, 0, 2.6, 0.12, 2.6, toonMat(0x8c5a36));
+for (const bx of [-1.22, 1.22]) {
+  block(canal, bx, 0.72, 0, 0.10, 0.65, 2.55, toonMat(0xb91c1c));
+  for (const bz of [-1.2, 1.2]) column(canal, bx, 1.12, bz, 0.08, 0.08, 0.14, brass, 8);
+}
+// Animated Swimming Red-and-White Koi Fish (錦鯉) inside the canal!
+const koiFish = [];
+for (let k = 0; k < 5; k++) {
+  const kf = node(canal, -5.0 + k * 2.4, 0.14, (k%2===0 ? -0.35 : 0.35));
+  const body = new T.Mesh(new T.SphereGeometry(0.16, 8, 6), toonMat(k%2===0 ? 0xf97316 : 0xf8fafc));
+  body.scale.set(2.1, 0.55, 0.75); kf.add(body);
+  koiFish.push({ kf, baseZ: (k%2===0 ? -0.35 : 0.35), phase: k * 1.3, spd: 0.55 + k * 0.08 });
+}
 const boardwalk=node(detail,0,0,0);
 block(boardwalk,13.50,.114,13.56,36.16,.228,1.34,toonMat(0x68777b));
 block(boardwalk,31.41,.113,11.86,1.40,.226,3.40,toonMat(0x68777b));
@@ -2576,11 +2806,52 @@ function animate(now) {
       p.ped.leftArm.rotation.x = -stride * 0.75;
       p.ped.body.position.y = Math.abs(stride) * 0.05;
     });
-    // Elevator sliding safety glass doors open when docked at 1F/2F and close tightly while moving!
-    const liftStopped = (carLift.position.y < 1.25 || carLift.position.y > 7.62);
+    // Mechanical Panoramic Elevator Animation (Counterweight + Cables + Spinning Motor + Dual Synced Doors + Live Floor LED!)
+    const liftY = carLift.position.y;
+    const liftVy = rawDt > 0.001 ? (liftY - prevLiftY) / rawDt : 0;
+    prevLiftY = liftY;
+    const at1F = liftY < 1.25, at2F = liftY > 7.62, liftStopped = at1F || at2F;
     const doorGap = liftStopped ? 0.44 : 0.0;
-    liftDoorL.position.z += ((-0.54 - doorGap) - liftDoorL.position.z) * 0.16;
-    liftDoorR.position.z += (( 0.54 + doorGap) - liftDoorR.position.z) * 0.16;
+    liftDoorL.position.z += ((-0.54 - doorGap) - liftDoorL.position.z) * 0.18;
+    liftDoorR.position.z += (( 0.54 + doorGap) - liftDoorR.position.z) * 0.18;
+    // Sync outer shaft landing doors on whichever floor the cabin is docked!
+    const g1 = at1F ? 0.44 : 0.0, g2 = at2F ? 0.44 : 0.0;
+    shaftDoor1L.position.z += ((liftZ - 0.54 - g1) - shaftDoor1L.position.z) * 0.18;
+    shaftDoor1R.position.z += ((liftZ + 0.54 + g1) - shaftDoor1R.position.z) * 0.18;
+    shaftDoor2L.position.z += ((liftZ - 0.54 - g2) - shaftDoor2L.position.z) * 0.18;
+    shaftDoor2R.position.z += ((liftZ + 0.54 + g2) - shaftDoor2R.position.z) * 0.18;
+    // Opposite-moving counterweight, stretched hoist cables, spinning traction sheave & glowing floor LED!
+    liftCounterweight.position.y = 8.95 - (liftY - 1.15);
+    const cableLen = Math.max(0.4, 10.6 - (liftY + 2.2));
+    liftCableA.scale.y = cableLen; liftCableA.position.y = (liftY + 2.2) + cableLen * 0.5;
+    liftCableB.scale.y = cableLen; liftCableB.position.y = (liftY + 2.2) + cableLen * 0.5;
+    liftMotorSheave.rotation.z -= liftVy * rawDt * 2.2;
+    liftThreshMat.color.setHex(liftStopped ? 0x22ff99 : 0xffaa33);
+    updateLiftLed(liftY, liftVy);
+
+    // Drifting Night Sakura Petals, Fluttering Nobori Flags, Swimming Koi & Photo Booth Flash!
+    const spAttr = sakPoints.geometry.attributes.position;
+    for (let i = 0; i < sakData.length; i++) {
+      const sd = sakData[i];
+      const py = ((sd.oy - elapsed * sd.spd) % 5.2 + 5.2) % 5.2 + 0.35;
+      spAttr.setXYZ(i, sd.ox + Math.sin(elapsed * 1.4 + sd.ph) * 0.9, py, sd.oz + Math.cos(elapsed * 1.1 + sd.ph) * 0.7);
+    }
+    spAttr.needsUpdate = true;
+    noboriFlags.forEach(nf => { nf.fl.rotation.y = Math.sin(elapsed * 3.1 + nf.ph) * 0.24; });
+    koiFish.forEach(k => {
+      const kx = Math.sin(elapsed * k.spd + k.phase) * 5.6;
+      const kv = Math.cos(elapsed * k.spd + k.phase);
+      k.kf.position.set(kx, 0.14, k.baseZ + Math.sin(elapsed * 1.8 + k.phase) * 0.18);
+      k.kf.rotation.y = kv >= 0 ? 0 : Math.PI;
+    });
+    if (photoFlashMat.opacity > 0.01) photoFlashMat.opacity *= 0.85;
+    else if (Math.sin(elapsed * 0.41) > 0.996) photoFlashMat.opacity = 0.92;
+    // Blinking platform "列車がまいります" approaching indicators
+    const app1 = train1.root.visible && train1.x < -2 && train1.x > -34;
+    const app2 = train2.root.visible && train2.x > 2 && train2.x < 34;
+    const appBlink = Math.floor(elapsed * 3.2) % 2 === 0;
+    approachMats[0].color.setHex(app1 && appBlink ? 0xffffff : 0x554433);
+    approachMats[1].color.setHex(app2 && appBlink ? 0xffffff : 0x554433);
 
     indoorWorkers.forEach(w => {
       const s = Math.sin(elapsed * (w.action === 'cook' ? 4.2 : 2.6) + w.phase);
