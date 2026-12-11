@@ -12,7 +12,7 @@
     font-family: "Hiragino Sans", "Noto Sans JP", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     user-select: none; -webkit-user-select: none;
   }
-  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+  canvas { touch-action:none; display: block; width: 100vw; height: 100vh; cursor: grab; }
   canvas:active { cursor: grabbing; }
 
   #warmVignette {
@@ -92,6 +92,7 @@
   #toast .t-title { font-weight: 700; color: #ffbe66; margin-bottom: 4px; font-size: 13.5px; }
   #toast .t-sub { color: #c7d6ee; font-size: 12px; }
   #toast .t-stamp { margin-top: 8px; display: flex; justify-content: center; }
+@media(max-width:850px){#camBar,#dock{max-width:96vw;overflow-x:auto;justify-content:flex-start}.cam-btn,.btn{flex-shrink:0}#speedRange{width:55px}}
 </style>
 </head>
 <body>
@@ -149,11 +150,11 @@ renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.localClippingEnabled = true; // Cleanly clips BOTH trains inside West/East tunnels!
 renderer.toneMapping = T.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.outputEncoding=T.sRGBEncoding;renderer.toneMappingExposure=1.04;
 document.body.appendChild(renderer.domElement);
 
 const scene = new T.Scene();
-const NIGHT_SKY = new T.Color('#070B14');
+const NIGHT_SKY = new T.Color('#233342');
 const DAY_SKY   = new T.Color('#8EC5E8');
 const NIGHT_FOG = new T.Color('#0B1320');
 const DAY_FOG   = new T.Color('#B5D9EE');
@@ -164,7 +165,7 @@ const camera = new T.PerspectiveCamera(32, window.innerWidth / window.innerHeigh
 
 // 7 Camera Presets (including Overview + all 5 spec presets + Subway Station)
 const CAM_PRESETS = {
-  overview:         { pos: [90, 74, 96],     target: [0, -1.2, 2.5], fov: 32, outdoor: true,  warm: false },
+  overview:         { pos: [73, 82, 124],     target: [0, 3.2, 1.8], fov: 32, outdoor: true,  warm: false },
   hero_rain:        { pos: [-14, 5.2, 38],   target: [-4, 6.2, -14], fov: 44, outdoor: true,  warm: false },
   platform_express: { pos: [-22, 4.2, -5.0], target: [14, 3.4, -7.0],fov: 42, outdoor: false, warm: false },
   concourse_gate:   { pos: [0, 14.5, -3.5],  target: [0, 2.2, -17.5],fov: 42, outdoor: false, warm: false },
@@ -174,10 +175,10 @@ const CAM_PRESETS = {
 };
 
 const camState = {
-  target: new T.Vector3(0, -1.2, 2.5),
-  theta: Math.atan2(90, 96),
+  target: new T.Vector3(0, 3.2, 1.8),
+  theta: Math.atan2(65, 110),
   phi: Math.acos(75.2 / Math.hypot(90, 75.2, 96)),
-  radius: Math.hypot(90, 75.2, 96),
+  radius: Math.hypot(73,78.8,122.2),
   fov: 32,
   lerping: false,
   goalPos: new T.Vector3(90, 74, 96),
@@ -241,7 +242,7 @@ function toonMat(hex, opts = {}) {
   const key = hex + JSON.stringify(opts);
   if (matCache.has(key)) return matCache.get(key);
   const m = new T.MeshToonMaterial({
-    color: hex, gradientMap: toonRamp,
+    color: new T.Color(hex).convertSRGBToLinear(), gradientMap: toonRamp,
     transparent: !!opts.transparent,
     opacity: opts.opacity !== undefined ? opts.opacity : 1,
     side: opts.doubleSide ? T.DoubleSide : T.FrontSide,
@@ -252,7 +253,7 @@ function toonMat(hex, opts = {}) {
 }
 function basicMat(hex, opts = {}) {
   return new T.MeshBasicMaterial({
-    color: hex,
+    color: new T.Color(hex).convertSRGBToLinear(),
     transparent: !!opts.transparent,
     opacity: opts.opacity !== undefined ? opts.opacity : 1,
     side: opts.doubleSide ? T.DoubleSide : T.FrontSide,
@@ -441,7 +442,14 @@ const world = new T.Group();
 scene.add(world);
 
 // Sub-surface urban gravel cutaway
-world.add(makeBox(PLINTH_W + 0.25, 0.92, PLINTH_D + 0.25, toonMat(0x2d3644), 0, -0.46, 0, true, false));
+
+function cutSlab(x0,x1,z0,z1,bottom,top,material){
+ const gx=4.60, hx=8.40, gz=9.35, hz=12.58;
+ for(const [a,b,c,d] of [[x0,gx,z0,z1],[hx,x1,z0,z1],[gx,hx,z0,gz],[gx,hx,hz,z1]]){
+  world.add(makeBox(b-a,top-bottom,d-c,material,(a+b)/2,(top+bottom)/2,(c+d)/2,false,false))
+ }
+}
+cutSlab(-42.12,42.12,-42.12,42.12,-.92,-.045,toonMat(0x2d3644));
 // 5 Stratified Sedimentary Rock Layers (層積岩) with crisp geological contrast
 const strataDefs = [
   [-1.42, 1.04, PLINTH_W + 0.42, 0x566575], // slate shale
@@ -527,12 +535,13 @@ const wetGroundMat = new T.ShaderMaterial({
 
     void main() {
       vec2 xz = vWorldPos.xz;
+      if(xz.x>4.60&&xz.x<8.40&&xz.y>9.35&&xz.y<12.58)discard;
       float underStation = step(-25.0, xz.x) * step(xz.x, 25.0) * step(-35.0, xz.y) * step(xz.y, 4.0);
       float underOnsen   = step(17.5, xz.x) * step(xz.x, 29.5) * step(15.5, xz.y) * step(xz.y, 26.5);
       float sheltered = clamp(underStation + underOnsen, 0.0, 1.0);
 
       vec3 dayBase   = vec3(0.29, 0.31, 0.35);
-      vec3 nightBase = vec3(0.095, 0.115, 0.155);
+      vec3 nightBase = vec3(0.147, 0.185, 0.225);
       float isOnsen  = smoothstep(11.5, 14.5, xz.x) * smoothstep(9.0, 12.0, xz.y);
       dayBase   = mix(dayBase,   vec3(0.42, 0.38, 0.33), isOnsen);
       nightBase = mix(nightBase, vec3(0.14, 0.12, 0.105), isOnsen);
@@ -567,6 +576,13 @@ const wetGroundMat = new T.ShaderMaterial({
       vec3 skyRefl = mix(vec3(0.55, 0.72, 0.88), vec3(0.09, 0.15, 0.26), uNightMix);
       col += skyRefl * puddleMask * (0.24 + 0.36 * fresnel);
       col += refl * uNightMix * (0.32 + 0.35 * fresnel);
+      // Sparse, delicate raindrop ripples on open wet asphalt & puddles
+      vec2 cells = xz * 0.72;
+      float id = hash(floor(cells)), age = fract(uTime * 0.62 + id * 17.0);
+      vec2 offset = (vec2(id, hash(floor(cells) + 8.0)) - 0.5) * 0.30;
+      float d = length(fract(cells) - 0.5 - offset);
+      float ring = 1.0 - smoothstep(0.010, 0.030, abs(d - age * 0.30));
+      col += vec3(0.24, 0.34, 0.40) * ring * (1.0 - age) * step(0.84, id) * (1.0 - sheltered) * uRainIntensity * (0.45 + 0.55 * puddleMask);
       gl_FragColor = vec4(col, 1.0);
     }
   `,
@@ -578,14 +594,14 @@ world.add(groundMesh);
 
 // Raised sidewalks, rotary island, crisp white stop lines, road lane markings & zebra crosswalks
 const sidewalkMat = toonMat(0x5c6674);
-world.add(makeBox(46, 0.24, 4.4, sidewalkMat, 0, 0.12, 10.6, true, false));
+cutSlab(-23,23,8.4,12.8,.008,.24,sidewalkMat);
 world.add(makeBox(15.5, 0.24, 30.5, sidewalkMat, -32.2, 0.12, 25.2, true, false));
 // Central rotary stone planter island
 const rotCurb = makeCyl(5.4, 5.7, 0.38, toonMat(0x8a94a4), -4, 0.19, 23, 24, true);
 const rotGrass = makeCyl(4.75, 4.85, 0.42, toonMat(0x2d6245), -4, 0.21, 23, 24, false);
 world.add(rotCurb, rotGrass);
 
-// Crisp Japanese Zebra Crosswalks + White Stop Lines (InstancedMesh)
+// Crisp Japanese Zebra Crosswalks + White Stop Lines + Dashed Lane Dividers (InstancedMesh)
 const _d = new T.Object3D();
 const stripeMat = toonMat(0xedf2f8);
 const cwList = [];
@@ -596,12 +612,52 @@ for (let i = -2; i <= 2; i++) cwList.push([11.5, 0.025, 17.5 + i * 0.95, Math.PI
 cwList.push([-20.5, 0.025, 12.2, Math.PI/2, 0.32, 6.2]);
 cwList.push([-20.5, 0.025, 36.0, Math.PI/2, 0.32, 6.2]);
 cwList.push([9.4,   0.025, 17.5, 0,         0.32, 4.8]);
+// Dashed white lane dividers along West Commercial Ave & Station Rotary Departure Lane
+for (let z = 17.0; z <= 31.5; z += 3.0) cwList.push([-20.5, 0.022, z, 0, 0.14, 1.45]);
+for (let z = 22.0; z <= 38.5; z += 3.2) cwList.push([10.45, 0.022, z, 0, 0.14, 1.55]);
+for (let x = -13.0; x <= 2.0; x += 2.8) cwList.push([x, 0.022, 16.5, Math.PI/2, 0.14, 1.35]);
 const cwInst = new T.InstancedMesh(new T.BoxGeometry(1, 0.03, 1), stripeMat, cwList.length);
 cwList.forEach((s, i) => {
   _d.position.set(s[0], s[1], s[2]); _d.rotation.set(0, s[3], 0); _d.scale.set(s[4], 1, s[5]); _d.updateMatrix();
   cwInst.setMatrixAt(i, _d.matrix);
 });
 world.add(cwInst);
+
+// Japanese Painted Road Stencils (TAXI / BUS / 止まれ / Arrows) & Cast-Iron Manhole Covers
+function addRoadStencil(x, z, w, d, rotY, drawFn) {
+  const m = makeSignMat(256, 256, drawFn, false);
+  m.transparent = true;
+  const p = new T.Mesh(new T.PlaneGeometry(w, d), m);
+  p.rotation.x = -Math.PI / 2; p.rotation.z = rotY; p.position.set(x, 0.032, z);
+  world.add(p);
+}
+addRoadStencil(-3.8, 15.2, 3.6, 1.6, 0, (ctx, w, h) => {
+  ctx.clearRect(0,0,w,h); ctx.strokeStyle = 'rgba(240,246,255,0.82)'; ctx.lineWidth = 10; ctx.strokeRect(12,18,w-24,h-36);
+  ctx.fillStyle = 'rgba(240,246,255,0.86)'; ctx.font = 'bold 88px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('TAXI', w/2, h/2 + 4);
+});
+addRoadStencil(4.5, 29.2, 3.8, 1.6, 0, (ctx, w, h) => {
+  ctx.clearRect(0,0,w,h); ctx.strokeStyle = 'rgba(255,210,90,0.82)'; ctx.lineWidth = 10; ctx.strokeRect(12,18,w-24,h-36);
+  ctx.fillStyle = 'rgba(255,210,90,0.88)'; ctx.font = 'bold 86px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('BUS', w/2, h/2 + 4);
+});
+addRoadStencil(-18.2, 18.8, 2.2, 3.8, 0, (ctx, w, h) => {
+  ctx.clearRect(0,0,w,h); ctx.fillStyle = 'rgba(235,244,255,0.82)';
+  ctx.beginPath(); ctx.moveTo(w/2, 26); ctx.lineTo(w-44, 118); ctx.lineTo(w/2+26, 118); ctx.lineTo(w/2+26, h-24);
+  ctx.lineTo(w/2-26, h-24); ctx.lineTo(w/2-26, 118); ctx.lineTo(44, 118); ctx.closePath(); ctx.fill();
+});
+addRoadStencil(-21.8, 30.8, 2.2, 3.8, 0, (ctx, w, h) => {
+  ctx.clearRect(0,0,w,h); ctx.fillStyle = 'rgba(235,244,255,0.85)'; ctx.font = 'bold 72px "Noto Sans JP", sans-serif'; ctx.textAlign='center';
+  ['止','ま','れ'].forEach((ch, idx) => ctx.fillText(ch, w/2, 74 + idx * 78));
+});
+// Cast-iron decorative Japanese manhole covers & crosswalk tactile yellow pads
+[[-14.5, 21.5], [2.5, 19.5], [-19.5, 26.0], [9.2, 24.5]].forEach(([mx, mz]) => {
+  world.add(makeCyl(0.46, 0.48, 0.03, toonMat(0x3a4350), mx, 0.025, mz, 14, false));
+  world.add(makeCyl(0.32, 0.32, 0.035, toonMat(0x525e6e), mx, 0.028, mz, 10, false));
+});
+[[-23.6, 14.2], [-17.4, 14.2], [-23.6, 34.0], [-17.4, 34.0]].forEach(([tx, tz]) => {
+  world.add(makeBox(0.55, 0.04, 2.2, toonMat(0xf5c828), tx, 0.25, tz, false, false));
+});
 
 // Clean White Japanese Tubular Street Guardrails (ガードレール) along sidewalk edges
 function guardrailRun(x1, z1, x2, z2) {
@@ -629,6 +685,7 @@ const flickerSigns = [];
 
 function indoorPerson(parent, x, y, z, rotY, topCol, apronCol, hairCol, action = 'idle') {
   const p = new T.Group(); p.position.set(x, y, z); p.rotation.y = rotY; parent.add(p);
+  for(const side of [-1,1]){p.add(makeBox(.13,.25,.15,toonMat(0x364856),side*.085,.15,0,false));p.add(makeBox(.14,.08,.23,toonMat(0x253342),side*.085,.041,.035,false));}
   p.add(makeCyl(0.16, 0.20, 0.54, toonMat(topCol), 0, 0.52, 0, 8, false));
   if (apronCol) p.add(makeBox(0.32, 0.44, 0.06, toonMat(apronCol), 0, 0.44, 0.17, false, false));
   p.add(new T.Mesh(new T.SphereGeometry(0.155, 8, 8), toonMat(0xe6ba96)).translateY(0.95));
@@ -908,19 +965,19 @@ const crossingGates = [], crossingRedMats = [], crossingArrowMats = [];
 let crossingManualTimer = 0;
 registerInteractive(crossingGroup, 'crossing', () => {
   crossingManualTimer = 8.0; AudioSys.crossingDing();
-  showToast('🚧 平交道手動演練啟動', '黃黑柵欄降下、雙紅燈 1Hz 閃爍並亮起來向箭頭；車輛自動於停止線前等候。');
+  showToast('🚧 平交道手動演練啟動', '黃黑柵欄降下、雙紅燈 1Hz 閃爍並亮起來向箭頭；道路車流使用獨立的站前接送車道。');
 });
 
 // ============================================================
 // 8. GRAND ISLAND PLATFORM (湯之原中央駅 JY-12)
 // ============================================================
 const platformGroup = new T.Group(); world.add(platformGroup);
-platformGroup.add(makeBox(48, 1.15, 12.4, toonMat(0x7c8696), 0, 0.575, -2.0, true, true));
+platformGroup.add(makeBox(48, 1.15, 14.85, toonMat(0x7c8696), 0, 0.575, -2.0, true, true));
 
 // Yellow tactile paving blocks (InstancedMesh)
 const tacInst = new T.InstancedMesh(new T.BoxGeometry(0.95, 0.03, 0.42), toonMat(0xf5c828), 46 * 2);
 let ti = 0;
-[-7.3, 3.3].forEach(tz => {
+[-8.75, 4.75].forEach(tz => {
   for (let i = 0; i < 46; i++) {
     _d.position.set(-22.5 + i * 1.0, 1.17, tz); _d.rotation.set(0,0,0); _d.scale.set(1,1,1); _d.updateMatrix();
     tacInst.setMatrixAt(ti++, _d.matrix);
@@ -953,9 +1010,9 @@ QUEUE_SPECS.forEach(q => {
 // Animated Movable Platform Screen Doors (ホームドア)
 const homeDoorLeaves = [];
 const hdFrameMat = toonMat(0xd5dee8), hdGlassMat = toonMat(0x88c8ee, { transparent: true, opacity: 0.45 }), hdPinkMat = toonMat(0xEC4899);
-[-7.95, 3.95].forEach((hz, trackIdx) => {
-  for (let i = 0; i < 11; i++) {
-    const hx = -20 + i * 4.0, isWomen = (trackIdx === 1 && i >= 9);
+[-9.17, 5.17].forEach((hz, trackIdx) => {
+  for (let i = 0; i < (trackIdx===0?4:5); i++) {
+    const hx = (i-((trackIdx===0?4:5)-1)/2)*5.88, isWomen = (trackIdx === 1 && i >= 9);
     platformGroup.add(makeBox(1.1, 1.35, 0.18, isWomen ? hdPinkMat : hdFrameMat, hx - 1.3, 1.82, hz, true));
     platformGroup.add(makeBox(1.1, 1.35, 0.18, isWomen ? hdPinkMat : hdFrameMat, hx + 1.3, 1.82, hz, true));
     const leftLeaf = makeBox(0.85, 1.25, 0.08, hdGlassMat, hx - 0.44, 1.80, hz, false);
@@ -972,7 +1029,7 @@ for (let i = 0; i < 7; i++) {
   platformGroup.add(makeBox(0.45, 5.2, 0.45, trussMat, px, 3.75, -2.0, true));
   platformGroup.add(makeBox(0.28, 0.45, 13.4, trussMat, px, 6.25, -2.0, true));
 }
-platformGroup.add(makeBox(47.2, 0.28, 13.6, roofSheetMat, 0, 6.55, -2.0, true, true));
+for(const [a,b,c,d] of [[-23.6,14.89,-8.8,4.8],[17.41,23.6,-8.8,4.8],[14.89,17.41,-8.8,-8.04],[14.89,17.41,-5.28,4.8]])platformGroup.add(makeBox(b-a,.28,d-c,roofSheetMat,(a+b)/2,6.55,(c+d)/2,false));
 const fluorMat = basicMat(0xD8ECFF);
 for (let i = 0; i < 10; i++) {
   const fx = -20.2 + i * 4.5;
@@ -988,9 +1045,9 @@ function updateLedBoard(t) {
   ledCtx.strokeStyle = '#303b4e'; ledCtx.lineWidth = 4; ledCtx.strokeRect(2,2,508,124);
   ledCtx.font = 'bold 24px "Noto Sans JP", monospace';
   ledCtx.fillStyle = '#ff9d2e'; ledCtx.fillText('1番線 特急 湯けむり18号', 14, 34);
-  ledCtx.fillStyle = '#33ff88'; ledCtx.fillText('22:15 東京行 ◆10両', 288, 34);
+  ledCtx.fillStyle = '#33ff88'; ledCtx.fillText('22:15 東京行 ◆4両', 288, 34);
   ledCtx.fillStyle = '#48b8ff'; ledCtx.fillText('2番線 快速 新宿行', 14, 72);
-  ledCtx.fillStyle = '#ff77aa'; ledCtx.fillText('22:18 △10両 女性専用1号', 235, 72);
+  ledCtx.fillStyle = '#ff77aa'; ledCtx.fillText('22:18 △5両 女性専用1号', 235, 72);
   const msg = '2番線 普通 22:24 熱海行 ○15両 グリーン車 4・5号車   ★ 湯之原溫泉祭 開催中 ★   ';
   ledCtx.fillStyle = '#ffe566'; ledCtx.fillText(msg + msg, 14 - ((t * 48) % 620), 110);
   ledTex.needsUpdate = true;
@@ -1031,32 +1088,116 @@ waitRoom.add(makeBox(4.2, 0.45, 0.65, toonMat(0xc48a54), 0, 0.35,  0.9, true));
 addGlow(waitRoom, 0, 2.1, 0, 0xFFCC77, 4.2, 0.45);
 platformGroup.add(waitRoom);
 
+// Standing Soba Stand (立ち食いそば 湯の里) with open 3D interior counter, bowls, soup pot, menu slats, ticket machine & animated chef!
 const sobaGroup = new T.Group(); sobaGroup.position.set(-5.5, 1.15, -2.0);
-sobaGroup.add(makeBox(4.6, 2.9, 3.4, toonMat(0x523624), 0, 1.45, 0, true));
+// Back & side wooden walls (open front!)
+sobaGroup.add(makeBox(4.6, 2.9, 0.25, toonMat(0x4a3020), 0, 1.45, -1.55, true));
+sobaGroup.add(makeBox(0.25, 2.9, 3.2, toonMat(0x4a3020), -2.18, 1.45, 0, true));
+sobaGroup.add(makeBox(0.25, 2.9, 3.2, toonMat(0x4a3020),  2.18, 1.45, 0, true));
 sobaGroup.add(makeBox(4.9, 0.35, 3.8, toonMat(0x2e231c), 0, 3.05, 0, true));
+// Warm interior lighting wall & wooden menu board slats
+sobaGroup.add(makeBox(4.1, 2.3, 0.08, basicMat(0xffe1a8), 0, 1.55, -1.40, false, false));
+for (let m = 0; m < 6; m++) sobaGroup.add(makeBox(0.32, 0.88, 0.06, toonMat(0x8c5a36), -1.45 + m * 0.58, 2.05, -1.32, false));
+// Wooden standing counter + stainless soup pot + 3 ceramic soba bowls!
+sobaGroup.add(makeBox(4.1, 0.96, 0.72, toonMat(0x9a6b48), 0, 0.48, 1.15, true));
+sobaGroup.add(makeCyl(0.32, 0.30, 0.42, toonMat(0xb8c4d0), -0.95, 1.15, 0.15, 12, true)); // steaming broth cauldron
+for (let b = 0; b < 3; b++) {
+  sobaGroup.add(makeCyl(0.16, 0.10, 0.12, toonMat(0x1e293b), -1.1 + b * 1.1, 1.02, 1.18, 10, false));
+  sobaGroup.add(makeCyl(0.14, 0.14, 0.03, basicMat(0xf5c86b), -1.1 + b * 1.1, 1.07, 1.18, 10, false));
+}
+// Animated soba chef inside + ticket machine (食券) outside left!
+indoorPerson(sobaGroup, 0.35, 0.05, -0.15, 0, 0xf8fafc, 0x1e3a5f, 0x1c1a20, 'cook');
+sobaGroup.add(makeBox(0.68, 1.55, 0.48, toonMat(0xe2e8f0), -2.55, 0.78, 1.15, true));
+sobaGroup.add(makeBox(0.52, 0.56, 0.05, basicMat(0xffd670), -2.55, 1.12, 1.40, false));
 const sobaSign = makeSignMat(256, 72, (ctx, w, h) => {
   ctx.fillStyle = '#3d1f0d'; ctx.fillRect(0,0,w,h);
   ctx.fillStyle = '#ffbe55'; ctx.font = 'bold 30px "Noto Sans JP", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText('立ち食いそば 湯の里', w/2, h/2);
 }, true);
 sobaGroup.add(makeBox(4.2, 0.72, 0.14, sobaSign, 0, 2.65, 1.78, true));
-sobaGroup.add(makeBox(3.4, 1.35, 0.1, basicMat(0xFFAA44, { transparent: true, opacity: 0.72 }), 0, 1.45, 1.72, false));
-const sobaNoren = makeBox(3.4, 0.62, 0.08, toonMat(0x8e2424), 0, 2.0, 1.84, true); sobaGroup.add(sobaNoren);
-addGlow(sobaGroup, 0, 1.8, 2.0, 0xFFAA44, 4.4, 0.6);
+// Split traditional noren curtains + warm glass sneeze guard
+const sobaNoren = new T.Group(); sobaNoren.position.set(0, 2.15, 1.76);
+for (let n = 0; n < 4; n++) sobaNoren.add(makeBox(0.88, 0.62, 0.05, toonMat(0x8e2424), -1.42 + n * 0.95, 0, 0, true));
+sobaGroup.add(sobaNoren);
+addGlow(sobaGroup, 0, 1.8, 1.9, 0xFFAA44, 4.5, 0.55);
 platformGroup.add(sobaGroup);
-registerInteractive(sobaGroup, 'soba', () => showToast('🍜 立ち食いそば 湯の里', '雨夜來一碗熱騰騰的月見天婦羅蕎麥麵（¥480），暖心暖胃！'));
+let sobaOrderIdx = 0;
+const sobaMenu = ['月見天婦羅蕎麥麵 ¥480', '溫泉蛋豆皮烏龍麵 ¥450', '鴨南蠻熱蕎麥麵 ¥560'];
+registerInteractive(sobaGroup, 'soba', () => {
+  const item = sobaMenu[sobaOrderIdx++ % sobaMenu.length];
+  AudioSys.vendingClunk();
+  showToast('🍜 立ち食いそば 湯の里（食券機）', `已購買「${item}」！師傅正從滾燙高湯鍋撈起麵條，冒著暖呼呼白煙端上吧台。`);
+});
 
+// Platform KIOSK (駅コンビニ) rebuilt with Konbini-style 3D Display Showcases, Refrigerated Drinks, Onigiri & Clerk!
 const kioskGroup = new T.Group(); kioskGroup.position.set(4.5, 1.15, -2.0);
-kioskGroup.add(makeBox(4.4, 2.75, 3.2, toonMat(0xeef4fa), 0, 1.375, 0, true));
+kioskGroup.add(makeBox(4.6, 2.75, 0.22, toonMat(0xdce6f0), 0, 1.375, -1.5, true));
+kioskGroup.add(makeBox(0.22, 2.75, 3.1, toonMat(0xdce6f0), -2.2, 1.375, 0, true));
+kioskGroup.add(makeBox(0.22, 2.75, 3.1, toonMat(0xdce6f0),  2.2, 1.375, 0, true));
 const kioskSign = makeSignMat(256, 64, (ctx, w, h) => {
   ctx.fillStyle = '#0078d4'; ctx.fillRect(0,0,w,h);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 30px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText('KIOSK · 駅コンビニ', w/2, h/2);
 }, true);
-kioskGroup.add(makeBox(4.5, 0.62, 3.3, kioskSign, 0, 2.85, 0, true));
-kioskGroup.add(makeBox(3.6, 1.45, 0.1, basicMat(0xE8F6FF), 0, 1.35, 1.62, false));
-addGlow(kioskGroup, 0, 1.6, 1.9, 0xD8ECFF, 3.6, 0.48);
+kioskGroup.add(makeBox(4.7, 0.62, 3.3, kioskSign, 0, 2.88, 0, true));
+// Bright cool-white interior back glow + 3-tier Refrigerated Beverage & Bento Showcase!
+kioskGroup.add(makeBox(4.15, 2.35, 0.08, basicMat(0xebf7ff), 0, 1.35, -1.35, false, false));
+const prodCols = [0xef4444, 0x22c55e, 0x3b82f6, 0xf59e0b, 0xec4899, 0x14b8a6];
+for (let tier = 0; tier < 3; tier++) {
+  const sy = 0.65 + tier * 0.56;
+  kioskGroup.add(makeBox(3.8, 0.07, 0.55, toonMat(0xcbd5e1), 0, sy, -1.05, false));
+  for (let p = 0; p < 9; p++) {
+    kioskGroup.add(makeBox(0.24, 0.30, 0.22, toonMat(prodCols[(tier*3 + p)%6]), -1.6 + p * 0.40, sy + 0.19, -1.05, false));
+  }
+}
+// Front low showcase counter (onigiri & magazines) + cash register + animated KIOSK clerk + clear glass front
+kioskGroup.add(makeBox(3.9, 0.86, 0.68, toonMat(0xf1f5f9), 0, 0.43, 1.05, true));
+for (let m = 0; m < 6; m++) kioskGroup.add(makeBox(0.32, 0.36, 0.08, toonMat(prodCols[m%6]), -1.5 + m * 0.42, 0.48, 1.42, false));
+kioskGroup.add(makeBox(0.52, 0.34, 0.38, toonMat(0x1e293b), 1.35, 1.02, 1.02, true)); // POS register
+indoorPerson(kioskGroup, 0.85, 0.05, 0.12, 0, 0xffffff, 0x0284c7, 0x1f1d22, 'idle');
+kioskGroup.add(makeBox(4.1, 1.65, 0.05, toonMat(0xbbe6ff, { transparent: true, opacity: 0.24 }), 0, 1.72, 1.50, false, false));
+addGlow(kioskGroup, 0, 1.7, 1.8, 0xD8ECFF, 3.8, 0.48);
 platformGroup.add(kioskGroup);
+registerInteractive(kioskGroup, 'kiosk', () => {
+  AudioSys.icSuccess();
+  showToast('🏪 駅コンビニ KIOSK', '架上滿滿飯糰、熱咖啡、折疊傘與地方報紙！可使用 Suica / PASMO 快速結帳。');
+});
+
+// [JAPANESE CLASSIC #3] Gachapon Capsule Toy Corner (ガチャポンコーナー) beside KIOSK!
+const gachaGroup = new T.Group(); gachaGroup.position.set(7.55, 1.15, -2.0);
+for (let i = 0; i < 3; i++) {
+  const gx = -0.68 + i * 0.68;
+  gachaGroup.add(makeBox(0.60, 1.45, 0.56, toonMat([0xfef08a, 0xfbcfe8, 0xbae6fd][i]), gx, 0.725, 0, true));
+  gachaGroup.add(makeBox(0.50, 0.52, 0.46, toonMat(0xffffff, { transparent: true, opacity: 0.42 }), gx, 1.08, 0.08, true));
+  // Tiny colorful capsules visible inside the clear globe!
+  for (let c = 0; c < 6; c++) {
+    gachaGroup.add(new T.Mesh(new T.SphereGeometry(0.085, 6, 6), toonMat(prodCols[(i*2+c)%6]))
+      .translateX(gx + ((c%3)-1)*0.13).translateY(0.92 + Math.floor(c/3)*0.16).translateZ(0.08));
+  }
+  gachaGroup.add(makeCyl(0.09, 0.09, 0.06, toonMat(0x94a3b8), gx, 0.56, 0.30, 8, false).rotateX(Math.PI/2));
+}
+platformGroup.add(gachaGroup);
+const gachaPrizes = ['♨️ 湯之原限定・泡湯狸貓公仔', '🚅 特急湯けむり號 迷你金屬吊飾', '🍜 立食蕎麥麵 微縮食玩', '🏮 湯けむり橫丁 發光迷你燈籠'];
+registerInteractive(gachaGroup, 'gachapon', () => {
+  const prize = gachaPrizes[Math.floor(Math.random() * gachaPrizes.length)];
+  AudioSys.vendingClunk();
+  showToast('🎡 扭蛋機轉出一顆扭蛋！（ガチャポン）', `「咔嚓咔嚓！」恭喜獲得限定版：${prize}！`);
+});
+
+// [JAPANESE CLASSIC #4] Classic Platform Ekiben Vendor Cart (駅弁ワゴン) with Stacked Wooden Bentos & Vendor!
+const ekibenCart = new T.Group(); ekibenCart.position.set(-1.1, 1.15, -4.6);
+ekibenCart.add(makeBox(1.55, 0.85, 0.92, toonMat(0xb8c4d0), 0, 0.62, 0, true));
+for (const s of [-0.6, 0.6]) for (const q of [-0.36, 0.36]) ekibenCart.add(makeCyl(0.14, 0.14, 0.08, toonMat(0x1f2937), s, 0.14, q, 8, false).rotateX(Math.PI/2));
+for (let k = 0; k < 6; k++) ekibenCart.add(makeBox(0.36, 0.16, 0.28, toonMat(k%2===0 ? 0xd4a373 : 0xb91c1c), -0.45 + (k%3)*0.44, 1.12 + Math.floor(k/3)*0.18, 0, true));
+ekibenCart.add(makeBox(1.45, 0.42, 0.08, makeSignMat(256, 64, (c,w,h)=>{c.fillStyle='#7c2d12';c.fillRect(0,0,w,h);c.fillStyle='#ffdf9e';c.font='bold 30px "Noto Sans JP",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('名物 駅弁 · お茶',w/2,h/2)}, true), 0, 1.85, 0, true));
+makeRod([-0.7, 1.05, 0], [-0.7, 1.9, 0], 0.03, toonMat(0x94a3b8), ekibenCart);
+makeRod([ 0.7, 1.05, 0], [ 0.7, 1.9, 0], 0.03, toonMat(0x94a3b8), ekibenCart);
+indoorPerson(ekibenCart, 0, 0.0, -0.78, 0, 0xf8fafc, 0x991b1b, 0x241f1e, 'cook');
+platformGroup.add(ekibenCart);
+registerInteractive(ekibenCart, 'ekiben_cart', () => {
+  AudioSys.icSuccess();
+  showToast('🍱 月台名物「駅弁ワゴン」', '「お弁当いかがですか〜！」金目鯛押壽司便當 ¥1,280 ＋ 靜岡熱綠茶 ¥160，搭特急必買！');
+});
 
 // Detailed Platform Vending Machine Row (with miniature 3D cans!)
 const vendGroup = new T.Group(); platformGroup.add(vendGroup);
@@ -1169,42 +1310,64 @@ registerInteractive(stampStand, 'stamp', () => {
   showToast('💮 獲得車站紀念章！', '已蓋印「湯之原中央駅・雨夜限定」紀念章並保存至 localStorage。', svg);
 });
 
-// GRAND CO-DEVELOPED STATION & OFFICE BUILDING WITH REAL 3D RECESSED ROOMS & ANIMATED WORKERS!
+// GRAND CO-DEVELOPED STATION & ADMINISTRATION BUILDING WITH VARIED 3D INTERIORS & ARCHITECTURAL PILASTERS!
 const officeBldg = new T.Group(); officeBldg.position.set(0, 0, -28.8); stationGroup.add(officeBldg);
-// Solid back/side shell + 4 architectural floors with recessed 3D office bays
-officeBldg.add(makeBox(46, 15.2, 7.2, toonMat(0x3a4a62), 0, 7.6, -2.0, true));
-officeBldg.add(makeBox(1.8, 15.2, 4.4, toonMat(0x46566e), -22.1, 7.6, 3.6, true));
-officeBldg.add(makeBox(1.8, 15.2, 4.4, toonMat(0x46566e),  22.1, 7.6, 3.6, true));
+officeBldg.add(makeBox(46, 15.2, 7.2, toonMat(0x36455c), 0, 7.6, -2.0, true));
+officeBldg.add(makeBox(2.0, 15.6, 4.8, toonMat(0x526175), -22.2, 7.8, 3.6, true));
+officeBldg.add(makeBox(2.0, 15.6, 4.8, toonMat(0x526175),  22.2, 7.8, 3.6, true));
+// Warm limestone accent piers & vertical illuminated station-mall directory banners
+[-15.0, 0.0, 15.0].forEach(px => officeBldg.add(makeBox(0.95, 15.4, 0.9, toonMat(0x7c8a9b), px, 7.7, 5.75, true)));
+const mallDirMat = makeSignMat(96, 384, (c,w,h)=>{
+  c.fillStyle='#10233c';c.fillRect(0,0,w,h);c.strokeStyle='#ffbe55';c.lineWidth=6;c.strokeRect(4,4,w-8,h-8);
+  c.fillStyle='#fff4d6';c.font='bold 30px "Noto Sans JP",sans-serif';c.textAlign='center';
+  ['駅','ビ','ル','書','店','喫','茶','展','望'].forEach((ch,i)=>c.fillText(ch,w/2,44+i*40));
+}, true);
+officeBldg.add(makeBox(0.30, 8.2, 1.35, mallDirMat, -23.1, 8.4, 5.4, true));
+officeBldg.add(makeBox(0.30, 8.2, 1.35, mallDirMat,  23.1, 8.4, 5.4, true));
 
 const floorH = 3.5;
 for (let fl = 0; fl < 4; fl++) {
   const fy = 0.3 + fl * floorH;
-  // Horizontal concrete slab spandrel
-  officeBldg.add(makeBox(46.2, 0.85, 4.6, toonMat(0x4f5f76), 0, fy + 0.42, 3.6, true));
-  // 7 Recessed 3D Office / Mall Bays per floor with mullions, partial Japanese blinds & 3D desks + animated workers!
+  officeBldg.add(makeBox(46.4, 0.88, 4.8, toonMat(0x54647a), 0, fy + 0.44, 3.6, true));
+  // Subtle bronze cornice trim on floor spandrel
+  officeBldg.add(makeBox(46.5, 0.14, 0.14, toonMat(0xc5a467), 0, fy + 0.86, 5.95, false));
   for (let bay = 0; bay < 7; bay++) {
     const bx = -18.0 + bay * 6.0;
-    // Vertical concrete pillar between bays
     officeBldg.add(makeBox(0.75, floorH, 0.9, toonMat(0x4f5f76), bx - 3.0, fy + floorH/2, 5.5, true));
-    const isLit = ((fl * 5 + bay * 3) % 4) !== 0;
-    const isWarm = ((fl + bay) % 3 === 0);
-    // Interior room back wall
-    officeBldg.add(makeBox(5.1, floorH - 0.85, 0.15, isLit ? basicMat(isWarm ? 0xffe2b0 : 0xd6eeff) : toonMat(0x1f2b3d), bx, fy + 2.1, 2.2, false, false));
+    const isLit = ((fl * 5 + bay * 3) % 5) !== 0;
+    const theme = (fl + bay) % 4; // 0: Dispatch Control, 1: Cafe Lounge, 2: Bookstore/Library, 3: Executive Office
+    const bgCol = theme === 0 ? 0xc8ebff : (theme === 1 ? 0xffd596 : (theme === 2 ? 0xffe8bd : 0xdff2ff));
+    officeBldg.add(makeBox(5.1, floorH - 0.85, 0.15, isLit ? basicMat(bgCol) : toonMat(0x1f2b3d), bx, fy + 2.1, 2.2, false, false));
     if (isLit) {
-      // 3D Office desk & glowing monitor inside the room!
-      officeBldg.add(makeBox(2.4, 0.65, 1.0, toonMat(0x8c6d53), bx, fy + 1.15, 3.6, false));
-      officeBldg.add(makeBox(0.75, 0.48, 0.08, basicMat(0x60d5ff), bx - 0.4, fy + 1.72, 3.4, false));
-      // Animated office worker on alternating lit rooms!
+      if (theme === 0) {
+        // Rail operations dispatch console + glowing track diagram wall display
+        officeBldg.add(makeBox(3.4, 0.72, 0.95, toonMat(0x334155), bx, fy + 1.18, 3.8, false));
+        officeBldg.add(makeBox(3.2, 1.05, 0.08, basicMat(0x00d4ff), bx, fy + 2.35, 2.38, false));
+      } else if (theme === 1) {
+        // Warm station-building café tables + hanging pendant lamps
+        for (const ox of [-1.1, 1.1]) {
+          officeBldg.add(makeCyl(0.52, 0.52, 0.08, toonMat(0x9a6b48), bx + ox, fy + 1.52, 3.8, 10, false));
+          officeBldg.add(makeCyl(0.08, 0.08, 0.68, toonMat(0x2a3542), bx + ox, fy + 1.18, 3.8, 6, false));
+          officeBldg.add(makeCyl(0.20, 0.28, 0.16, basicMat(0xffcc66), bx + ox, fy + 3.05, 3.8, 8, false));
+        }
+      } else if (theme === 2) {
+        // Wooden bookshelves lining back wall (station bookstore / travel lounge)
+        for (let b = -1; b <= 1; b++) officeBldg.add(makeBox(1.3, 2.1, 0.42, toonMat(0x8c5a36), bx + b * 1.55, fy + 1.9, 2.6, false));
+      } else {
+        // Executive conference desk + dual monitors
+        officeBldg.add(makeBox(2.6, 0.65, 1.05, toonMat(0x8c6d53), bx, fy + 1.15, 3.6, false));
+        officeBldg.add(makeBox(0.75, 0.48, 0.08, basicMat(0x60d5ff), bx - 0.45, fy + 1.72, 3.4, false));
+        officeBldg.add(makeBox(0.75, 0.48, 0.08, basicMat(0x98f5c8), bx + 0.45, fy + 1.72, 3.4, false));
+      }
       if ((fl + bay) % 2 === 0) {
-        indoorPerson(officeBldg, bx + 0.5, fy + 0.85, 3.2, 0, isWarm ? 0xf1f5f9 : 0x3b82f6, null, 0x1e1c22, 'work');
+        indoorPerson(officeBldg, bx + 0.5, fy + 0.85, 3.2, 0, theme === 1 ? 0xf8fafc : 0x3b82f6, null, 0x1e1c22, 'work');
       }
     }
-    // Authentic Japanese partial upper-floor wall/blind + recessed translucent glass pane
-    officeBldg.add(makeBox(1.4, floorH - 0.85, 0.18, toonMat(0x3a4a62), bx + 1.9, fy + 2.1, 5.55, false));
-    officeBldg.add(makeBox(3.7, floorH - 0.95, 0.06, toonMat(0x98ccf0, { transparent: true, opacity: 0.28 }), bx - 0.65, fy + 2.1, 5.58, false, false));
+    // Authentic Japanese partial wall + translucent window glass
+    officeBldg.add(makeBox(1.25, floorH - 0.85, 0.18, toonMat(0x3a4a62), bx + 1.98, fy + 2.1, 5.55, false));
+    officeBldg.add(makeBox(3.85, floorH - 0.95, 0.06, toonMat(0x98ccf0, { transparent: true, opacity: 0.26 }), bx - 0.58, fy + 2.1, 5.58, false, false));
   }
 }
-// Roof slab + Full Japanese Rooftop Greebles (AC condensers, ducts, FRP water tank, penthouse, 5G antenna, beacon)
 officeBldg.add(makeBox(46.2, 0.6, 11.8, toonMat(0x38465a), 0, 15.2, 0.0, true));
 addRooftopGreebles(officeBldg, 45.2, 11.2, 15.5, { tank: 'frp', beacon: true });
 
@@ -1217,17 +1380,29 @@ const grandSignMat = makeSignMat(1024, 160, (ctx, w, h) => {
   ctx.fillStyle = '#ffbe55'; ctx.font = 'bold 26px sans-serif';
   ctx.fillText('YUNOHARA-CHUO GRAND ONSEN STATION', w/2, h - 28);
 }, true);
-officeBldg.add(makeBox(22, 3.0, 0.55, grandSignMat, 0, 13.8, 6.1, true));
-addGlow(officeBldg, 0, 13.8, 6.8, 0x00D4FF, 10, 0.42);
+officeBldg.add(makeBox(22, 3.0, 0.55, grandSignMat, 0, 13.8, 6.18, true));
+addGlow(officeBldg, 0, 13.8, 6.9, 0x00D4FF, 10, 0.42);
 
-// Rooftop Steel-Truss Billboard (properly fitted text!)
-officeBldg.add(makeBox(14, 3.2, 0.45, makeSignMat(512, 128, (ctx, w, h) => {
-  ctx.fillStyle = '#0b1829'; ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle = '#ff3878'; ctx.lineWidth = 8; ctx.strokeRect(6,6,w-12,h-12);
-  ctx.fillStyle = '#ff528e'; ctx.font = 'bold 38px "Noto Sans JP", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('天然温泉 湯之原リゾート', w/2, h/2);
-}, true), 8, 17.8, 3.8, true));
-addGlow(officeBldg, 8, 17.8, 4.4, 0xFF2A7A, 8.5, 0.42);
+// Non-Clipping Elevated Steel-Truss Rooftop Onsen Billboard (raised cleanly above parapet & HVAC!)
+const roofSignGroup = new T.Group(); roofSignGroup.position.set(8.5, 16.35, 4.95);
+for (const sx of [-6.0, 0, 6.0]) {
+  makeRod([sx, 0, 0], [sx, 3.9, 0], 0.09, toonMat(0x2d3748), roofSignGroup);
+  makeRod([sx, 0, -1.6], [sx, 3.6, 0], 0.07, toonMat(0x2d3748), roofSignGroup);
+}
+const onsenRoofSignMat = makeSignMat(640, 160, (ctx, w, h) => {
+  const g = ctx.createLinearGradient(0, 0, w, 0);
+  g.addColorStop(0, '#3a0a18'); g.addColorStop(0.5, '#661428'); g.addColorStop(1, '#3a0a18');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#ffbe55'; ctx.lineWidth = 10; ctx.strokeRect(8,8,w-16,h-16);
+  ctx.strokeStyle = '#ff3878'; ctx.lineWidth = 4; ctx.strokeRect(18,18,w-36,h-36);
+  ctx.fillStyle = '#fff5d6'; ctx.font = 'bold 46px "Noto Sans JP", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('♨ 天然温泉 湯之原リゾート', w/2, h/2 - 10);
+  ctx.fillStyle = '#ffbe55'; ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('YUNOHARA GRAND HOT SPRING · OPEN 24H', w/2, h - 32);
+}, true);
+roofSignGroup.add(makeBox(15.2, 3.5, 0.45, onsenRoofSignMat, 0, 2.35, 0.15, true));
+addGlow(roofSignGroup, 0, 2.35, 0.75, 0xFF4477, 9.5, 0.48);
+officeBldg.add(roofSignGroup);
 
 // Background High-Rise Skyline Silhouettes with Rooftop Greebles & Breathing Red Aviation Beacons
 [[-34, 21, -37.5, 9, 5.5], [-21, 26, -38, 10, 5], [-8, 23, -38, 11, 5], [9, 28, -38, 10, 5], [22, 24, -38, 10, 5], [34, 20, -37.5, 9, 5.5]].forEach(([sx, sh, sz, sw, sd]) => {
@@ -1241,17 +1416,21 @@ addGlow(officeBldg, 8, 17.8, 4.4, 0xFF2A7A, 8.5, 0.42);
 // ============================================================
 const subwayGroup = new T.Group(); subwayGroup.position.set(6.5, 0.24, 11.4); world.add(subwayGroup);
 // Recessed tiled underground stairwell opening + stepped stairs + handrails
-subwayGroup.add(makeBox(4.8, 0.35, 5.4, toonMat(0x3a4658), 0, 0.18, 0, true));
-subwayGroup.add(makeBox(3.8, 0.12, 4.6, basicMat(0xdcf2ff), 0, 0.38, 0, false)); // bright underground stairs glow
-for (let s = 0; s < 5; s++) {
-  subwayGroup.add(makeBox(3.4, 0.18, 0.55, toonMat(0x94a3b8), 0, 0.32 - s * 0.05, -1.6 + s * 0.65, false));
+for(let j=0;j<9;j++){
+ const z=1.00-j*.355,top=-j*.115;
+ subwayGroup.add(makeBox(3.77,.16,.355,toonMat(0x7b8b92),0,top-.08,z,false));
+ subwayGroup.add(makeBox(3.71,.016,.042,basicMat(0xdfbc77),0,top+.011,z+.14,false));
 }
+for(const side of [-1,1]){subwayGroup.add(makeBox(.18,1.02,3.54,toonMat(0x637681),side*1.99,.23,-.38,false));
+ makeRod([side*1.65,.85,1.07],[side*1.65,-.04,-1.98],.049,toonMat(0xd0b881),subwayGroup)}
+subwayGroup.add(makeBox(3.78,1.04,.080,basicMat(0x253342),0,-.39,-2.085,false));
 // Sleek curved glass rain canopy over subway stairs
 const subArch = new T.Mesh(
   new T.CylinderGeometry(2.35, 2.35, 5.2, 16, 1, true, 0, Math.PI),
   toonMat(0x88d4ff, { transparent: true, opacity: 0.42, doubleSide: true })
 );
-subArch.rotation.z = Math.PI / 2; subArch.rotation.y = Math.PI / 2; subArch.position.y = 1.65;
+subArch.geometry.dispose();const archShape=new T.Shape();archShape.absarc(0,0,2.15,0,Math.PI,false);archShape.absarc(0,0,2.08,Math.PI,0,true);archShape.closePath();
+subArch.geometry=new T.ExtrudeGeometry(archShape,{depth:3.64,bevelEnabled:false,curveSegments:22});subArch.position.set(0,.84,-2.14);
 subwayGroup.add(subArch);
 // Glowing Subway Line Emblem & Illuminated Portal Sign: Ⓜ 地下鉄 湯之原駅 B1出口
 const subSignMat = makeSignMat(320, 96, (ctx, w, h) => {
@@ -1366,9 +1545,16 @@ shopStreet.add(makeBox(6.6, 0.14, 2.5, toonMat(0x88c4e8, { transparent: true, op
 // ============================================================
 function createDetailedTaxi(bodyCol = 0x1d4a3a, stripeCol = 0xf2cc38, empty = true) {
   const p = new T.Group();
-  p.add(makeBox(1.68, 0.58, 4.18, toonMat(bodyCol), 0, 0.56, 0, true));
-  p.add(makeBox(1.70, 0.14, 4.20, toonMat(stripeCol), 0, 0.58, 0, false));
-  p.add(makeBox(1.52, 0.54, 2.16, toonMat(bodyCol), 0, 1.08, -0.15, true));
+
+  p.add(makeBox(1.68,.22,4.18,toonMat(bodyCol),0,.23,0,false));
+  p.add(makeBox(1.68,.54,1.98,toonMat(bodyCol),0,.58,1.10,true));
+  p.add(makeBox(1.68,.57,.97,toonMat(bodyCol),0,.58,-1.61,true));
+  p.add(makeBox(.10,.52,1.48,toonMat(bodyCol),-.79,.59,-.49,false));
+  for(const z of [-1.23,.94])for(const x of [-.70,.70])p.add(makeBox(.075,.52,.085,toonMat(bodyCol),x,1.06,z,false));
+  p.add(makeBox(1.52,.092,2.20,toonMat(bodyCol),0,1.36,-.14,false));
+  p.add(makeBox(.07,.46,2.05,toonMat(0x354956),-.72,1.08,-.14,false));
+  p.add(makeBox(1.29,.14,.72,toonMat(0x5c514b),0,.44,-.56,false));
+  for(let side of [-1,1])p.add(makeBox(.04,.12,1.90,toonMat(stripeCol),side*.849,.60,1.10,false));
   p.add(makeBox(1.38, 0.42, 0.05, toonMat(0x243548), 0, 1.08,  0.94, false));
   p.add(makeBox(1.38, 0.40, 0.05, toonMat(0x243548), 0, 1.08, -1.24, false));
   // Glowing roof lantern + red 「空車」 / green 「賃走」 windshield LED
@@ -1413,8 +1599,8 @@ function createDetailedKeiCar(bodyCol = 0x5a8ea6) {
 const movingTaxi1 = createDetailedTaxi(0x1d4a3a, 0xf2cc38, true);
 const movingTaxi2 = createDetailedTaxi(0xf5c428, 0x1e293b, false);
 const parkedTaxi  = createDetailedTaxi(0x1a2230, 0xe53935, true);
-parkedTaxi.position.set(-11.5, 0.02, 15.6); parkedTaxi.rotation.y = Math.PI / 2;
-let taxiAngle1 = 0.0, taxiAngle2 = Math.PI;
+parkedTaxi.position.set(-12.4, 0.01, 31.7); parkedTaxi.rotation.y = Math.PI / 2;
+let trafficTime = 0;
 
 // Moving K-Car driving along West Commercial Avenue (automatically stops for red light / crossing!)
 const movingKei = createDetailedKeiCar(0x5a8ea6);
@@ -1440,18 +1626,98 @@ for (const s of [-1, 1]) {
   }
 }
 
-// Detailed Onsen Ryokan Shuttle Bus with real wheels
+// Detailed Retro-Modern Japanese Onsen Sightseeing Bus (湯之原溫泉 観光バス)
 const bus = new T.Group(); bus.position.set(4.5, 0.02, 31.2); bus.rotation.y = -Math.PI/2; world.add(bus);
-bus.add(makeBox(2.25, 2.35, 7.1, toonMat(0x7c2d12), 0, 1.52, 0, true));
-bus.add(makeBox(2.29, 0.88, 6.0, basicMat(0xffe6b3, { transparent: true, opacity: 0.82 }), 0, 1.92, 0.1, false));
-bus.add(makeBox(0.38, 0.22, 0.08, basicMat(0xfff6d8), -0.75, 0.78, 3.58, false));
-bus.add(makeBox(0.38, 0.22, 0.08, basicMat(0xfff6d8),  0.75, 0.78, 3.58, false));
-for (const s of [-1, 1]) for (const wz of [-2.1, 2.1]) {
-  const wh = makeCyl(0.42, 0.42, 0.24, toonMat(0x1f2937), s * 1.12, 0.42, wz, 10, false);
-  wh.rotation.z = Math.PI / 2; bus.add(wh);
+// Lower cream skirt + deep wine-red upper livery + gold accent belt + curved roof AC pods
+bus.add(makeBox(2.26, 0.92, 7.25, toonMat(0xf4ead8), 0, 0.78, 0, true));
+bus.add(makeBox(2.28, 0.14, 7.28, toonMat(0xc5a467), 0, 1.24, 0, false));
+bus.add(makeBox(2.24, 1.32, 7.15, toonMat(0x7c2520), 0, 1.94, -0.05, true));
+// Curved roof crown + dual rooftop HVAC pods
+bus.add(makeBox(2.08, 0.22, 6.85, toonMat(0xe8dfd0), 0, 2.66, -0.05, true));
+bus.add(makeBox(1.35, 0.24, 1.85, toonMat(0xcbd5e1), 0, 2.86, -1.1, true));
+bus.add(makeBox(1.35, 0.24, 1.45, toonMat(0xcbd5e1), 0, 2.86,  1.2, true));
+// Panoramic front windshield + destination LED ("湯之原温泉 · 箱根港") + wipers + chrome bumper + mirrors
+bus.add(makeBox(2.02, 0.95, 0.06, toonMat(0x243548), 0, 1.88, 3.56, false));
+const busLedMat = makeSignMat(256, 48, (c,w,h)=>{c.fillStyle='#0a0f18';c.fillRect(0,0,w,h);c.fillStyle='#ffaa33';c.font='bold 24px "Noto Sans JP",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('湯之原温泉 ⇄ 箱根港',w/2,h/2);}, true);
+bus.add(makeBox(1.52, 0.28, 0.06, busLedMat, 0, 2.44, 3.55, false));
+bus.add(makeBox(2.30, 0.22, 0.16, toonMat(0xb8c4d0), 0, 0.44, 3.64, false)); // front bumper
+for (const s of [-1, 1]) {
+  bus.add(makeBox(0.36, 0.18, 0.08, basicMat(0xfff6d8), s*0.76, 0.78, 3.65, false)); // headlights
+  bus.add(makeBox(0.24, 0.14, 0.08, basicMat(0xffaa22), s*0.86, 0.58, 3.65, false)); // fog lights
+  bus.add(makeBox(0.34, 0.22, 0.08, basicMat(0xff2828), s*0.76, 0.85, -3.65, false)); // taillights
+  makeRod([s*1.12, 1.75, 3.45], [s*1.32, 1.82, 3.72], 0.025, toonMat(0x1f2937), bus); // side mirror arms
+  bus.add(makeBox(0.10, 0.26, 0.08, toonMat(0x1f2937), s*1.32, 1.82, 3.72, false));
+  // 5 Individual framed panoramic side windows with warm interior glow
+  for (let w = 0; w < 5; w++) {
+    bus.add(makeBox(0.05, 0.82, 1.05, basicMat(0xffe6b3, { transparent: true, opacity: 0.84 }), s*1.14, 1.86, -2.4 + w*1.22, false));
+  }
+  for (const wz of [-2.15, 2.05]) {
+    const wh = makeCyl(0.44, 0.44, 0.26, toonMat(0x1f2937), s * 1.12, 0.44, wz, 12, false);
+    wh.rotation.z = Math.PI / 2; bus.add(wh);
+    const hub = makeCyl(0.22, 0.22, 0.28, toonMat(0xcbd5e1), s * 1.12, 0.44, wz, 10, false);
+    hub.rotation.z = Math.PI / 2; bus.add(hub);
+  }
 }
 
-// Phone Booth, Red Postbox, Bus Stop & Traffic Guard NPC with Red Baton
+// [NEW VEHICLE #1] Japanese Black-and-White Police Patrol Car (パトカー) with Flashing Red Lightbar!
+const policeCar = new T.Group(); policeCar.position.set(-13.8, 0.02, 23.0); policeCar.rotation.y = Math.PI; world.add(policeCar);
+policeCar.add(makeBox(1.68, 0.34, 4.18, toonMat(0x18202c), 0, 0.44, 0, true)); // black lower body
+policeCar.add(makeBox(1.68, 0.28, 4.18, toonMat(0xf8fafc), 0, 0.74, 0, true)); // white upper body
+policeCar.add(makeBox(1.50, 0.52, 2.12, toonMat(0xf8fafc), 0, 1.12, -0.14, true)); // white cabin
+policeCar.add(makeBox(1.38, 0.40, 0.05, toonMat(0x243548), 0, 1.12,  0.94, false));
+policeCar.add(makeBox(1.38, 0.38, 0.05, toonMat(0x243548), 0, 1.12, -1.22, false));
+policeCar.add(makeBox(0.22, 0.22, 0.04, toonMat(0xf5c828), 0, 0.68,  2.10, false)); // gold police emblem
+const policeBarL = basicMat(0xff2222), policeBarR = basicMat(0x440808);
+policeCar.add(makeBox(0.46, 0.20, 0.24, policeBarL, -0.26, 1.48, -0.05, false));
+policeCar.add(makeBox(0.46, 0.20, 0.24, policeBarR,  0.26, 1.48, -0.05, false));
+const policeHalo = addGlow(policeCar, 0, 1.56, -0.05, 0xff2222, 2.4, 0.65);
+for (const s of [-1, 1]) {
+  policeCar.add(makeBox(0.30, 0.14, 0.05, basicMat(0xfff5d6), s*0.56, 0.62,  2.10, false));
+  policeCar.add(makeBox(0.30, 0.14, 0.05, basicMat(0xff2828), s*0.56, 0.62, -2.10, false));
+  for (const wz of [-1.25, 1.25]) policeCar.add(makeCyl(0.28, 0.28, 0.18, toonMat(0x1f2937), s*0.82, 0.28, wz, 10, false).rotateZ(Math.PI/2));
+}
+
+// [NEW VEHICLE #2] Red Japanese Postal Delivery Scooter (郵便カブ) parked beside Red Postbox!
+const scooter = new T.Group(); scooter.position.set(-13.2, 0.24, 11.4); scooter.rotation.y = 0.55; world.add(scooter);
+for (const wz of [-0.46, 0.46]) scooter.add(new T.Mesh(new T.TorusGeometry(0.22, 0.045, 6, 12), toonMat(0x1f2937)).rotateY(Math.PI/2).translateX(wz).translateY(0.24));
+scooter.add(makeBox(0.30, 0.36, 0.92, toonMat(0xdc2626), 0, 0.48, 0, true));
+scooter.add(makeBox(0.44, 0.38, 0.46, toonMat(0xdc2626), 0, 0.80, -0.34, true)); // red rear mail box!
+scooter.add(makeBox(0.14, 0.14, 0.08, basicMat(0xfff6d8), 0, 0.88, 0.44, false)); // headlight
+
+// [JAPANESE CLASSIC #2] Station-Front Police Box (交番 / KOBAN) with Red Lamp, Gold Crest & Officer!
+const koban = new T.Group(); koban.position.set(-20.2, 0.24, 10.6); world.add(koban);
+koban.add(makeBox(3.4, 2.75, 2.5, toonMat(0xe2e8f0), 0, 1.375, 0, true));
+koban.add(makeBox(3.7, 0.32, 2.8, toonMat(0x2c3a4e), 0, 2.88, 0, true));
+const kobanSign = makeSignMat(256, 64, (c,w,h)=>{c.fillStyle='#102238';c.fillRect(0,0,w,h);c.fillStyle='#ffd54f';c.font='bold 34px "Noto Sans JP",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('交番  KOBAN',w/2,h/2)}, true);
+koban.add(makeBox(2.9, 0.56, 0.14, kobanSign, 0, 2.52, 1.32, true));
+koban.add(makeBox(2.2, 1.45, 0.08, basicMat(0xeaf6ff, { transparent: true, opacity: 0.72 }), 0, 1.35, 1.26, false));
+indoorPerson(koban, 0, 0.05, 0.35, 0, 0x1e3a8a, null, 0x1a1a20, 'idle');
+koban.add(new T.Mesh(new T.SphereGeometry(0.18, 10, 10), basicMat(0xff2828)).translateX(1.42).translateY(2.35).translateZ(1.36)); // iconic red spherical lamp!
+addGlow(koban, 1.42, 2.35, 1.46, 0xff2828, 1.9, 0.72);
+koban.add(makeCyl(0.20, 0.20, 0.05, toonMat(0xf5c828), -1.35, 2.05, 1.28, 10, false).rotateX(Math.PI/2)); // gold crest
+registerInteractive(koban, 'koban', () => {
+  AudioSys.icSuccess();
+  showToast('👮 湯之原駅前 交番（KOBAN）', '「お疲れ様です！」駐守員警提供問路指引與失物招領，門口赤色燈與巡邏警車守護站前治安。');
+});
+
+// [JAPANESE CLASSIC #1] Bronze Meeting-Spot Statue (湯之原 ポン太像 — like Shibuya Hachiko!)
+const statue = new T.Group(); statue.position.set(-7.6, 0.24, 11.4); world.add(statue);
+statue.add(makeBox(1.55, 0.55, 1.55, toonMat(0x64748b), 0, 0.275, 0, true));
+statue.add(makeBox(1.18, 0.72, 1.18, toonMat(0x475569), 0, 0.90, 0, true));
+const bronzeMat = toonMat(0x8c6d46);
+statue.add(makeCyl(0.32, 0.42, 0.78, bronzeMat, 0, 1.62, 0, 10, true)); // tanuki torso
+statue.add(new T.Mesh(new T.SphereGeometry(0.32, 10, 10), bronzeMat).translateY(2.15)); // head
+statue.add(makeBox(0.36, 0.08, 0.26, toonMat(0xf8fafc), 0, 2.48, 0, false)); // folded white onsen towel on head!
+addGlow(statue, 0, 1.85, 0.65, 0xFFCC77, 2.6, 0.42);
+// Two friends waiting & chatting by the meeting statue!
+const friendA = indoorPerson(statue, -1.15, 0.0, 0.45,  0.65, 0xec4899, null, 0x261e1c, 'cook');
+const friendB = indoorPerson(statue,  1.15, 0.0, 0.45, -0.65, 0x3b82f6, null, 0x1d1e24, 'cook');
+registerInteractive(statue, 'statue', () => {
+  AudioSys.melodyOnsen();
+  showToast('🦝 集合地標「湯之原 ポン太像」', '頭頂折疊溫泉毛巾的青銅狸貓像，就像澀谷忠犬八公一樣，是旅人們在湯之原站前相約集合的經典地標！');
+});
+
+// Phone Booth, Red Postbox & Traffic Guard NPC with Red Baton
 const phoneBooth = new T.Group(); phoneBooth.position.set(-15.8, 0.24, 11.2); world.add(phoneBooth);
 phoneBooth.add(makeBox(1.12, 2.32, 1.12, toonMat(0x88f0e8, { transparent: true, opacity: 0.40 }), 0, 1.16, 0, true));
 phoneBooth.add(makeBox(1.22, 0.24, 1.22, toonMat(0x0f766e), 0, 2.38, 0, true));
@@ -1459,7 +1725,7 @@ phoneBooth.add(makeBox(0.35, 0.45, 0.28, toonMat(0x22c55e), 0, 1.32, -0.25, true
 addGlow(phoneBooth, 0, 1.9, 0, 0x5eead4, 2.2, 0.48);
 world.add(makeBox(0.62, 1.45, 0.52, toonMat(0xdc2626), -14.0, 0.96, 11.2, true));
 
-const guardGroup = new T.Group(); guardGroup.position.set(-16.2, 0.24, 16.5); world.add(guardGroup);
+const guardGroup = new T.Group(); guardGroup.position.set(-15.8, 0.24, 11.96); world.add(guardGroup);
 guardGroup.add(makeCyl(0.18, 0.24, 0.62, toonMat(0xfacc15), 0, 0.76, 0, 8, false));
 guardGroup.add(new T.Mesh(new T.SphereGeometry(0.18, 8, 8), toonMat(0xfde68a)).translateY(1.24));
 guardGroup.add(makeBox(0.38, 0.14, 0.38, toonMat(0x1e3a8a), 0, 1.42, 0, false));
@@ -1469,7 +1735,7 @@ addGlow(batonPivot, 0, 0.52, 0, 0xff2233, 1.5, 0.8);
 guardGroup.add(batonPivot);
 
 // ============================================================
-// 13. YUNOHARA ONSEN PLAZA, FOOTBATH, COPPER RAIN CHAINS, GEYSER & LANTERN WALL
+// 13. YUNOHARA ONSEN PLAZA, FOOTBATH, COPPER RAIN CHAINS, GEYSER & EYE-CATCHING ARCHWAY
 // ============================================================
 const onsenGroup = new T.Group(); world.add(onsenGroup);
 
@@ -1486,6 +1752,9 @@ const fbSign = makeSignMat(256, 72, (ctx, w, h) => {
 }, true);
 footbath.add(makeBox(3.8, 0.78, 0.16, fbSign, 0, 3.55, 2.85, true));
 addGlow(footbath, 0, 2.4, 0, 0xFFAA44, 8.2, 0.6);
+// Seated bathers enjoying the warm footbath!
+indoorPerson(footbath, -1.2, 0.35,  2.35, Math.PI, 0xf472b6, null, 0x261e1c, 'idle');
+indoorPerson(footbath,  1.1, 0.35,  2.35, Math.PI, 0x38bdf8, null, 0x1e2026, 'idle');
 // Copper Rain Chains (鎖樋) + Stone Water Basins (水鉢)
 [[-3.6, 2.9], [3.6, 2.9]].forEach(([cx, cz]) => {
   for (let k = 0; k < 7; k++) {
@@ -1497,7 +1766,7 @@ addGlow(footbath, 0, 2.4, 0, 0xFFAA44, 8.2, 0.6);
 onsenGroup.add(footbath);
 registerInteractive(footbath, 'footbath', () => {
   goPreset('onsen_plaza'); AudioSys.melodyOnsen();
-  showToast('♨️ 站前免費足湯亭（湯之原 足湯）', '已切換至足湯溫馨視角：銅製鎖樋滴落雨聲柔和，溫泉蒸氣與暖光包圍四周。');
+  showToast('♨️ 站前免費足湯亭（湯之原 足湯）', '已切換至足湯溫馨視角：旅客們正泡腳放鬆，銅製鎖樋滴落雨聲柔和，溫泉蒸氣與暖光包圍四周。');
 });
 
 // Onsen Geyser Monument (源泉記念碑)
@@ -1507,18 +1776,53 @@ geyserGroup.add(makeBox(1.5, 2.4, 1.5, toonMat(0x44403c), 0, 1.5, 0, true));
 addGlow(geyserGroup, 0, 2.6, 0, 0xFFAA44, 4.0, 0.52);
 onsenGroup.add(geyserGroup);
 
-// Onsen Street Archway (天然温泉 湯けむり横丁) + Swaying Red/White Lantern Wall
-const archGroup = new T.Group(); archGroup.position.set(27.5, 0.1, 31.5);
-archGroup.add(makeBox(0.55, 5.2, 0.55, toonMat(0x8b2520), -4.2, 2.6, 0, true));
-archGroup.add(makeBox(0.55, 5.2, 0.55, toonMat(0x8b2520),  4.2, 2.6, 0, true));
-const archSign = makeSignMat(512, 96, (ctx, w, h) => {
-  ctx.fillStyle = '#33140e'; ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle = '#ffaa44'; ctx.lineWidth = 6; ctx.strokeRect(6,6,w-12,h-12);
-  ctx.fillStyle = '#ffdf9e'; ctx.font = 'bold 40px "Noto Sans JP", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+// Eye-Catching Non-Clipping Grand Onsen Street Gate (天然温泉 湯けむり横丁 — zero overlap with ryokan/stalls!)
+const archGroup = new T.Group(); archGroup.position.set(25.8, 0.1, 30.8);
+// Stone base plinths + lacquered vermilion torii-style double pillars + tiled curved eave canopy
+for (const s of [-3.6, 3.6]) {
+  archGroup.add(makeBox(0.95, 0.65, 0.95, toonMat(0x4b5563), s, 0.325, 0, true));
+  archGroup.add(makeCyl(0.28, 0.32, 5.4, toonMat(0xb91c1c), s, 3.1, 0, 12, true));
+  archGroup.add(makeBox(0.24, 0.35, 0.24, toonMat(0xf5c828), s, 5.4, 0, false));
+}
+// Traditional pitched tiled eave roof over the gate + glowing golden ♨ crest medallion!
+archGroup.add(makeBox(9.2, 0.32, 1.45, toonMat(0x28323e), 0, 6.22, 0, true));
+archGroup.add(makeBox(8.6, 0.24, 0.85, toonMat(0xb91c1c), 0, 5.88, 0, true));
+const crestMat = makeSignMat(128, 128, (c,w,h)=>{
+  c.fillStyle='#b91c1c'; c.beginPath(); c.arc(w/2,h/2,58,0,Math.PI*2); c.fill();
+  c.strokeStyle='#ffdf70'; c.lineWidth=8; c.stroke();
+  c.fillStyle='#fff4d6'; c.font='bold 70px sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('♨',w/2,h/2+4);
+}, true);
+archGroup.add(makeCyl(0.76, 0.76, 0.24, crestMat, 0, 6.95, 0, 20, false).rotateX(Math.PI/2));
+const archSign = makeSignMat(640, 120, (ctx, w, h) => {
+  const g = ctx.createLinearGradient(0,0,w,0); g.addColorStop(0,'#450a0a'); g.addColorStop(0.5,'#7f1d1d'); g.addColorStop(1,'#450a0a');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle = '#ffcf5c'; ctx.lineWidth = 10; ctx.strokeRect(6,6,w-12,h-12);
+  ctx.fillStyle = '#fff5d6'; ctx.font = 'bold 48px "Noto Sans JP", sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText('♨ 天然温泉 湯けむり横丁 ♨', w/2, h/2);
 }, true);
-archGroup.add(makeBox(9.6, 1.35, 0.45, archSign, 0, 5.1, 0, true));
+archGroup.add(makeBox(7.8, 1.28, 0.36, archSign, 0, 5.12, 0, true));
+// 5 Glowing hanging red/white chochin lanterns underneath the gate beam!
+for (let k = -2; k <= 2; k++) {
+  archGroup.add(makeCyl(0.22, 0.22, 0.56, basicMat(k%2===0 ? 0xff4433 : 0xfff0d4), k*1.35, 4.05, 0, 10, false));
+}
+addGlow(archGroup, 0, 5.2, 0.6, 0xFF7733, 9.0, 0.55);
 onsenGroup.add(archGroup);
+
+// [JAPANESE CLASSIC #5] Traditional Japanese Sightseeing Rickshaw (観光人力車) beside Onsen Archway!
+const rickshaw = new T.Group(); rickshaw.position.set(19.6, 0.12, 29.8); rickshaw.rotation.y = -0.55; onsenGroup.add(rickshaw);
+for (const s of [-0.68, 0.68]) {
+  const wh = new T.Mesh(new T.TorusGeometry(0.62, 0.045, 6, 16), toonMat(0x1f2937));
+  wh.rotation.y = Math.PI/2; wh.position.set(s, 0.62, 0); rickshaw.add(wh);
+  makeRod([s, 0.62, 0.2], [s, 0.68, 2.05], 0.035, toonMat(0x7c2d12), rickshaw); // pull shafts
+}
+rickshaw.add(makeBox(1.18, 0.72, 1.15, toonMat(0x1e293b), 0, 0.88, -0.05, true));
+rickshaw.add(makeBox(1.22, 0.16, 1.18, toonMat(0xb91c1c), 0, 1.25, -0.05, false));
+rickshaw.add(makeBox(1.16, 0.92, 0.65, toonMat(0x18181b), 0, 1.62, -0.35, true)); // folded hood
+rickshaw.add(makeCyl(0.14, 0.14, 0.28, basicMat(0xffcc55), 0.65, 1.38, 0.52, 8, false)); // lantern
+registerInteractive(rickshaw, 'rickshaw', () => {
+  AudioSys.melodyOnsen();
+  showToast('🏮 溫泉街觀光人力車', '「いらっしゃいませ！」乘坐傳統黑漆朱紅人力車，由車夫帶您漫遊雨夜燈籠橫丁與百年溫泉旅館街。');
+});
 
 const lanterns = [];
 for (let row = 0; row < 2; row++) {
@@ -1542,12 +1846,12 @@ addGlow(onsenGroup, 34.4, 3.2, 23.0, 0xFF6633, 8.5, 0.44);
 });
 
 // Lush Multi-Cluster Japanese Trees around rotary & onsen plaza
-[[-4, 23, 1.15], [-6.0, 21.8, 0.88], [-2.1, 24.4, 0.92], [15.5, 14.5, 1.05], [31.5, 13.0, 1.1], [34.5, 36.5, 1.0], [-36.5, 10.5, 0.95]].forEach(([tx, tz, sc]) => {
+[[-4, 23, 1.15], [-6.0, 21.8, 0.88], [-2.1, 24.4, 0.92], [15.5, 16.3, 1.05], [31.5, 13.0, 1.1], [34.5, 36.5, 1.0], [-36.5, 10.5, 0.95]].forEach(([tx, tz, sc]) => {
   makeLushTree(world, tx, 0.25, tz, sc);
 });
 
 // Streetlamps
-[[-19, 13], [-19, 25], [-10, 12], [2, 12], [11, 13], [11, 25], [20, 32], [32, 34]].forEach(([lx, lz]) => {
+[[-19, 13], [-19, 25], [-10, 12], [2, 12], [11.5, 12.35], [12.4, 25], [20, 32], [32, 34]].forEach(([lx, lz]) => {
   world.add(makeBox(0.18, 4.8, 0.18, toonMat(0x3a4454), lx, 2.4, lz, false));
   world.add(makeBox(0.65, 0.22, 0.32, basicMat(0xFFE8B0), lx, 4.8, lz, false));
   addGlow(world, lx, 4.65, lz, 0xFFDC98, 2.6, 0.45);
@@ -1584,12 +1888,12 @@ function createPedestrian(coatCol, pantCol, hairCol, umbCol, clearUmb = false) {
 
 const peds = [];
 const pedConfigs = [
-  { x0: -18, z0: 14.0, x1: 8,   z1: 14.0, y: 0.24, spd: 1.5, outdoor: true,  coat: 0x3e6478, pant: 0x2a3340, hair: 0x232024, umb: 0xe6f5fc, clear: true  },
-  { x0: -25, z0: 33.0, x1: -25, z1: 15.0, y: 0.24, spd: 1.3, outdoor: true,  coat: 0x8c4f44, pant: 0x2e3542, hair: 0x1d1c22, umb: 0xf2c444, clear: false },
-  { x0:  14, z0: 18.0, x1: 28,  z1: 28.0, y: 0.12, spd: 1.2, outdoor: true,  coat: 0xc95b4b, pant: 0x2b3444, hair: 0x261e1c, umb: 0xe86858, clear: false },
-  { x0:  16, z0: 27.0, x1: 31,  z1: 17.0, y: 0.12, spd: 1.1, outdoor: true,  coat: 0x466963, pant: 0x2b3444, hair: 0x1d1e24, umb: 0x385888, clear: false },
-  { x0: -16, z0: -5.8, x1: 14,  z1: -5.8, y: 1.16, spd: 1.4, outdoor: false, coat: 0x3b82f6, pant: 0x1e293b, hair: 0x18181b, umb: 0xe6f5fc, clear: true  },
-  { x0:  12, z0:  1.8, x1: -14, z1:  1.8, y: 1.16, spd: 1.3, outdoor: false, coat: 0xec4899, pant: 0x334155, hair: 0x271e1a, umb: 0xfbbf24, clear: false },
+  { x0: -18, z0: 11.81, x1: -9.0,   z1: 11.81, y: 0.24, spd: 1.5, outdoor: true,  coat: 0x3e6478, pant: 0x2a3340, hair: 0x232024, umb: 0xe6f5fc, clear: true  },
+  { x0: -26.67, z0: 32.5, x1: -26.67, z1: 23.2, y: 0.24, spd: 1.3, outdoor: true,  coat: 0x8c4f44, pant: 0x2e3542, hair: 0x1d1c22, umb: 0xf2c444, clear: false },
+  { x0:  16, z0: 18.0, x1: 16.9,z1: 26.0, y: 0.12, spd: 1.2, outdoor: true,  coat: 0xc95b4b, pant: 0x2b3444, hair: 0x261e1c, umb: 0xe86858, clear: false },
+  { x0:  28.9,z0: 27.0, x1: 30.0,z1: 17.0, y: 0.12, spd: 1.1, outdoor: true,  coat: 0x466963, pant: 0x2b3444, hair: 0x1d1e24, umb: 0x385888, clear: false },
+  { x0: -16, z0: -5.8, x1: 5,  z1: -5.8, y: 1.16, spd: 1.4, outdoor: false, coat: 0x3b82f6, pant: 0x1e293b, hair: 0x18181b, umb: 0xe6f5fc, clear: true  },
+  { x0:  8, z0:  1.8, x1: -14, z1:  1.8, y: 1.16, spd: 1.3, outdoor: false, coat: 0xec4899, pant: 0x334155, hair: 0x271e1a, umb: 0xfbbf24, clear: false },
   { x0:  -2, z0: -12.8,x1: -2,  z1: -19.5,y: 0.30, spd: 1.2, outdoor: false, coat: 0x10b981, pant: 0x1f2937, hair: 0x1a1a20, umb: 0xe6f5fc, clear: true  }, // walks through ticket gate!
   { x0:   4, z0: -19.5,x1:  4,  z1: -12.8,y: 0.30, spd: 1.3, outdoor: false, coat: 0x8b5cf6, pant: 0x1f2937, hair: 0x231e1c, umb: 0x38bdf8, clear: false },
 ];
@@ -1609,6 +1913,7 @@ const trainClipPlanes = [
 
 function buildTrain(isExpress) {
   const root = new T.Group();
+  root.userData.doors=[];
   const numCars = isExpress ? 4 : 5, carLen = 5.6, gap = 0.28, wipers = [];
   for (let i = 0; i < numCars; i++) {
     const cx = (i - (numCars - 1)/2) * (carLen + gap);
@@ -1617,16 +1922,57 @@ function buildTrain(isExpress) {
     const bodyCol = isExpress ? 0xf8fafc : (isWomenCar ? 0xfce7f3 : 0xdce4ee);
     const stripeCol = isExpress ? 0xF59E0B : (isGreenDouble ? 0x10B981 : (isWomenCar ? 0xEC4899 : 0x16A34A));
     const car = new T.Group(); car.position.x = cx;
-    car.add(makeBox(carLen, h, 2.05, toonMat(bodyCol, { clip: trainClipPlanes }), 0, h/2 + 0.42, 0, false));
-    car.add(makeBox(carLen + 0.04, 0.32, 2.09, toonMat(stripeCol, { clip: trainClipPlanes }), 0, 1.15, 0, false));
-    car.add(makeBox(carLen - 0.55, isGreenDouble ? 1.15 : 0.72, 2.08, basicMat(isGreenDouble ? 0xFFE299 : 0xFFF2CC, { clip: trainClipPlanes }), 0, h/2 + 0.62, 0, false));
-    car.add(makeBox(0.95, 0.24, 2.10, basicMat(isExpress ? 0xffaa33 : 0x33ff88, { clip: trainClipPlanes }), 0, h + 0.12, 0, false));
+
+    const shellMat=toonMat(bodyCol,{clip:trainClipPlanes});
+    car.add(makeBox(carLen,.22,2.05,shellMat,0,.72,0,false));
+    car.add(makeBox(carLen,.16,2.05,shellMat,0,h+.41,0,false));
+    for(let side of [-1,1])for(let end of [-1,1]){
+     car.add(makeBox(2.17,h-.35,.10,shellMat,end*1.715,h/2+.63,side*.977,false));
+     car.add(makeBox(2.17,.26,.055,toonMat(stripeCol,{clip:trainClipPlanes}),end*1.715,1.16,side*1.035,false))
+    }
+    for(let end of [-1,1])car.add(makeBox(.095,h-.28,2.02,shellMat,end*2.75,h/2+.61,0,false));
+    for(const s of [-1,1]){
+      const facade=toonMat(isExpress?0x536e78:0x56746c,{clip:trainClipPlanes});
+      for(let j=0;j<6;j++){const wx=-2.41+j*.96;
+        if(Math.abs(wx)<.64)continue;
+        car.add(makeBox(.78,.68,.045,basicMat((j+i)%3?0xffdda2:0xb9cfd2,{clip:trainClipPlanes}),wx,1.76,s*1.062,false));
+        if (isGreenDouble) {
+          // Double-decker Green Car upper deck warm reading-light windows!
+          car.add(makeBox(.78,.42,.045,basicMat(0xffe6a8,{clip:trainClipPlanes}),wx,2.46,s*1.062,false));
+        }
+        car.add(makeBox(.05,.67,.05,facade,wx+.12,1.76,s*1.089,false));
+      }
+      car.add(makeBox(1.27,.09,.04,facade,0,2.49,s*1.075,false));
+      for(let k of [-1,1]){const leaf=makeBox(.60,1.61,.054,toonMat(bodyCol,{clip:trainClipPlanes}),k*.30,1.63,s*1.104,false);
+        const win=makeBox(.36,.51,.027,basicMat(0xb7d2ca,{clip:trainClipPlanes}),0,.28,s*.041,false);leaf.add(win);
+        car.add(leaf);if(s===(isExpress?1:-1))root.userData.doors.push({leaf,k});}
+      for(let wheelX of [-1.88,1.88]){let wheel=makeCyl(.27,.27,.15,toonMat(0x293740,{clip:trainClipPlanes}),wheelX,.32,s*.82,12);wheel.rotation.x=Math.PI/2;car.add(wheel)}
+    }
+    for(let side of [-1,1])car.add(makeBox(.63,.46,1.66,toonMat(0x587a80,{clip:trainClipPlanes}),side*1.89,1.12,0,false));
+    car.add(makeBox(0.95, 0.24, 2.10, basicMat(isExpress ? 0xffaa33 : 0x33ff88, { clip: trainClipPlanes }), 1.65, h + 0.12, 0, false));
     car.add(makeBox(1.8, 0.28, 1.1, toonMat(0x94a3b8, { clip: trainClipPlanes }), 0, h + 0.54, 0, false));
+    // Rooftop Diamond Pantographs (パンタグラフ) on powered cars!
+    if ((isExpress && (i === 1 || i === 2)) || (!isExpress && (i === 1 || i === 3))) {
+      const pMat = toonMat(0x64748b, { clip: trainClipPlanes });
+      const py = h + 0.52;
+      makeRod([-0.35, py, 0], [0.25, py + 0.72, 0], 0.032, pMat, car);
+      makeRod([ 0.25, py + 0.72, 0], [-0.15, py + 1.48, 0], 0.032, pMat, car);
+      car.add(makeBox(0.28, 0.06, 1.25, pMat, -0.15, py + 1.50, 0, false)); // contact collector shoe
+    }
+    // Lead & Rear Nose details (Streamlined Express Nose + Gold Headmark + Coupler Skirt!)
     if (i === (isExpress ? numCars - 1 : 0)) {
       const dir = isExpress ? 1 : -1, fx = dir * (carLen/2 + 0.05);
-      car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx, 1.05, -0.58, false));
-      car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx, 1.05,  0.58, false));
-      const wp = new T.Group(); wp.position.set(fx + dir*0.04, 1.35, 0);
+      // Coupler skirt underneath front cab
+      car.add(makeBox(0.45, 0.42, 1.85, toonMat(0x334155, { clip: trainClipPlanes }), fx + dir*0.12, 0.50, 0, false));
+      if (isExpress) {
+        // Aerodynamic streamlined Express nose cone + panoramic curved cab glass + gold ♨ headmark!
+        const nose = makeBox(1.15, 1.45, 1.96, shellMat, fx + dir*0.42, 1.25, 0, false);
+        nose.rotation.z = -dir * 0.28; car.add(nose);
+        car.add(makeBox(0.14, 0.48, 0.54, basicMat(0xffbe44, { clip: trainClipPlanes }), fx + dir*0.92, 1.22, 0, false)); // glowing gold headmark
+      }
+      car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx + (isExpress ? dir*0.78 : 0), 1.05, -0.58, false));
+      car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx + (isExpress ? dir*0.78 : 0), 1.05,  0.58, false));
+      const wp = new T.Group(); wp.position.set(fx + dir*(isExpress ? 0.84 : 0.04), 1.35, 0);
       wp.add(makeBox(0.06, 0.65, 0.06, toonMat(0x111827, { clip: trainClipPlanes }), 0, 0.32, 0, false));
       car.add(wp); wipers.push(wp);
     }
@@ -1636,28 +1982,20 @@ function buildTrain(isExpress) {
   return { root, wipers, isExpress, x: isExpress ? -20 : 22, dir: isExpress ? 1 : -1, vel: isExpress ? 9.0 : 7.5, maxVel: isExpress ? 11.0 : 8.6, dwell: 0, stoppedOnce: false };
 }
 
-const train1 = buildTrain(true);  train1.root.position.set(-20, 0.3, -10.5);
-const train2 = buildTrain(false); train2.root.position.set( 22, 0.3,   6.5);
+const train1 = buildTrain(true);  train1.root.position.set(-20, 0.32, -10.5);
+const train2 = buildTrain(false); train2.root.position.set( 22, 0.32,   6.5);
 
 function updateTrain(tr, dt, speedMul) {
-  const stopX = 0.0, distToStop = (stopX - tr.x) * tr.dir;
-  if (tr.dwell > 0) {
-    tr.dwell -= dt; tr.vel = 0;
-    if (tr.dwell <= 0) { tr.dwell = 0; tr.stoppedOnce = true; }
-  } else {
-    let targetVel = tr.maxVel * speedMul;
-    if (!tr.stoppedOnce && distToStop > 0 && distToStop < 14) targetVel = Math.max(0.6, (distToStop / 14) * tr.maxVel * speedMul);
-    tr.vel += (targetVel - tr.vel) * Math.min(1, dt * 3.8);
-    tr.x += tr.dir * tr.vel * dt;
-    if (!tr.stoppedOnce && distToStop <= 0.18 && distToStop > -1.5) {
-      tr.x = stopX; tr.vel = 0; tr.dwell = 2.4;
-      if (tr.isExpress) AudioSys.melodyOnsen();
-    }
-    // Loop seamlessly inside tunnels (±54 — totally clipped beyond ±39.2!)
-    if (tr.dir > 0 && tr.x >  54) { tr.x = -54; tr.stoppedOnce = false; }
-    if (tr.dir < 0 && tr.x < -54) { tr.x =  54; tr.stoppedOnce = false; }
-  }
-  tr.root.position.x = tr.x;
+  const cycle=96;
+  tr.time=((tr.time??(tr.isExpress?8:56))+dt*speedMul)%cycle;
+  const u=tr.time,stop=12,leave=27;
+  const approach=Math.min(1,u/stop),exit=Math.min(1,Math.max(0,(u-leave)/12));
+  tr.x=tr.dir*(u<stop?-56*(1-approach)**2:u<leave?0:56*exit*exit);
+  tr.dwell=u>=stop&&u<leave?leave-u:0;
+  if(tr.dwell&&!tr.wasStopped&&tr.isExpress)AudioSys.melodyOnsen();tr.wasStopped=!!tr.dwell;
+  const gap=T.MathUtils.smoothstep(u,12.4,13.4)*(1-T.MathUtils.smoothstep(u,25.1,26.6));
+  tr.openAmount=gap;tr.root.userData.doors.forEach(({leaf,k})=>leaf.position.x=k*(.30+gap*.53));
+  tr.root.position.x=tr.x;tr.root.visible=u<39;
 }
 
 // ============================================================
@@ -1691,7 +2029,7 @@ class RainyNightVFXManager {
           bool underFootbath = (x > 18.0 && x < 29.0 && z > 16.0 && z < 26.0 && y < 4.8);
           float vis = (underCanopy || underFootbath) ? 0.0 : 1.0;
           vec3 wp = vec3(x, y, z) + vec3(position.x, position.y, 0.0) * vis; wp.x -= position.y * 0.14 * vis;
-          vAlpha = vis * smoothstep(0.0, 2.0, y) * smoothstep(32.0, 26.0, y);
+          vAlpha = vis * smoothstep(0.0, 2.0, y) * (1.0-smoothstep(26.0,32.0,y));
           gl_Position = projectionMatrix * modelViewMatrix * vec4(wp, 1.0);
         }
       `,
@@ -1742,6 +2080,329 @@ class RainyNightVFXManager {
   }
 }
 const vfx = new RainyNightVFXManager(world);
+// Cypress pedestrian bridge, station forecourt and food arcade.
+const detail=new T.Group();world.add(detail);
+const ink=toonMat(0x263e48),cypress=toonMat(0x966d50),brass=toonMat(0xc29d66),tile=toonMat(0x455e66),rice=toonMat(0xdacdb2),amber=basicMat(0xffd998);
+function block(p,x,y,z,w,h,d,m){const o=makeBox(w,h,d,m,x,y,z,false);p.add(o);return o}
+function column(p,x,y,z,a,b,h,m,n=12){const o=makeCyl(a,b,h,m,x,y,z,n);p.add(o);return o}
+function node(p,x,y,z){const g=new T.Group();p.add(g);g.position.set(x,y,z);return g}
+function panel(p,x,y,z,w,h,title,small,bg='#224043',fg='#fff0c8'){
+ const m=makeSignMat(768,192,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.fillRect(20,18,8,H-36);c.textAlign='center';c.textBaseline='middle';c.font='bold 76px "PingFang TC",sans-serif';c.fillText(title,W/2,80,W-78);c.font='32px sans-serif';c.fillText(small,W/2,147,W-70)});
+ block(p,x,y,z,w,h,.10,ink);const face=new T.Mesh(new T.PlaneGeometry(w*.98,h*.94),m);face.position.set(x,y,z+.056);p.add(face)
+}
+const span=node(detail,19,0,-2.0);
+block(span,0,7.53,0,2.95,.38,26.8,ink);
+for(let s of [-1,1]){
+ const roof=block(span,s*.80,10.48,0,1.76,.14,27.23,tile);roof.rotation.z=-s*.22;
+ const gaps=s<0?[[-13.4,-5.99],[-3.34,13.4]]:[[-13.4,11.06],[13.31,13.4]];
+ for(const [a,b] of gaps)block(span,s*1.35,8.52,(a+b)/2,.12,.12,b-a,cypress);
+ for(let i=0;i<10;i++){let z=-13.1+i*2.9;if(gaps.some(([a,b])=>z>=a&&z<=b))block(span,s*1.34,8.9,z,.14,2.73,.14,cypress);if(i<9&&gaps.some(([a,b])=>z>=a&&z+2.9<=b))makeRod([s*1.34,8.06,z],[s*1.34,9.87,z+2.9],.055,cypress,span)}
+}
+for(const z of [-12.9,-1.7,12.85])for(const x of [-1.12,1.12])block(span,x,3.8,z,.32,7.5,.36,ink);
+for(let i=0;i<7;i++)block(span,0,10.36,-11.7+i*3.86,.23,.09,1.42,amber);
+for(let side of [-1,1]){
+ const z=side*12.23;for(let i=0;i<30;i++){const top=7.73-(i+1)*.25;block(span,1.58+i*.36,top/2,z,.36,top,1.92,tile);block(span,1.72+i*.36,top+.011,z,.075,.025,1.88,brass)}
+ for(let s of [-1,1]){makeRod([1.55,8.51,z+s*.91],[12.10,1.15,z+s*.91],.061,cypress,span);for(let i=0;i<30;i+=5)block(span,1.58+i*.36,7.95-i*.25,z+s*.91,.06,1.02,.06,brass)}
+}
+panel(span,0,9.53,13.50,2.80,.77,'湯街通廊','ONSEN WALK');
+for(let i=0;i<2;i++){const person=indoorPerson(span,(-1)**i*.55,7.73,-10+i*2.0,Math.PI*(i%2),[0xd7b465,0x759795,0xc17b65,0x557183][i],null,0x342e2c);person.userData.bridgeStart=person.position.z}
+const curb=node(detail,-3.5,.24,10.9);
+for(const x of [-3.65,0,3.65])block(curb,x,1.37,-.81,.12,2.74,.12,cypress);
+block(curb,0,2.80,0,8.5,.18,2.38,tile);block(curb,0,2.67,.88,7.89,.062,.1,amber);
+panel(curb,0,2.58,1.20,3.82,.64,'計程車乘車處','TAXI  /  南口');
+for(let i=0;i<5;i++){block(curb,-3.01+i*1.22,.55,-.33,1.11,.12,.55,cypress);block(curb,-3.01+i*1.22,.32,-.33,.16,.51,.42,ink)}
+for(let i=0;i<3;i++){const x=-2.18+i*.9;const b=node(curb,x,0,.39);block(b,0,.38,0,.40,.68,.26,[tile,cypress,brass][i]);for(let k of [-1,1]){column(b,k*.14,.06,0,.069,.069,.10,ink);block(b,k*.09,.82,0,.03,.22,.03,ink)}block(b,0,.94,0,.21,.045,.04,ink)}
+// A backlit town map is painted into the sign itself.
+const map=node(detail,1.42,.24,10.70);block(map,0,1.38,0,.14,2.75,.22,ink);
+const streetMap=makeSignMat(512,400,(c,w,h)=>{c.fillStyle='#eee6cc';c.fillRect(0,0,w,h);c.fillStyle='#345756';c.fillRect(0,0,w,66);c.fillStyle='white';c.font='bold 32px sans-serif';c.fillText('湯之原散策地圖',22,45);c.lineWidth=15;c.strokeStyle='#a8cfd0';c.beginPath();c.moveTo(500,80);c.bezierCurveTo(340,120,420,290,240,400);c.stroke();for(let i=0;i<6;i++){c.fillStyle='#d3bda1';c.fillRect(33+i*62,97,5,220);c.fillRect(22,99+i*42,358,5)}for(let [x,y,t] of [[43,130,'商店街'],[196,218,'中央站'],[328,315,'溫泉街']]){c.fillStyle='#9f4e3f';c.fillRect(x,y,12,12);c.font='bold 22px sans-serif';c.fillText(t,x+15,y+12)}});
+block(map,0,1.98,0,2.08,1.6,.14,streetMap);
+function stall(x,z,name,sub,color,kind){
+ const p=node(detail,x,.018,z);block(p,0,.12,0,4.52,.23,3.03,cypress);block(p,0,1.41,-1.39,4.33,2.63,.12,cypress);
+ for(let s of [-1,1])for(let q of [-1,1])block(p,s*2.04,1.55,q*1.28,.13,3.04,.13,ink);
+ for(let i=0;i<12;i++){const m=i%2?rice:toonMat(color),a=block(p,-2.20+i*.40,3.15,0,.402,.10,3.55,m);a.rotation.x=.075;block(p,-2.20+i*.40,2.82,1.76,.397,.38,.07,m)}
+ panel(p,0,3.22,1.82,3.59,.70,name,sub,'#343c39');
+ block(p,0,.96,.8,4.15,.22,1.13,cypress);block(p,0,.54,.79,3.82,.72,.74,tile);
+ for(let j=0;j<4;j++){
+  const xx=-1.52+j*1.0;if(kind===0){block(p,xx,1.14,.86,.82,.16,.61,ink);block(p,xx-.17,1.24,.86,.40,.08,.51,rice);for(let k=0;k<3;k++)column(p,xx+.18,1.27,.68+k*.16,.115,.11,.08,[brass,cypress,tile][k])}
+  else if(kind===1){column(p,xx,1.23,.84,.40,.39,.27,cypress,20);column(p,xx,1.38,.84,.36,.36,.045,ink);for(let k=0;k<5;k++){const a=k*1.257;column(p,xx+.19*Math.cos(a),1.46,.84+.19*Math.sin(a),.089,.115,.16,rice,10)}}
+  else{for(let k=0;k<3;k++){const pkg=block(p,xx,1.20+k*.16,.81,.65,.15,.46,k%2?brass:toonMat(color));block(p,xx,1.28+k*.16,.81,.12,.018,.47,rice)}}
+ }
+ indoorPerson(p,.45,.24,-.03,.22,0xc39361,0x365958,0x302a2b,'cook');
+ for(let s of [-1,1]){const l=column(p,s*1.74,2.23,1.29,.21,.22,.55,amber,16);column(p,s*1.74,2.53,1.29,.15,.15,.07,ink);column(p,s*1.74,1.93,1.29,.15,.15,.07,ink)}
+ registerInteractive(p, 'stall_' + kind, () => {
+  AudioSys.icSuccess();
+  const desc = kind===0 ? '現做「山海雙拼鐵路便當 ¥1,180」，附溫熱焙茶，老闆熱情招呼！' : (kind===1 ? '剛從源泉撈起的半熟「溫泉黑玉子 3顆 ¥350」，附海鹽包！' : '「湯之原湯花入浴劑與溫泉饅頭禮盒 ¥980」，送禮自用兩相宜！');
+  showToast(`🏮 ${name}（${sub}）`, desc);
+ });
+}
+stall(16.0,36.55,'山海鐵路便當','駅弁  /  EKIBEN',0x567976,0);stall(21.3,36.55,'源泉溫泉蛋','湯のたまご',0xb86a4b,1);stall(26.6,36.55,'湯花伴手禮','湯の花みやげ',0x65738a,2);
+for(let i=0;i<7;i++){const p=indoorPerson(detail,14.4+i*2.14,.016,39.16+(i%2)*.80,Math.PI,[0x65828c,0x9a654f,0xb2945d][i%3],null,0x292a30)}
+// Flower troughs, rainwater drains, standpipes and platform equipment.
+for(let x of [-12,-8,12.2]){const p=node(detail,x,.24,9.72);block(p,0,.22,0,2.37,.43,.70,tile);for(let j=0;j<8;j++){const bud=new T.Mesh(new T.IcosahedronGeometry(.21,0),toonMat(j%2?0xa293b2:0x829fb9));bud.position.set(-.94+j*.27,.55,.09*Math.sin(j));p.add(bud)}}
+for(let x of [-18,-11,-4,3]){block(detail,x,.025,13.08,2,.032,.31,ink);for(let i=0;i<12;i++)block(detail,x-.91+i*.164,.049,13.08,.054,.018,.27,tile)}
+for(let x of [-21,21]){let p=node(detail,x,1.15,-3.92);block(p,0,.95,0,.55,1.90,.43,ink);panel(p,0,1.49,.25,.49,.59,'SOS','求助','#923f38');column(p,0,1.97,0,.13,.14,.12,amber)}
+for(let i=0;i<2;i++){let p=node(detail,-18+i*34,5.13,3.46);block(p,0,.54,0,.08,1.10,.08,brass);panel(p,0,0,0,2.46,.83,'②  快速','LOCAL  /  新宿','#255549')}
+for(let i=0;i<9;i++){let x=-16.6+i*4.12;makeRod([x,6.37,4.48],[x+2.05,5.68,4.48],.062,cypress,detail);makeRod([x+2.05,5.68,4.48],[x+4.1,6.37,4.48],.062,cypress,detail)}
+// Patterned windows on the skyline, rendered in three batches.
+const windows=[[],[],[]];
+[[-34,21,-37.5,9,5.5],[-21,26,-38,10,5],[-8,23,-38,11,5],[9,28,-38,10,5],[22,24,-38,10,5],[34,20,-37.5,9,5.5]].forEach(([x,h,z,w,d],n)=>{
+ for(let y=2.3;y<h-1;y+=2.15)for(let k=0;k<6;k++){let id=Math.floor(y)*7+k*13+n*3;windows[id%9<3?0:id%9<5?1:2].push([x-w*.41+k*w*.163,y,z+d/2+.028])}
+});
+windows.forEach((list,k)=>{let o=new T.InstancedMesh(new T.BoxGeometry(.83,.56,.05),[basicMat(0xab9979),basicMat(0x71899a),toonMat(0x293d4d)][k],list.length);list.forEach(([x,y,z],i)=>{o.setMatrixAt(i,new T.Matrix4().makeTranslation(x,y,z))});detail.add(o)});
+// Raised roof lights and folded standing seams break up the large station roof.
+for(let x=-22.5;x<23;x+=1.55)if(x<14.86||x>17.44)block(detail,x,6.716,-2,.054,.058,13.50,tile);
+for(const x of [-14,-1.7,10.6]){
+ block(detail,x,7.15,-2,7.2,.87,2.1,ink);
+ for(let i=0;i<6;i++)block(detail,x-2.95+i*1.17,7.23,-.928,1.02,.37,.045,basicMat(i%3?0xeed4a6:0x9cadb1));
+ for(const side of [-1,1]){const hood=block(detail,x,7.75,-2+side*.69,7.64,.12,1.53,tile);hood.rotation.x=side*.16}
+}
+for(const x of [-19.5,-8.7,2.1,12.9]){block(detail,x,6.38,4.90,9.96,.21,.23,cypress);column(detail,x+4.8,4.0,4.9,.070,.080,4.64,brass)}
+// Heritage facade clock with ceramic dial, bronze case, raised markers and moving hands.
+const clockCase=node(detail,-16.6,13.7,-22.65);
+const dial=column(clockCase,0,0,.2,1.46,1.46,.30,brass,48);dial.rotation.x=Math.PI/2;
+const porcelain=column(clockCase,0,0,.38,1.31,1.31,.07,basicMat(0xf4e4c3),48);porcelain.rotation.x=Math.PI/2;
+for(let i=0;i<12;i++){const a=i*Math.PI/6;block(clockCase,1.12*Math.sin(a),1.12*Math.cos(a),.44,.072,i%3?.14:.24,.038,ink).rotation.z=-a}
+const longHand=node(clockCase,0,0,.50),shortHand=node(clockCase,0,0,.54);
+block(longHand,0,.49,0,.069,1.04,.04,ink);block(shortHand,0,.30,0,.105,.70,.04,cypress);
+for(const rz of [16.5,25.5]){
+ for(const level of [1.73,4.37])for(const x of [35.71,37.51,39.31]){
+  block(detail,x,level,rz+3.82,1.38,1.44,.09,cypress);block(detail,x,level,rz+3.88,1.23,1.30,.05,basicMat(0xffcf90));
+  for(let k of [-.35,0,.35])block(detail,x+k,level,rz+3.93,.035,1.31,.035,ink);
+  for(let k of [-.26,.27])block(detail,x,level+k,rz+3.93,1.25,.04,.035,ink);
+ }
+ for(let side of [-1,1])block(detail,37.5+side*2.83,2.9,rz+1.86,.11,5.63,.11,brass);
+}
+
+const roadPath=points=>new T.CatmullRomCurve3(points.map(([x,z])=>new T.Vector3(x,0,z)));
+const arrival=roadPath([[-17.9,46],[-17.9,34],[-17.9,22.0],[-17.2,18.05],[-14.3,15.77],[-9.2,15.3],[-3.4,15.3]]);
+const departure=roadPath([[-3.4,15.3],[1.2,15.3],[4.4,16.8],[7.38,20.56],[9.90,26.8],[10.45,34.4],[10.45,46]]);
+const cars=[movingTaxi1,movingTaxi2,movingKei],doorPivots=[];
+const streetBoundary=[new T.Plane(new T.Vector3(0,0,-1),41.98)];
+cars.forEach((car,i)=>{
+ car.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.clippingPlanes=streetBoundary}o.castShadow=false});
+ let hinge=node(car,.835,0,-.02);
+ block(hinge,0,.68,-.52,.083,.46,1.05,toonMat([0x1d4a3a,0xe3b832,0x538396][i]));
+ block(hinge,0,1.10,-.52,.056,.34,1.02,toonMat(0x465964));
+ block(hinge,.055,.87,-.86,.037,.039,.18,brass);
+ hinge.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.clippingPlanes=streetBoundary}});
+ doorPivots.push(hinge)
+});
+function smooth(f){f=T.MathUtils.clamp(f,0,1);return f*f*(3-2*f)}
+function streetPose(u){
+ let route=arrival,f=1;
+ if(u<13)f=1-(1-u/13)**1.62;
+ if(u>=19){route=departure;f=Math.min(1,((u-19)/13)**1.54)}
+ const position=route.getPointAt(f),heading=route.getTangentAt(f);
+ return {position,yaw:Math.atan2(heading.x,heading.z),visible:u<32};
+}
+function runRoad(t){
+ const u=(t+8)%48,f=T.MathUtils.clamp((u-1)/20,0,1),route=f<.5?arrival:departure;
+ const k=f<.5?f*2:f*2-1,p=route.getPointAt(k),d=route.getTangentAt(k);
+ movingKei.visible=u>=1&&u<21;movingKei.position.set(p.x,.006,p.z);movingKei.rotation.y=Math.atan2(d.x,d.z);
+ operateStation(t);
+}
+// One lift dispatch and one booked cab per arriving service.
+const southGate=node(detail,19,7.72,3.8),liftX=16.15,liftZ=-6.66;
+const passengerPeriod=96;
+const gateLED=basicMat(0x295a51),gateArms=[];
+for(const s of [-1,1]){
+ block(southGate,s*.92,.50,0,.39,1,1.52,ink);
+ block(southGate,s*.92,1.035,-.40,.27,.055,.33,gateLED);
+ const g=node(southGate,s*.72,.57,-.03);gateArms.push(g);block(g,-s*.30,0,0,.60,.44,.06,tile)
+}
+block(southGate,-.65,.91,-.55,.48,.12,.20,ink);block(southGate,-.46,.985,-.55,.18,.035,.16,gateLED);
+panel(southGate,0,2.09,.77,2.49,.50,'南口　IC 出站','TAXI  ·  南口のりば');
+block(detail,17.42,7.61,liftZ,.56,.22,2.16,ink);
+const carLift=node(detail,liftX,1.15,liftZ);
+const liftGlass = toonMat(0xa6dce8, { transparent: true, opacity: 0.34, doubleSide: true });
+const shaftGlass = toonMat(0x88c8dc, { transparent: true, opacity: 0.22, doubleSide: true });
+// Cabin floor, ceiling, glowing overhead LED panel, stainless handrails & floor button panel
+block(carLift,0,-.076,0,2.32,.152,2.56,tile);
+block(carLift,0,2.16,0,2.32,.14,2.56,tile);
+block(carLift,0,2.06,0,1.72,.04,1.92,amber); // warm overhead cabin LED light
+for(const s of [-1,1])for(const q of [-1,1])block(carLift,s*1.08,1.04,q*1.18,.08,2.14,.08,brass);
+// 4-Sided Safety Glass Cabin Enclosure protecting passengers on ALL sides!
+block(carLift,-1.12,1.04, 0,   .06,2.06,2.32,liftGlass); // West glass wall
+block(carLift, 0,   1.04,-1.22,2.24,2.06,.06,liftGlass); // North glass wall
+block(carLift, 0,   1.04, 1.22,2.24,2.06,.06,liftGlass); // South glass wall
+// Stainless steel interior safety handrails around 3 sides
+block(carLift,-1.00,0.92, 0,   .05,.05,2.08,toonMat(0xdbe4ee));
+block(carLift, 0,   0.92,-1.10,1.96,.05,.05,toonMat(0xdbe4ee));
+block(carLift, 0,   0.92, 1.10,1.96,.05,.05,toonMat(0xdbe4ee));
+// Animated sliding safety glass cabin doors on East (+X) entrance side!
+const liftDoorL = block(carLift, 1.12, 1.04, -0.54, .06, 2.02, 1.06, liftGlass);
+const liftDoorR = block(carLift, 1.12, 1.04,  0.54, .06, 2.02, 1.06, liftGlass);
+// Full Panoramic Enclosed Glass Elevator Shaft with horizontal structural steel transom rings & floor LED indicators
+for(const s of [-1,1])for(const q of [-1,1])block(detail,liftX+s*1.20,5.55,liftZ+q*1.28,.12,8.90,.12,brass);
+for(const hy of [3.5, 5.5, 7.6, 9.8]) {
+  block(detail,liftX,hy,liftZ-1.28,2.44,.10,.10,ink);
+  block(detail,liftX,hy,liftZ+1.28,2.44,.10,.10,ink);
+  block(detail,liftX-1.20,hy,liftZ,.10,.10,2.56,ink);
+}
+block(detail,liftX-1.20,5.55,liftZ,.05,8.74,2.48,shaftGlass); // West shaft glass
+block(detail,liftX,5.55,liftZ-1.28,2.36,8.74,.05,shaftGlass); // North shaft glass
+block(detail,liftX,5.55,liftZ+1.28,2.36,8.74,.05,shaftGlass); // South shaft glass
+block(detail,liftX,9.95,liftZ,2.54,.18,2.70,tile); // Shaft glass-roof cap
+panel(detail,liftX,10.35,liftZ+1.34,2.35,.56,'全景電梯','1F 月台 ⇄ 2F 通廊');
+registerInteractive(carLift, 'elevator', () => {
+  AudioSys.beep(1320, 0.14, 'sine', 0.10);
+  showToast('🛗 全景無障礙透明電梯', '四面強化安全玻璃包覆＋防夾自動滑門，平穩連結 1F 月台層與 2F 湯街跨站通廊！');
+});
+const boardwalk=node(detail,0,0,0);
+block(boardwalk,13.50,.114,13.56,36.16,.228,1.34,toonMat(0x68777b));
+block(boardwalk,31.41,.113,11.86,1.40,.226,3.40,toonMat(0x68777b));
+for(let j=0;j<35;j++)block(boardwalk,-3.53+j, .234,13.56,.91,.012,.12,brass);
+function phaseFor(t,line){return (t+8+line*48)%passengerPeriod}
+function lerpStop(u,a,b){return T.MathUtils.clamp((u-a)/(b-a),0,1)}
+// A timed polyline keeps luggage on the same walking surface as its owner.
+function waypoint(keys,u,out){
+ let i=1;while(i<keys.length-1&&u>keys[i][0])i++;
+ const a=keys[i-1],b=keys[i],f=lerpStop(u,a[0],b[0]);return out.set(a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f)
+}
+function rider(coat,bagColor,luggage){
+ const ped=createPedestrian(coat,0x354858,0x393133,0xd3be96,false);ped.umb.visible=false;
+ for(const leg of ped.legs)block(leg,0,-.397,.038,.135,.075,.22,ink);
+ const bag=luggage?node(world,0,0,0):null;
+ if(bag){block(bag,0,.34,0,.36,.53,.26,toonMat(bagColor));for(let s of [-1,1]){
+   block(bag,s*.10,.69,0,.024,.31,.025,brass);column(bag,s*.115,.062,0,.055,.055,.082,ink).rotation.z=Math.PI/2;
+   block(bag,s*.11,.34,.139,.02,.43,.018,brass)}
+   block(bag,0,.84,0,.24,.035,.04,cypress)}
+ return {ped,bag,prev:new T.Vector3(),pos:new T.Vector3(),next:new T.Vector3(),casePos:new T.Vector3()}
+}
+const cohorts=[[],[]],platformQueues=[[],[]];
+for(let line=0;line<2;line++){
+ const side=line?-1:1,track=line?6.5:-10.5,door=line?11.76:8.82;
+ for(let j=0;j<2;j++){
+  const r=rider([0xb87950,0x628b89,0x8c6684,0xb19850][line*2+j],j?0x728a94:0x9d694b,true);
+  const lag=j*1.24,level=1.15,deck=7.72,front=13.54+j*.16;
+  const keys=[[0,door,level,track],[13.55+lag,door,level,track],[15.18+lag,door,level,track+side*2.08],[16.4+lag,door+.72,level,track+side*3.23]];
+  if(line){keys.push([19+lag,14.68,level,2.95],[23+lag,14.70,level,-4.04],[24.6+lag,16.0,level,-4.62])}
+  else keys.push([20.6+lag,13.32,level,-8.12-j*.47],[22.4+lag,15.86+j*.77,level,-8.12-j*.47]);
+  const lz=liftZ+(line?1:-1)*(-.46+j*.89);
+  keys.push([25.9+lag,liftX-.30+.63*j,level,lz],[32,liftX-.30+.63*j,level,lz],[37,liftX-.30+.63*j,deck,lz],
+   [37.4+lag,liftX-.30+.63*j,deck,lz],[39+lag,18.86,deck,lz],[43.8+lag+j*.92,18.86,deck,.52],
+   [45.6+lag+j*.92,18.86,deck,2.95],[46.65+lag+j*.92,18.86,deck,2.95],[49.1+lag+j*.92,18.86,deck,5.77],
+   [52.7+lag,18.86,deck,10.23],[53.65+lag,20.36,deck,10.23],
+   [61.1+lag,31.18,.23,10.23],[62.1+lag,31.43,.23,10.64],[64.2+lag,31.43,.23,front],
+   [79.7+lag,-2.62,.23,front],[81+lag,-4.42,.23,front],[84.3+2*j,-4.42,.23,front],
+   [85.35+2*j,-4.54,.02,14.17],[86.6+2*j,-4.00,.30,14.60],[87.4+2*j,-3.98,.32,15.10]);
+  // The second rider waits behind the first, with room for both suitcases.
+  if(j){for(const k of keys){if(k[0]>=79.7+lag&&k[0]<=84.3+2*j)k[1]+=1.20}}
+  r.card=block(r.ped.leftArm,0,-.355,.018,.130,.016,.081,basicMat(0x9fe5d6));r.card.visible=false;
+  r.keys=keys;r.line=line;r.index=j;cohorts[line].push(r)
+ }
+ for(let j=0;j<3;j++){
+  const q=rider([0x4c6981,0x9a7766,0x728659][j],0,false);
+  const z=track+side*(2.45+j*.76),x=door-1.10;
+  q.keys=[[0,x,1.15,z],[17.7+j*1.85,x,1.15,z],
+   [18.8+j*1.85,door,1.15,track+side*2.22],[21.0+j*1.85,door,1.15,track+.03*side]];
+  platformQueues[line].push(q)
+ }
+}
+
+function setWalking(r,u,step,visible){
+ const p=r.ped;p.root.visible=visible;if(r.bag)r.bag.visible=visible;if(!visible)return;
+ waypoint(r.keys,u,r.pos);waypoint(r.keys,u-.035,r.prev);waypoint(r.keys,u+.035,r.next);
+ const dx=r.next.x-r.prev.x,dz=r.next.z-r.prev.z,pace=Math.min(1,Math.hypot(dx,dz)*13);
+ if(pace>.002)p.root.rotation.y=Math.atan2(dx,dz);
+ if(r.bag&&r.pos.x>=20.40&&r.pos.x<31.20&&Math.abs(r.pos.z-10.23)<.7)r.pos.y=7.73-(Math.floor((r.pos.x-20.40)/.36)+1)*.25;
+ p.root.position.copy(r.pos);const stride=.44*Math.sin(u*7.6+step)*pace;
+ p.legs[0].rotation.x=stride;p.legs[1].rotation.x=-stride;p.leftArm.rotation.x=-stride*.54;p.rightArm.rotation.x=r.bag?.51:stride*.48;
+ if(r.bag){
+  waypoint(r.keys,u-.23,r.casePos);const a=p.root.rotation.y;
+  // Limit trailing distance at corners, elevators and while slowing to a halt.
+  let tx=r.casePos.x-r.pos.x,tz=r.casePos.z-r.pos.z,d=Math.hypot(tx,tz);
+  if(d>.32){tx*=.32/d;tz*=.32/d}
+  if(Math.abs(r.pos.z-10.23)<.7&&r.pos.x>=20.40&&r.pos.x<31.20)r.casePos.y=7.73-(Math.floor((r.pos.x+tx+Math.cos(a)*.24-20.40)/.36)+1)*.25;else r.casePos.y=r.pos.y;
+  r.bag.position.set(r.pos.x+tx+Math.cos(a)*.24,r.casePos.y,r.pos.z+tz-Math.sin(a)*.24);
+  r.bag.rotation.set(-.12*pace,a,0);
+  const enter=smooth((u-(84.95+2*r.index))/1.28);
+  p.root.scale.y=1-.40*enter;r.bag.scale.setScalar(1-.24*enter);
+  if(u>87.1+2*r.index)r.bag.visible=false
+ }
+}
+function bookedCab(u){
+ if(u<70||u>=104)return {visible:false};
+ let path=arrival,f=1;
+ if(u<83)f=1-(1-(u-70)/13)**1.62;
+ if(u>=91){path=departure;f=Math.min(1,((u-91)/13)**1.54)}
+ const p=path.getPointAt(f),d=path.getTangentAt(f);
+ return {visible:true,position:p,yaw:Math.atan2(d.x,d.z)};
+}
+function operateStation(t){
+ let lift=1.15,gateOpen=0;
+ for(let l=0;l<2;l++){
+  const u=phaseFor(t,l);
+  if(u>=32&&u<47)lift=1.15+6.57*(lerpStop(u,32,37)-lerpStop(u,40.5,46));
+  for(const r of cohorts[l]){
+   const lag=r.index*1.24;setWalking(r,u,r.index,u>=13.40+lag&&u<87.4+r.index*2);
+   const swipeLag=lag+r.index*.92;
+   const tapping=u>=45.6+swipeLag&&u<=46.65+swipeLag;
+   if(tapping&&!r.card.visible)AudioSys.icSuccess();
+   r.card.visible=tapping;
+   if(tapping){r.ped.leftArm.rotation.x=-1.60;r.ped.root.rotation.y=-.32}
+   gateOpen=Math.max(gateOpen,smooth((u-45.85-swipeLag)/.47)*(1-smooth((u-48.4-swipeLag)/.62)));
+  }
+  platformQueues[l].forEach((q,j)=>{
+   setWalking(q,u,j,u<21+j*1.85||u>=42);
+   if(u>=42){const spawn=1-smooth((u-42)/6);q.ped.root.position.set(q.keys[0][1]-.65*spawn,1.15,q.keys[0][3]+(l?-1:1)*1.45*spawn);q.ped.root.rotation.y=l?0:Math.PI}
+  });
+  const call=u<8?u+96:u,car=cars[l],state=bookedCab(call);
+  car.visible=state.visible;if(state.visible){car.position.set(state.position.x,.006,state.position.z);car.rotation.y=state.yaw}
+  if(state.visible){
+   for(const r of cohorts[l]){
+    if(call<87.4+r.index*2)continue;
+    const seat=new T.Vector3(r.index?.34:-.35,.49,-.58);
+    car.updateWorldMatrix(true,false);seat.applyMatrix4(car.matrixWorld);
+    r.ped.root.position.copy(seat);r.ped.root.rotation.y=car.rotation.y;
+    r.ped.root.scale.set(1,.60,1);r.ped.root.visible=true;r.bag.visible=false;
+    r.ped.legs.forEach(o=>o.rotation.x=-1.05);r.ped.leftArm.rotation.x=-.8;r.ped.rightArm.rotation.x=-.8
+   }
+  }
+  doorPivots[l].rotation.y=-smooth((call-83.05)/.93)*(1-smooth((call-89.5)/1.04))*.99;
+ }
+ carLift.position.y=lift;gateLED.color.setHex(gateOpen>.3?0x83ffad:0x396b73);gateArms.forEach(a=>a.scale.x=1-gateOpen*.93);
+}
+// A small summer festival court on the unused strip between the two road entrances.
+const festival=node(detail,-5.20,0,36.91);
+block(festival,0,.112,0,18.55,.224,8.35,toonMat(0x67726e));
+for(let i=0;i<30;i++){const x=-8.66+(i%15)*1.23,z=-2.83+Math.floor(i/15)*5.56;block(festival,x,.241,z,1.15,.032,.64,toonMat(i%3?0x8c9390:0x9ca29a))}
+const yagura=node(festival,0,.23,0);
+block(yagura,0,.61,0,4.92,1.22,3.98,cypress);
+for(let s of [-1,1])for(let i=0;i<13;i++)block(yagura,-2.26+i*.38,.67,s*2.00,.38,.96,.045,i%2?rice:toonMat(0xa65246));
+for(let s of [-1,1])for(let q of [-1,1])block(yagura,s*2.23,2.44,q*1.72,.17,4.88,.17,cypress);
+for(let s of [-1,1]){let roof=block(yagura,s*1.40,5.00,0,2.96,.14,4.80,tile);roof.rotation.z=-s*.18}
+panel(yagura,0,4.53,2.06,3.62,.65,'湯之原　夏祭','BON ODORI','#75473d');
+const drum=node(yagura,0,2.21,.13);let shell=column(drum,0,0,0,.86,.86,1.16,cypress,24);shell.rotation.x=Math.PI/2;
+for(let s of [-1,1]){column(drum,0,0,s*.60,.83,.83,.06,rice,24).rotation.x=Math.PI/2;
+ for(let i=0;i<16;i++){let a=Math.PI*i/8;column(drum,.73*Math.cos(a),.73*Math.sin(a),s*.64,.034,.034,.043,ink,6).rotation.x=Math.PI/2}}
+for(let x of [-.54,.54])block(yagura,x,1.49,.12,.19,.59,1.19,ink);
+const drummer=indoorPerson(yagura,-.27,1.22,1.43,Math.PI,0x405e78,0x994d45,0x302d28,'cook');
+makeRod([0,-.17,.08],[0,-.22,.67],.035,cypress,drummer.children.find(o=>o.isGroup));
+function festivalLantern(x,y,z,c){column(festival,x,y,z,.218,.221,.38,c,14);for(const s of [-1,1])column(festival,x,y+s*.216,z,.139,.139,.055,ink)}
+for(let side of [-1,1]){block(festival,side*8.46,2.03,-1.30,.13,3.70,.13,cypress);
+ for(let i=0;i<8;i++){const f=i/8,g=(i+1)/8;
+  const cord=k=>[side*(2.24+6.22*k),4.39-.66*k-.43*Math.sin(Math.PI*k),-1.42+.12*k];makeRod(cord(f),cord(g),.019,ink,festival);
+  const a=cord((i+.5)/8);festivalLantern(a[0],a[1]-.26,a[2],i%3?amber:basicMat(0xdc7663))}}
+const scoops=node(festival,-6.11,.235,.8);
+block(scoops,0,.43,0,3.10,.85,1.74,cypress);
+block(scoops,0,.90,0,2.91,.08,1.56,toonMat(0x69979a));
+for(let i=0;i<10;i++){let g=node(scoops,-1.18+(i%5)*.57, .969,-.41+Math.floor(i/5)*.72);g.rotation.y=i*1.6;
+ const fish=new T.Mesh(new T.SphereGeometry(1,8,6),toonMat(i%3?0xc36142:0xe9cf98));fish.scale.set(.145,.044,.065);g.add(fish);
+ const tail=column(g,-.16,0,0,.068,0,.092,toonMat(0xc87759),3);tail.rotation.z=-Math.PI/2}
+for(let j=0;j<3;j++){const h=new T.Mesh(new T.TorusGeometry(.144,.021,5,16),brass);h.position.set(-1.04+j*.36,1.02,.58);h.rotation.x=-1.24;scoops.add(h);makeRod([h.position.x,1.02,.68],[h.position.x,1.05,1.10],.024,cypress,scoops)}
+panel(scoops,0,.46,.91,2.46,.54,'金魚撈','金魚すくい','#314d55');
+const charms=node(festival,6.27,.23,.39);
+for(const s of [-1,1])block(charms,s*1.53,1.39,0,.145,2.78,.15,cypress);
+block(charms,0,2.83,0,3.54,.17,.48,tile);
+for(let row=0;row<2;row++){makeRod([-1.53,2.46-row*.61,0],[1.53,2.46-row*.61,0],.024,brass,charms);
+ for(let j=0;j<6;j++){const x=-1.26+j*.50,y=2.19-row*.61;block(charms,x,y,.01,.37,.03,.065,brass);
+  block(charms,x,y-.12,.04,.39,.29,.065,cypress);
+  block(charms,x,y+.095,.015,.025,.22,.025,brass);
+  block(charms,x,y-.12,.081,.21,.019,.016,ink)}}
+panel(charms,0,3.04,.05,2.35,.49,'旅途平安','奉納絵馬','#774d43');
+for(let i=0;i<5;i++){let h=indoorPerson(festival,i<3?-7.15+i*.70:5.52+(i-3)*1.10,.24,i<3?2.45:1.55,Math.PI,[0x90799b,0x7b9996,0xbf9567,0xa46d65,0x57798c][i],null,0x302c30);
+ block(h,0,.49,-.13,.37,.12,.17,i%2?brass:cypress)}
 
 // ============================================================
 // 17. DAY/NIGHT MODE, UI & CAMERA CONTROLS
@@ -1752,9 +2413,9 @@ function applyDayNight() {
   scene.background.copy(isNight ? NIGHT_SKY : DAY_SKY);
   scene.fog.color.copy(isNight ? NIGHT_FOG : DAY_FOG);
   scene.fog.density = isNight ? 0.0044 : 0.0018;
-  hemiLight.color.setHex(isNight ? 0x3a5a8c : 0xcce8ff);
+  hemiLight.color.setHex(isNight ? 0xb6c4df : 0xcce8ff);
   hemiLight.groundColor.setHex(isNight ? 0x111728 : 0x5c6b58);
-  hemiLight.intensity = isNight ? 0.76 : 1.08;
+  hemiLight.intensity = isNight ? 0.91 : 1.08;
   dirLight.color.setHex(isNight ? 0x88b4e8 : 0xfff5e0);
   dirLight.intensity = isNight ? 0.96 : 1.42;
   ptPlatform.intensity = isNight ? 1.5 : 0.2;
@@ -1785,7 +2446,7 @@ document.getElementById('btnReset').addEventListener('click', () => {
   isPlaying = true; speedMul = 1.0; isNight = true; crossingManualTimer = 0;
   document.getElementById('btnPlay').textContent = '⏸ 暫停'; document.getElementById('btnPlay').classList.add('active');
   document.getElementById('speedRange').value = '1.0'; document.getElementById('speedVal').textContent = '1.0×';
-  train1.x = -20; train1.vel = 9.0; train1.dwell = 0; train1.stoppedOnce = false;
+  trafficTime=0;train1.time=8;train2.time=56;train1.x = -20; train1.vel = 9.0; train1.dwell = 0; train1.stoppedOnce = false;
   train2.x =  22; train2.vel = 7.5; train2.dwell = 0; train2.stoppedOnce = false;
   applyDayNight(); goPreset('overview', true);
 });
@@ -1850,11 +2511,11 @@ function animate(now) {
   train1.wipers.forEach(w => w.rotation.x = wiperAngle); train2.wipers.forEach(w => w.rotation.x = wiperAngle);
 
   // Platform Screen Doors open smoothly when train stops
-  const t1Open = train1.dwell > 0.25 ? 0.62 : 0.0, t2Open = train2.dwell > 0.25 ? 0.62 : 0.0;
+  const t1Open = (train1.openAmount||0)*.62, t2Open = (train2.openAmount||0)*.62;
   homeDoorLeaves.forEach(hd => {
     const open = hd.trackIdx === 0 ? t1Open : t2Open;
-    hd.leftLeaf.position.x  += ((hd.baseX - 0.44 - open) - hd.leftLeaf.position.x) * 0.14;
-    hd.rightLeaf.position.x += ((hd.baseX + 0.44 + open) - hd.rightLeaf.position.x) * 0.14;
+    hd.leftLeaf.position.x=hd.baseX-.44-open;
+    hd.rightLeaf.position.x=hd.baseX+.44+open;
   });
 
   // Level Crossing state machine
@@ -1883,24 +2544,9 @@ function animate(now) {
     s.vHalo.material.color.setHex(g ? 0x22ff99 : (y ? 0xffcc22 : 0xff3333));
   });
 
-  // Moving Taxis around Station-Front Rotary Loop (pulling in & departing smoothly!)
-  if (isPlaying) {
-    taxiAngle1 = (taxiAngle1 + dt * 0.42 * speedMul) % (Math.PI * 2);
-    taxiAngle2 = (taxiAngle2 + dt * 0.42 * speedMul) % (Math.PI * 2);
-    [[movingTaxi1, taxiAngle1], [movingTaxi2, taxiAngle2]].forEach(([tx, ang]) => {
-      const rx = 8.4, rz = 7.4;
-      const px = -4.0 + Math.cos(ang) * rx, pz = 23.0 + Math.sin(ang) * rz;
-      const vx = -Math.sin(ang) * rx, vz = Math.cos(ang) * rz;
-      tx.position.set(px, 0.02, pz);
-      tx.rotation.y = Math.atan2(vx, vz);
-    });
-    // Moving K-Car on West Commercial Avenue (stops cleanly before crosswalk on red light!)
-    const atStopLine = (!nsGreen && keiZ > 15.2 && keiZ < 17.5);
-    if (!atStopLine) keiZ -= dt * 5.2 * speedMul;
-    if (keiZ < 10.5) keiZ = 39.5;
-    movingKei.position.set(-20.2, 0.02, keiZ);
-    movingKei.rotation.y = Math.PI;
-  }
+  trafficTime+=dt*speedMul;
+  runRoad(trafficTime);longHand.rotation.z=-Math.PI*.50-trafficTime*.006;shortHand.rotation.z=-Math.PI*1.71-trafficTime*.0005;
+  for(const w of indoorWorkers){if(w.p.userData.bridgeStart!==undefined){const a=w.p.userData.bridgeStart;w.p.position.z=a+1.65*Math.sin(trafficTime*.43+a);w.p.rotation.y=Math.cos(trafficTime*.43+a)>0?0:Math.PI}}
 
   // Ticket Gate IC state machine + auto-open when commuter passes through!
   if (gateTimer > 0) { gateTimer -= rawDt; if (gateTimer <= 0) gateState = 'READY'; }
@@ -1910,20 +2556,32 @@ function animate(now) {
   gateFlaps.forEach(f => f.scale.x += ((effectiveOpen ? 0.08 : 1.0) - f.scale.x) * 0.22);
   smokeDoor.position.x += ((smokeDoorOpen ? 1.05 : 0.0) - smokeDoor.position.x) * 0.14;
 
-  // Articulated Pedestrians & Indoor Animated Workers!
+  // Articulated Pedestrians (with Traffic-Light Crosswalk Waiting Logic!) & Indoor Animated Workers!
   if (isPlaying) {
     peds.forEach((p, i) => {
-      p.t += dt * p.c.spd * 0.042 * p.dir;
-      if (p.t > 1) { p.t = 1; p.dir = -1; } if (p.t < 0) { p.t = 0; p.dir = 1; }
+      // Crosswalk waiting logic: outdoor street pedestrians crossing the West Ave crosswalk wait when pedestrian signal is Red!
+      const isCrosswalkPed = (i === 0);
+      const nearCrosswalkEdge = (p.t > 0.04 && p.t < 0.14 && p.dir > 0) || (p.t > 0.22 && p.t < 0.32 && p.dir < 0);
+      const waitingAtRed = isCrosswalkPed && !ewGreen && nearCrosswalkEdge;
+      if (!waitingAtRed) {
+        p.t += dt * p.c.spd * 0.042 * p.dir;
+        if (p.t > 1) { p.t = 1; p.dir = -1; } if (p.t < 0) { p.t = 0; p.dir = 1; }
+      }
       const x = T.MathUtils.lerp(p.c.x0, p.c.x1, p.t), z = T.MathUtils.lerp(p.c.z0, p.c.z1, p.t);
       const dx = (p.c.x1 - p.c.x0) * p.dir, dz = (p.c.z1 - p.c.z0) * p.dir;
       p.ped.root.position.set(x, p.c.y, z);
       p.ped.root.rotation.y = Math.atan2(dx, dz);
-      const stride = Math.sin(elapsed * 7.2 + i * 1.7) * 0.52;
+      const stride = waitingAtRed ? 0 : Math.sin(elapsed * 7.2 + i * 1.7) * 0.52;
       p.ped.legs[0].rotation.x = stride; p.ped.legs[1].rotation.x = -stride;
       p.ped.leftArm.rotation.x = -stride * 0.75;
       p.ped.body.position.y = Math.abs(stride) * 0.05;
     });
+    // Elevator sliding safety glass doors open when docked at 1F/2F and close tightly while moving!
+    const liftStopped = (carLift.position.y < 1.25 || carLift.position.y > 7.62);
+    const doorGap = liftStopped ? 0.44 : 0.0;
+    liftDoorL.position.z += ((-0.54 - doorGap) - liftDoorL.position.z) * 0.16;
+    liftDoorR.position.z += (( 0.54 + doorGap) - liftDoorR.position.z) * 0.16;
+
     indoorWorkers.forEach(w => {
       const s = Math.sin(elapsed * (w.action === 'cook' ? 4.2 : 2.6) + w.phase);
       w.rArm.rotation.x = s * 0.45;
@@ -1931,12 +2589,16 @@ function animate(now) {
     });
   }
 
-  // Swaying lanterns, noren, guard baton, hazards & aviation beacons
+  // Swaying lanterns, noren, guard baton, hazards, police car red lightbar & aviation beacons
   lanterns.forEach(l => { l.mesh.rotation.z = Math.sin(elapsed * 2.2 + l.phase) * 0.11; });
   sobaNoren.rotation.x = Math.sin(elapsed * 2.6) * 0.09;
   batonPivot.rotation.z = Math.sin(elapsed * 4.5) * 0.72;
   const hazOn = Math.floor(elapsed * 2.0) % 2 === 0;
   hazMats.forEach(hm => hm.color.setHex(hazOn ? 0xff9900 : 0x3a1c00));
+  const polPhase = Math.floor(elapsed * 4.5) % 2 === 0;
+  policeBarL.color.setHex(polPhase ? 0xff2222 : 0x380808);
+  policeBarR.color.setHex(!polPhase ? 0xff2222 : 0x380808);
+  policeHalo.material.opacity = isNight ? (polPhase ? 0.75 : 0.42) : 0.15;
   aviationBeacons.forEach(sb => {
     const pulse = 0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(elapsed * 1.8 + sb.phase), 2.0);
     sb.mat.color.setRGB(pulse, 0.08, 0.08);
