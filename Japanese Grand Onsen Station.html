@@ -102,6 +102,7 @@
   <button class="cam-btn active" data-cam="overview">🗺️ 全景俯瞰</button>
   <button class="cam-btn" data-cam="hero_rain">🚕 站前雨夜</button>
   <button class="cam-btn" data-cam="platform_express">🚅 特急月台</button>
+  <button class="cam-btn" data-cam="train_interior">🚃 車廂內景</button>
   <button class="cam-btn" data-cam="concourse_gate">🎫 剪票大廳</button>
   <button class="cam-btn" data-cam="subway_exit">🚇 地鐵連絡口</button>
   <button class="cam-btn" data-cam="onsen_plaza">♨️ 溫泉足湯</button>
@@ -168,6 +169,7 @@ const CAM_PRESETS = {
   overview:         { pos: [73, 82, 124],     target: [0, 3.2, 1.8], fov: 32, outdoor: true,  warm: false },
   hero_rain:        { pos: [-14, 5.2, 38],   target: [-4, 6.2, -14], fov: 44, outdoor: true,  warm: false },
   platform_express: { pos: [-22, 4.2, -5.0], target: [14, 3.4, -7.0],fov: 42, outdoor: false, warm: false },
+  train_interior:   { pos: [-1.8, 2.25, -10.5], target: [2.8, 2.05, -10.5], fov: 56, outdoor: false, warm: false },
   concourse_gate:   { pos: [0, 14.5, -3.5],  target: [0, 2.2, -17.5],fov: 42, outdoor: false, warm: false },
   subway_exit:      { pos: [14, 5.2, 19.5],  target: [6.5, 1.2, 11.2],fov: 42, outdoor: true, warm: false },
   onsen_plaza:      { pos: [14, 6.2, 35],    target: [26, 3.0, 21.5],fov: 42, outdoor: true,  warm: true  },
@@ -974,8 +976,16 @@ registerInteractive(crossingGroup, 'crossing', () => {
 const platformGroup = new T.Group(); world.add(platformGroup);
 platformGroup.add(makeBox(48, 1.15, 14.85, toonMat(0x7c8696), 0, 0.575, -2.0, true, true));
 
-// Yellow tactile paving blocks (InstancedMesh)
-const tacInst = new T.InstancedMesh(new T.BoxGeometry(0.95, 0.03, 0.42), toonMat(0xf5c828), 46 * 2);
+// [#14] Yellow tactile paving blocks (点字ブロック) with dot pattern texture + max anisotropy for crisp grazing angles
+const tacTex = makeCanvasTex(128, 64, (c, w, h) => {
+  c.fillStyle = '#f5c828'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#d4a310';
+  for (let r = 0; r < 4; r++) for (let col = 0; col < 8; col++) {
+    c.beginPath(); c.arc(8 + col * 16, 8 + r * 16, 4.2, 0, Math.PI * 2); c.fill();
+  }
+});
+tacTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+const tacInst = new T.InstancedMesh(new T.BoxGeometry(0.95, 0.03, 0.42), new T.MeshToonMaterial({ map: tacTex, gradientMap: toonRamp }), 46 * 2);
 let ti = 0;
 [-8.75, 4.75].forEach(tz => {
   for (let i = 0; i < 46; i++) {
@@ -1007,14 +1017,19 @@ QUEUE_SPECS.forEach(q => {
   registerInteractive(decal, q.id, () => { goPreset('platform_express'); showToast(`${q.shape} ${q.title}`, q.desc); });
 });
 
-// Animated Movable Platform Screen Doors (ホームドア)
+// [#18] Animated Movable Platform Screen Doors (ホームドア) with Red/Green Status LEDs!
 const homeDoorLeaves = [];
+const hdStatusMats = [[], []];
 const hdFrameMat = toonMat(0xd5dee8), hdGlassMat = toonMat(0x88c8ee, { transparent: true, opacity: 0.45 }), hdPinkMat = toonMat(0xEC4899);
 [-9.17, 5.17].forEach((hz, trackIdx) => {
   for (let i = 0; i < (trackIdx===0?4:5); i++) {
-    const hx = (i-((trackIdx===0?4:5)-1)/2)*5.88, isWomen = (trackIdx === 1 && i >= 9);
+    const hx = (i-((trackIdx===0?4:5)-1)/2)*5.88, isWomen = (trackIdx === 1 && i === 0);
     platformGroup.add(makeBox(1.1, 1.35, 0.18, isWomen ? hdPinkMat : hdFrameMat, hx - 1.3, 1.82, hz, true));
     platformGroup.add(makeBox(1.1, 1.35, 0.18, isWomen ? hdPinkMat : hdFrameMat, hx + 1.3, 1.82, hz, true));
+    // Red/green status LED indicator lamp on top of door housing
+    const ledM = basicMat(0xff3333);
+    hdStatusMats[trackIdx].push(ledM);
+    platformGroup.add(makeBox(0.24, 0.08, 0.14, ledM, hx - 1.3, 2.53, hz, false));
     const leftLeaf = makeBox(0.85, 1.25, 0.08, hdGlassMat, hx - 0.44, 1.80, hz, false);
     const rightLeaf = makeBox(0.85, 1.25, 0.08, hdGlassMat, hx + 0.44, 1.80, hz, false);
     platformGroup.add(leftLeaf, rightLeaf);
@@ -1022,12 +1037,19 @@ const hdFrameMat = toonMat(0xd5dee8), hdGlassMat = toonMat(0x88c8ee, { transpare
   }
 });
 
-// Massive Steel-Truss Canopy (大屋根) + Cool-White Fluorescent Matrix
+// Massive Steel-Truss Canopy (大屋根) + Cool-White Fluorescent Matrix + [#18] Angled PA Broadcast Speakers (スピーカー)!
 const trussMat = toonMat(0x3a485e), roofSheetMat = toonMat(0x283242);
 for (let i = 0; i < 7; i++) {
   const px = -21 + i * 7.0;
   platformGroup.add(makeBox(0.45, 5.2, 0.45, trussMat, px, 3.75, -2.0, true));
   platformGroup.add(makeBox(0.28, 0.45, 13.4, trussMat, px, 6.25, -2.0, true));
+  // Angled Japanese platform PA broadcast speakers hanging under steel rafters
+  if (i % 2 === 1) {
+    for (const sz of [-5.8, 1.8]) {
+      const spk = makeBox(0.42, 0.28, 0.34, toonMat(0xdbe4ee), px + 0.42, 5.72, sz, true);
+      spk.rotation.z = -0.35; platformGroup.add(spk);
+    }
+  }
 }
 for(const [a,b,c,d] of [[-23.6,14.89,-8.8,4.8],[17.41,23.6,-8.8,4.8],[14.89,17.41,-8.8,-8.04],[14.89,17.41,-5.28,4.8]])platformGroup.add(makeBox(b-a,.28,d-c,roofSheetMat,(a+b)/2,6.55,(c+d)/2,false));
 const fluorMat = basicMat(0xD8ECFF);
@@ -1037,9 +1059,29 @@ for (let i = 0; i < 10; i++) {
   platformGroup.add(new T.Mesh(new T.BoxGeometry(2.6, 0.08, 0.18), fluorMat).translateX(fx).translateY(6.32).translateZ( 1.2));
 }
 
-// Dynamic LED Departure Boards (発車標), Illuminated Station Signs (湯之原中央 JY-12), Yellow 出口案內 & Real-Time Clock
+// [#17] Hanging Double-Sided Real-Time Station Clock (駅時計) with Independent Hour, Minute & Red Second Hand!
+const platClock = new T.Group(); platClock.position.set(0, 5.05, -2.0); platformGroup.add(platClock);
+platClock.add(makeBox(0.10, 1.15, 0.10, trussMat, 0, 0.85, 0, false)); // ceiling drop hanger
+const pcRim = makeCyl(0.66, 0.66, 0.24, toonMat(0x263242), 0, 0, 0, 24, true); pcRim.rotation.x = Math.PI/2; platClock.add(pcRim);
+const pcFaceTex = makeSignMat(256, 256, (c, w, h) => {
+  c.fillStyle = '#f8fbff'; c.beginPath(); c.arc(128,128,120,0,Math.PI*2); c.fill();
+  c.strokeStyle = '#1e293b'; c.lineWidth = 10; c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI/6;
+    c.strokeStyle = '#111827'; c.lineWidth = i%3===0 ? 9 : 4;
+    c.beginPath(); c.moveTo(128+Math.cos(a)*88, 128+Math.sin(a)*88); c.lineTo(128+Math.cos(a)*108, 128+Math.sin(a)*108); c.stroke();
+  }
+}, true);
+const pcFaceF = new T.Mesh(new T.CircleGeometry(0.60, 24), pcFaceTex); pcFaceF.position.z =  0.13; platClock.add(pcFaceF);
+const pcFaceB = new T.Mesh(new T.CircleGeometry(0.60, 24), pcFaceTex); pcFaceB.position.z = -0.13; pcFaceB.rotation.y = Math.PI; platClock.add(pcFaceB);
+const pcHour = new T.Group(); pcHour.position.z = 0.145; pcHour.add(makeBox(0.055, 0.34, 0.02, basicMat(0x111827), 0, 0.15, 0, false, false)); platClock.add(pcHour);
+const pcMin  = new T.Group(); pcMin.position.z  = 0.152; pcMin.add(makeBox(0.038, 0.48, 0.02, basicMat(0x111827), 0, 0.22, 0, false, false)); platClock.add(pcMin);
+const pcSec  = new T.Group(); pcSec.position.z  = 0.158; pcSec.add(makeBox(0.022, 0.52, 0.02, basicMat(0xef4444), 0, 0.23, 0, false, false)); platClock.add(pcSec);
+
+// [#13] Dynamic Dot-Matrix LED Departure Boards (発車標) with NearestFilter for crisp LED pixels!
 const ledCanvas = document.createElement('canvas'); ledCanvas.width = 512; ledCanvas.height = 128;
-const ledCtx = ledCanvas.getContext('2d'), ledTex = new T.CanvasTexture(ledCanvas); ledTex.encoding = T.sRGBEncoding;
+const ledCtx = ledCanvas.getContext('2d'), ledTex = new T.CanvasTexture(ledCanvas);
+ledTex.encoding = T.sRGBEncoding; ledTex.magFilter = T.NearestFilter; ledTex.minFilter = T.NearestFilter;
 function updateLedBoard(t) {
   ledCtx.fillStyle = '#080b10'; ledCtx.fillRect(0, 0, 512, 128);
   ledCtx.strokeStyle = '#303b4e'; ledCtx.lineWidth = 4; ledCtx.strokeRect(2,2,508,124);
@@ -1079,14 +1121,23 @@ const exitSignMat = makeSignMat(256, 80, (ctx, w, h) => {
 }, true);
 [-7, 7].forEach(ex => platformGroup.add(makeBox(2.4, 0.72, 0.18, exitSignMat, ex, 5.15, 0.8, true)));
 
-// Platform Waiting Room, Soba Stand (with indoor chef!), KIOSK, Detailed Vending Machines, 4-Way Trash Bins, Smoking Room
+// [#15] Glass Waiting Room (待合室) with 2 Frosted White Anti-Collision Safety Stripes + Perpendicular FRP Platform Benches!
 const waitRoom = new T.Group(); waitRoom.position.set(-14.5, 1.15, -2.0);
 waitRoom.add(makeBox(5.4, 2.8, 3.6, toonMat(0x98d0f0, { transparent: true, opacity: 0.34 }), 0, 1.4, 0, true));
+// Two frosted anti-collision safety stripes around the glass walls
+for (const sy of [1.05, 1.38]) {
+  waitRoom.add(makeBox(5.46, 0.09, 3.66, basicMat(0xeef6ff, { transparent: true, opacity: 0.65 }), 0, sy, 0, false, false));
+}
 waitRoom.add(makeBox(5.6, 0.24, 3.8, toonMat(0x3a485e), 0, 2.86, 0, true));
 waitRoom.add(makeBox(4.2, 0.45, 0.65, toonMat(0xc48a54), 0, 0.35, -0.9, true));
 waitRoom.add(makeBox(4.2, 0.45, 0.65, toonMat(0xc48a54), 0, 0.35,  0.9, true));
 addGlow(waitRoom, 0, 2.1, 0, 0xFFCC77, 4.2, 0.45);
 platformGroup.add(waitRoom);
+// Perpendicular FRP molded platform benches (per Japanese safety standard!)
+[-19.2, -9.8, 1.2].forEach(bx => {
+  platformGroup.add(makeBox(0.68, 0.42, 2.15, toonMat(0x3b82f6), bx, 1.38, -2.0, true));
+  platformGroup.add(makeBox(0.10, 0.48, 2.15, toonMat(0x2563eb), bx - 0.30, 1.72, -2.0, true));
+});
 
 // Standing Soba Stand (立ち食いそば 湯の里) with open 3D interior counter, bowls, soup pot, menu slats, ticket machine & animated chef!
 const sobaGroup = new T.Group(); sobaGroup.position.set(-5.5, 1.15, -2.0);
@@ -1293,10 +1344,31 @@ stationGroup.add(makeBox(9.2, 2.4, 1.4, toonMat(0x3a4a5e), -17.5, 1.5, -21.2, tr
 stationGroup.add(makeBox(9.4, 0.85, 0.2, greenWinSign, -17.5, 3.1, -20.4, true));
 for (let i = 0; i < 6; i++) stationGroup.add(makeBox(1.0, 0.72, 0.1, basicMat(0x22d3ee), -21.2 + i * 1.45, 1.55, -20.45, false));
 
+// [#19] Detailed Coin Locker Wall (コインロッカー) with Multi-Size Grid Doors & Central IC Touch Payment Terminal!
 const lockerGroup = new T.Group(); lockerGroup.position.set(15.5, 0.3, -21.2);
-lockerGroup.add(makeBox(7.2, 2.3, 1.1, toonMat(0x5c6b7e), 0, 1.15, 0, true));
-for (let i = 0; i < 10; i++) lockerGroup.add(makeBox(0.14, 0.14, 0.08, basicMat(i%3===0 ? 0xff3344 : 0x22ff66), -3.1 + i * 0.68, 1.85, 0.58, false));
+const lockerTex = makeSignMat(512, 192, (c, w, h) => {
+  c.fillStyle = '#5c6b7e'; c.fillRect(0, 0, w, h);
+  for (let col = 0; col < 10; col++) {
+    const x = 6 + col * 50;
+    const rows = col < 3 ? 2 : (col < 7 ? 4 : 3);
+    const rh = (h - 14) / rows;
+    for (let r = 0; r < rows; r++) {
+      c.fillStyle = '#738499'; c.fillRect(x, 6 + r * rh, 44, rh - 5);
+      c.strokeStyle = '#364152'; c.lineWidth = 2; c.strokeRect(x, 6 + r * rh, 44, rh - 5);
+      c.fillStyle = '#1e293b'; c.fillRect(x + 32, 12 + r * rh, 7, 12); // keyhole + latch
+    }
+  }
+}, false);
+lockerGroup.add(new T.Mesh(new T.BoxGeometry(7.2, 2.3, 1.1), [toonMat(0x5c6b7e),toonMat(0x5c6b7e),toonMat(0x5c6b7e),toonMat(0x5c6b7e),lockerTex,toonMat(0x5c6b7e)]).translateY(1.15));
+// Central glowing IC touchscreen payment terminal
+lockerGroup.add(makeBox(0.75, 1.15, 0.14, toonMat(0x1e293b), 0, 1.25, 0.58, true));
+lockerGroup.add(makeBox(0.58, 0.44, 0.04, basicMat(0x38bdf8), 0, 1.48, 0.66, false));
+for (let i = 0; i < 10; i++) lockerGroup.add(makeBox(0.14, 0.14, 0.08, basicMat(i%3===0 ? 0xff3344 : 0x22ff66), -3.1 + i * 0.68, 2.15, 0.58, false));
 stationGroup.add(lockerGroup);
+registerInteractive(lockerGroup, 'lockers', () => {
+  AudioSys.icSuccess();
+  showToast('🧳 站內投幣置物櫃（コインロッカー）', '大／中／小尺寸齊全（¥400〜¥800），支援 Suica / PASMO 無鑰匙觸控螢幕寄放行李！');
+});
 
 const stampStand = new T.Group(); stampStand.position.set(11.8, 0.3, -17.2);
 stampStand.add(makeBox(1.1, 1.25, 0.9, toonMat(0x8b4513), 0, 0.625, 0, true));
@@ -1911,10 +1983,69 @@ const trainClipPlanes = [
   new T.Plane(new T.Vector3(-1, 0, 0), 39.2),  // clips anything x > +39.2 (inside East tunnel)
 ];
 
+const trainStraps = [], trainAds = [], trainFans = [];
+// [#5] Dynamic Bilingual Overhead Door LCD Texture (車内案内表示器)
+const trainLcdCanvas = document.createElement('canvas'); trainLcdCanvas.width = 256; trainLcdCanvas.height = 64;
+const trainLcdCtx = trainLcdCanvas.getContext('2d'), trainLcdTex = new T.CanvasTexture(trainLcdCanvas); trainLcdTex.encoding = T.sRGBEncoding;
+let lastTrainLcdPhase = -1;
+function updateTrainLcd(t) {
+  const ph = Math.floor(t / 2.6) % 2;
+  if (ph === lastTrainLcdPhase) return; lastTrainLcdPhase = ph;
+  trainLcdCtx.fillStyle = '#0c1829'; trainLcdCtx.fillRect(0, 0, 256, 64);
+  // Left screen: Onsen travel ad
+  trainLcdCtx.fillStyle = '#7c1d30'; trainLcdCtx.fillRect(4, 4, 118, 56);
+  trainLcdCtx.fillStyle = '#ffdf88'; trainLcdCtx.font = 'bold 16px "Noto Sans JP", sans-serif'; trainLcdCtx.textAlign = 'center';
+  trainLcdCtx.fillText('♨ 湯之原溫泉', 63, 28);
+  trainLcdCtx.fillStyle = '#fff'; trainLcdCtx.font = '12px sans-serif'; trainLcdCtx.fillText('免費足湯 步行1分', 63, 48);
+  // Right screen: Bilingual Next Station + Opening Door Arrow
+  trainLcdCtx.fillStyle = '#0f2d4a'; trainLcdCtx.fillRect(128, 4, 124, 56);
+  trainLcdCtx.fillStyle = '#16A34A'; trainLcdCtx.fillRect(128, 4, 124, 16);
+  trainLcdCtx.fillStyle = '#fff'; trainLcdCtx.font = 'bold 11px sans-serif';
+  trainLcdCtx.fillText(ph === 0 ? '次は / 湯之原中央' : 'Next: Yunohara-Chuo', 190, 15);
+  trainLcdCtx.fillStyle = '#ffe566'; trainLcdCtx.font = 'bold 15px "Noto Sans JP", sans-serif';
+  trainLcdCtx.fillText(ph === 0 ? '湯之原中央 JY-12' : '◀ Door Open Left', 190, 38);
+  trainLcdCtx.fillStyle = '#38bdf8'; trainLcdCtx.font = '10px sans-serif';
+  trainLcdCtx.fillText('桜橋 ● ━━ ◉ 湯之原 ━━ ○ 海見台', 190, 54);
+  trainLcdTex.needsUpdate = true;
+}
+updateTrainLcd(0);
+const trainLcdMat = new T.MeshBasicMaterial({ map: trainLcdTex, side: T.DoubleSide, clippingPlanes: trainClipPlanes });
+
+// [#4] Hanging Paper Ads Texture (中吊り広告)
+const trainAdMat = new T.MeshBasicMaterial({
+  map: makeCanvasTex(192, 96, (c, w, h) => {
+    c.fillStyle = '#fff8ee'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#e11d48'; c.fillRect(0, 0, w, 26);
+    c.fillStyle = '#fff'; c.font = 'bold 16px "Noto Sans JP", sans-serif'; c.textAlign = 'center';
+    c.fillText('週刊 湯之原旅情', w/2, 18);
+    c.fillStyle = '#1e293b'; c.font = 'bold 15px sans-serif'; c.fillText('秋の秘湯ベスト10', w/2, 54);
+    c.fillStyle = '#0284c7'; c.font = '12px sans-serif'; c.fillText('駅直結・足湯無料開放', w/2, 78);
+  }), side: T.DoubleSide, clippingPlanes: trainClipPlanes,
+});
+
+// [#6] Priority Seat Window Sticker Texture (優先席)
+const priorityStickerMat = new T.MeshBasicMaterial({
+  map: makeCanvasTex(96, 96, (c, w, h) => {
+    c.fillStyle = 'rgba(22, 90, 180, 0.88)'; c.fillRect(4, 4, w-8, h-8);
+    c.strokeStyle = '#ffffff'; c.lineWidth = 4; c.strokeRect(6, 6, w-12, h-12);
+    c.fillStyle = '#ffdf44'; c.font = 'bold 24px "Noto Sans JP", sans-serif'; c.textAlign = 'center';
+    c.fillText('優先席', w/2, 44);
+    c.fillStyle = '#fff'; c.font = '12px sans-serif'; c.fillText('PRIORITY', w/2, 70);
+  }), transparent: true, depthWrite: false, side: T.DoubleSide, clippingPlanes: trainClipPlanes,
+});
+
 function buildTrain(isExpress) {
-  const root = new T.Group();
-  root.userData.doors=[];
+  const root = new T.Group(); root.userData.doors = [];
   const numCars = isExpress ? 4 : 5, carLen = 5.6, gap = 0.28, wipers = [];
+  const steelClip = toonMat(0xd4dce6, { clip: trainClipPlanes });
+  const rubberClip = toonMat(0x232830, { clip: trainClipPlanes });
+  const kickClip = toonMat(0x7c8694, { clip: trainClipPlanes });
+  const moquetteCol = isExpress ? 0x8c2434 : 0x2d6a4f; // wine-red Express / matcha-green Commuter
+  const moquetteClip = toonMat(moquetteCol, { clip: trainClipPlanes });
+  const prioSeatClip = toonMat(0x1d4ed8, { clip: trainClipPlanes });
+  const blindClip = toonMat(0xe5e0d5, { transparent: true, opacity: 0.82, clip: trainClipPlanes });
+  const floorClip = toonMat(0xcbd2da, { clip: trainClipPlanes });
+
   for (let i = 0; i < numCars; i++) {
     const cx = (i - (numCars - 1)/2) * (carLen + gap);
     const isGreenDouble = (!isExpress && i === 2), isWomenCar = (!isExpress && i === 0);
@@ -1926,29 +2057,105 @@ function buildTrain(isExpress) {
     const shellMat=toonMat(bodyCol,{clip:trainClipPlanes});
     car.add(makeBox(carLen,.22,2.05,shellMat,0,.72,0,false));
     car.add(makeBox(carLen,.16,2.05,shellMat,0,h+.41,0,false));
+    // Interior clean floor & bright warm ceiling panel
+    car.add(makeBox(carLen - 0.2, 0.04, 1.88, floorClip, 0, 0.84, 0, false));
+    car.add(makeBox(carLen - 0.2, 0.04, 1.78, basicMat(0xfff5e0, { clip: trainClipPlanes }), 0, h + 0.30, 0, false));
+
+    // [#10] Ceiling Longitudinal AC Louver Vents (空調吹出口) + Rotating Retro Ceiling Fans (扇風機)!
+    for (const az of [-0.52, 0.52]) car.add(makeBox(carLen - 0.5, 0.04, 0.16, toonMat(0x475569, { clip: trainClipPlanes }), 0, h + 0.27, az, false));
+    for (const fx of [-1.45, 1.45]) {
+      const fanHub = new T.Group(); fanHub.position.set(fx, h + 0.22, 0);
+      fanHub.add(makeCyl(0.08, 0.08, 0.08, steelClip, 0, 0, 0, 8, false));
+      for (let b = 0; b < 3; b++) {
+        const blade = makeBox(0.46, 0.02, 0.10, steelClip, 0, -0.02, 0, false);
+        blade.rotation.y = b * (Math.PI * 2 / 3); fanHub.add(blade);
+      }
+      car.add(fanHub); trainFans.push(fanHub);
+    }
+
+    // [#1 & #6] Velvet Long Bench Seats (モケット) + Heater Kickplates + Priority Seating Zone (優先席)!
+    for (const side of [-1, 1]) {
+      // Standard 7-seat bench on +X half, Priority seat section on -X end!
+      for (const [bx, bw, isPrio] of [[-1.78, 1.55, true], [1.72, 1.75, false]]) {
+        const sMat = isPrio ? prioSeatClip : moquetteClip;
+        car.add(makeBox(bw, 0.28, 0.36, kickClip, bx, 0.98, side * 0.72, false));        // metallic heater kickplate
+        car.add(makeBox(bw, 0.10, 0.42, sMat,     bx, 1.16, side * 0.70, false));        // velvet bench cushion
+        car.add(makeBox(bw, 0.44, 0.10, sMat,     bx, 1.40, side * 0.87, false));        // velvet backrest
+      }
+      // [#3] Stainless Steel Overhead Luggage Rack (網棚) above windows on both sides
+      car.add(makeBox(carLen - 0.6, 0.035, 0.32, steelClip, 0, h - 0.08, side * 0.74, false));
+      // [#2] Overhead Grab Rail + Swinging White & Yellow Priority Hanging Straps (つり革)!
+      car.add(makeBox(carLen - 0.5, 0.03, 0.03, steelClip, 0, h + 0.08, side * 0.48, false));
+      for (let st = 0; st < 7; st++) {
+        const sx = -2.1 + st * 0.70;
+        const isPrioStrap = sx < -1.1;
+        const pivot = new T.Group(); pivot.position.set(sx, h + 0.08, side * 0.48);
+        pivot.add(makeBox(0.025, 0.20, 0.015, toonMat(0xd4dce6, { clip: trainClipPlanes }), 0, -0.10, 0, false)); // nylon strap
+        const ring = new T.Mesh(new T.TorusGeometry(0.068, 0.016, 6, 10), toonMat(isPrioStrap ? 0xf59e0b : 0xf8fafc, { clip: trainClipPlanes }));
+        ring.position.y = -0.24; ring.rotation.y = Math.PI / 2; pivot.add(ring);
+        car.add(pivot); trainStraps.push({ pivot, ph: st * 0.7 + i + side });
+      }
+      // [#9] High-visibility Yellow Door Safety Floor Mat (#f5c518) + [#5] Overhead Bilingual Door LCD!
+      car.add(makeBox(1.18, 0.018, 0.32, toonMat(0xf5c518, { clip: trainClipPlanes }), 0, 0.865, side * 0.76, false));
+      const lcd = new T.Mesh(new T.PlaneGeometry(0.92, 0.23), trainLcdMat);
+      lcd.position.set(0, h + 0.06, side * 0.84); lcd.rotation.y = side > 0 ? Math.PI : 0; lcd.rotation.x = side * 0.22;
+      car.add(lcd);
+    }
+
+    // [#4] Hanging Double-Sided B3 Paper Ads (中吊り広告) down center aisle ceiling!
+    for (const ax of [-0.95, 0.95]) {
+      const adPiv = new T.Group(); adPiv.position.set(ax, h + 0.22, 0);
+      adPiv.add(makeBox(0.03, 0.03, 0.56, steelClip, 0, 0, 0, false)); // metal hanger clip
+      const adPlane = new T.Mesh(new T.PlaneGeometry(0.54, 0.28), trainAdMat);
+      adPlane.position.y = -0.16; adPlane.rotation.y = Math.PI / 2; adPiv.add(adPlane);
+      car.add(adPiv); trainAds.push({ piv: adPiv, ph: ax + i * 1.3 });
+    }
+
+    // [#7] Gangway Doors (貫通扉) with glass window + Corrugated Rubber Bellows (幌) between cars!
+    for (const end of [-1, 1]) {
+      car.add(makeBox(.095, h - .28, 0.58, shellMat, end * 2.75, h/2 + .61, -0.72, false));
+      car.add(makeBox(.095, h - .28, 0.58, shellMat, end * 2.75, h/2 + .61,  0.72, false));
+      car.add(makeBox(.06,  1.55, 0.72, toonMat(0x98cce0, { transparent: true, opacity: 0.38, clip: trainClipPlanes }), end * 2.74, 1.68, 0, false));
+      car.add(makeBox(.08,  0.24, 0.04, steelClip, end * 2.71, 1.50, 0.24, false)); // silver gangway door handle
+    }
+    if (i < numCars - 1) {
+      // Folding rubber gangway bellows bridging gap to next car
+      car.add(makeBox(gap + 0.10, 1.92, 1.36, rubberClip, carLen/2 + gap/2, 1.78, 0, false));
+    }
+
     for(let side of [-1,1])for(let end of [-1,1]){
      car.add(makeBox(2.17,h-.35,.10,shellMat,end*1.715,h/2+.63,side*.977,false));
      car.add(makeBox(2.17,.26,.055,toonMat(stripeCol,{clip:trainClipPlanes}),end*1.715,1.16,side*1.035,false))
     }
-    for(let end of [-1,1])car.add(makeBox(.095,h-.28,2.02,shellMat,end*2.75,h/2+.61,0,false));
     for(const s of [-1,1]){
       const facade=toonMat(isExpress?0x536e78:0x56746c,{clip:trainClipPlanes});
       for(let j=0;j<6;j++){const wx=-2.41+j*.96;
         if(Math.abs(wx)<.64)continue;
-        car.add(makeBox(.78,.68,.045,basicMat((j+i)%3?0xffdda2:0xb9cfd2,{clip:trainClipPlanes}),wx,1.76,s*1.062,false));
-        if (isGreenDouble) {
-          // Double-decker Green Car upper deck warm reading-light windows!
-          car.add(makeBox(.78,.42,.045,basicMat(0xffe6a8,{clip:trainClipPlanes}),wx,2.46,s*1.062,false));
+        // Translucent window glass so all 10 interior details show through cleanly!
+        car.add(makeBox(.78,.68,.045,toonMat((j+i)%3?0xd8eeff:0xc2e0f0,{transparent:true,opacity:0.32,clip:trainClipPlanes}),wx,1.76,s*1.045,false));
+        // [#8] Manual Roller Window Blinds (ロールカーテン) at varied natural heights!
+        const dropFrac = ((i * 5 + j * 3) % 4) * 0.16;
+        if (dropFrac > 0.05) {
+          const bh = 0.64 * dropFrac;
+          car.add(makeBox(.74, bh, .02, blindClip, wx, 2.08 - bh/2, s*0.96, false));
+          car.add(makeBox(.74, .025, .03, steelClip, wx, 2.08 - bh, s*0.955, false)); // bottom pull bar
         }
+        // [#6] Priority Seat Window Sticker on the Priority Seat end window!
+        if (j === 0) {
+          const st = new T.Mesh(new T.PlaneGeometry(0.32, 0.32), priorityStickerMat);
+          st.position.set(wx, 1.76, s * 1.072); if (s < 0) st.rotation.y = Math.PI; car.add(st);
+        }
+        if (isGreenDouble) car.add(makeBox(.78,.42,.045,basicMat(0xffe6a8,{clip:trainClipPlanes}),wx,2.46,s*1.062,false));
         car.add(makeBox(.05,.67,.05,facade,wx+.12,1.76,s*1.089,false));
       }
       car.add(makeBox(1.27,.09,.04,facade,0,2.49,s*1.075,false));
       for(let k of [-1,1]){const leaf=makeBox(.60,1.61,.054,toonMat(bodyCol,{clip:trainClipPlanes}),k*.30,1.63,s*1.104,false);
-        const win=makeBox(.36,.51,.027,basicMat(0xb7d2ca,{clip:trainClipPlanes}),0,.28,s*.041,false);leaf.add(win);
+        const win=makeBox(.36,.51,.027,toonMat(0xb7d8e8,{transparent:true,opacity:0.36,clip:trainClipPlanes}),0,.28,s*.041,false);leaf.add(win);
+        // [#9] Yellow anti-pinch hand safety sticker on sliding door glass!
+        leaf.add(makeBox(0.10, 0.10, 0.03, basicMat(0xf5c518, { clip: trainClipPlanes }), -k*0.10, 0.12, s*0.045, false));
         car.add(leaf);if(s===(isExpress?1:-1))root.userData.doors.push({leaf,k});}
       for(let wheelX of [-1.88,1.88]){let wheel=makeCyl(.27,.27,.15,toonMat(0x293740,{clip:trainClipPlanes}),wheelX,.32,s*.82,12);wheel.rotation.x=Math.PI/2;car.add(wheel)}
     }
-    for(let side of [-1,1])car.add(makeBox(.63,.46,1.66,toonMat(0x587a80,{clip:trainClipPlanes}),side*1.89,1.12,0,false));
     car.add(makeBox(0.95, 0.24, 2.10, basicMat(isExpress ? 0xffaa33 : 0x33ff88, { clip: trainClipPlanes }), 1.65, h + 0.12, 0, false));
     car.add(makeBox(1.8, 0.28, 1.1, toonMat(0x94a3b8, { clip: trainClipPlanes }), 0, h + 0.54, 0, false));
     // Rooftop Diamond Pantographs (パンタグラフ) on powered cars!
@@ -1957,18 +2164,16 @@ function buildTrain(isExpress) {
       const py = h + 0.52;
       makeRod([-0.35, py, 0], [0.25, py + 0.72, 0], 0.032, pMat, car);
       makeRod([ 0.25, py + 0.72, 0], [-0.15, py + 1.48, 0], 0.032, pMat, car);
-      car.add(makeBox(0.28, 0.06, 1.25, pMat, -0.15, py + 1.50, 0, false)); // contact collector shoe
+      car.add(makeBox(0.28, 0.06, 1.25, pMat, -0.15, py + 1.50, 0, false));
     }
     // Lead & Rear Nose details (Streamlined Express Nose + Gold Headmark + Coupler Skirt!)
     if (i === (isExpress ? numCars - 1 : 0)) {
       const dir = isExpress ? 1 : -1, fx = dir * (carLen/2 + 0.05);
-      // Coupler skirt underneath front cab
       car.add(makeBox(0.45, 0.42, 1.85, toonMat(0x334155, { clip: trainClipPlanes }), fx + dir*0.12, 0.50, 0, false));
       if (isExpress) {
-        // Aerodynamic streamlined Express nose cone + panoramic curved cab glass + gold ♨ headmark!
         const nose = makeBox(1.15, 1.45, 1.96, shellMat, fx + dir*0.42, 1.25, 0, false);
         nose.rotation.z = -dir * 0.28; car.add(nose);
-        car.add(makeBox(0.14, 0.48, 0.54, basicMat(0xffbe44, { clip: trainClipPlanes }), fx + dir*0.92, 1.22, 0, false)); // glowing gold headmark
+        car.add(makeBox(0.14, 0.48, 0.54, basicMat(0xffbe44, { clip: trainClipPlanes }), fx + dir*0.92, 1.22, 0, false));
       }
       car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx + (isExpress ? dir*0.78 : 0), 1.05, -0.58, false));
       car.add(makeBox(0.12, 0.28, 0.34, basicMat(0xfffbe6, { clip: trainClipPlanes }), fx + (isExpress ? dir*0.78 : 0), 1.05,  0.58, false));
@@ -2740,13 +2945,38 @@ function animate(now) {
   const wiperAngle = isNight ? Math.sin(elapsed * 5.2) * 0.55 : -0.45;
   train1.wipers.forEach(w => w.rotation.x = wiperAngle); train2.wipers.forEach(w => w.rotation.x = wiperAngle);
 
-  // Platform Screen Doors open smoothly when train stops
+  // Platform Screen Doors open smoothly when train stops + [#18] Red/Green Status LEDs!
   const t1Open = (train1.openAmount||0)*.62, t2Open = (train2.openAmount||0)*.62;
   homeDoorLeaves.forEach(hd => {
     const open = hd.trackIdx === 0 ? t1Open : t2Open;
     hd.leftLeaf.position.x=hd.baseX-.44-open;
     hd.rightLeaf.position.x=hd.baseX+.44+open;
   });
+  hdStatusMats[0].forEach(m => m.color.setHex(t1Open > 0.05 ? 0x22ff88 : 0xff3333));
+  hdStatusMats[1].forEach(m => m.color.setHex(t2Open > 0.05 ? 0x22ff88 : 0xff3333));
+
+  // [#2, #4, #5, #10] Train Interior Animations (Swinging Straps, Fluttering Ads, Spinning Ceiling Fans, Bilingual LCD)
+  const swayAmp = (train1.dwell > 0 && train2.dwell > 0) ? 0.03 : 0.14;
+  trainStraps.forEach(s => { s.pivot.rotation.z = Math.sin(elapsed * 2.8 + s.ph) * swayAmp; });
+  trainAds.forEach(a => { a.piv.rotation.z = Math.sin(elapsed * 2.1 + a.ph) * 0.06; });
+  trainFans.forEach(f => { f.rotation.y += rawDt * 4.5; });
+  updateTrainLcd(elapsed);
+
+  // [#17] Real-Time Hanging Platform Station Clock synced to player's local system time!
+  const nowDate = new Date();
+  const secVal = nowDate.getSeconds() + nowDate.getMilliseconds() / 1000;
+  const minVal = nowDate.getMinutes() + secVal / 60;
+  const hrVal  = (nowDate.getHours() % 12) + minVal / 60;
+  pcSec.rotation.z  = -(secVal / 60) * Math.PI * 2;
+  pcMin.rotation.z  = -(minVal / 60) * Math.PI * 2;
+  pcHour.rotation.z = -(hrVal  / 12) * Math.PI * 2;
+
+  // Riding Train Interior Camera (tracks Car 2 of Express train1 smoothly!)
+  if (camState.currentPreset === 'train_interior' && !dragging) {
+    const carX = train1.root.visible ? T.MathUtils.clamp(train1.x + 2.94, -34, 34) : 0;
+    camera.position.set(carX - 1.9, 2.25, -10.5);
+    camera.lookAt(carX + 2.4, 2.02, -10.5);
+  }
 
   // Level Crossing state machine
   if (crossingManualTimer > 0) crossingManualTimer = Math.max(0, crossingManualTimer - rawDt);
