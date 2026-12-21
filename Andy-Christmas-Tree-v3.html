@@ -1612,6 +1612,60 @@ SOFTWARE.
   transition: opacity .42s;
 }
 #studioCurtain.studio-finished { opacity: 0; pointer-events: none; }
+#studioVideoCurtain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  width: 100vw;
+  height: 100vh;
+  width: 100dvw;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+#studioVideoCurtain.video-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#studioVideoCurtain.video-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#studioIntroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#studioVideoSkip {
+  position: absolute;
+  right: max(19px, env(safe-area-inset-right));
+  bottom: max(19px, env(safe-area-inset-bottom));
+  z-index: 2;
+  border: 1px solid rgba(255, 224, 168, 0.36);
+  background: rgba(16, 18, 24, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f7eedc;
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 8px;
+  font: 600 13px/1 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+#studioVideoSkip:hover {
+  background: rgba(34, 38, 50, 0.82);
+  border-color: rgba(255, 224, 168, 0.68);
+}
 #animalTools {
   --animal-ink: #f7eedc;
   --animal-dim: #c3beb0;
@@ -2080,6 +2134,10 @@ SOFTWARE.
 </head>
 <body>
   <iframe id="studioCurtain" title="Andy Wang Studio 開場" sandbox="allow-same-origin"></iframe>
+  <div id="studioVideoCurtain" role="dialog" aria-modal="true" aria-label="Peanut Butter Raccoon 限定開場影片" aria-hidden="true">
+    <video id="studioIntroVideo" src="./assets/christmas-v3-intro.mp4" playsinline preload="auto"></video>
+    <button id="studioVideoSkip" type="button">略過影片</button>
+  </div>
   <template id="introSource">
 <!doctype html>
 <html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2860,34 +2918,91 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
   <script>
 (() => {
   const curtain = document.getElementById('studioCurtain');
+  const videoCurtain = document.getElementById('studioVideoCurtain');
+  const introVideo = document.getElementById('studioIntroVideo');
+  const videoSkip = document.getElementById('studioVideoSkip');
   const app = document.getElementById('dragonApp');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const duration = reduced ? 1800 : 5400;
   let unbindIntro;
-  let timeout = setTimeout(finishIntro, duration + 500);
+  let studioDone = false;
+  let appRevealed = false;
+  let videoSafetyTimer = null;
+  let timeout = setTimeout(() => finishIntro(false), duration + 500);
 
-  function finishIntro() {
-    if (!app.inert) return;
+  function revealDragonApp() {
+    if (appRevealed) return;
+    appRevealed = true;
+    clearTimeout(videoSafetyTimer);
+    if (introVideo) {
+      try { introVideo.pause(); } catch (_) {}
+    }
+    if (videoCurtain) {
+      videoCurtain.classList.remove('video-active');
+      videoCurtain.classList.add('video-finished');
+      videoCurtain.setAttribute('aria-hidden', 'true');
+      setTimeout(() => videoCurtain.remove(), 480);
+    }
+    app.inert = false;
+    document.getElementById('animalToolsToggle')?.focus({ preventScroll: true });
+    app.dispatchEvent(new Event('studio-opening-ended'));
+  }
+
+  function startFullscreenVideo(userActivated) {
+    if (!videoCurtain || !introVideo) {
+      revealDragonApp();
+      return;
+    }
+    videoCurtain.classList.add('video-active');
+    videoCurtain.setAttribute('aria-hidden', 'false');
+    introVideo.currentTime = 0;
+
+    const finishVideo = () => revealDragonApp();
+    introVideo.addEventListener('ended', finishVideo, { once: true });
+    introVideo.addEventListener('error', finishVideo, { once: true });
+    if (videoSkip) {
+      videoSkip.addEventListener('click', () => {
+        app.dispatchEvent(new Event('studio-audio-request'));
+        finishVideo();
+      }, { once: true });
+      videoSkip.focus({ preventScroll: true });
+    }
+
+    // Safety timer in case browser stalls video playback
+    videoSafetyTimer = setTimeout(finishVideo, 14000);
+
+    // Try unmuted first (works immediately if user clicked skip on Studio intro); fallback to muted autoplay so playback never stalls
+    introVideo.muted = !userActivated;
+    const playPromise = introVideo.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        introVideo.muted = true;
+        introVideo.play().catch(finishVideo);
+      });
+    }
+  }
+
+  function finishIntro(userActivated) {
+    if (studioDone || !app.inert) return;
+    studioDone = true;
     clearTimeout(timeout);
     unbindIntro?.();
     curtain.classList.add('studio-finished');
     curtain.inert = true;
     curtain.setAttribute('aria-hidden', 'true');
-    app.inert = false;
-    document.getElementById('animalToolsToggle').focus({ preventScroll: true });
     setTimeout(() => curtain.remove(), 440);
-    app.dispatchEvent(new Event('studio-opening-ended'));
+    startFullscreenVideo(!!userActivated);
   }
 
   curtain.addEventListener('load', () => {
     const skip = curtain.contentDocument?.getElementById('skip-intro');
-    if (!skip || !app.inert) return;
+    if (!skip || studioDone || !app.inert) return;
     unbindIntro = uiLanguage.bindDocument(curtain.contentDocument);
     clearTimeout(timeout);
-    timeout = setTimeout(finishIntro, duration);
+    timeout = setTimeout(() => finishIntro(false), duration);
     skip.addEventListener('click', () => {
       app.dispatchEvent(new Event('studio-audio-request'));
-      finishIntro();
+      finishIntro(true);
     }, { once: true });
     skip.focus({ preventScroll: true });
   });

@@ -55,8 +55,8 @@
       ],
       photos: [
         { src: './assets/previews/lunch-run-1.jpg', caption: '主視覺封面 · 台北夜街警車圍捕與外送極速狂飆' },
-        { src: './assets/previews/lunch-run-2.jpg', caption: '版本典藏大廳 · V6 至 V17 共 12 個演化版本任選暢玩' },
-        { src: './assets/previews/lunch-run-3.jpg', caption: 'V17 實戰街頭追逐 · 台北鬧區、警車圍捕、撞開標語與即時雷達 HUD' }
+        { src: './assets/previews/lunch-run-3.jpg', caption: 'V17 實戰街頭追逐 · 台北鬧區、警車圍捕、撞開標語與即時雷達 HUD' },
+        { src: './assets/previews/lunch-run-2.jpg', caption: '版本典藏大廳 · V6 至 V17 共 12 個演化版本任選暢玩' }
       ]
     },
     {
@@ -200,7 +200,7 @@
       ],
       photos: [
         { src: './assets/previews/christmas-v3-1.jpg', caption: '正面全景 · 滿滿立體浣熊吊飾、螺旋星塵與璀璨樹頂星芒' },
-        { src: './assets/previews/christmas-v3-2.jpg', caption: '側向旋轉視角 · 環狀星軌與立體光球層次' },
+        { src: './assets/previews/christmas-v3-2.jpg', caption: '限定滿屏開場動畫 · 花生醬浣熊 LIMITED EDITION 溫馨冬夜影片' },
         { src: './assets/previews/christmas-v3-3.jpg', caption: '環繞細節 · 柔焦星塵散景與溫潤香檳金光暈' }
       ]
     },
