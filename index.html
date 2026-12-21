@@ -27,7 +27,7 @@
     <div class="intro-name">Andy Wang <em>Studio</em></div>
     <div class="intro-subtitle">Peanut Butter Raccoon · Interactive Portfolio</div>
     <button id="skip-intro" class="intro-skip" type="button">
-      略過開場並播放鈴聲
+      <span id="skip-intro-text">略過開場並播放鈴聲</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
         <path d="m5 5 10 7-10 7zM18 5v14"/>
       </svg>
@@ -51,7 +51,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">Andy Wang <em>Studio</em></span>
-          <span class="brand-sub">Peanut Butter Raccoon · 作品典藏館</span>
+          <span class="brand-sub" data-i18n="brandSub">Peanut Butter Raccoon · 作品典藏館</span>
         </span>
       </a>
     </div>
@@ -84,7 +84,15 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="5 3 19 12 5 21 5 3"/>
         </svg>
-        <span class="pill-text">重播開場</span>
+        <span class="pill-text" data-i18n="replayIntro">重播開場</span>
+      </button>
+
+      <button id="btn-lang" class="action-pill lang-pill" type="button" title="切換介面語言（中文 / English）" aria-label="切換介面語言">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="lang-label">EN</span>
       </button>
 
       <button id="btn-theme" class="icon-btn" type="button" title="切換深色／淺色畫廊模式" aria-label="切換深色或淺色模式">
@@ -98,6 +106,7 @@
       </button>
 
       <a
+        id="btn-github"
         class="icon-btn"
         href="https://github.com/andywangio/Peanut-Butter-Raccoon"
         target="_blank"
@@ -111,9 +120,9 @@
       </a>
 
       <!-- Mandatory Top-Right Update Date Stamp -->
-      <div class="date-badge" title="最後更新日期">
+      <div id="date-badge" class="date-badge" title="最後更新日期">
         <span class="date-dot" aria-hidden="true"></span>
-        <span class="date-label">更新</span>
+        <span class="date-label" data-i18n="dateLabel">更新</span>
         <time datetime="2026-12-21">12/21/2026</time>
       </div>
     </div>
@@ -129,12 +138,12 @@
       <nav class="side-group" id="side-nav"></nav>
 
       <div class="side-divider"></div>
-      <div class="side-section-title">所有檔案直接開啟</div>
+      <div class="side-section-title" data-i18n="sideQuickTitle">所有檔案直接開啟</div>
       <div class="side-quick-list" id="side-quick-list"></div>
 
       <div class="side-footer">
         <strong>Andy Wang Studio</strong>
-        收錄 Peanut-Butter-Raccoon 倉庫全部 11 項作品與素材包。每張卡片皆可左右滑動預覽實機截圖，點擊立即進入網頁。
+        <span data-i18n="sideFooter">收錄 Peanut-Butter-Raccoon 倉庫全部 11 項作品與素材包。每張卡片皆可左右滑動預覽實機截圖，點擊立即進入網頁。</span>
       </div>
     </aside>
 
@@ -177,8 +186,8 @@
               <span>·</span>
               <span>INTERACTIVE WEBGL &amp; GAMES</span>
             </div>
-            <h1 class="hero-title">Peanut Butter Raccoon 互動作品館</h1>
-            <p class="hero-desc">
+            <h1 class="hero-title" data-i18n="heroTitle">Peanut Butter Raccoon 互動作品館</h1>
+            <p class="hero-desc" data-i18n="heroDesc">
               完整收錄倉庫內所有 Three.js 微縮世界、互動遊戲與 3D 典藏檔案。每張卡片均配有可左右滑動的多角度實機截圖，先預覽畫面再一鍵直達完整互動網頁。
             </p>
           </div>
@@ -188,7 +197,7 @@
               <rect x="3" y="3" width="18" height="18" rx="3"/>
               <path d="m10 9-3 3 3 3M14 9l3 3-3 3"/>
             </svg>
-            <span>卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong></span>
+            <span id="hero-hint-text">卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong></span>
           </div>
         </section>
 
@@ -196,10 +205,10 @@
         <section id="spotlight-section" class="section-block" aria-labelledby="spotlight-heading">
           <div class="section-head">
             <div class="section-title-group">
-              <h2 id="spotlight-heading" class="section-title">優先主打精選</h2>
+              <h2 id="spotlight-heading" class="section-title" data-i18n="spotlightHeading">優先主打精選</h2>
               <span class="section-pill">TOP PRIORITY</span>
             </div>
-            <span class="section-sub">最新旗艦雙作 · 優先推薦體驗</span>
+            <span class="section-sub" data-i18n="spotlightSub">最新旗艦雙作 · 優先推薦體驗</span>
           </div>
           <div id="spotlight-grid" class="spotlight-grid"></div>
         </section>
@@ -208,10 +217,10 @@
         <section id="main-works-section" class="section-block" aria-labelledby="main-works-heading">
           <div class="section-head">
             <div class="section-title-group">
-              <h2 id="main-works-heading" class="section-title">精選互動世界與微縮景觀</h2>
+              <h2 id="main-works-heading" class="section-title" data-i18n="mainHeading">精選互動世界與微縮景觀</h2>
               <span class="section-pill is-muted" id="main-works-count">6 件作品</span>
             </div>
-            <span class="section-sub">日式微縮 3D · 開放原野魔法 · 互動聖誕典藏</span>
+            <span class="section-sub" data-i18n="mainSub">日式微縮 3D · 開放原野魔法 · 互動聖誕典藏</span>
           </div>
           <div id="main-works-grid" class="work-grid"></div>
         </section>
@@ -220,19 +229,19 @@
         <section id="ghibli-section" class="section-block ghibli-section" aria-labelledby="ghibli-heading">
           <div class="section-head">
             <div class="section-title-group">
-              <h2 id="ghibli-heading" class="section-title">吉卜力特輯 · 延伸檔案與素材庫</h2>
+              <h2 id="ghibli-heading" class="section-title" data-i18n="ghibliHeading">吉卜力特輯 · 延伸檔案與素材庫</h2>
               <span class="section-pill is-muted" id="ghibli-works-count">3 項收錄</span>
             </div>
-            <span class="section-sub">獨立 3D 互動網頁與 2D/3D 建築參考模型壓縮檔</span>
+            <span class="section-sub" data-i18n="ghibliSub">獨立 3D 互動網頁與 2D/3D 建築參考模型壓縮檔</span>
           </div>
           <div id="ghibli-works-grid" class="work-grid"></div>
         </section>
 
         <!-- Empty Search State -->
         <div id="empty-state" class="empty-state" hidden>
-          <h3>找不到符合條件的作品</h3>
-          <p>試著更換關鍵字，或點選下方按鈕重設篩選檢視全部 11 項收錄。</p>
-          <button id="btn-reset-filters" class="btn-open" type="button" style="max-width: 200px; margin: 0 auto;">
+          <h3 data-i18n="emptyTitle">找不到符合條件的作品</h3>
+          <p data-i18n="emptyDesc">試著更換關鍵字，或點選下方按鈕重設篩選檢視全部 11 項收錄。</p>
+          <button id="btn-reset-filters" class="btn-open" type="button" style="max-width: 200px; margin: 0 auto;" data-i18n="emptyReset">
             顯示全部作品
           </button>
         </div>
@@ -242,7 +251,7 @@
         <div>
           <strong>Andy Wang Studio</strong> · Peanut Butter Raccoon Interactive Archive
         </div>
-        <div>
+        <div id="footer-right-text">
           全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/21/2026</strong>
         </div>
       </footer>
@@ -289,7 +298,7 @@
         <p id="lb-desc" class="lb-desc"></p>
 
         <div>
-          <div class="side-section-title" style="padding:0 0 8px;">點進去可以體驗什麼</div>
+          <div class="side-section-title" style="padding:0 0 8px;" data-i18n="lbHighlightsTitle">點進去可以體驗什麼</div>
           <ul id="lb-highlights" class="lb-highlights"></ul>
         </div>
 

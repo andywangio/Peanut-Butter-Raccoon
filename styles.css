@@ -504,6 +504,20 @@ img {
   border-color: var(--border-strong);
 }
 
+.lang-pill {
+  padding: 0 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.lang-pill:hover {
+  border-color: var(--accent-border);
+  color: var(--accent-strong);
+}
+
 .date-badge {
   height: 34px;
   padding: 0 13px;
@@ -1236,8 +1250,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
   flex-shrink: 0;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface-2);

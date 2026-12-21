@@ -2,11 +2,126 @@
   'use strict';
 
   /* ========================================================================
-     1. Complete Repository Catalog (Strict Priority Order)
-        Top Priority : 日式小鎮.html & Lunch Run v6-v17.html
-        Main Feed    : Mountain Fuji, Grand Onsen Station, Japanese Street,
-                       Fishing Port, Oneirium, Christmas Tree v3 & v2
-        Rear Section : Ghibli Valley, Howl's Moving Castle, Ghibli Archives 01-03
+     1. Bilingual UI Dictionary (Traditional Chinese / English)
+     ======================================================================== */
+  const UI_TEXT = {
+    zh: {
+      htmlLang: 'zh-Hant',
+      pageTitle: 'Andy Wang Studio — Peanut Butter Raccoon 互動作品館',
+      skipIntro: '略過開場並播放鈴聲',
+      introAria: 'Andy Wang Studio 開場動畫',
+      brandSub: 'Peanut Butter Raccoon · 作品典藏館',
+      searchPlaceholder: '搜尋作品名稱、風格標籤或 HTML 檔名（例如：日式小鎮、Lunch Run、富士山）',
+      searchAria: '搜尋作品',
+      searchClearAria: '清除搜尋',
+      replayIntro: '重播開場',
+      replayIntroTitle: '重播 Andy Wang Studio 開場動畫',
+      langBtnLabel: 'EN',
+      langBtnTitle: 'Switch to English (切換為英文介面)',
+      themeBtnTitle: '切換深色／淺色畫廊模式',
+      githubBtnTitle: '前往 GitHub 原始碼倉庫',
+      dateLabel: '更新',
+      dateTitle: '最後更新日期',
+      sidebarToggleAria: '切換左側導覽列',
+      sideQuickTitle: '所有檔案直接開啟',
+      sideFooter: '收錄 Peanut-Butter-Raccoon 倉庫全部 11 項作品與素材包。每張卡片皆可左右滑動預覽實機截圖，點擊立即進入網頁。',
+      grid3Title: '標準三欄式瀏覽',
+      grid2Title: '寬幅雙欄畫廊模式',
+      heroTitle: 'Peanut Butter Raccoon 互動作品館',
+      heroDesc: '完整收錄倉庫內所有 Three.js 微縮世界、互動遊戲與 3D 典藏檔案。每張卡片均配有可左右滑動的多角度實機截圖，先預覽畫面再一鍵直達完整互動網頁。',
+      heroHintHtml: '卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong>',
+      spotlightHeading: '優先主打精選',
+      spotlightSub: '最新旗艦雙作 · 優先推薦體驗',
+      mainHeading: '精選互動世界與微縮景觀',
+      mainSub: '日式微縮 3D · 開放原野魔法 · 互動聖誕典藏',
+      ghibliHeading: '吉卜力特輯 · 延伸檔案與素材庫',
+      ghibliSub: '獨立 3D 互動網頁與 2D/3D 建築參考模型壓縮檔',
+      emptyTitle: '找不到符合條件的作品',
+      emptyDesc: '試著更換關鍵字，或點選下方按鈕重設篩選檢視全部 11 項收錄。',
+      emptyReset: '顯示全部作品',
+      footerRightHtml: '全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/21/2026</strong>',
+      lbHighlightsTitle: '點進去可以體驗什麼',
+      lbPrevAria: '上一張預覽照片',
+      lbNextAria: '下一張預覽照片',
+      lbCloseAria: '關閉預覽',
+      openWeb: '開啟互動網頁',
+      openWebNow: '立即開啟此互動網頁',
+      galleryBtn: (n) => `大圖 (${n})`,
+      galleryTitle: '全螢幕滑動看大圖',
+      expandTitle: '放大預覽全部照片',
+      downloadZip: (size) => `下載專案 ZIP (${size})`,
+      downloadFile: (label, size) => `下載 ${label} (${size})`,
+      extraRouteHint: (label, href) => `另可前往 ${label} (${href})`,
+      resultMeta: (shown, total) => `顯示 ${shown} / ${total} 項作品`,
+      mainCount: (n) => `${n} 件作品`,
+      ghibliCount: (n) => `${n} 項收錄`,
+      lbPreviewIndex: (i, total) => `截圖預覽 ${i} / ${total}`,
+      quickLinkTitle: (fn) => `直接開啟 ${fn}`,
+      prevSlideAria: '上一張預覽圖',
+      nextSlideAria: '下一張預覽圖',
+      dotAria: (n) => `顯示第 ${n} 張照片`
+    },
+    en: {
+      htmlLang: 'en',
+      pageTitle: 'Andy Wang Studio — Peanut Butter Raccoon Interactive Portfolio',
+      skipIntro: 'Skip Intro & Play Chime',
+      introAria: 'Andy Wang Studio Opening Animation',
+      brandSub: 'Peanut Butter Raccoon · Interactive Archive',
+      searchPlaceholder: 'Search works, tags, or HTML filenames (e.g., Japanese Town, Lunch Run, Mt. Fuji)',
+      searchAria: 'Search portfolio works',
+      searchClearAria: 'Clear search',
+      replayIntro: 'Replay Intro',
+      replayIntroTitle: 'Replay Andy Wang Studio opening animation',
+      langBtnLabel: '中文',
+      langBtnTitle: '切換為繁體中文介面 (Switch to Chinese)',
+      themeBtnTitle: 'Toggle Dark / Light Gallery Mode',
+      githubBtnTitle: 'Open GitHub Repository',
+      dateLabel: 'Updated',
+      dateTitle: 'Last Updated Date',
+      sidebarToggleAria: 'Toggle navigation sidebar',
+      sideQuickTitle: 'Direct File Launch',
+      sideFooter: 'Complete archive of all 11 interactive works and asset packs in Peanut-Butter-Raccoon. Swipe any card to preview screenshots before launching.',
+      grid3Title: '3-Column Standard Grid',
+      grid2Title: '2-Column Wide Gallery',
+      heroTitle: 'Peanut Butter Raccoon Interactive Portfolio',
+      heroDesc: 'Explore every Three.js miniature world, playable web game, and 3D archive in this repository. Swipe multi-angle screenshots on each card before launching directly into the live HTML experience.',
+      heroHintHtml: 'Cards support <strong>horizontal swipe</strong> &amp; <strong>fullscreen lightbox preview</strong>',
+      spotlightHeading: 'Featured Spotlight',
+      spotlightSub: 'Latest flagship releases · Recommended first',
+      mainHeading: 'Interactive Worlds & 3D Dioramas',
+      mainSub: 'Japanese 3D miniatures · Open-world magic · Holiday edition',
+      ghibliHeading: 'Ghibli Collection · Standalone & 3D Assets',
+      ghibliSub: 'Standalone 3D worlds & 18-model GLB project archive',
+      emptyTitle: 'No matching works found',
+      emptyDesc: 'Try a different keyword or reset the filters below to browse all 11 works.',
+      emptyReset: 'Show All Works',
+      footerRightHtml: 'Every work links directly to its HTML / ZIP file in this repository · Updated <strong>12/21/2026</strong>',
+      lbHighlightsTitle: 'What You Can Experience Inside',
+      lbPrevAria: 'Previous preview photo',
+      lbNextAria: 'Next preview photo',
+      lbCloseAria: 'Close preview',
+      openWeb: 'Launch Experience',
+      openWebNow: 'Launch Interactive Page',
+      galleryBtn: (n) => `Gallery (${n})`,
+      galleryTitle: 'Open fullscreen swipeable gallery',
+      expandTitle: 'Expand all preview photos',
+      downloadZip: (size) => `Download ZIP (${size})`,
+      downloadFile: (label, size) => `Download ${label} (${size})`,
+      extraRouteHint: (label, href) => `Also available via ${label} (${href})`,
+      resultMeta: (shown, total) => `Showing ${shown} / ${total} works`,
+      mainCount: (n) => `${n} works`,
+      ghibliCount: (n) => `${n} items`,
+      lbPreviewIndex: (i, total) => `Preview ${i} / ${total}`,
+      quickLinkTitle: (fn) => `Open ${fn} directly`,
+      prevSlideAria: 'Previous slide',
+      nextSlideAria: 'Next slide',
+      dotAria: (n) => `Show photo ${n}`
+    }
+  };
+
+  /* ========================================================================
+     2. Complete Repository Catalog (Strict Priority Order + Full Bilingual
+        Data + Thematic Emoji Badges)
      ======================================================================== */
   const WORKS = [
     {
@@ -14,24 +129,46 @@
       section: 'spotlight',
       category: 'diorama',
       priorityLabel: '旗艦優先 · 雙世界 50×',
+      priorityLabelEn: 'TOP PRIORITY · Dual-World 50×',
       isHot: true,
       title: '日式小鎮 · 雙世界 50× 典藏版',
+      titleEn: 'Japanese Town · Dual-World 50× Edition',
+      shortTitleEn: 'Japanese Town',
       filename: '日式小鎮.html',
       href: './%E6%97%A5%E5%BC%8F%E5%B0%8F%E9%8E%AE.html',
       size: '5.7 MB',
       badgeTone: 'gold',
-      emblem: '町',
+      emblem: '🏯',
       summary: '集結六面立體「星球模式」與五區全景「平地模式」兩大可切換世界，包含雙向新幹線、高架電車、交通連貫系統、動態行人與高密度日式街景。',
+      summaryEn: 'Two switchable 3D worlds in one experience: a 6-face wrap-around Planet Mode and a 5-district Flat Mode featuring bidirectional Shinkansen trains, elevated trams, continuous traffic, lively pedestrians, and dense Japanese streetscapes.',
       tags: ['星球模式 × 平地模式', '50× 細節強化', '雙向軌道交通', 'Three.js'],
+      tagsEn: ['Planet × Flat Mode', '50× Detail Upgrade', 'Bidirectional Rail', 'Three.js'],
       highlights: [
         '開啟後直接進入雙世界啟動頁，自由切換六面環繞「星球模式」或五區「平地模式」',
         '高架新幹線、路面電車、公車與一般車輛雙向運行，紅綠燈與路口動線完整連貫',
         '支援自由漫遊、視角切換、駕駛跟隨與豐富日式街景互動細節'
       ],
+      highlightsEn: [
+        'Opens with a dual-world launcher to freely explore either the 6-face Planet Mode or the 5-district Flat Mode',
+        'Elevated Shinkansen, streetcars, buses, and city traffic flow continuously across synchronized intersections',
+        'Supports free camera orbit, viewpoint switching, follow-drive mode, and richly detailed Japanese town life'
+      ],
       photos: [
-        { src: './assets/previews/japanese-town-1.jpg', caption: '星球模式 · 六面立體環繞城鎮與高架雙向新幹線' },
-        { src: './assets/previews/japanese-town-2.jpg', caption: '平地模式 · 五區全景高密度商業街、高架車站與河岸碼頭' },
-        { src: './assets/previews/japanese-town-3.jpg', caption: '雙世界選擇大廳 · 一鍵出發探索兩套完整微縮地圖' }
+        {
+          src: './assets/previews/japanese-town-1.jpg',
+          caption: '星球模式 · 六面立體環繞城鎮與高架雙向新幹線',
+          captionEn: 'Planet Mode · 6-face miniature globe wrapped with elevated bidirectional Shinkansen tracks'
+        },
+        {
+          src: './assets/previews/japanese-town-2.jpg',
+          caption: '平地模式 · 五區全景高密度商業街、高架車站與河岸碼頭',
+          captionEn: 'Flat Mode · 5-district panorama with commercial streets, elevated station, and riverside pier'
+        },
+        {
+          src: './assets/previews/japanese-town-3.jpg',
+          caption: '雙世界選擇大廳 · 一鍵出發探索兩套完整微縮地圖',
+          captionEn: 'Dual-World Launcher · Jump directly into either complete miniature world'
+        }
       ]
     },
     {
@@ -39,24 +176,46 @@
       section: 'spotlight',
       category: 'game',
       priorityLabel: '旗艦優先 · 12 代可玩典藏',
+      priorityLabelEn: 'TOP PRIORITY · 12 Playable Builds',
       isHot: true,
       title: '午餐大逃亡 · Lunch Run v6–v17 版本典藏',
+      titleEn: 'Lunch Run · v6–v17 Complete Archive',
+      shortTitleEn: 'Lunch Run v6–v17',
       filename: 'Lunch Run v6-v17.html',
       href: './Lunch%20Run%20v6-v17.html',
       size: '8.3 MB',
       badgeTone: 'coral',
-      emblem: '逃',
+      emblem: '🏎️',
       summary: '完整收錄 V6 至 V17 共 12 代可遊玩版本！在台北夜街與河岸展開極速送餐大逃亡，含 10 款車輛自訂車庫、滑翔尾翼、雙向跳台與幽浮戰機空襲。',
+      summaryEn: 'Play all 12 evolutionary builds from V6 through V17 in one hub! Tear through Taipei night streets and riverfront ramps with a 10-car custom garage, gliding wings, stunt jumps, and UFO airstrikes.',
       tags: ['V6–V17 全收錄', '10 款車輛車庫', '台北街景追逐', '可玩遊戲'],
+      tagsEn: ['V6–V17 Archive', '10-Car Garage', 'Taipei Street Chase', 'Playable Game'],
       highlights: [
         '內建版本典藏大廳，點選 V6 到最新 V17 任一版本即可馬上開玩，還能直接匯出 V17 單檔',
         'V17 逃亡車庫提供 10 款車型塗裝、滑翔尾翼與動物角色自訂，極速與耐久數值各異',
         '包含台灣鬧區看板、夜市、雙向跳台、飛碟光束掃描與紅圈空襲閃避機制'
       ],
+      highlightsEn: [
+        'Built-in version hall lets you launch any build from V6 to V17 immediately or export standalone V17 HTML',
+        'V17 Getaway Garage includes 10 customizable vehicles, gliding wings, and animal drivers with distinct stats',
+        'Features Taiwanese street signage, night markets, dual ramps, UFO scanning beams, and red-zone airstrike dodges'
+      ],
       photos: [
-        { src: './assets/previews/lunch-run-1.jpg', caption: '主視覺封面 · 台北夜街警車圍捕與外送極速狂飆' },
-        { src: './assets/previews/lunch-run-3.jpg', caption: 'V17 實戰街頭追逐 · 台北鬧區、警車圍捕、撞開標語與即時雷達 HUD' },
-        { src: './assets/previews/lunch-run-2.jpg', caption: '版本典藏大廳 · V6 至 V17 共 12 個演化版本任選暢玩' }
+        {
+          src: './assets/previews/lunch-run-1.jpg',
+          caption: '主視覺封面 · 台北夜街警車圍捕與外送極速狂飆',
+          captionEn: 'Key Visual · High-speed delivery escape through neon-lit Taipei night streets'
+        },
+        {
+          src: './assets/previews/lunch-run-3.jpg',
+          caption: 'V17 實戰街頭追逐 · 台北鬧區、警車圍捕、撞開標語與即時雷達 HUD',
+          captionEn: 'V17 Live Chase Gameplay · Smashing street signs past police cruisers with real-time radar HUD'
+        },
+        {
+          src: './assets/previews/lunch-run-2.jpg',
+          caption: '版本典藏大廳 · V6 至 V17 共 12 個演化版本任選暢玩',
+          captionEn: 'Version Archive Hall · Pick and play any release from V6 through V17'
+        }
       ]
     },
     {
@@ -64,23 +223,45 @@
       section: 'main',
       category: 'diorama',
       priorityLabel: '20× 日式地景',
+      priorityLabelEn: '20× Japanese Landscape',
       title: '富士山 · 河口湖與富士急鐵道 20× 微縮世界',
+      titleEn: 'Mount Fuji · Lake Kawaguchi & Fujikyu 20× Diorama',
+      shortTitleEn: 'Mount Fuji',
       filename: 'Mountain Fuji.html',
       href: './Mountain%20Fuji.html',
       size: '1.1 MB',
       badgeTone: 'teal',
-      emblem: '富',
+      emblem: '🗻',
       summary: '20 倍細節打造的實體富士山全景沙盤：四面雙向環山鐵道、斯巴魯線高架公路直達五合目展望台、忠靈塔、河口湖波紋遊船、白糸瀑布與赤富士／夏夜光龍光影。',
+      summaryEn: 'A 20× detail solid Mount Fuji diorama featuring a 4-sided bidirectional loop railway, the Subaru Line viaduct up to the 5th Station, Chureito Pagoda, Lake Kawaguchi boats, Shiraito Falls, and seasonal/lighting modes.',
       tags: ['四面雙向鐵道', '9 組特寫機位', '四季與赤富士', 'Three.js'],
+      tagsEn: ['4-Sided Double Rail', '9 Camera Presets', 'Seasons & Red Fuji', 'Three.js'],
       highlights: [
         '高聳不透明富士主峰與地質層積岩底座，整合忠靈塔、西側多寶塔與北麓白糸瀑布',
         '四面閉合雙線富士急鐵道搭配山洞隧道，斯巴魯線公路載著觀光巴士直上五合目展望台',
         '支援晴天、赤富士、鑽石富士、夏夜光龍四種光影與春／秋／冬三季自由切換'
       ],
+      highlightsEn: [
+        'Solid towering Mount Fuji on a sedimentary rock plinth with Chureito Pagoda, West Temple, and Shiraito Waterfalls',
+        'Closed 4-sided double-track Fujikyu railway with tunnels plus Subaru Line tour buses climbing to the 5th Station',
+        'Switch between Clear Sky, Red Fuji, Diamond Fuji, Summer Night Climb, and Spring / Autumn / Winter seasons'
+      ],
       photos: [
-        { src: './assets/previews/mount-fuji-1.jpg', caption: '全景沙盤 · 實體富士雪頂、河口湖遊船與四面雙向鐵道' },
-        { src: './assets/previews/mount-fuji-2.jpg', caption: '忠靈塔與五合目 · 朱紅五重塔、櫻吹雪與山頂觀光展望平台' },
-        { src: './assets/previews/mount-fuji-4.jpg', caption: '夏夜光龍 · 夜間登山燈火、全區街燈與層積岩底座' }
+        {
+          src: './assets/previews/mount-fuji-1.jpg',
+          caption: '全景沙盤 · 實體富士雪頂、河口湖遊船與四面雙向鐵道',
+          captionEn: 'Full Diorama Overview · Snow-capped Fuji peak, Lake Kawaguchi boats, and 4-sided double-track railway'
+        },
+        {
+          src: './assets/previews/mount-fuji-2.jpg',
+          caption: '忠靈塔與五合目 · 朱紅五重塔、櫻吹雪與山頂觀光展望平台',
+          captionEn: 'Chureito Pagoda & 5th Station · Vermilion pagoda, drifting cherry blossoms, and mountain observatory'
+        },
+        {
+          src: './assets/previews/mount-fuji-4.jpg',
+          caption: '夏夜光龍 · 夜間登山燈火、全區街燈與層積岩底座',
+          captionEn: 'Summer Night Climb · Glowing summit trail lights, illuminated town streets, and layered rock plinth'
+        }
       ]
     },
     {
@@ -88,23 +269,45 @@
       section: 'main',
       category: 'diorama',
       priorityLabel: '鐵道微縮',
+      priorityLabelEn: 'Railway Diorama',
       title: '湯之原中央駅 JY-12 · 日系大溫泉車站',
+      titleEn: 'Yunohara Central Station JY-12 · Grand Onsen Hub',
+      shortTitleEn: 'Grand Onsen Station',
       filename: 'Japanese Grand Onsen Station.html',
       href: './Japanese%20Grand%20Onsen%20Station.html',
       size: '776 KB',
       badgeTone: 'gold',
-      emblem: '駅',
+      emblem: '🚉',
       summary: '高密度日系大車站與溫泉街區沙盤：雙向列車進站停靠、透明玻璃觀光電梯、跨站天橋、站前圓環公車計程車、溫泉足湯鳥居與可切換雨夜／晴晝氛圍。',
+      summaryEn: 'A dense Japanese grand railway station & hot-spring plaza diorama with bidirectional trains, glass elevators, pedestrian overpass, bus/taxi roundabout, onsen footbath torii, and rainy-night/daylight toggle.',
       tags: ['列車調速與暫停', '透明電梯與天橋', '雨夜／白晝切換', '溫泉足湯'],
+      tagsEn: ['Train Speed & Pause', 'Glass Elevators', 'Rainy Night / Day', 'Onsen Footbath'],
       highlights: [
         '內建運行／暫停、速度調節、6 組景點機位與復位功能，雙向列車由隧道穩定進出',
         '站前廣場結合透明玻璃電梯、自動剪票口、月台小賣部展示櫃、公車與計程車動線',
         '細緻雨滴與路面波紋可獨立開關，搭配天然溫泉鳥居與夜間暖色燈籠氛圍'
       ],
+      highlightsEn: [
+        'Includes play/pause, speed slider, 6 camera presets, and camera reset with trains smoothly entering/exiting tunnels',
+        'Features glass elevators, automatic ticket gates, detailed platform kiosks, buses, and rotating taxi plaza traffic',
+        'Toggleable rain & puddle ripples paired with warm onsen lanterns and a bright daylight inspection mode'
+      ],
       photos: [
-        { src: './assets/previews/onsen-station-2.jpg', caption: '雨夜全景 · 湯之原中央駅 JY-12、高架天橋與多棟站後大樓' },
-        { src: './assets/previews/onsen-station-1.jpg', caption: '雨夜互動介面 · 站前圓環、特急月台與相機機位控制列' },
-        { src: './assets/previews/onsen-station-3.jpg', caption: '晴朗白晝模式 · 清楚展現溫泉街區、車站架構與層積岩底座' }
+        {
+          src: './assets/previews/onsen-station-2.jpg',
+          caption: '雨夜全景 · 湯之原中央駅 JY-12、高架天橋與多棟站後大樓',
+          captionEn: 'Rainy Night Overview · Yunohara Central Station JY-12, footbridge, and skyline towers'
+        },
+        {
+          src: './assets/previews/onsen-station-1.jpg',
+          caption: '雨夜互動介面 · 站前圓環、特急月台與相機機位控制列',
+          captionEn: 'Interactive Controls · Station rotary, express platform, and preset camera toolbar'
+        },
+        {
+          src: './assets/previews/onsen-station-3.jpg',
+          caption: '晴朗白晝模式 · 清楚展現溫泉街區、車站架構與層積岩底座',
+          captionEn: 'Daylight Mode · Crisp view of the onsen plaza, station concourse, and geological base'
+        }
       ]
     },
     {
@@ -112,23 +315,45 @@
       section: 'main',
       category: 'diorama',
       priorityLabel: '三渲二街景',
+      priorityLabelEn: 'Anime-Shaded Street',
       title: '雨夜日本商業街口 · 三渲二微縮鬧區',
+      titleEn: 'Rainy Night Japanese Commercial District',
+      shortTitleEn: 'Japanese Street',
       filename: 'Japanese street.html',
       href: './Japanese%20street.html',
       size: '693 KB',
       badgeTone: 'teal',
-      emblem: '街',
+      emblem: '🏮',
       summary: '日式二次元動畫風格雨夜商業鬧區：大面積透視便利商店（含貨架與自動門）、多層鉛筆大樓、拉麵店、居酒屋、遊戲中心、交番派出所、地鐵出口與高架電車。',
+      summaryEn: 'An anime-styled rainy night Tokyo commercial intersection packed with full 3D interiors: a glowing 24H konbini with sliding doors, pencil buildings, ramen shop, izakaya, arcade, koban police box, subway entrance, and elevated commuter train.',
       tags: ['全建築立體內裝', '霓虹倒影積水', '紅綠燈與撐傘行人', '三渲二'],
+      tagsEn: ['Full 3D Interiors', 'Neon Wet Asphalt', 'Umbrella Pedestrians', 'Toon Shading'],
       highlights: [
         '便利商店、拉麵店、居酒屋、藥妝店與遊戲中心皆含立體室內陳設與冷暖色溫對比',
         '完整日式街道細節：導盲磚、凸面鏡、投幣停車場翻板鎖、駐輪場腳踏車、架空電線',
         '持續微雨、積水波紋、自動門開合、撐傘行人過馬路與計程車／貨車臨停動態'
       ],
+      highlightsEn: [
+        'Every storefront—konbini, ramen shop, izakaya, drugstore, and arcade—features detailed 3D interiors and warm/cool lighting',
+        'Authentic street props: tactile paving, convex mirrors, coin parking flap locks, bike shelter, and overhead power lines',
+        'Animated rain, puddle ripples, sliding automatic doors, umbrella pedestrians crossing signals, and parked delivery trucks'
+      ],
       photos: [
-        { src: './assets/previews/japanese-street-3.jpg', caption: '高架電車與層積岩 · 雙節通勤電車、投幣停車場、駐輪場與地質底座' },
-        { src: './assets/previews/japanese-street-1.jpg', caption: '正面全景俯瞰 · 24H 便利商店、鉛筆大樓霓虹燈箱與地鐵出口' },
-        { src: './assets/previews/japanese-street-2.jpg', caption: '鬧區街角特寫 · 溫暖店內透視、雨夜濕地反光與斑馬線號誌' }
+        {
+          src: './assets/previews/japanese-street-3.jpg',
+          caption: '高架電車與層積岩 · 雙節通勤電車、投幣停車場、駐輪場與地質底座',
+          captionEn: 'Elevated Train & Plinth · Commuter rail, coin parking lot, bike shelter, and layered rock base'
+        },
+        {
+          src: './assets/previews/japanese-street-1.jpg',
+          caption: '正面全景俯瞰 · 24H 便利商店、鉛筆大樓霓虹燈箱與地鐵出口',
+          captionEn: 'Full Intersection Overview · 24H konbini, glowing pencil-building signs, and subway exit'
+        },
+        {
+          src: './assets/previews/japanese-street-2.jpg',
+          caption: '鬧區街角特寫 · 溫暖店內透視、雨夜濕地反光與斑馬線號誌',
+          captionEn: 'Corner Close-Up · Warm shop interiors contrasting against neon-lit wet crosswalks'
+        }
       ]
     },
     {
@@ -136,23 +361,45 @@
       section: 'main',
       category: 'diorama',
       priorityLabel: '經典風格原點',
+      priorityLabelEn: 'Signature Style Origin',
       title: '潮見漁港 · 夏日驟雨微縮港灣',
+      titleEn: 'Shiomi Fishing Port · Summer Shower Diorama',
+      shortTitleEn: 'Fishing Port',
       filename: 'fishing port.html',
       href: './fishing%20port.html',
       size: '656 KB',
       badgeTone: 'teal',
-      emblem: '港',
+      emblem: '⛵',
       summary: 'Andy Wang Studio 微縮三渲二美學的經典代表作！雨夜港灣中旋轉的紅白燈塔光束、隨波起伏的漁船、熱鬧漁市棚架、海上養殖箱網與山坡鳥居。',
+      summaryEn: 'The signature aesthetic origin of Andy Wang Studio’s miniature dioramas: a sweeping lighthouse beam over a rainy harbor, bobbing fishing boats, bustling fish-market stalls, offshore aquaculture pens, and a hillside torii.',
       tags: ['旋轉燈塔光束', '動態海浪與驟雨', '漁市人物互動', '層積底座'],
+      tagsEn: ['Sweeping Lighthouse', 'Animated Waves & Rain', 'Harbor Market Life', 'Seabed Plinth'],
       highlights: [
         '紅白條紋燈塔持續旋轉投射暖黃光束，照亮細雨中的潮見港與泊岸漁船',
         '岸邊設有漁貨吊車、彩條帳篷朝市攤位、貨車裝卸與撐傘／穿雨衣的人物動態',
         '半透明海床斷面底座呈現礁石與養殖箱網，支援 360° 自由旋轉與縮放欣賞'
       ],
+      highlightsEn: [
+        'Red-and-white striped lighthouse sweeps a warm volumetric beam across rain-drenched fishing boats',
+        'Pier features a cargo crane, striped morning-market canopies, delivery trucks, and raincoat/umbrella figures',
+        'Translucent ocean cross-section reveals seabed rocks and circular aquaculture cages from every 360° orbit angle'
+      ],
       photos: [
-        { src: './assets/previews/fishing-port-2.jpg', caption: '燈塔與朝市 · 旋轉探照光束、港邊市集與雨中泊船' },
-        { src: './assets/previews/fishing-port-3.jpg', caption: '背面港灣視角 · 海上圓形箱網養殖場、防波堤與山坡聚落' },
-        { src: './assets/previews/fishing-port-1.jpg', caption: '經典俯瞰視角 · 夏日驟雨氛圍與海床剖面底座細節' }
+        {
+          src: './assets/previews/fishing-port-2.jpg',
+          caption: '燈塔與朝市 · 旋轉探照光束、港邊市集與雨中泊船',
+          captionEn: 'Lighthouse & Market · Sweeping searchlight beam, dockside stalls, and moored trawlers'
+        },
+        {
+          src: './assets/previews/fishing-port-3.jpg',
+          caption: '背面港灣視角 · 海上圓形箱網養殖場、防波堤與山坡聚落',
+          captionEn: 'Rear Harbor View · Offshore circular fish pens, breakwater pier, and hillside village'
+        },
+        {
+          src: './assets/previews/fishing-port-1.jpg',
+          caption: '經典俯瞰視角 · 夏日驟雨氛圍與海床剖面底座細節',
+          captionEn: 'Classic Isometric Angle · Summer shower atmosphere and translucent seabed plinth'
+        }
       ]
     },
     {
@@ -160,24 +407,47 @@
       section: 'main',
       category: 'game',
       priorityLabel: '3D 魔法動作',
+      priorityLabelEn: '3D Magic Action',
       title: 'Oneirium · 星隕谷 3D 魔法原野',
+      titleEn: 'Oneirium · Starfall Valley 3D Magic Meadow',
+      shortTitleEn: 'Oneirium',
       filename: 'oneirium/index.html',
       href: './oneirium/index.html',
-      extraLink: { label: 'Garden 入口', href: './oneirium/garden.html' },
+      extraLink: { label: 'Garden 入口', labelEn: 'Garden Entry', href: './oneirium/garden.html' },
       size: 'WebGL 專案',
+      sizeEn: 'WebGL App',
       badgeTone: 'coral',
-      emblem: '星',
+      emblem: '🪄',
       summary: '療癒奇幻風格的 3D 開放花海原野與法術對決體驗！漫步於微風吹拂的野花草地，施放火焰、雷電、護盾、石牆與瞬移衝刺等符文法術（含 garden.html 入口）。',
+      summaryEn: 'A whimsical 3D open-meadow spellcasting adventure! Roam sun-dappled wildflower hills casting fire, lightning, ward shields, stone walls, and dash runes (also accessible via garden.html).',
       tags: ['開放草地花海', '符文法術施放', '3D 即時渲染', '互動戰鬥'],
+      tagsEn: ['Open Flower Meadow', 'Rune Spellcasting', 'Real-Time 3D', 'Magic Combat'],
       highlights: [
         '廣闊的三維手繪風格花海原野、遠方雪峰與古代石陣遺址，光影柔和夢幻',
         '內建多種元素符文（烈焰、閃電、護盾、岩壁與衝刺），支援鍵盤滑鼠與互動操作',
         '同時收錄 companion 路由 oneirium/garden.html，點選直接無縫載入星隕谷主場'
       ],
+      highlightsEn: [
+        'Expansive painterly wildflower meadow with distant snow peaks and ancient stone ruins',
+        'Cast elemental runes—fire, lightning, protective wards, earth walls, and arcane dashes',
+        'Includes the companion route oneirium/garden.html linking seamlessly into Starfall Valley'
+      ],
       photos: [
-        { src: './assets/previews/oneirium-1.jpg', caption: '星隕谷原野實景 · 繁花草地、遠方雪山與法師對決光束' },
-        { src: './assets/previews/oneirium-2.jpg', caption: '實機探索視角 · 小魔法師漫步野花小徑與浮動魔晶史萊姆' },
-        { src: './assets/previews/oneirium-3.jpg', caption: '奇幻林間生態 · 飛翔紅金剛鸚鵡、寶箱藥水桌與晴空山谷' }
+        {
+          src: './assets/previews/oneirium-1.jpg',
+          caption: '星隕谷原野實景 · 繁花草地、遠方雪山與法師對決光束',
+          captionEn: 'Starfall Valley · Wildflower meadow, distant peaks, and arcane duel beam'
+        },
+        {
+          src: './assets/previews/oneirium-2.jpg',
+          caption: '實機探索視角 · 小魔法師漫步野花小徑與浮動魔晶史萊姆',
+          captionEn: 'Live Exploration · Young mage strolling the flower trail past floating crystal slimes'
+        },
+        {
+          src: './assets/previews/oneirium-3.jpg',
+          caption: '奇幻林間生態 · 飛翔紅金剛鸚鵡、寶箱藥水桌與晴空山谷',
+          captionEn: 'Living Meadow · Soaring macaws, treasure potion table, and sunlit valley skies'
+        }
       ]
     },
     {
@@ -185,23 +455,45 @@
       section: 'main',
       category: 'seasonal',
       priorityLabel: '節慶互動 v3',
+      priorityLabelEn: 'Holiday Edition v3',
       title: 'Raccoon Christmas Tree v3 · 互動星光聖誕樹',
+      titleEn: 'Raccoon Christmas Tree v3 · Interactive Starlight Tree',
+      shortTitleEn: 'Raccoon Christmas Tree v3',
       filename: 'Andy-Christmas-Tree-v3.html',
       href: './Andy-Christmas-Tree-v3.html',
       size: '9.3 MB',
       badgeTone: 'gold',
-      emblem: '樹',
-      summary: '第三代旗艦版浣熊星光聖誕樹！滿樹立體小浣熊吊飾與香檳金螺旋星塵粒子，支援鏡頭手勢控制、自訂聖誕祝福標語、多主題配色與夢幻散景切換。',
-      tags: ['立體浣熊吊飾', '鏡頭手勢控制', '自訂祝福文字', '粒子光效'],
+      emblem: '🎄',
+      summary: '第三代旗艦版浣熊星光聖誕樹！滿樹立體小浣熊吊飾與香檳金螺旋星塵粒子，開場附限定滿屏動畫影片，支援鏡頭手勢控制、自訂聖誕祝福標語與多主題配色。',
+      summaryEn: 'Flagship v3 Raccoon Christmas Tree featuring a fullscreen Limited Edition MP4 intro right after the Studio bumper, 3D raccoon ornaments, champagne-gold stardust spirals, webcam hand gestures, and custom greetings.',
+      tags: ['滿屏限定開場影片', '立體浣熊吊飾', '鏡頭手勢控制', '自訂祝福文字'],
+      tagsEn: ['Fullscreen Intro Video', '3D Raccoon Ornaments', 'Hand Gestures', 'Custom Greetings'],
       highlights: [
-        '數十隻精細立體小浣熊環繞成璀璨聖誕樹，搭配旋轉星芒樹頂與微光雪花',
-        '支援開關攝影機手勢互動，或直接以滑鼠拖曳旋轉、縮放、散開與凝聚粒子',
-        '內建香檳金與松煙綠等高級配色切換，可輸入個人化節慶祝福文字'
+        'Studio 開場後銜接滿屏「花生醬浣熊 LIMITED EDITION」溫馨動畫影片，播畢自動進入 3D 聖誕樹',
+        '數十隻精細立體小浣熊環繞成璀璨聖誕樹，支援攝影機手勢互動或滑鼠拖曳旋轉散聚粒子',
+        '內建香檳金與松煙綠等高級配色切換，可輸入個人化節慶祝福標語並匯出紀念海報'
+      ],
+      highlightsEn: [
+        'Plays the fullscreen Peanut Butter Raccoon LIMITED EDITION video right after the Studio bumper before entering the 3D tree',
+        'Dozens of 3D raccoon ornaments orbit in sparkling stardust with webcam gesture control and smooth mouse orbit',
+        'Includes Champagne Gold & Pine Smoke themes, custom holiday greeting text, and high-res poster export'
       ],
       photos: [
-        { src: './assets/previews/christmas-v3-1.jpg', caption: '正面全景 · 滿滿立體浣熊吊飾、螺旋星塵與璀璨樹頂星芒' },
-        { src: './assets/previews/christmas-v3-2.jpg', caption: '限定滿屏開場動畫 · 花生醬浣熊 LIMITED EDITION 溫馨冬夜影片' },
-        { src: './assets/previews/christmas-v3-3.jpg', caption: '環繞細節 · 柔焦星塵散景與溫潤香檳金光暈' }
+        {
+          src: './assets/previews/christmas-v3-1.jpg',
+          caption: '正面全景 · 滿滿立體浣熊吊飾、螺旋星塵與璀璨樹頂星芒',
+          captionEn: 'Front Panorama · 3D raccoon ornaments, spiraling stardust, and glowing star topper'
+        },
+        {
+          src: './assets/previews/christmas-v3-2.jpg',
+          caption: '限定滿屏開場動畫 · 花生醬浣熊 LIMITED EDITION 溫馨冬夜影片',
+          captionEn: 'Limited Edition Fullscreen Video · Cozy winter Peanut Butter Raccoon intro film'
+        },
+        {
+          src: './assets/previews/christmas-v3-3.jpg',
+          caption: '環繞細節 · 柔焦星塵散景與溫潤香檳金光暈',
+          captionEn: 'Orbital Detail · Soft bokeh stardust particles and warm champagne-gold glow'
+        }
       ]
     },
 
@@ -211,25 +503,55 @@
       section: 'ghibli',
       category: 'ghibli',
       priorityLabel: '吉卜力特輯 · 104× 細作新版',
+      priorityLabelEn: 'Ghibli Special · 104× Detail Edition',
       title: '吉普力山谷 · 1:1 第三人稱建築與山水細作版',
+      titleEn: 'Ghibli Valley · 1:1 Third-Person 104× Detail World',
+      shortTitleEn: 'Ghibli Valley (104×)',
       filename: 'Valley-Detail.html',
       href: './Valley-Detail.html',
       size: '45.6 MB',
       badgeTone: 'teal',
-      emblem: '谷',
+      emblem: '🏞️',
       summary: '全新升級 104 倍幾何細節（展開逾 1,626 萬三角面）的離線單檔吉普力山谷！完整內嵌 9 座經典地標「完整＋廢墟」共 18 組 GLB 模型，支援帽店／小屋室內第一人稱漫步與午後／夕陽／星夜切換。',
+      summaryEn: 'Rebuilt with 104× geometric detail (16.26M+ expanded triangles) in a single offline HTML! Embeds all 18 intact & ruined GLB landmarks, first-person interiors for the Hat Shop & Cottage, and afternoon/sunset/night lighting.',
       tags: ['104× 細作 GLB', '9 大地標完整／遺跡', '室內第一人稱漫步', '離線單檔直開'],
+      tagsEn: ['104× Detailed GLBs', '9 Landmarks Intact/Ruined', 'First-Person Interiors', 'Standalone HTML'],
       highlights: [
         '按 1–9 一鍵傳送至油屋、移動城堡、神明街隧道、哈特帽子店、海上電車、錢婆婆小屋、秘密花園、皇宮與港灣',
         '按 4→I 或 6→I 走進帽子店與錢婆婆小屋室內探索；按 V 全景、F 查看三處建築細節、R 切換遺跡狀態、T 切換天色',
         '單一 HTML 完整封裝 18 組高精細 GLB 與碰撞網格，免安裝直接點開即玩（Q 鍵可切換省電／精細模式）'
       ],
+      highlightsEn: [
+        'Press 1–9 to warp across 9 landmarks: Aburaya Bathhouse, Moving Castle, Spirit Tunnel, Hat Shop, Sea Railway, Cottage, Garden, Palace & Harbor',
+        'Press 4→I or 6→I for first-person interiors; V for overview, F for 3 architectural detail views, R for Ruined state, T for time of day',
+        'Self-contained single HTML bundling all 18 high-detail GLBs and collision meshes (press Q to toggle Eco / High-Detail mode)'
+      ],
       photos: [
-        { src: './assets/previews/valley-detail-1.jpg', caption: '油屋與朱紅拱橋 · 104× 細作立體屋瓦、燈籠群與石階造景' },
-        { src: './assets/previews/valley-detail-2.jpg', caption: '霍爾的移動城堡 · 山谷實景機械巨口、鉚釘鐵板與齒輪步行腿' },
-        { src: './assets/previews/valley-detail-3.jpg', caption: '海上電車與沼底第六站 · 石拱橋鐵道與海面微光實機畫面' },
-        { src: './assets/previews/valley-detail-4.jpg', caption: '錢婆婆沼澤木屋 · 星夜螢火、煙囪炊煙與可進入室內探索' },
-        { src: './assets/previews/valley-detail-5.jpg', caption: '蘇菲的哈特帽子店 · 歐風木構櫥窗與第一人稱室內陳列漫步' }
+        {
+          src: './assets/previews/valley-detail-1.jpg',
+          caption: '油屋與朱紅拱橋 · 104× 細作立體屋瓦、燈籠群與石階造景',
+          captionEn: 'Aburaya Bathhouse & Red Bridge · 104× detailed roof tiles, glowing lanterns, and stonework'
+        },
+        {
+          src: './assets/previews/valley-detail-2.jpg',
+          caption: '霍爾的移動城堡 · 山谷實景機械巨口、鉚釘鐵板與齒輪步行腿',
+          captionEn: "Howl's Moving Castle · In-valley riveted iron jaw, gears, and mechanical walking legs"
+        },
+        {
+          src: './assets/previews/valley-detail-3.jpg',
+          caption: '海上電車與沼底第六站 · 石拱橋鐵道與海面微光實機畫面',
+          captionEn: 'Sea Railway & Sixth Station · Stone arch viaduct over shimmering coastal waters'
+        },
+        {
+          src: './assets/previews/valley-detail-4.jpg',
+          caption: '錢婆婆沼澤木屋 · 星夜螢火、煙囪炊煙與可進入室內探索',
+          captionEn: "Zeniba's Cottage · Starry night fireflies, chimney smoke, and enterable interior"
+        },
+        {
+          src: './assets/previews/valley-detail-5.jpg',
+          caption: '蘇菲的哈特帽子店 · 歐風木構櫥窗與第一人稱室內陳列漫步',
+          captionEn: "Sophie's Hat Shop · Half-timbered storefront with first-person interior walkthrough"
+        }
       ]
     },
     {
@@ -237,25 +559,55 @@
       section: 'ghibli',
       category: 'ghibli',
       priorityLabel: '吉卜力特輯 · 獨立 3D 機械展示',
+      priorityLabelEn: 'Ghibli Special · Standalone 3D Model',
       title: '霍爾的移動城堡 · 程式化 3D 互動展示',
+      titleEn: "Howl's Moving Castle · Procedural 3D Showcase",
+      shortTitleEn: "Howl's Moving Castle",
       filename: 'howl-castle/howl-castle-standalone.html',
       href: './howl-castle/howl-castle-standalone.html',
       size: '590 KB',
       badgeTone: 'coral',
-      emblem: '城',
+      emblem: '🏰',
       summary: '純程式化建構的霍爾移動城堡獨立互動展示！精細還原銅綠圓頂、木構塔樓、鉚釘鐵甲巨口、轉動齒輪、冒煙煙囪與四隻機械步行腿，附多組特寫機位。',
+      summaryEn: "A standalone procedural 3D showcase of Howl's Moving Castle featuring its verdigris dome, half-timbered turrets, riveted iron jaw, turning gears, smoking chimney, animated walking legs, and preset camera angles.",
       tags: ['程式化 3D 結構', '齒輪與步行腿動畫', '多機位特寫', '獨立直開'],
+      tagsEn: ['Procedural 3D', 'Animated Gears & Legs', 'Close-Up Cameras', 'Standalone HTML'],
       highlights: [
         '直連 howl-castle-standalone.html 獨立版，快速載入零外部依賴',
         '內建「3/4 視角」「正面」「巨口特寫」「仰望」等一鍵鏡頭切換與自由旋繞縮放',
         '即時動態包含機械腿步態、齒輪轉動與屋頂緩緩升起的蒸汽白煙'
       ],
+      highlightsEn: [
+        'Links directly to howl-castle-standalone.html with fast startup and zero external dependencies',
+        'Includes one-click camera presets (3/4 Hero, Front, Jaw Close-Up, Low Angle) plus free 360° orbit and zoom',
+        'Real-time animation for mechanical walking gait, interlocking gears, and rising chimney steam'
+      ],
       photos: [
-        { src: './assets/previews/howl-castle-1.jpg', caption: '經典 3/4 視角 · 銅綠穹頂、木構群屋、大齒輪與機械步行腿' },
-        { src: './assets/previews/howl-castle-2.jpg', caption: '正面對稱構圖 · 雙側吊臂、煙囪白煙與正面炮口結構' },
-        { src: './assets/previews/howl-castle-3.jpg', caption: '巨口特寫鏡頭 · 鉚釘鐵板、磚紋巨口與金屬管線細節' },
-        { src: './assets/previews/howl-castle-4.jpg', caption: '低角仰望視角 · 感受移動城堡層層堆疊的建築量感' },
-        { src: './assets/previews/howl-castle-5.jpg', caption: '背面機械側視 · 石造圓塔、木質階梯、雙側吊臂與背部渦輪' }
+        {
+          src: './assets/previews/howl-castle-1.jpg',
+          caption: '經典 3/4 視角 · 銅綠穹頂、木構群屋、大齒輪與機械步行腿',
+          captionEn: 'Classic 3/4 Hero View · Verdigris dome, timber houses, giant gears, and walking legs'
+        },
+        {
+          src: './assets/previews/howl-castle-2.jpg',
+          caption: '正面對稱構圖 · 雙側吊臂、煙囪白煙與正面炮口結構',
+          captionEn: 'Front Elevation · Twin crane booms, chimney steam, and symmetrical turret cannons'
+        },
+        {
+          src: './assets/previews/howl-castle-3.jpg',
+          caption: '巨口特寫鏡頭 · 鉚釘鐵板、磚紋巨口與金屬管線細節',
+          captionEn: 'Jaw Close-Up · Riveted iron plating, brick mouth archway, and piping detail'
+        },
+        {
+          src: './assets/previews/howl-castle-4.jpg',
+          caption: '低角仰望視角 · 感受移動城堡層層堆疊的建築量感',
+          captionEn: 'Low-Angle Silhouette · Dramatic upward view of the stacked mechanical superstructure'
+        },
+        {
+          src: './assets/previews/howl-castle-5.jpg',
+          caption: '背面機械側視 · 石造圓塔、木質階梯、雙側吊臂與背部渦輪',
+          captionEn: 'Rear Mechanical View · Stone turret, exterior wooden stairs, cranes, and rear turbine'
+        }
       ]
     },
     {
@@ -263,41 +615,81 @@
       section: 'ghibli',
       category: 'ghibli',
       priorityLabel: '吉卜力特輯 · 完整專案與 GLB 套件',
+      priorityLabelEn: 'Ghibli Special · Full Project & GLB Pack',
       title: '吉普力山谷完整專案與 18 組細作 GLB 建模包',
+      titleEn: 'Ghibli Valley Full Project & 18 Detailed GLB Models',
+      shortTitleEn: 'Valley-Detail Project ZIP',
       filename: 'Valley-Detail-Project.zip',
       href: './Valley-Detail-Project.zip',
       isArchive: true,
       archiveFiles: [
-        { label: 'Valley-Detail-Project.zip', desc: '完整原始碼 + 18 組 104× 細作 GLB 建築模型 + 離線 HTML', size: '42.1 MB', href: './Valley-Detail-Project.zip' }
+        {
+          label: 'Valley-Detail-Project.zip',
+          desc: '完整原始碼 + 18 組 104× 細作 GLB 建築模型 + 離線 HTML',
+          descEn: 'Complete source code + 18 detailed 104× GLB models + standalone HTML',
+          size: '42.1 MB',
+          href: './Valley-Detail-Project.zip'
+        }
       ],
       size: '42.1 MB',
       badgeTone: 'teal',
-      emblem: '藏',
+      emblem: '📦',
       summary: '新版吉普力山谷完整專案壓縮檔！內含 03_glb_models 全部 18 個完整／廢墟 104× 細作 GLB 建築模型、Three.js 原始碼（地形、湖面、材質著色器、第三人稱控制器）、模型審計表與建置腳本。',
+      summaryEn: 'Complete downloadable project archive for the new Ghibli Valley! Contains all 18 intact & ruined 104× GLB models in 03_glb_models, full Three.js source code (terrain, lake, shaders, TPS controller), model audit JSON, and standalone build script.',
       tags: ['18 組細作 GLB 模型', '完整 Three.js 原始碼', '完整／遺跡雙版本', '一鍵下載 ZIP'],
+      tagsEn: ['18 Detailed GLBs', 'Full Three.js Source', 'Intact & Ruined Pairs', 'Direct ZIP Download'],
       highlights: [
         '03_glb_models/ 收錄 9 大吉卜力地標之完整版與廢墟版共 18 個 .glb 模型，支援 EXT_mesh_gpu_instancing',
         '附完整 Vite + Three.js 開發原始碼（terrain、shore、lake、ghibliMaterials、tpsController）與 build-standalone.mjs',
         '內附 README.md 操作指南與 model-audit.json 精確三角面展開審計資料'
       ],
+      highlightsEn: [
+        '03_glb_models/ includes 18 .glb landmark pairs (intact & ruined) with EXT_mesh_gpu_instancing support',
+        'Full Vite + Three.js source code (terrain, shore, lake, ghibliMaterials, tpsController) plus build-standalone.mjs',
+        'Includes README.md controls guide and model-audit.json triangle expansion metrics'
+      ],
       photos: [
-        { src: './assets/previews/valley-detail-6.jpg', caption: '03_glb_models · 神明飲食街與紅磚鐘樓隧道細作 GLB 實景' },
-        { src: './assets/previews/valley-detail-7.jpg', caption: '03_glb_models · 秘密花園木屋、溪流石橋與歐風涼亭建模' },
-        { src: './assets/previews/valley-detail-8.jpg', caption: '完整／廢墟雙態 · 金斯伯里皇宮遺跡版 GLB 破窗與殘牆細節' },
-        { src: './assets/previews/valley-detail-9.jpg', caption: '03_glb_models · 波特海文港灣石造鐘塔與重型木架吊臂' },
-        { src: './assets/previews/valley-detail-1.jpg', caption: '主力地標 GLB · 油屋與朱紅拱橋完整建築立體構件展開' },
-        { src: './assets/previews/valley-detail-2.jpg', caption: '主力地標 GLB · 移動城堡山谷版完整／廢墟雙模型收錄' }
+        {
+          src: './assets/previews/valley-detail-6.jpg',
+          caption: '03_glb_models · 神明飲食街與紅磚鐘樓隧道細作 GLB 實景',
+          captionEn: '03_glb_models · Spirit World Street & red-brick clocktower tunnel GLB'
+        },
+        {
+          src: './assets/previews/valley-detail-7.jpg',
+          caption: '03_glb_models · 秘密花園木屋、溪流石橋與歐風涼亭建模',
+          captionEn: '03_glb_models · Secret Garden cottage, stone bridge, and gazebo GLB'
+        },
+        {
+          src: './assets/previews/valley-detail-8.jpg',
+          caption: '完整／廢墟雙態 · 金斯伯里皇宮遺跡版 GLB 破窗與殘牆細節',
+          captionEn: 'Intact / Ruined Pairs · Kingsbury Palace ruined GLB with boarded columns & cracked glass'
+        },
+        {
+          src: './assets/previews/valley-detail-9.jpg',
+          caption: '03_glb_models · 波特海文港灣石造鐘塔與重型木架吊臂',
+          captionEn: '03_glb_models · Porthaven Harbor stone clocktower and heavy timber crane'
+        },
+        {
+          src: './assets/previews/valley-detail-1.jpg',
+          caption: '主力地標 GLB · 油屋與朱紅拱橋完整建築立體構件展開',
+          captionEn: 'Flagship GLB · Aburaya Bathhouse & Red Bridge full 3D architectural assembly'
+        },
+        {
+          src: './assets/previews/valley-detail-2.jpg',
+          caption: '主力地標 GLB · 移動城堡山谷版完整／廢墟雙模型收錄',
+          captionEn: "Flagship GLB · Howl's Moving Castle valley edition (both intact & ruined included)"
+        }
       ]
     }
   ];
 
   const CATEGORIES = [
-    { id: 'all', label: '全部作品', icon: 'home' },
-    { id: 'priority', label: '優先精選', icon: 'spark' },
-    { id: 'diorama', label: '日式微縮 3D', icon: 'cube' },
-    { id: 'game', label: '互動遊戲與原野', icon: 'gamepad' },
-    { id: 'seasonal', label: '節慶典藏', icon: 'star' },
-    { id: 'ghibli', label: '吉卜力特輯（後排）', icon: 'archive' }
+    { id: 'all', label: '全部作品', labelEn: 'All Works', icon: 'home' },
+    { id: 'priority', label: '優先精選', labelEn: 'Top Priority', icon: 'spark' },
+    { id: 'diorama', label: '日式微縮 3D', labelEn: 'Japanese 3D', icon: 'cube' },
+    { id: 'game', label: '互動遊戲與原野', labelEn: 'Games & Worlds', icon: 'gamepad' },
+    { id: 'seasonal', label: '節慶典藏', labelEn: 'Holiday Edition', icon: 'star' },
+    { id: 'ghibli', label: '吉卜力特輯（後排）', labelEn: 'Ghibli Collection', icon: 'archive' }
   ];
 
   const ICONS = {
@@ -316,25 +708,60 @@
   };
 
   /* ========================================================================
-     2. Application State
+     3. Application State & Localization Helpers
      ======================================================================== */
   const state = {
     category: 'all',
     query: '',
     wideMode: false,
     theme: 'dark',
+    lang: 'zh',
     slideIndex: Object.create(null),
     lightboxWorkId: null,
     lightboxIndex: 0
   };
 
+  function ui() {
+    return UI_TEXT[state.lang] || UI_TEXT.zh;
+  }
+
+  function pick(zhVal, enVal) {
+    return state.lang === 'en' && enVal ? enVal : zhVal;
+  }
+
+  function workText(work) {
+    const isEn = state.lang === 'en';
+    return {
+      priorityLabel: isEn && work.priorityLabelEn ? work.priorityLabelEn : work.priorityLabel,
+      title: isEn && work.titleEn ? work.titleEn : work.title,
+      shortTitle: isEn && work.shortTitleEn ? work.shortTitleEn : work.title.split(' · ')[0],
+      size: isEn && work.sizeEn ? work.sizeEn : work.size,
+      summary: isEn && work.summaryEn ? work.summaryEn : work.summary,
+      tags: isEn && work.tagsEn ? work.tagsEn : work.tags,
+      highlights: isEn && work.highlightsEn ? work.highlightsEn : work.highlights,
+      extraLinkLabel: work.extraLink ? (isEn && work.extraLink.labelEn ? work.extraLink.labelEn : work.extraLink.label) : ''
+    };
+  }
+
+  function photoCaption(photo) {
+    return state.lang === 'en' && photo.captionEn ? photo.captionEn : photo.caption;
+  }
+
   /* ========================================================================
-     3. DOM References
+     4. DOM References
      ======================================================================== */
   const el = {
     intro: document.getElementById('studio-intro'),
     skipIntro: document.getElementById('skip-intro'),
+    skipIntroText: document.getElementById('skip-intro-text'),
     replayIntro: document.getElementById('btn-replay-intro'),
+    btnLang: document.getElementById('btn-lang'),
+    langLabel: document.getElementById('lang-label'),
+    btnTheme: document.getElementById('btn-theme'),
+    btnGithub: document.getElementById('btn-github'),
+    dateBadge: document.getElementById('date-badge'),
+    iconSun: document.getElementById('theme-icon-sun'),
+    iconMoon: document.getElementById('theme-icon-moon'),
     sidebar: document.getElementById('sidebar'),
     sidebarToggle: document.getElementById('btn-sidebar-toggle'),
     sidebarBackdrop: document.getElementById('sidebar-backdrop'),
@@ -345,11 +772,10 @@
     searchKbd: document.getElementById('search-kbd'),
     searchClear: document.getElementById('search-clear'),
     resultMeta: document.getElementById('result-meta'),
-    btnTheme: document.getElementById('btn-theme'),
-    iconSun: document.getElementById('theme-icon-sun'),
-    iconMoon: document.getElementById('theme-icon-moon'),
     btnGrid3: document.getElementById('view-grid-3'),
     btnGrid2: document.getElementById('view-grid-2'),
+    heroHintText: document.getElementById('hero-hint-text'),
+    footerRightText: document.getElementById('footer-right-text'),
     spotlightSection: document.getElementById('spotlight-section'),
     spotlightGrid: document.getElementById('spotlight-grid'),
     mainWorksSection: document.getElementById('main-works-section'),
@@ -380,7 +806,7 @@
   };
 
   /* ========================================================================
-     4. Andy Wang Studio Opening Animation & Authentic Chime Synth
+     5. Andy Wang Studio Opening Animation & Authentic Chime Synth
      ======================================================================== */
   let introTimer = null;
 
@@ -424,7 +850,6 @@
   function startIntro() {
     if (!el.intro) return;
     if (introTimer) clearTimeout(introTimer);
-    // Restart keyframe animations cleanly on replay
     const animated = el.intro.querySelectorAll('.studio-scooter, .studio-receipt, .intro-name, .intro-subtitle');
     animated.forEach((node) => {
       node.style.animation = 'none';
@@ -438,7 +863,7 @@
   }
 
   /* ========================================================================
-     5. Filtering & Helpers
+     6. Filtering & Helpers (Searches Both Chinese & English Terms)
      ======================================================================== */
   function countForCategory(catId) {
     if (catId === 'all') return WORKS.length;
@@ -453,12 +878,18 @@
     if (!q) return true;
     const hay = [
       work.title,
+      work.titleEn || '',
+      work.shortTitleEn || '',
       work.filename,
       work.summary,
+      work.summaryEn || '',
       work.priorityLabel,
+      work.priorityLabelEn || '',
       ...work.tags,
+      ...(work.tagsEn || []),
       ...work.highlights,
-      ...work.photos.map((p) => p.caption)
+      ...(work.highlightsEn || []),
+      ...work.photos.map((p) => `${p.caption} ${p.captionEn || ''}`)
     ].join(' ').toLowerCase();
     return hay.includes(q);
   }
@@ -472,29 +903,96 @@
   }
 
   /* ========================================================================
-     6. Render Sidebar & Filter Chips
+     7. Apply Language Across Static & Dynamic UI
+     ======================================================================== */
+  function applyLanguage(nextLang) {
+    state.lang = nextLang === 'en' ? 'en' : 'zh';
+    const t = ui();
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.dataset.i18n;
+      if (typeof t[key] === 'string') node.textContent = t[key];
+    });
+
+    if (el.skipIntroText) el.skipIntroText.textContent = t.skipIntro;
+    if (el.intro) el.intro.setAttribute('aria-label', t.introAria);
+    if (el.searchInput) {
+      el.searchInput.placeholder = t.searchPlaceholder;
+      el.searchInput.setAttribute('aria-label', t.searchAria);
+    }
+    if (el.searchClear) el.searchClear.setAttribute('aria-label', t.searchClearAria);
+    if (el.replayIntro) el.replayIntro.title = t.replayIntroTitle;
+    if (el.langLabel) el.langLabel.textContent = t.langBtnLabel;
+    if (el.btnLang) {
+      el.btnLang.title = t.langBtnTitle;
+      el.btnLang.setAttribute('aria-label', t.langBtnTitle);
+    }
+    if (el.btnTheme) {
+      el.btnTheme.title = t.themeBtnTitle;
+      el.btnTheme.setAttribute('aria-label', t.themeBtnTitle);
+    }
+    if (el.btnGithub) {
+      el.btnGithub.title = t.githubBtnTitle;
+      el.btnGithub.setAttribute('aria-label', t.githubBtnTitle);
+    }
+    if (el.dateBadge) el.dateBadge.title = t.dateTitle;
+    if (el.sidebarToggle) el.sidebarToggle.setAttribute('aria-label', t.sidebarToggleAria);
+    if (el.btnGrid3) {
+      el.btnGrid3.title = t.grid3Title;
+      el.btnGrid3.setAttribute('aria-label', t.grid3Title);
+    }
+    if (el.btnGrid2) {
+      el.btnGrid2.title = t.grid2Title;
+      el.btnGrid2.setAttribute('aria-label', t.grid2Title);
+    }
+    if (el.heroHintText) el.heroHintText.innerHTML = t.heroHintHtml;
+    if (el.footerRightText) el.footerRightText.innerHTML = t.footerRightHtml;
+    if (el.lbPrev) el.lbPrev.setAttribute('aria-label', t.lbPrevAria);
+    if (el.lbNext) el.lbNext.setAttribute('aria-label', t.lbNextAria);
+    if (el.lbClose) el.lbClose.setAttribute('aria-label', t.lbCloseAria);
+
+    try { localStorage.setItem('aws-showcase-lang', state.lang); } catch (_) {}
+
+    renderNavAndChips();
+    renderQuickList();
+    renderFeed();
+    if (state.lightboxWorkId) {
+      openLightbox(state.lightboxWorkId, state.lightboxIndex);
+    }
+  }
+
+  /* ========================================================================
+     8. Render Sidebar & Filter Chips
      ======================================================================== */
   function renderNavAndChips() {
-    el.sideNav.innerHTML = CATEGORIES.map((cat) => `
-      <button class="side-item ${state.category === cat.id ? 'active' : ''}" type="button" data-cat="${cat.id}">
-        <span class="side-icon" aria-hidden="true">${ICONS[cat.icon]}</span>
-        <span class="side-label">${escapeHtml(cat.label)}</span>
-        <span class="side-count">${countForCategory(cat.id)}</span>
-      </button>
-    `).join('');
+    el.sideNav.innerHTML = CATEGORIES.map((cat) => {
+      const label = pick(cat.label, cat.labelEn);
+      return `
+        <button class="side-item ${state.category === cat.id ? 'active' : ''}" type="button" data-cat="${cat.id}">
+          <span class="side-icon" aria-hidden="true">${ICONS[cat.icon]}</span>
+          <span class="side-label">${escapeHtml(label)}</span>
+          <span class="side-count">${countForCategory(cat.id)}</span>
+        </button>
+      `;
+    }).join('');
 
-    el.chipsTrack.innerHTML = CATEGORIES.map((cat) => `
-      <button
-        class="chip ${state.category === cat.id ? 'active' : ''}"
-        type="button"
-        role="tab"
-        aria-selected="${state.category === cat.id ? 'true' : 'false'}"
-        data-cat="${cat.id}"
-      >
-        <span>${escapeHtml(cat.label)}</span>
-        <span class="chip-num">${countForCategory(cat.id)}</span>
-      </button>
-    `).join('');
+    el.chipsTrack.innerHTML = CATEGORIES.map((cat) => {
+      const label = pick(cat.label, cat.labelEn);
+      return `
+        <button
+          class="chip ${state.category === cat.id ? 'active' : ''}"
+          type="button"
+          role="tab"
+          aria-selected="${state.category === cat.id ? 'true' : 'false'}"
+          data-cat="${cat.id}"
+        >
+          <span>${escapeHtml(label)}</span>
+          <span class="chip-num">${countForCategory(cat.id)}</span>
+        </button>
+      `;
+    }).join('');
 
     el.sideNav.querySelectorAll('[data-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -509,13 +1007,15 @@
   }
 
   function renderQuickList() {
+    const t = ui();
     el.sideQuickList.innerHTML = WORKS.map((work) => {
+      const wt = workText(work);
       const cls = work.section === 'spotlight' ? 'is-priority' : (work.section === 'ghibli' ? 'is-ghibli' : '');
       const downloadAttr = work.isArchive ? ' download' : '';
       return `
-        <a class="side-quick-link ${cls}" href="${work.href}"${downloadAttr} title="直接開啟 ${escapeHtml(work.filename)}">
+        <a class="side-quick-link ${cls}" href="${work.href}"${downloadAttr} title="${escapeHtml(t.quickLinkTitle(work.filename))}">
           <span class="side-quick-dot" aria-hidden="true"></span>
-          <span class="side-quick-text">${escapeHtml(work.title.split(' · ')[0])}</span>
+          <span class="side-quick-text">${escapeHtml(wt.shortTitle)}</span>
         </a>
       `;
     }).join('');
@@ -531,9 +1031,11 @@
   }
 
   /* ========================================================================
-     7. Card Builder (YouTube Structure × Instagram Swipeable Photo Carousel)
+     9. Card Builder (YouTube Structure × Instagram Swipeable Photo Carousel)
      ======================================================================== */
   function buildCard(work) {
+    const t = ui();
+    const wt = workText(work);
     const curIdx = state.slideIndex[work.id] || 0;
     const total = work.photos.length;
     const isSpotlight = work.section === 'spotlight';
@@ -541,27 +1043,30 @@
     card.className = `work-card${isSpotlight ? ' is-spotlight' : ''}`;
     card.dataset.workId = work.id;
 
-    const slidesHtml = work.photos.map((photo, idx) => `
-      <div class="ig-slide">
-        <a
-          class="ig-slide-link"
-          href="${work.href}"
-          ${work.isArchive ? 'download' : ''}
-          aria-label="開啟 ${escapeHtml(work.title)}（預覽圖 ${idx + 1}）"
-        >
-          <img src="${photo.src}" alt="${escapeHtml(work.title)} — ${escapeHtml(photo.caption)}" decoding="async">
-        </a>
-      </div>
-    `).join('');
+    const slidesHtml = work.photos.map((photo, idx) => {
+      const cap = photoCaption(photo);
+      return `
+        <div class="ig-slide">
+          <a
+            class="ig-slide-link"
+            href="${work.href}"
+            ${work.isArchive ? 'download' : ''}
+            aria-label="${escapeHtml(wt.title)} (${idx + 1})"
+          >
+            <img src="${photo.src}" alt="${escapeHtml(wt.title)} — ${escapeHtml(cap)}" decoding="async">
+          </a>
+        </div>
+      `;
+    }).join('');
 
     const dotsHtml = total > 1
-      ? `<div class="ig-dots" role="tablist" aria-label="切換預覽照片">
+      ? `<div class="ig-dots" role="tablist">
           ${work.photos.map((_, idx) => `
             <button
               class="ig-dot${idx === curIdx ? ' active' : ''}"
               type="button"
               data-dot="${idx}"
-              aria-label="顯示第 ${idx + 1} 張照片"
+              aria-label="${escapeHtml(t.dotAria(idx + 1))}"
             ></button>
           `).join('')}
         </div>`
@@ -571,7 +1076,7 @@
       ? `
         <div class="archive-links">
           ${work.archiveFiles.map((f) => `
-            <a class="btn-zip" href="${f.href}" download title="${escapeHtml(f.desc)} (${escapeHtml(f.size)})">
+            <a class="btn-zip" href="${f.href}" download title="${escapeHtml(pick(f.desc, f.descEn))} (${escapeHtml(f.size)})">
               ${ICONS.download}
               <span>${escapeHtml(f.label.replace('.zip', ''))}</span>
             </a>
@@ -582,21 +1087,21 @@
         ? `
           <a class="btn-open" href="${work.href}" download>
             ${ICONS.download}
-            <span>下載專案 ZIP (${escapeHtml(work.size)})</span>
+            <span>${escapeHtml(t.downloadZip(wt.size))}</span>
           </a>
-          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="全螢幕滑動看大圖">
+          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.galleryTitle)}">
             ${ICONS.images}
-            <span>大圖 (${total})</span>
+            <span>${escapeHtml(t.galleryBtn(total))}</span>
           </button>
         `
         : `
           <a class="btn-open" href="${work.href}">
-            <span>開啟互動網頁</span>
+            <span>${escapeHtml(t.openWeb)}</span>
             ${ICONS.arrowRight}
           </a>
-          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="全螢幕滑動看大圖">
+          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.galleryTitle)}">
             ${ICONS.images}
-            <span>大圖 (${total})</span>
+            <span>${escapeHtml(t.galleryBtn(total))}</span>
           </button>
         `;
 
@@ -607,22 +1112,22 @@
         </div>
         <div class="ig-gradient" aria-hidden="true"></div>
 
-        <span class="ig-badge-left${work.isHot ? ' is-hot' : ''}">${escapeHtml(work.priorityLabel)}</span>
+        <span class="ig-badge-left${work.isHot ? ' is-hot' : ''}">${escapeHtml(wt.priorityLabel)}</span>
 
         <div class="ig-top-right">
           <span class="ig-counter" data-counter>${curIdx + 1} / ${total}</span>
-          <button class="ig-expand-btn" type="button" data-open-lightbox="${work.id}" title="放大預覽全部照片" aria-label="全螢幕檢視 ${escapeHtml(work.title)} 照片">
+          <button class="ig-expand-btn" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.expandTitle)}" aria-label="${escapeHtml(t.expandTitle)}">
             ${ICONS.expand}
           </button>
         </div>
 
         ${total > 1 ? `
-          <button class="ig-nav prev" type="button" data-nav="prev" aria-label="上一張預覽圖" ${curIdx === 0 ? 'disabled' : ''}>${ICONS.prev}</button>
-          <button class="ig-nav next" type="button" data-nav="next" aria-label="下一張預覽圖" ${curIdx === total - 1 ? 'disabled' : ''}>${ICONS.next}</button>
+          <button class="ig-nav prev" type="button" data-nav="prev" aria-label="${escapeHtml(t.prevSlideAria)}" ${curIdx === 0 ? 'disabled' : ''}>${ICONS.prev}</button>
+          <button class="ig-nav next" type="button" data-nav="next" aria-label="${escapeHtml(t.nextSlideAria)}" ${curIdx === total - 1 ? 'disabled' : ''}>${ICONS.next}</button>
         ` : ''}
 
         <div class="ig-bottom-bar">
-          <span class="ig-caption" data-caption>${escapeHtml(work.photos[curIdx].caption)}</span>
+          <span class="ig-caption" data-caption>${escapeHtml(photoCaption(work.photos[curIdx]))}</span>
           ${dotsHtml}
         </div>
       </div>
@@ -631,20 +1136,20 @@
         <div class="card-head">
           <div class="card-emblem tone-${work.badgeTone}" aria-hidden="true">${escapeHtml(work.emblem)}</div>
           <div class="card-titles">
-            <a class="card-title-link" href="${work.href}" ${work.isArchive ? 'download' : ''}>${escapeHtml(work.title)}</a>
+            <a class="card-title-link" href="${work.href}" ${work.isArchive ? 'download' : ''}>${escapeHtml(wt.title)}</a>
             <div class="card-meta-line">
               <span class="card-filename">${escapeHtml(work.filename)}</span>
               <span>·</span>
-              <span>${escapeHtml(work.size)}</span>
-              ${work.extraLink ? `<a class="card-extra-link" href="${work.extraLink.href}" title="另含 ${escapeHtml(work.extraLink.href)}">${escapeHtml(work.extraLink.label)} ↗</a>` : ''}
+              <span>${escapeHtml(wt.size)}</span>
+              ${work.extraLink ? `<a class="card-extra-link" href="${work.extraLink.href}" title="${escapeHtml(work.extraLink.href)}">${escapeHtml(wt.extraLinkLabel)} ↗</a>` : ''}
             </div>
           </div>
         </div>
 
-        <p class="card-summary">${escapeHtml(work.summary)}</p>
+        <p class="card-summary">${escapeHtml(wt.summary)}</p>
 
         <div class="card-tags">
-          ${work.tags.map((t) => `<span class="feature-tag">${escapeHtml(t)}</span>`).join('')}
+          ${wt.tags.map((tag) => `<span class="feature-tag">${escapeHtml(tag)}</span>`).join('')}
         </div>
 
         <div class="card-actions">
@@ -667,7 +1172,7 @@
   }
 
   /* ========================================================================
-     8. Instagram-Style Swipe / Drag / Arrow / Dot Carousel Interaction
+     10. Instagram-Style Swipe / Drag / Arrow / Dot Carousel Interaction
      ======================================================================== */
   function attachCarousel(card, work) {
     const carousel = card.querySelector('.ig-carousel');
@@ -685,7 +1190,7 @@
       track.classList.remove('is-dragging');
       track.style.transform = `translate3d(-${clamped * 100}%, 0, 0)`;
       if (counterEl) counterEl.textContent = `${clamped + 1} / ${total}`;
-      if (captionEl) captionEl.textContent = work.photos[clamped].caption;
+      if (captionEl) captionEl.textContent = photoCaption(work.photos[clamped]);
       if (prevBtn) prevBtn.disabled = clamped === 0;
       if (nextBtn) nextBtn.disabled = clamped === total - 1;
       dots.forEach((d, i) => d.classList.toggle('active', i === clamped));
@@ -717,7 +1222,6 @@
 
     if (total <= 1) return;
 
-    // Touch & mouse horizontal swipe support (Instagram feel)
     let startX = 0;
     let startY = 0;
     let deltaX = 0;
@@ -776,7 +1280,6 @@
     carousel.addEventListener('pointerup', finishDrag);
     carousel.addEventListener('pointercancel', finishDrag);
 
-    // Prevent link navigation if user was swiping photos horizontally
     carousel.addEventListener('click', (e) => {
       if (suppressNextClick) {
         e.preventDefault();
@@ -786,17 +1289,17 @@
   }
 
   /* ========================================================================
-     9. Render Entire Feed (Maintaining Strict Priority & Rear Ghibli Section)
+     11. Render Entire Feed (Maintaining Strict Priority & Rear Ghibli Section)
      ======================================================================== */
   function renderFeed() {
+    const t = ui();
     const filtered = WORKS.filter(matchesFilter);
     const spotlights = filtered.filter((w) => w.section === 'spotlight');
     const mains = filtered.filter((w) => w.section === 'main');
     const ghiblis = filtered.filter((w) => w.section === 'ghibli');
 
-    el.resultMeta.textContent = `顯示 ${filtered.length} / ${WORKS.length} 項作品`;
+    el.resultMeta.textContent = t.resultMeta(filtered.length, WORKS.length);
 
-    // Spotlight section
     el.spotlightGrid.innerHTML = '';
     if (spotlights.length > 0) {
       el.spotlightSection.hidden = false;
@@ -805,47 +1308,47 @@
       el.spotlightSection.hidden = true;
     }
 
-    // Main works section
     el.mainWorksGrid.innerHTML = '';
     el.mainWorksGrid.classList.toggle('wide-mode', state.wideMode);
     if (mains.length > 0) {
       el.mainWorksSection.hidden = false;
-      el.mainWorksCount.textContent = `${mains.length} 件作品`;
+      el.mainWorksCount.textContent = t.mainCount(mains.length);
       mains.forEach((w) => el.mainWorksGrid.appendChild(buildCard(w)));
     } else {
       el.mainWorksSection.hidden = true;
     }
 
-    // Rear Ghibli section
     el.ghibliWorksGrid.innerHTML = '';
     el.ghibliWorksGrid.classList.toggle('wide-mode', state.wideMode);
     if (ghiblis.length > 0) {
       el.ghibliSection.hidden = false;
-      el.ghibliWorksCount.textContent = `${ghiblis.length} 項收錄`;
+      el.ghibliWorksCount.textContent = t.ghibliCount(ghiblis.length);
       ghiblis.forEach((w) => el.ghibliWorksGrid.appendChild(buildCard(w)));
     } else {
       el.ghibliSection.hidden = true;
     }
 
-    // Empty state
     el.emptyState.hidden = filtered.length > 0;
   }
 
   /* ========================================================================
-     10. Full-Screen Instagram Photo Lightbox Modal
+     12. Full-Screen Instagram Photo Lightbox Modal
      ======================================================================== */
   function renderLightboxSlide() {
+    const t = ui();
     const work = WORKS.find((w) => w.id === state.lightboxWorkId);
     if (!work) return;
+    const wt = workText(work);
     const total = work.photos.length;
     const idx = Math.max(0, Math.min(total - 1, state.lightboxIndex));
     state.lightboxIndex = idx;
     const photo = work.photos[idx];
+    const cap = photoCaption(photo);
 
     el.lbImg.src = photo.src;
-    el.lbImg.alt = `${work.title} — ${photo.caption}`;
-    el.lbCaptionIndex.textContent = `截圖預覽 ${idx + 1} / ${total}`;
-    el.lbCaptionText.textContent = photo.caption;
+    el.lbImg.alt = `${wt.title} — ${cap}`;
+    el.lbCaptionIndex.textContent = t.lbPreviewIndex(idx + 1, total);
+    el.lbCaptionText.textContent = cap;
     el.lbPrev.disabled = idx === 0;
     el.lbNext.disabled = idx === total - 1;
 
@@ -855,26 +1358,28 @@
   }
 
   function openLightbox(workId, startIdx) {
+    const t = ui();
     const work = WORKS.find((w) => w.id === workId);
     if (!work) return;
+    const wt = workText(work);
     state.lightboxWorkId = workId;
     state.lightboxIndex = startIdx || 0;
 
-    el.lbTitle.textContent = work.title;
+    el.lbTitle.textContent = wt.title;
     el.lbFilename.textContent = work.filename;
-    el.lbSize.textContent = work.size;
-    el.lbDesc.textContent = work.summary;
+    el.lbSize.textContent = wt.size;
+    el.lbDesc.textContent = wt.summary;
 
-    el.lbHighlights.innerHTML = work.highlights
+    el.lbHighlights.innerHTML = wt.highlights
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join('');
 
-    el.lbTags.innerHTML = work.tags
-      .map((t) => `<span class="feature-tag">${escapeHtml(t)}</span>`)
+    el.lbTags.innerHTML = wt.tags
+      .map((tag) => `<span class="feature-tag">${escapeHtml(tag)}</span>`)
       .join('');
 
     el.lbThumbs.innerHTML = work.photos.map((p, i) => `
-      <button class="lb-thumb${i === state.lightboxIndex ? ' active' : ''}" type="button" data-lb-thumb="${i}" aria-label="切換至第 ${i + 1} 張">
+      <button class="lb-thumb${i === state.lightboxIndex ? ' active' : ''}" type="button" data-lb-thumb="${i}" aria-label="${escapeHtml(t.dotAria(i + 1))}">
         <img src="${p.src}" alt="">
       </button>
     `).join('');
@@ -891,7 +1396,7 @@
       el.lbFooter.innerHTML = `
         <a class="btn-open" href="${f.href}" download>
           ${ICONS.download}
-          <span>下載 ${escapeHtml(f.label)} (${escapeHtml(f.size)})</span>
+          <span>${escapeHtml(t.downloadFile(f.label, f.size))}</span>
         </a>
       `;
     } else if (work.isArchive) {
@@ -908,10 +1413,10 @@
     } else {
       el.lbFooter.innerHTML = `
         <a class="btn-open" href="${work.href}">
-          <span>立即開啟此互動網頁</span>
+          <span>${escapeHtml(t.openWebNow)}</span>
           ${ICONS.arrowRight}
         </a>
-        ${work.extraLink ? `<a class="btn-preview" style="justify-content:center" href="${work.extraLink.href}">另可前往 ${escapeHtml(work.extraLink.label)} (${escapeHtml(work.extraLink.href)})</a>` : ''}
+        ${work.extraLink ? `<a class="btn-preview" style="justify-content:center" href="${work.extraLink.href}">${escapeHtml(t.extraRouteHint(wt.extraLinkLabel, work.extraLink.href))}</a>` : ''}
       `;
     }
 
@@ -932,7 +1437,7 @@
   }
 
   /* ========================================================================
-     11. Sidebar, Theme, Search & Keyboard Wiring
+     13. Sidebar, Theme, Language, Search & Keyboard Wiring
      ======================================================================== */
   function isMobile() {
     return window.innerWidth <= 960;
@@ -970,15 +1475,12 @@
   }
 
   function initEvents() {
-    // Intro controls
     el.skipIntro.addEventListener('click', () => dismissIntro(true));
     el.replayIntro.addEventListener('click', () => startIntro());
 
-    // Sidebar toggle
     el.sidebarToggle.addEventListener('click', toggleSidebar);
     el.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
 
-    // Brand Home reset
     el.brandHome.addEventListener('click', (e) => {
       e.preventDefault();
       state.query = '';
@@ -988,7 +1490,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Search live filter
     el.searchInput.addEventListener('input', () => {
       state.query = el.searchInput.value;
       syncSearchUi();
@@ -1010,7 +1511,14 @@
       setCategory('all');
     });
 
-    // Theme switcher
+    // Language switcher (zh <-> en)
+    if (el.btnLang) {
+      el.btnLang.addEventListener('click', () => {
+        applyLanguage(state.lang === 'zh' ? 'en' : 'zh');
+      });
+    }
+
+    // Theme switcher (dark <-> light)
     el.btnTheme.addEventListener('click', () => {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
     });
@@ -1084,16 +1592,16 @@
   }
 
   /* ========================================================================
-     12. Boot
+     14. Boot (Restore Saved Theme & Language)
      ======================================================================== */
   try {
-    const saved = localStorage.getItem('aws-showcase-theme');
-    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    const savedTheme = localStorage.getItem('aws-showcase-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+    const savedLang = localStorage.getItem('aws-showcase-lang');
+    if (savedLang === 'en' || savedLang === 'zh') state.lang = savedLang;
   } catch (_) {}
 
-  renderNavAndChips();
-  renderQuickList();
-  renderFeed();
+  applyLanguage(state.lang);
   initEvents();
   startIntro();
 })();
