@@ -56,7 +56,7 @@
       photos: [
         { src: './assets/previews/lunch-run-1.jpg', caption: '主視覺封面 · 台北夜街警車圍捕與外送極速狂飆' },
         { src: './assets/previews/lunch-run-2.jpg', caption: '版本典藏大廳 · V6 至 V17 共 12 個演化版本任選暢玩' },
-        { src: './assets/previews/lunch-run-3.jpg', caption: 'V17 逃亡車庫 · 10 種車型性能、配色、尾翼與角色自訂面板' }
+        { src: './assets/previews/lunch-run-3.jpg', caption: 'V17 實戰街頭追逐 · 台北鬧區、警車圍捕、撞開標語與即時雷達 HUD' }
       ]
     },
     {
@@ -210,32 +210,33 @@
       id: 'ghibli-valley',
       section: 'ghibli',
       category: 'ghibli',
-      priorityLabel: '吉卜力特輯 · 獨立探索版',
-      title: '吉卜力山谷 · Ghibli Valley 3D 探索世界',
-      filename: 'ghibli-world/ghibli-valley-standalone.html',
-      href: './ghibli-world/ghibli-valley-standalone.html',
-      size: '5.6 MB',
+      priorityLabel: '吉卜力特輯 · 104× 細作新版',
+      title: '吉普力山谷 · 1:1 第三人稱建築與山水細作版',
+      filename: 'Valley-Detail.html',
+      href: './Valley-Detail.html',
+      size: '45.6 MB',
       badgeTone: 'teal',
       emblem: '谷',
-      summary: '可直接在瀏覽器開啟的獨立版吉卜力奇幻山谷！第三人稱角色漫步青草丘陵，探訪湯屋油屋、神隱隧道、海上鐵道站與遠處山谷地標，支援日夜光影切換。',
-      tags: ['第三人稱漫步', '油屋與海上鐵道', '獨立單檔直開', 'Ghibli'],
+      summary: '全新升級 104 倍幾何細節（展開逾 1,626 萬三角面）的離線單檔吉普力山谷！完整內嵌 9 座經典地標「完整＋廢墟」共 18 組 GLB 模型，支援帽店／小屋室內第一人稱漫步與午後／夕陽／星夜切換。',
+      tags: ['104× 細作 GLB', '9 大地標完整／遺跡', '室內第一人稱漫步', '離線單檔直開'],
       highlights: [
-        '連結至完整封裝的 ghibli-valley-standalone.html，免建置工具點開即可遊玩',
-        '第三人稱草帽旅人穿梭翠綠山丘、木造紅橋與油屋建築群，探索多個經典場景地標',
-        '支援快捷鍵切換地標鏡頭與黃昏／白晝天色光影'
+        '按 1–9 一鍵傳送至油屋、移動城堡、神明街隧道、哈特帽子店、海上電車、錢婆婆小屋、秘密花園、皇宮與港灣',
+        '按 4→I 或 6→I 走進帽子店與錢婆婆小屋室內探索；按 V 全景、F 查看三處建築細節、R 切換遺跡狀態、T 切換天色',
+        '單一 HTML 完整封裝 18 組高精細 GLB 與碰撞網格，免安裝直接點開即玩（Q 鍵可切換省電／精細模式）'
       ],
       photos: [
-        { src: './assets/previews/ghibli-valley-1.jpg', caption: '實機探索畫面 · 草帽旅人立於油屋紅橋與山谷大道前' },
-        { src: './assets/previews/ghibli-sheet-aburaya.jpg', caption: '山谷主地標設計 · 油屋立體結構與紅橋水車概念參考' },
-        { src: './assets/previews/ghibli-sheet-tunnel.jpg', caption: '神隱街道隧道 · 奇幻入口建築質感與光影參考' },
-        { src: './assets/previews/ghibli-sheet-railway.jpg', caption: '海上鐵道站 · 完整與遺跡雙狀態建築設計' }
+        { src: './assets/previews/valley-detail-1.jpg', caption: '油屋與朱紅拱橋 · 104× 細作立體屋瓦、燈籠群與石階造景' },
+        { src: './assets/previews/valley-detail-2.jpg', caption: '霍爾的移動城堡 · 山谷實景機械巨口、鉚釘鐵板與齒輪步行腿' },
+        { src: './assets/previews/valley-detail-3.jpg', caption: '海上電車與沼底第六站 · 石拱橋鐵道與海面微光實機畫面' },
+        { src: './assets/previews/valley-detail-4.jpg', caption: '錢婆婆沼澤木屋 · 星夜螢火、煙囪炊煙與可進入室內探索' },
+        { src: './assets/previews/valley-detail-5.jpg', caption: '蘇菲的哈特帽子店 · 歐風木構櫥窗與第一人稱室內陳列漫步' }
       ]
     },
     {
       id: 'howl-castle',
       section: 'ghibli',
       category: 'ghibli',
-      priorityLabel: '吉卜力特輯 · 3D 機械展示',
+      priorityLabel: '吉卜力特輯 · 獨立 3D 機械展示',
       title: '霍爾的移動城堡 · 程式化 3D 互動展示',
       filename: 'howl-castle/howl-castle-standalone.html',
       href: './howl-castle/howl-castle-standalone.html',
@@ -253,39 +254,39 @@
         { src: './assets/previews/howl-castle-1.jpg', caption: '經典 3/4 視角 · 銅綠穹頂、木構群屋、大齒輪與機械步行腿' },
         { src: './assets/previews/howl-castle-2.jpg', caption: '正面對稱構圖 · 雙側吊臂、煙囪白煙與正面炮口結構' },
         { src: './assets/previews/howl-castle-3.jpg', caption: '巨口特寫鏡頭 · 鉚釘鐵板、磚紋巨口與金屬管線細節' },
-        { src: './assets/previews/howl-castle-4.jpg', caption: '低角仰望視角 · 感受移動城堡層層堆疊的建築量感' }
+        { src: './assets/previews/howl-castle-4.jpg', caption: '低角仰望視角 · 感受移動城堡層層堆疊的建築量感' },
+        { src: './assets/previews/howl-castle-5.jpg', caption: '背面機械側視 · 石造圓塔、木質階梯、雙側吊臂與背部渦輪' }
       ]
     },
     {
       id: 'ghibli-archives',
       section: 'ghibli',
       category: 'ghibli',
-      priorityLabel: '吉卜力特輯 · 素材典藏 ZIP',
-      title: '吉卜力建築參考與 3D 模型素材包 (01–03)',
-      filename: 'ghibli01.zip · ghibli02.zip · ghibli03.zip',
-      href: './ghibli01.zip',
+      priorityLabel: '吉卜力特輯 · 完整專案與 GLB 套件',
+      title: '吉普力山谷完整專案與 18 組細作 GLB 建模包',
+      filename: 'Valley-Detail-Project.zip',
+      href: './Valley-Detail-Project.zip',
       isArchive: true,
       archiveFiles: [
-        { label: 'ghibli01.zip', desc: '18 張高清三視圖與 3D 主視覺', size: '18 MB', href: './ghibli01.zip' },
-        { label: 'ghibli02.zip', desc: '114 張多視角 AI3D 切圖', size: '15 MB', href: './ghibli02.zip' },
-        { label: 'ghibli03.zip', desc: '50 個完整/廢墟 GLB 3D 模型', size: '3 MB', href: './ghibli03.zip' }
+        { label: 'Valley-Detail-Project.zip', desc: '完整原始碼 + 18 組 104× 細作 GLB 建築模型 + 離線 HTML', size: '42.1 MB', href: './Valley-Detail-Project.zip' }
       ],
-      size: '共 36 MB',
+      size: '42.1 MB',
       badgeTone: 'teal',
       emblem: '藏',
-      summary: '完整收錄倉庫內三大吉卜力設計與模型壓縮檔：包含 18 張建築正交三視圖與 3D 英雄圖、114 張多角度 AI3D 貼圖裁切，以及 50 個可直接匯入 Three.js 的 GLB 建築模型。',
-      tags: ['18 張高解析參考圖', '114 張多視角切圖', '50 個 GLB 模型', '一鍵下載'],
+      summary: '新版吉普力山谷完整專案壓縮檔！內含 03_glb_models 全部 18 個完整／廢墟 104× 細作 GLB 建築模型、Three.js 原始碼（地形、湖面、材質著色器、第三人稱控制器）、模型審計表與建置腳本。',
+      tags: ['18 組細作 GLB 模型', '完整 Three.js 原始碼', '完整／遺跡雙版本', '一鍵下載 ZIP'],
       highlights: [
-        'ghibli01.zip（18 MB）：油屋、霍爾城堡、帽店、海原電鐵站、王宮等 9 組正交設計與 3D 主視覺',
-        'ghibli02.zip（15 MB）：114 張標準化多視角裁切素材，便於 3D 重建與貼圖參考',
-        'ghibli03.zip（3 MB）：50 個完整版與廢墟版 .glb 建築三維模型檔，可直接載入引擎使用'
+        '03_glb_models/ 收錄 9 大吉卜力地標之完整版與廢墟版共 18 個 .glb 模型，支援 EXT_mesh_gpu_instancing',
+        '附完整 Vite + Three.js 開發原始碼（terrain、shore、lake、ghibliMaterials、tpsController）與 build-standalone.mjs',
+        '內附 README.md 操作指南與 model-audit.json 精確三角面展開審計資料'
       ],
       photos: [
-        { src: './assets/previews/ghibli-archive-1.jpg', caption: 'ghibli01 參考圖 · 油屋前／側／背正交建築三視圖' },
-        { src: './assets/previews/ghibli-sheet-howl.jpg', caption: 'ghibli01 英雄圖 · 霍爾的移動城堡 3D 高精細造型概念' },
-        { src: './assets/previews/ghibli-archive-2.jpg', caption: 'ghibli01 參考圖 · 霍爾移動城堡正交工程線稿與設色' },
-        { src: './assets/previews/ghibli-archive-3.jpg', caption: 'ghibli01 參考圖 · 蘇菲帽子店與歐風鎮街三視建築圖' },
-        { src: './assets/previews/ghibli-archive-4.jpg', caption: 'ghibli01 參考圖 · 海原電鐵與奇幻聚落完整／遺跡對照' }
+        { src: './assets/previews/valley-detail-6.jpg', caption: '03_glb_models · 神明飲食街與紅磚鐘樓隧道細作 GLB 實景' },
+        { src: './assets/previews/valley-detail-7.jpg', caption: '03_glb_models · 秘密花園木屋、溪流石橋與歐風涼亭建模' },
+        { src: './assets/previews/valley-detail-8.jpg', caption: '完整／廢墟雙態 · 金斯伯里皇宮遺跡版 GLB 破窗與殘牆細節' },
+        { src: './assets/previews/valley-detail-9.jpg', caption: '03_glb_models · 波特海文港灣石造鐘塔與重型木架吊臂' },
+        { src: './assets/previews/valley-detail-1.jpg', caption: '主力地標 GLB · 油屋與朱紅拱橋完整建築立體構件展開' },
+        { src: './assets/previews/valley-detail-2.jpg', caption: '主力地標 GLB · 移動城堡山谷版完整／廢墟雙模型收錄' }
       ]
     }
   ];
@@ -566,7 +567,7 @@
         </div>`
       : '';
 
-    const footerActionsHtml = work.isArchive
+    const footerActionsHtml = work.isArchive && work.archiveFiles.length > 1
       ? `
         <div class="archive-links">
           ${work.archiveFiles.map((f) => `
@@ -577,16 +578,27 @@
           `).join('')}
         </div>
       `
-      : `
-        <a class="btn-open" href="${work.href}">
-          <span>開啟互動網頁</span>
-          ${ICONS.arrowRight}
-        </a>
-        <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="全螢幕滑動看大圖">
-          ${ICONS.images}
-          <span>大圖 (${total})</span>
-        </button>
-      `;
+      : work.isArchive
+        ? `
+          <a class="btn-open" href="${work.href}" download>
+            ${ICONS.download}
+            <span>下載專案 ZIP (${escapeHtml(work.size)})</span>
+          </a>
+          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="全螢幕滑動看大圖">
+            ${ICONS.images}
+            <span>大圖 (${total})</span>
+          </button>
+        `
+        : `
+          <a class="btn-open" href="${work.href}">
+            <span>開啟互動網頁</span>
+            ${ICONS.arrowRight}
+          </a>
+          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="全螢幕滑動看大圖">
+            ${ICONS.images}
+            <span>大圖 (${total})</span>
+          </button>
+        `;
 
     card.innerHTML = `
       <div class="ig-carousel" data-carousel="${work.id}">
@@ -874,7 +886,15 @@
       });
     });
 
-    if (work.isArchive) {
+    if (work.isArchive && work.archiveFiles.length === 1) {
+      const f = work.archiveFiles[0];
+      el.lbFooter.innerHTML = `
+        <a class="btn-open" href="${f.href}" download>
+          ${ICONS.download}
+          <span>下載 ${escapeHtml(f.label)} (${escapeHtml(f.size)})</span>
+        </a>
+      `;
+    } else if (work.isArchive) {
       el.lbFooter.innerHTML = `
         <div class="archive-links">
           ${work.archiveFiles.map((f) => `
