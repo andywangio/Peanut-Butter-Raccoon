@@ -1336,24 +1336,40 @@ SOFTWARE.
       border-color: transparent;
     }
 
-    /* Webcam Hand HUD */
+    /* Webcam Hand Particle Tracking HUD (Enlarged & High-Craft) */
     #handHud {
       position: fixed;
-      left: clamp(14px, 2.2vw, 26px);
-      top: clamp(64px, 8.2vh, 80px);
-      width: 132px;
-      height: 96px;
-      border-radius: 20px;
-      background: rgba(14, 16, 28, 0.66);
-      border: 1px solid rgba(248, 206, 70, 0.32);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      left: clamp(66px, 5.8vw, 84px);
+      top: calc(clamp(72px, 12vh, 108px) + 52px);
+      width: 248px;
+      height: 184px;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 42%, rgba(28, 36, 46, 0.82) 0%, rgba(10, 13, 20, 0.88) 100%);
+      border: 1.5px solid rgba(255, 224, 146, 0.56);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.62),
+        0 0 0 3px rgba(255, 214, 122, 0.12),
+        0 0 32px rgba(248, 206, 70, 0.24),
+        inset 0 1px 0 rgba(255, 250, 232, 0.28);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
       overflow: hidden;
-      z-index: 14;
+      z-index: 17;
       opacity: 0;
-      transform: translateY(-10px) scale(0.9);
+      transform: translateY(-12px) scale(0.9);
       pointer-events: none;
-      transition: all 0.45s var(--ease-spring);
+      transition: opacity 0.42s var(--ease-apple), transform 0.48s var(--ease-spring);
+    }
+
+    #handHud::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 15px;
+      border: 1px dashed rgba(255, 226, 152, 0.18);
+      pointer-events: none;
+      z-index: 1;
     }
 
     #handHud.visible {
@@ -1362,6 +1378,8 @@ SOFTWARE.
     }
 
     #handHudCanvas {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
       display: block;
@@ -1732,6 +1750,12 @@ SOFTWARE.
   #animalTools select, #animalTools textarea, #animalTools input { font-size: 16px; }
 }
 
+.gesture-btn-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 #gestureToggle,
 #photoUploadBtn,
 #soundToggle {
@@ -1747,6 +1771,129 @@ SOFTWARE.
   font: 700 12px/1 var(--font-sans);
   box-shadow: 0 0 0 3px #ffd27b22, 0 3px 20px #ffbd5866;
   white-space: nowrap;
+}
+
+#gestureToggle {
+  overflow: hidden;
+  isolation: isolate;
+  animation: gesture-btn-pulse 5.6s cubic-bezier(.22,.7,.25,1) infinite;
+}
+
+#gestureToggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 18%, rgba(255, 255, 255, 0.72) 47%, rgba(255, 248, 220, 0.92) 51%, transparent 60%);
+  transform: translateX(-115%);
+  animation: gesture-light-sweep 5.6s ease-in-out infinite;
+}
+
+#gestureToggle.active,
+#gestureToggle.active::after {
+  animation: none;
+}
+
+#gestureArrowCue {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  width: 46px;
+  height: 50px;
+  pointer-events: none;
+  z-index: 23;
+  transform: translate3d(-50%, 0, 0);
+  transform-origin: center top;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 224, 138, 0.95))
+    drop-shadow(0 0 20px rgba(255, 178, 66, 0.62));
+  animation: gesture-arrow-cue 5.6s cubic-bezier(.22,.7,.25,1) infinite;
+  transition: opacity 0.35s var(--ease-apple);
+}
+
+#gestureArrowCue svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+#gestureArrowCue .arrow-echo {
+  transform-origin: 24px 36px;
+  animation: gesture-arrow-echo 5.6s ease-in-out infinite;
+}
+
+#gestureArrowCue .arrow-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gesture-arrow-spark 5.6s ease-in-out infinite;
+}
+
+#gestureArrowCue .arrow-spark-b {
+  animation-delay: 0.08s;
+}
+
+#gestureToggle.active + #gestureArrowCue {
+  opacity: 0 !important;
+  animation: none;
+}
+
+@keyframes gesture-btn-pulse {
+  0%, 78%, 100% {
+    box-shadow: 0 0 0 3px #ffd27b22, 0 3px 20px #ffbd5866;
+  }
+  86% {
+    box-shadow: 0 0 0 5px rgba(255, 232, 162, 0.42), 0 0 30px rgba(255, 204, 102, 0.95);
+  }
+  94% {
+    box-shadow: 0 0 0 3px rgba(255, 220, 132, 0.3), 0 4px 24px rgba(255, 192, 86, 0.78);
+  }
+}
+
+@keyframes gesture-light-sweep {
+  0%, 79% { transform: translateX(-115%); }
+  94%, 100% { transform: translateX(115%); }
+}
+
+@keyframes gesture-arrow-cue {
+  0%, 72% {
+    opacity: 0.34;
+    transform: translate3d(-50%, 5px, 0) scale(0.92);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(-50%, -4px, 0) scale(1.14);
+  }
+  84% {
+    opacity: 1;
+    transform: translate3d(-50%, 3px, 0) scale(1.0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate3d(-50%, -6px, 0) scale(1.18);
+  }
+  96% {
+    opacity: 0.82;
+    transform: translate3d(-50%, 1px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 0.34;
+    transform: translate3d(-50%, 5px, 0) scale(0.92);
+  }
+}
+
+@keyframes gesture-arrow-echo {
+  0%, 74% { opacity: 0; transform: translateY(8px) scale(0.8); }
+  82% { opacity: 0.85; transform: translateY(0px) scale(1.04); }
+  91% { opacity: 0.95; transform: translateY(-4px) scale(1.08); }
+  98%, 100% { opacity: 0; transform: translateY(-9px) scale(0.88); }
+}
+
+@keyframes gesture-arrow-spark {
+  0%, 74%, 100% { opacity: 0.18; transform: scale(0.55) rotate(0deg); }
+  82% { opacity: 1; transform: scale(1.22) rotate(45deg); }
+  90% { opacity: 1; transform: scale(1.32) rotate(90deg); }
+  97% { opacity: 0.3; transform: scale(0.7) rotate(125deg); }
 }
 #gestureToggle svg,
 #photoUploadBtn svg,
@@ -1890,7 +2037,7 @@ SOFTWARE.
 #gestureGuide li + li { margin-top: 5px; }
 #gestureStatus { top: auto; bottom: 76px; padding: 8px 12px; }
 #gestureStatus:empty { display: none; }
-#handHud { top: calc(clamp(72px, 12vh, 108px) + 52px); z-index: 13; }
+#handHud { top: calc(clamp(72px, 12vh, 108px) + 52px); z-index: 17; }
 
 #holidayReveal {
   position: fixed;
@@ -2014,7 +2161,7 @@ SOFTWARE.
   96% { opacity: 1; transform: translateX(-1px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cat-portrait, .cat-portrait::after, .studio-wordmark { animation: none; }
+  .cat-portrait, .cat-portrait::after, .studio-wordmark, #gestureToggle, #gestureToggle::after, #gestureArrowCue, #gestureArrowCue .arrow-echo, #gestureArrowCue .arrow-spark { animation: none; }
 }
 @media (max-width: 880px) {
   #editorialPlaque {
@@ -2074,7 +2221,18 @@ SOFTWARE.
     left: max(10px, env(safe-area-inset-left));
     max-width: min(260px, calc(100vw - 24px));
   }
-  #handHud { top: calc(max(10px, env(safe-area-inset-top)) + 144px); }
+  #handHud {
+    top: calc(max(10px, env(safe-area-inset-top)) + 142px);
+    left: max(50px, calc(env(safe-area-inset-left) + 46px));
+    width: 184px;
+    height: 138px;
+    border-radius: 18px;
+  }
+  #gestureArrowCue {
+    width: 36px;
+    height: 40px;
+    top: calc(100% + 4px);
+  }
   #couturePaletteDock {
     left: max(6px, env(safe-area-inset-left));
     top: 52%;
@@ -2416,15 +2574,42 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
       </svg>
     </button>
 
-    <button id="gestureToggle" class="glass-glyph-btn" type="button" aria-pressed="false" aria-describedby="gestureStatus">
-      <svg viewBox="0 0 24 24">
-        <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
-        <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/>
-        <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
-        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
-      </svg>
-      <span>手勢鏡頭</span>
-    </button>
+    <span class="gesture-btn-anchor">
+      <button id="gestureToggle" class="glass-glyph-btn" type="button" aria-pressed="false" aria-describedby="gestureStatus">
+        <svg viewBox="0 0 24 24">
+          <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/>
+          <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/>
+          <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/>
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+        </svg>
+        <span>手勢鏡頭</span>
+      </button>
+      <span id="gestureArrowCue" aria-hidden="true">
+        <svg viewBox="0 0 48 52" fill="none">
+          <defs>
+            <linearGradient id="arrowGoldGrad" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fffdf4"/>
+              <stop offset="32%" stop-color="#ffe79e"/>
+              <stop offset="72%" stop-color="#ebb04a"/>
+              <stop offset="100%" stop-color="#b97524" stop-opacity="0.72"/>
+            </linearGradient>
+            <linearGradient id="arrowInnerSheen" x1="24" y1="6" x2="24" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffd978" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Kinetic trailing echo chevron -->
+          <path class="arrow-echo" d="M14 40L24 30L34 40" stroke="url(#arrowGoldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Sculpted champagne-gold luxury arrow -->
+          <path d="M24 5L37 20.5L28.6 19.2L27.2 38.5C27.1 40.2 25.7 41.5 24 41.5C22.3 41.5 20.9 40.2 20.8 38.5L19.4 19.2L11 20.5L24 5Z" fill="url(#arrowGoldGrad)" stroke="#fff7dd" stroke-width="1.25" stroke-linejoin="round"/>
+          <!-- Faceted specular highlight ridge -->
+          <path d="M24 8.2L31.4 17.2L25.6 16.5L24.8 34.5L24 36L23.2 34.5L22.4 16.5L16.6 17.2L24 8.2Z" fill="url(#arrowInnerSheen)" opacity="0.72"/>
+          <!-- Flanking 4-point diamond starlight glints -->
+          <path class="arrow-spark" d="M8.5 7L9.7 10L12.7 11.2L9.7 12.4L8.5 15.4L7.3 12.4L4.3 11.2L7.3 10L8.5 7Z" fill="#fff7d6"/>
+          <path class="arrow-spark arrow-spark-b" d="M39.5 11L40.5 13.4L42.9 14.4L40.5 15.4L39.5 17.8L38.5 15.4L36.1 14.4L38.5 13.4L39.5 11Z" fill="#ffe49e"/>
+        </svg>
+      </span>
+    </span>
 
     <button id="photoUploadBtn" class="glass-glyph-btn" type="button" aria-label="Upload Artwork">
       <svg viewBox="0 0 24 24">
@@ -2463,6 +2648,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
       <li>在鏡頭前移動食指，控制場景的注視方向。</li>
       <li>張開手掌或伸直食指，讓聖誕樹散成星雲。</li>
       <li>收起食指或握拳，讓星雲回到聖誕樹。</li>
+      <li>對著鏡頭比出 1～4 根手指，施放 1～4 發精緻煙火。</li>
       <li>再按一次「手勢鏡頭」即可關閉。</li>
     </ul>
   </details>
@@ -2592,7 +2778,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffe29a;outline-offset:3p
 
   <video id="webcamVideo" playsinline muted hidden></video>
   <div id="handHud" aria-hidden="true">
-    <canvas id="handHudCanvas" width="264" height="192"></canvas>
+    <canvas id="handHudCanvas" width="496" height="368"></canvas>
   </div>
 
   <!-- Wordless Apple Slide-to-Gather Capsule -->
@@ -2786,6 +2972,7 @@ const uiLanguage = (() => {
     ['在鏡頭前移動食指，控制場景的注視方向。', 'Move your index finger in front of the camera to guide the scene’s gaze.'],
     ['張開手掌或伸直食指，讓聖誕樹散成星雲。', 'Open your palm or extend your index finger to scatter the tree into a nebula.'],
     ['收起食指或握拳，讓星雲回到聖誕樹。', 'Curl your index finger or make a fist to bring the tree back.'],
+    ['對著鏡頭比出 1～4 根手指，施放 1～4 發精緻煙火。', 'Hold up 1–4 fingers to launch 1–4 luxury fireworks.'],
     ['再按一次「手勢鏡頭」即可關閉。', 'Select “Gesture Camera” again to turn it off.'],
     ['星芒折射光度', 'Brilliance'],
     ['滑鼠控樹擺動柔韌度', 'Tree Sway'],
@@ -8297,9 +8484,121 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           });
         }
 
+        let noiseBuf = null;
+        function getNoiseBuffer(ac) {
+          if (noiseBuf && noiseBuf.sampleRate === ac.sampleRate) return noiseBuf;
+          const len = Math.floor(ac.sampleRate * 0.9);
+          noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = noiseBuf.getChannelData(0);
+          for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+          return noiseBuf;
+        }
+
+        function playFireworkLaunch() {
+          if (!enabled || sfxVolume <= 0.001) return;
+          const ac = ensureCtx();
+          if (!ac) return;
+          const out = sfxMaster || ac.destination;
+          const now = ac.currentTime;
+          try {
+            // Silky ascending air-whoosh
+            const src = ac.createBufferSource();
+            src.buffer = getNoiseBuffer(ac);
+            const bp = ac.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.Q.value = 3.2;
+            bp.frequency.setValueAtTime(680, now);
+            bp.frequency.exponentialRampToValueAtTime(2400, now + 0.42);
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.048, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+            src.connect(bp).connect(gain).connect(out);
+            src.start(now);
+            src.stop(now + 0.48);
+
+            // Delicate whistling sparkle shimmer
+            const osc = ac.createOscillator();
+            const og = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(920, now);
+            osc.frequency.exponentialRampToValueAtTime(1960, now + 0.36);
+            og.gain.setValueAtTime(0.0008, now);
+            og.gain.linearRampToValueAtTime(0.015, now + 0.09);
+            og.gain.exponentialRampToValueAtTime(0.0005, now + 0.38);
+            osc.connect(og).connect(out);
+            osc.start(now);
+            osc.stop(now + 0.4);
+          } catch (_) {}
+        }
+
+        function playFireworkBurst(intensity = 1) {
+          if (!enabled || sfxVolume <= 0.001) return;
+          const ac = ensureCtx();
+          if (!ac) return;
+          const out = sfxMaster || ac.destination;
+          const now = ac.currentTime;
+          const k = clamp(intensity, 0.65, 1.25);
+          try {
+            // Warm cinematic sub-thump
+            const thump = ac.createOscillator();
+            const tg = ac.createGain();
+            thump.type = 'sine';
+            thump.frequency.setValueAtTime(92, now);
+            thump.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+            tg.gain.setValueAtTime(0.14 * k, now);
+            tg.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            thump.connect(tg).connect(out);
+            thump.start(now);
+            thump.stop(now + 0.34);
+
+            // Wide atmospheric pyrotechnic bloom
+            const bloom = ac.createBufferSource();
+            bloom.buffer = getNoiseBuffer(ac);
+            const lp = ac.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(2800, now);
+            lp.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+            const bg = ac.createGain();
+            bg.gain.setValueAtTime(0.12 * k, now);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            bloom.connect(lp).connect(bg).connect(out);
+            bloom.start(now);
+            bloom.stop(now + 0.62);
+
+            // Delicate cascading champagne crackles
+            const crackleCount = 9;
+            for (let i = 0; i < crackleCount; i++) {
+              const t = now + 0.14 + Math.random() * 0.46;
+              const cr = ac.createBufferSource();
+              cr.buffer = getNoiseBuffer(ac);
+              const hp = ac.createBiquadFilter();
+              hp.type = 'highpass';
+              hp.frequency.value = 3200 + Math.random() * 2400;
+              const cg = ac.createGain();
+              cg.gain.setValueAtTime(0.028 * k, t);
+              cg.gain.exponentialRampToValueAtTime(0.0008, t + 0.045);
+              cr.connect(hp).connect(cg).connect(out);
+              cr.start(t, Math.random() * 0.2, 0.05);
+            }
+
+            // Whisper-soft starlight chime overtone
+            const chimeFreq = PENTATONIC_HZ[Math.floor(Math.random() * PENTATONIC_HZ.length)];
+            const chime = ac.createOscillator();
+            const chg = ac.createGain();
+            chime.type = 'sine';
+            chime.frequency.setValueAtTime(chimeFreq * 2, now + 0.02);
+            chg.gain.setValueAtTime(0.022 * k, now + 0.02);
+            chg.gain.exponentialRampToValueAtTime(0.0005, now + 0.68);
+            chime.connect(chg).connect(out);
+            chime.start(now + 0.02);
+            chime.stop(now + 0.7);
+          } catch (_) {}
+        }
+
         return { unlockAndEnable, toggle, playFoley, playCarolStep, prepareHolidayAudio,
-          playHolidayBells, scheduleAuntieBgm, setSfxVolume, setBgmVolume,
-          toggleSfxMute, toggleBgmMute,
+          playHolidayBells, playFireworkLaunch, playFireworkBurst, scheduleAuntieBgm,
+          setSfxVolume, setBgmVolume, toggleSfxMute, toggleBgmMute,
           getSfxVolume: () => sfxVolume, getBgmVolume: () => bgmVolume,
           holidayReady: () => !ctx || ctx.state === 'running' };
       })();
@@ -11196,6 +11495,619 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
         }
         return handsScript;
       }
+      // =========================================================================
+      // 10.5 Luxury Fine-Art Fireworks Engine + Enlarged Hand Particle HUD
+      // =========================================================================
+      const HAND_BONES = [
+        [0,1],[1,2],[2,3],[3,4],
+        [0,5],[5,6],[6,7],[7,8],
+        [5,9],[9,10],[10,11],[11,12],
+        [9,13],[13,14],[14,15],[15,16],
+        [13,17],[0,17],[17,18],[18,19],[19,20]
+      ];
+      const FINGERTIP_IDS = [4, 8, 12, 16, 20];
+
+      const FIREWORK_PALETTES = [
+        { core: '#ffffff', inner: '#fff7d6', primary: '#ffd573', tail: '#d68f30', glitter: '#fff9e6', pistil: '#8cf0c8', flash: 'rgba(255, 224, 144,' },
+        { core: '#ffffff', inner: '#ffe0ea', primary: '#ff7098', tail: '#c43260', glitter: '#ffe9b8', pistil: '#ffd97d', flash: 'rgba(255, 134, 174,' },
+        { core: '#ffffff', inner: '#dcfff0', primary: '#63ebb8', tail: '#1f9874', glitter: '#fff5c8', pistil: '#ffe18c', flash: 'rgba(118, 240, 198,' },
+        { core: '#ffffff', inner: '#e0f4ff', primary: '#72ccff', tail: '#3c74e0', glitter: '#ffffff', pistil: '#ffd985', flash: 'rgba(130, 206, 255,' },
+        { core: '#ffffff', inner: '#f2e0ff', primary: '#cc8eff', tail: '#7d44c2', glitter: '#ffe69c', pistil: '#8ce5ff', flash: 'rgba(202, 146, 255,' },
+        { core: '#ffffff', inner: '#ffead4', primary: '#ffa56e', tail: '#d95d42', glitter: '#fff3bc', pistil: '#ffe69c', flash: 'rgba(255, 178, 120,' }
+      ];
+      const SHELL_STYLES = ['chrysanthemum', 'willow', 'doubleRing', 'brocadeCrown'];
+
+      const FireworksEngine = (() => {
+        const rockets = [];
+        const sparks = [];
+        const flashes = [];
+        const glitters = [];
+        let paletteCursor = 0;
+        let shellCursor = 0;
+        let singleSideToggle = 0;
+
+        function hexToRgb(hex) {
+          const n = parseInt(hex.slice(1), 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+
+        function lerpColor(a, b, t) {
+          const k = clamp(t, 0, 1);
+          const r = Math.round(a[0] + (b[0] - a[0]) * k);
+          const g = Math.round(a[1] + (b[1] - a[1]) * k);
+          const bl = Math.round(a[2] + (b[2] - a[2]) * k);
+          return `rgb(${r},${g},${bl})`;
+        }
+
+        function spawnRocket(targetNormX, targetNormY, palette, shellStyle, scaleMul = 1) {
+          const w = overlayCanvas.width;
+          const h = overlayCanvas.height;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const tx = targetNormX * w;
+          const ty = targetNormY * h;
+          const sx = tx + (Math.random() - 0.5) * 0.14 * w;
+          const sy = h * 0.94;
+          const duration = 0.54 + Math.random() * 0.16;
+          rockets.push({
+            sx, sy, tx, ty,
+            x: sx, y: sy,
+            cx: (sx + tx) * 0.5 + (Math.random() - 0.5) * 65 * dpr,
+            cy: (sy + ty) * 0.5 - 35 * dpr,
+            age: 0,
+            duration,
+            palette,
+            shellStyle,
+            scaleMul,
+            trail: []
+          });
+          SoundEngine.playFireworkLaunch();
+        }
+
+        function explodeShell(x, y, palette, shellStyle, scaleMul) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const minDim = Math.min(overlayCanvas.width, overlayCanvas.height);
+          const radiusScale = (minDim / 920) * scaleMul;
+          const cCore = hexToRgb(palette.core);
+          const cInner = hexToRgb(palette.inner);
+          const cPrimary = hexToRgb(palette.primary);
+          const cTail = hexToRgb(palette.tail);
+          const cPistil = hexToRgb(palette.pistil);
+
+          flashes.push({
+            x, y,
+            age: 0,
+            life: 0.72,
+            maxR: 210 * radiusScale,
+            colorPrefix: palette.flash
+          });
+
+          SoundEngine.playFireworkBurst(scaleMul);
+
+          // Gentle celebratory ripple on the 3D tree
+          state.treeBendVelX += (Math.random() - 0.5) * 0.85;
+          pulseAura();
+
+          const pushSpark = (vx, vy, opts) => {
+            sparks.push({
+              x, y, vx, vy,
+              age: 0,
+              life: opts.life,
+              drag: opts.drag,
+              gravity: opts.gravity,
+              size: opts.size * dpr,
+              c0: opts.c0,
+              c1: opts.c1,
+              c2: opts.c2,
+              twinkleFreq: opts.twinkleFreq || (14 + Math.random() * 14),
+              twinklePhase: Math.random() * Math.PI * 2,
+              crackle: !!opts.crackle,
+              crackled: false,
+              starHead: !!opts.starHead,
+              trailMax: opts.trailMax || 8,
+              trail: [{ x, y }]
+            });
+          };
+
+          if (shellStyle === 'willow') {
+            const count = 88;
+            for (let i = 0; i < count; i++) {
+              const theta = Math.random() * Math.PI * 2;
+              const phi = Math.acos(2 * Math.random() - 1);
+              const spd = (155 + Math.random() * 165) * radiusScale;
+              const vx = Math.sin(phi) * Math.cos(theta) * spd;
+              const vy = Math.sin(phi) * Math.sin(theta) * spd * 0.85 - 24 * radiusScale;
+              pushSpark(vx, vy, {
+                life: 1.55 + Math.random() * 0.65,
+                drag: 0.968,
+                gravity: 165 * radiusScale,
+                size: 2.35 + Math.random() * 0.9,
+                c0: cCore, c1: hexToRgb('#ffe296'), c2: hexToRgb('#b67322'),
+                crackle: i % 3 === 0,
+                starHead: i % 5 === 0,
+                trailMax: 11
+              });
+            }
+          } else if (shellStyle === 'doubleRing') {
+            const tiltX = 0.68 + Math.random() * 0.25;
+            const tiltRot = (Math.random() - 0.5) * 0.65;
+            const cosR = Math.cos(tiltRot), sinR = Math.sin(tiltRot);
+            const outerN = 54;
+            for (let i = 0; i < outerN; i++) {
+              const a = (i / outerN) * Math.PI * 2 + (Math.random() - 0.5) * 0.05;
+              const spd = (265 + Math.random() * 24) * radiusScale;
+              const rx = Math.cos(a) * spd;
+              const ry = Math.sin(a) * spd * tiltX;
+              const vx = rx * cosR - ry * sinR;
+              const vy = rx * sinR + ry * cosR;
+              pushSpark(vx, vy, {
+                life: 1.25 + Math.random() * 0.32,
+                drag: 0.964,
+                gravity: 118 * radiusScale,
+                size: 2.6,
+                c0: cCore, c1: cPrimary, c2: cTail,
+                crackle: i % 4 === 0,
+                starHead: i % 4 === 0,
+                trailMax: 9
+              });
+            }
+            const innerN = 34;
+            for (let i = 0; i < innerN; i++) {
+              const a = (i / innerN) * Math.PI * 2;
+              const spd = (145 + Math.random() * 22) * radiusScale;
+              const rx = Math.cos(a) * spd;
+              const ry = Math.sin(a) * spd * tiltX;
+              pushSpark(rx * cosR - ry * sinR, rx * sinR + ry * cosR, {
+                life: 1.0 + Math.random() * 0.28,
+                drag: 0.96,
+                gravity: 100 * radiusScale,
+                size: 2.15,
+                c0: cCore, c1: cPistil, c2: cInner,
+                starHead: i % 3 === 0,
+                trailMax: 7
+              });
+            }
+          } else if (shellStyle === 'brocadeCrown') {
+            const arms = 18;
+            for (let a = 0; a < arms; a++) {
+              const baseAngle = (a / arms) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+              for (let j = 0; j < 4; j++) {
+                const ang = baseAngle + (Math.random() - 0.5) * 0.14;
+                const spd = (120 + j * 58 + Math.random() * 26) * radiusScale;
+                pushSpark(Math.cos(ang) * spd, Math.sin(ang) * spd - 16 * radiusScale, {
+                  life: 1.35 + Math.random() * 0.45,
+                  drag: 0.965,
+                  gravity: 145 * radiusScale,
+                  size: 2.75 - j * 0.2,
+                  c0: cCore, c1: cPrimary, c2: cTail,
+                  crackle: j >= 2,
+                  starHead: j === 3,
+                  trailMax: 10
+                });
+              }
+            }
+          } else {
+            // Chrysanthemum: lush 3D spherical burst + contrasting inner pistil
+            const outerN = 92;
+            const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+            for (let i = 0; i < outerN; i++) {
+              const yNorm = 1 - (i / (outerN - 1)) * 2;
+              const rHoriz = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
+              const theta = goldenAngle * i;
+              const jitter = 0.86 + Math.random() * 0.28;
+              const spd = 255 * radiusScale * jitter;
+              const vx = Math.cos(theta) * rHoriz * spd;
+              const vy = yNorm * spd * 0.92;
+              pushSpark(vx, vy, {
+                life: 1.25 + Math.random() * 0.42,
+                drag: 0.965,
+                gravity: 132 * radiusScale,
+                size: 2.45 + Math.random() * 0.65,
+                c0: cCore, c1: cPrimary, c2: cTail,
+                crackle: i % 4 === 0,
+                starHead: i % 6 === 0,
+                trailMax: 9
+              });
+            }
+            const pistilN = 28;
+            for (let i = 0; i < pistilN; i++) {
+              const ang = (i / pistilN) * Math.PI * 2 + Math.random() * 0.15;
+              const spd = (95 + Math.random() * 48) * radiusScale;
+              pushSpark(Math.cos(ang) * spd, Math.sin(ang) * spd, {
+                life: 0.95 + Math.random() * 0.25,
+                drag: 0.955,
+                gravity: 96 * radiusScale,
+                size: 2.0,
+                c0: cCore, c1: cPistil, c2: cInner,
+                starHead: i % 4 === 0,
+                trailMax: 6
+              });
+            }
+          }
+        }
+
+        function launchVolley(rawCount) {
+          const count = clamp(Math.round(rawCount), 1, 4);
+          let slots;
+          if (count === 1) {
+            singleSideToggle = 1 - singleSideToggle;
+            slots = [[singleSideToggle === 0 ? 0.26 : 0.74, 0.24]];
+          } else if (count === 2) {
+            slots = [[0.23, 0.25], [0.77, 0.23]];
+          } else if (count === 3) {
+            slots = [[0.20, 0.28], [0.50, 0.18], [0.80, 0.26]];
+          } else {
+            slots = [[0.16, 0.30], [0.38, 0.20], [0.62, 0.20], [0.84, 0.29]];
+          }
+
+          slots.forEach(([nx, ny], idx) => {
+            const pal = FIREWORK_PALETTES[(paletteCursor + idx) % FIREWORK_PALETTES.length];
+            const style = SHELL_STYLES[(shellCursor + idx) % SHELL_STYLES.length];
+            const jitterX = (Math.random() - 0.5) * 0.04;
+            const jitterY = (Math.random() - 0.5) * 0.04;
+            const scaleMul = count === 1 ? 1.14 : (count === 4 ? 0.94 : 1.02);
+            setTimeout(() => {
+              spawnRocket(clamp(nx + jitterX, 0.12, 0.88), clamp(ny + jitterY, 0.13, 0.36), pal, style, scaleMul);
+            }, idx * 135);
+          });
+          paletteCursor = (paletteCursor + count) % FIREWORK_PALETTES.length;
+          shellCursor = (shellCursor + 1) % SHELL_STYLES.length;
+        }
+
+        function drawStarGlint(ctx, x, y, r, alpha, color) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(x, y - r * 2.1);
+          ctx.lineTo(x + r * 0.42, y - r * 0.42);
+          ctx.lineTo(x + r * 2.1, y);
+          ctx.lineTo(x + r * 0.42, y + r * 0.42);
+          ctx.lineTo(x, y + r * 2.1);
+          ctx.lineTo(x - r * 0.42, y + r * 0.42);
+          ctx.lineTo(x - r * 2.1, y);
+          ctx.lineTo(x - r * 0.42, y - r * 0.42);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function updateAndDraw(dt, dpr) {
+          if (!rockets.length && !sparks.length && !flashes.length && !glitters.length) return;
+          const ctx = overlayCtx;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // 1. Atmospheric burst flashes
+          for (let i = flashes.length - 1; i >= 0; i--) {
+            const f = flashes[i];
+            f.age += dt;
+            if (f.age >= f.life) { flashes.splice(i, 1); continue; }
+            const t = f.age / f.life;
+            const alpha = Math.pow(1 - t, 2.2) * 0.52;
+            const r = f.maxR * (0.35 + 0.65 * Math.pow(t, 0.45));
+            const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+            grad.addColorStop(0, `rgba(255, 252, 236, ${(alpha * 1.15).toFixed(3)})`);
+            grad.addColorStop(0.32, `${f.colorPrefix}${(alpha * 0.72).toFixed(3)})`);
+            grad.addColorStop(1, `${f.colorPrefix}0)`);
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 2. Ascending comet rockets
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const rk = rockets[i];
+            rk.age += dt;
+            const t = clamp(rk.age / rk.duration, 0, 1);
+            const ease = 1 - Math.pow(1 - t, 2.4);
+            const inv = 1 - ease;
+            rk.x = inv * inv * rk.sx + 2 * inv * ease * rk.cx + ease * ease * rk.tx;
+            rk.y = inv * inv * rk.sy + 2 * inv * ease * rk.cy + ease * ease * rk.ty;
+            rk.trail.push({ x: rk.x, y: rk.y });
+            if (rk.trail.length > 12) rk.trail.shift();
+
+            if (Math.random() < 0.75) {
+              glitters.push({
+                x: rk.x + (Math.random() - 0.5) * 4 * dpr,
+                y: rk.y + (Math.random() - 0.5) * 4 * dpr,
+                vx: (Math.random() - 0.5) * 28 * dpr,
+                vy: (24 + Math.random() * 42) * dpr,
+                age: 0,
+                life: 0.28 + Math.random() * 0.22,
+                size: (1.1 + Math.random() * 1.1) * dpr,
+                color: '#ffe5a3',
+                phase: Math.random() * 6.28
+              });
+            }
+
+            if (rk.trail.length > 1) {
+              for (let j = 1; j < rk.trail.length; j++) {
+                const segT = j / rk.trail.length;
+                ctx.strokeStyle = `rgba(255, 232, 168, ${(segT * 0.85).toFixed(3)})`;
+                ctx.lineWidth = (0.7 + segT * 2.6) * dpr;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(rk.trail[j - 1].x, rk.trail[j - 1].y);
+                ctx.lineTo(rk.trail[j].x, rk.trail[j].y);
+                ctx.stroke();
+              }
+            }
+            drawStarGlint(ctx, rk.x, rk.y, 3.2 * dpr, 0.95, '#fffdf4');
+
+            if (t >= 1) {
+              explodeShell(rk.tx, rk.ty, rk.palette, rk.shellStyle, rk.scaleMul);
+              rockets.splice(i, 1);
+            }
+          }
+
+          // 3. Silk-ribbon firework trails
+          const dtScale = dt * 60;
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.age += dt;
+            if (sp.age >= sp.life) { sparks.splice(i, 1); continue; }
+            const t = sp.age / sp.life;
+            const dragStep = Math.pow(sp.drag, dtScale);
+            sp.vx *= dragStep;
+            sp.vy = sp.vy * dragStep + sp.gravity * dt;
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            sp.trail.push({ x: sp.x, y: sp.y });
+            if (sp.trail.length > sp.trailMax) sp.trail.shift();
+
+            // Delayed crackle micro-glitter pop near tail end
+            if (sp.crackle && !sp.crackled && t > 0.64) {
+              sp.crackled = true;
+              for (let c = 0; c < 3; c++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = (26 + Math.random() * 52) * dpr;
+                glitters.push({
+                  x: sp.x, y: sp.y,
+                  vx: sp.vx * 0.25 + Math.cos(a) * s,
+                  vy: sp.vy * 0.25 + Math.sin(a) * s,
+                  age: 0,
+                  life: 0.34 + Math.random() * 0.28,
+                  size: (1.2 + Math.random() * 1.3) * dpr,
+                  color: '#fff6d6',
+                  phase: Math.random() * 6.28
+                });
+              }
+            }
+
+            const fade = Math.pow(1 - t, 1.35);
+            const twinkle = t > 0.45 ? (0.62 + 0.38 * Math.sin(sp.age * sp.twinkleFreq + sp.twinklePhase)) : 1;
+            const alpha = fade * twinkle;
+            const col = t < 0.22
+              ? lerpColor(sp.c0, sp.c1, t / 0.22)
+              : lerpColor(sp.c1, sp.c2, (t - 0.22) / 0.78);
+
+            if (sp.trail.length > 1) {
+              ctx.lineCap = 'round';
+              for (let j = 1; j < sp.trail.length; j++) {
+                const seg = j / (sp.trail.length - 1);
+                ctx.globalAlpha = alpha * seg * seg;
+                ctx.strokeStyle = col;
+                ctx.lineWidth = Math.max(0.5, sp.size * (0.28 + 0.72 * seg));
+                ctx.beginPath();
+                ctx.moveTo(sp.trail[j - 1].x, sp.trail[j - 1].y);
+                ctx.lineTo(sp.trail[j].x, sp.trail[j].y);
+                ctx.stroke();
+              }
+            }
+
+            // Luminous head core
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = t < 0.4 ? '#ffffff' : col;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.size * (t < 0.3 ? 0.95 : 0.72), 0, Math.PI * 2);
+            ctx.fill();
+
+            if (sp.starHead && t < 0.72) {
+              drawStarGlint(ctx, sp.x, sp.y, sp.size * 1.15, alpha * 0.85, '#fffdf0');
+            }
+          }
+
+          // 4. Shimmering falling glitter stardust
+          for (let i = glitters.length - 1; i >= 0; i--) {
+            const g = glitters[i];
+            g.age += dt;
+            if (g.age >= g.life) { glitters.splice(i, 1); continue; }
+            const t = g.age / g.life;
+            g.vx *= Math.pow(0.95, dtScale);
+            g.vy += 88 * dpr * dt;
+            g.x += g.vx * dt;
+            g.y += g.vy * dt;
+            const strobe = 0.35 + 0.65 * Math.abs(Math.sin(g.age * 28 + g.phase));
+            const alpha = (1 - t) * strobe;
+            drawStarGlint(ctx, g.x, g.y, g.size * 0.95, alpha, g.color);
+          }
+
+          ctx.restore();
+        }
+
+        return { launchVolley, updateAndDraw };
+      })();
+
+      // Finger-count detector on existing MediaPipe 21-landmark hand model
+      let pendingFingerCount = 0;
+      let pendingFingerSince = 0;
+      let lastFiredFingerCount = 0;
+      let lastFireworkTimestamp = 0;
+      const FINGER_HOLD_MS = 240;
+      const FINGER_REPEAT_MS = 1500;
+
+      function resetFingerHold() {
+        pendingFingerCount = 0;
+        pendingFingerSince = 0;
+        lastFiredFingerCount = 0;
+      }
+
+      function detectExtendedFingers(lm) {
+        const wrist = lm[0];
+        const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+        const palmScale = Math.max(0.04, dist(lm[9], wrist));
+
+        const thumb = dist(lm[4], lm[17]) > dist(lm[3], lm[17]) * 1.15 && dist(lm[4], lm[5]) > palmScale * 0.44;
+        const index = dist(lm[8], wrist) > dist(lm[6], wrist) * 1.13 && dist(lm[8], wrist) > dist(lm[5], wrist) * 1.28;
+        const middle = dist(lm[12], wrist) > dist(lm[10], wrist) * 1.13 && dist(lm[12], wrist) > dist(lm[9], wrist) * 1.28;
+        const ring = dist(lm[16], wrist) > dist(lm[14], wrist) * 1.13 && dist(lm[16], wrist) > dist(lm[13], wrist) * 1.28;
+        const pinky = dist(lm[20], wrist) > dist(lm[18], wrist) * 1.13 && dist(lm[20], wrist) > dist(lm[17], wrist) * 1.28;
+
+        const flags = [thumb, index, middle, ring, pinky];
+        const count = flags.reduce((acc, v) => acc + (v ? 1 : 0), 0);
+        return { count, flags };
+      }
+
+      function updateGestureFireworkTrigger(count) {
+        const now = performance.now();
+        if (count < 1 || count > 4) {
+          pendingFingerCount = 0;
+          pendingFingerSince = 0;
+          lastFiredFingerCount = 0;
+          return 0;
+        }
+        if (count !== pendingFingerCount) {
+          pendingFingerCount = count;
+          pendingFingerSince = now;
+          return 0.05;
+        }
+        const held = now - pendingFingerSince;
+        const progress = clamp(held / FINGER_HOLD_MS, 0, 1);
+        if (held >= FINGER_HOLD_MS) {
+          const canTrigger = (count !== lastFiredFingerCount) || (now - lastFireworkTimestamp >= FINGER_REPEAT_MS);
+          if (canTrigger) {
+            lastFiredFingerCount = count;
+            lastFireworkTimestamp = now;
+            FireworksEngine.launchVolley(count);
+          }
+        }
+        return progress;
+      }
+
+      function drawHandHudBackdrop(ctx, W, H) {
+        // Subtle fine tracking grid + corner reticle brackets
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 226, 152, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 62; x < W; x += 62) {
+          ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, H - 16); ctx.stroke();
+        }
+        for (let y = 62; y < H; y += 62) {
+          ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(W - 16, y); ctx.stroke();
+        }
+        const m = 22, len = 24;
+        ctx.strokeStyle = 'rgba(255, 224, 146, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(([x, y, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + dy * len);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x + dx * len, y);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function drawHandHudIdlePrompt(ctx, W, H) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 236, 190, 0.72)';
+        ctx.font = '600 22px system-ui, "PingFang TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tr('比出 1–4 施放煙火', 'Show 1–4 for fireworks'), W * 0.5, H * 0.5);
+        ctx.restore();
+      }
+
+      function drawHandHudSkeleton(ctx, W, H, lm, fingerInfo, holdProgress) {
+        ctx.save();
+        const px = (i) => (1 - lm[i].x) * W;
+        const py = (i) => lm[i].y * H;
+
+        // Luminous holographic bone connections
+        ctx.strokeStyle = 'rgba(255, 224, 148, 0.52)';
+        ctx.shadowColor = 'rgba(255, 206, 102, 0.72)';
+        ctx.shadowBlur = 12;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        HAND_BONES.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(px(a), py(a));
+          ctx.lineTo(px(b), py(b));
+          ctx.stroke();
+        });
+
+        // Glowing landmark particles
+        lm.forEach((_, idx) => {
+          const x = px(idx);
+          const y = py(idx);
+          const tipIdx = FINGERTIP_IDS.indexOf(idx);
+          const isRaisedTip = tipIdx >= 0 && fingerInfo.flags[tipIdx];
+
+          if (isRaisedTip) {
+            const halo = ctx.createRadialGradient(x, y, 2, x, y, 18);
+            halo.addColorStop(0, 'rgba(255, 253, 240, 0.96)');
+            halo.addColorStop(0.42, 'rgba(255, 218, 114, 0.75)');
+            halo.addColorStop(1, 'rgba(255, 190, 72, 0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#fffdf4';
+            ctx.beginPath();
+            ctx.arc(x, y, 6.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#f8ce46';
+            ctx.beginPath();
+            ctx.arc(x, y, 4.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fff9e6';
+            ctx.beginPath();
+            ctx.arc(x, y, 2.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Crisp live finger-count & firework badge in top-right corner of HUD
+        if (fingerInfo.count >= 1 && fingerInfo.count <= 4) {
+          const bx = W - 56;
+          const by = 52;
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = 'rgba(18, 22, 32, 0.84)';
+          ctx.beginPath();
+          ctx.arc(bx, by, 28, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 226, 152, 0.25)';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(bx, by, 26, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffe290';
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(bx, by, 26, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * holdProgress);
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff6d8';
+          ctx.font = '800 24px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(fingerInfo.count), bx, by + 1);
+
+          // Small firework stars pill bottom-left
+          ctx.fillStyle = 'rgba(255, 229, 154, 0.92)';
+          ctx.font = '700 18px system-ui, "PingFang TC", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('✦'.repeat(fingerInfo.count) + ' ' + tr(`煙火 ×${fingerInfo.count}`, `Fireworks ×${fingerInfo.count}`), 30, H - 30);
+        }
+        ctx.restore();
+      }
+
       let camStream = null;
       let gestureRaf = 0;
       let busyFrame = false;
@@ -11212,6 +12124,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           gestureBtn.setAttribute('aria-pressed', 'false');
           setGestureStatus();
           handHud.classList.remove('visible');
+          resetFingerHold();
           if (gestureRaf) cancelAnimationFrame(gestureRaf);
           if (camStream) {
             camStream.getTracks().forEach((t) => t.stop());
@@ -11241,16 +12154,23 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
             });
             mpHands.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.55, minTrackingConfidence: 0.55 });
             mpHands.onResults((res) => {
-              hudCtx.clearRect(0, 0, handHudCanvas.width, handHudCanvas.height);
+              const W = handHudCanvas.width;
+              const H = handHudCanvas.height;
+              hudCtx.clearRect(0, 0, W, H);
+              drawHandHudBackdrop(hudCtx, W, H);
+
               const lms = res && res.multiHandLandmarks;
-              if (!lms || !lms.length) return;
+              if (!lms || !lms.length) {
+                resetFingerHold();
+                drawHandHudIdlePrompt(hudCtx, W, H);
+                return;
+              }
               const lm = lms[0];
-              hudCtx.fillStyle = '#f8ce46';
-              lm.forEach((pt) => {
-                hudCtx.beginPath();
-                hudCtx.arc((1 - pt.x) * handHudCanvas.width, pt.y * handHudCanvas.height, 3, 0, Math.PI * 2);
-                hudCtx.fill();
-              });
+              const fingerInfo = detectExtendedFingers(lm);
+              const holdProgress = updateGestureFireworkTrigger(fingerInfo.count);
+              drawHandHudSkeleton(hudCtx, W, H, lm, fingerInfo, holdProgress);
+
+              // Preserve exact existing hand gaze & tree/nebula gesture controls
               state.pointerNormX = ((1 - lm[8].x) - 0.5) * 2;
               state.pointerNormY = -(lm[8].y - 0.5) * 2;
               const openSpan = Math.hypot(lm[8].x - lm[0].x, lm[8].y - lm[0].y);
@@ -11264,6 +12184,9 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           gestureBtn.setAttribute('aria-pressed', 'true');
           setGestureStatus();
           handHud.classList.add('visible');
+          hudCtx.clearRect(0, 0, handHudCanvas.width, handHudCanvas.height);
+          drawHandHudBackdrop(hudCtx, handHudCanvas.width, handHudCanvas.height);
+          drawHandHudIdlePrompt(hudCtx, handHudCanvas.width, handHudCanvas.height);
 
           const loop = async () => {
             if (!state.gestureEnabled) return;
@@ -13326,6 +14249,7 @@ languageSelect.addEventListener('change', () => uiLanguage.setLanguage(languageS
           }
         }
 
+        FireworksEngine.updateAndDraw(dt, dpr);
         animateNightGreetings();
         animateStudioCat(elapsed);
         animateThrownCats(dt);
