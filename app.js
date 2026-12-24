@@ -552,14 +552,14 @@
       tags: ['滿屏限定開場影片', '立體浣熊吊飾', '鏡頭手勢控制', '自訂祝福文字'],
       tagsEn: ['Fullscreen Intro Video', '3D Raccoon Ornaments', 'Hand Gestures', 'Custom Greetings'],
       highlights: [
-        'Studio 開場後銜接滿屏「花生醬浣熊 LIMITED EDITION」溫馨動畫影片，播畢自動進入 3D 聖誕樹',
-        '數十隻精細立體小浣熊環繞成璀璨聖誕樹，支援攝影機手勢互動或滑鼠拖曳旋轉散聚粒子',
-        '內建香檳金與松煙綠等高級配色切換，可輸入個人化節慶祝福標語並匯出紀念海報'
+        'Studio 開場後銜接滿屏「花生醬浣熊 LIMITED EDITION」溫馨動畫影片（直立手機自動完整不裁切），播畢自動進入 3D 聖誕樹',
+        '數十隻精細立體小浣熊環繞成璀璨聖誕樹，支援鏡頭手勢互動、滑鼠拖曳與手機單指環繞／雙指捏合縮放及行動端流暢最佳化',
+        '內建香檳金與松煙綠等高級配色切換，可輸入個人化節慶祝福標語、自由配置樹上與地面動物並匯出紀念海報'
       ],
       highlightsEn: [
-        'Plays the fullscreen Peanut Butter Raccoon LIMITED EDITION video right after the Studio bumper before entering the 3D tree',
-        'Dozens of 3D raccoon ornaments orbit in sparkling stardust with webcam gesture control and smooth mouse orbit',
-        'Includes Champagne Gold & Pine Smoke themes, custom holiday greeting text, and high-res poster export'
+        'Plays the Peanut Butter Raccoon LIMITED EDITION intro film (full uncropped framing on portrait phones) before entering the 3D tree',
+        'Dozens of 3D raccoon ornaments orbit in sparkling stardust with webcam gestures, smooth mouse orbit, and mobile touch/pinch-zoom optimization',
+        'Includes Champagne Gold & Pine Smoke themes, custom holiday greeting text, customizable animals, and high-res poster export'
       ],
       photos: [
         {
@@ -585,55 +585,55 @@
       id: 'ghibli-valley',
       section: 'ghibli',
       category: 'ghibli',
-      priorityLabel: '吉卜力特輯 · 104× 細作新版',
-      priorityLabelEn: 'Ghibli Special · 104× Detail Edition',
-      title: '吉普力山谷 · 1:1 第三人稱建築與山水細作版',
-      titleEn: 'Ghibli Valley · 1:1 Third-Person 104× Detail World',
-      shortTitleEn: 'Ghibli Valley (104×)',
-      filename: 'Valley-Detail.html',
-      href: './Valley-Detail.html',
-      size: '45.6 MB',
+      priorityLabel: '吉卜力特輯 · 九扇門新版',
+      priorityLabelEn: 'Ghibli Special · Nine Doors Edition',
+      title: '吉普力山谷・九扇門 · 28 層室內探索與手記版',
+      titleEn: 'Ghibli Valley · Nine Doors & 28-Floor Field Journal',
+      shortTitleEn: 'Ghibli Valley · Nine Doors',
+      filename: '吉普力山谷・九扇門.html',
+      href: './%E5%90%89%E6%99%AE%E5%8A%9B%E5%B1%B1%E8%B0%B7%E3%83%BB%E4%B9%9D%E6%89%87%E9%96%80.html',
+      size: '11.0 MB',
       badgeTone: 'teal',
-      emblem: '🏞️',
-      summary: '全新升級 104 倍幾何細節（展開逾 1,626 萬三角面）的離線單檔吉普力山谷！完整內嵌 9 座經典地標「完整＋廢墟」共 18 組 GLB 模型，支援帽店／小屋室內第一人稱漫步與午後／夕陽／星夜切換。',
-      summaryEn: 'Rebuilt with 104× geometric detail (16.26M+ expanded triangles) in a single offline HTML! Embeds all 18 intact & ruined GLB landmarks, first-person interiors for the Hat Shop & Cottage, and afternoon/sunset/night lighting.',
-      tags: ['104× 細作 GLB', '9 大地標完整／遺跡', '室內第一人稱漫步', '離線單檔直開'],
-      tagsEn: ['104× Detailed GLBs', '9 Landmarks Intact/Ruined', 'First-Person Interiors', 'Standalone HTML'],
+      emblem: '🚪',
+      summary: '全新精修「九扇門」離線單檔版吉普力山谷！循著水聲走過朱橋、推開 9 座經典地標大門深入共 28 層立體室內空間，帶著隨行橘貓與每層居民交談、操作機關、蒐集 9 枚旅行印章解鎖「山谷飛船巡遊」，支援朱橋晴光／黃金時刻／藍調暮色與完整／遺跡切換。',
+      summaryEn: 'The all-new Nine Doors standalone Ghibli Valley! Cross the vermilion bridge and open all 9 landmark doors across 28 enterable interior floors with a following orange tabby cat, meet residents, trigger mechanisms, collect all 9 Field Journal stamps to unlock the Valley Airship tour, and switch between 3 lighting moods and intact/ruined states.',
+      tags: ['九扇門 28 層室內', '山谷手記與九印飛船', '隨行橘貓與居民互動', '11 MB 精巧單檔'],
+      tagsEn: ['9 Enterable Doors · 28 Floors', 'Field Journal & Airship', 'Tabby Companion & NPCs', '11 MB Standalone'],
       highlights: [
-        '按 1–9 一鍵傳送至油屋、移動城堡、神明街隧道、哈特帽子店、海上電車、錢婆婆小屋、秘密花園、皇宮與港灣',
-        '按 4→I 或 6→I 走進帽子店與錢婆婆小屋室內探索；按 V 全景、F 查看三處建築細節、R 切換遺跡狀態、T 切換天色',
-        '單一 HTML 完整封裝 18 組高精細 GLB 與碰撞網格，免安裝直接點開即玩（Q 鍵可切換省電／精細模式）'
+        '九座經典地標大門全數可推開進入，含多層樓梯與 Poly Haven 細緻室內家具陳設，共 28 層可自由漫遊（B 鍵切換第一／第三人稱）',
+        '每座建築一樓皆藏有旅行印章，每層可拜訪居民交談與操作機關；集滿 9 枚印章可按 G 搭乘飛船從空中俯瞰整座山谷',
+        '支援朱橋晴光／黃金時刻／藍調暮色三大光影、R 鍵完整／遺跡切換、V 全景、F 三處建築細節、P 旅人特寫、無介面存照與手機觸控搖桿'
       ],
       highlightsEn: [
-        'Press 1–9 to warp across 9 landmarks: Aburaya Bathhouse, Moving Castle, Spirit Tunnel, Hat Shop, Sea Railway, Cottage, Garden, Palace & Harbor',
-        'Press 4→I or 6→I for first-person interiors; V for overview, F for 3 architectural detail views, R for Ruined state, T for time of day',
-        'Self-contained single HTML bundling all 18 high-detail GLBs and collision meshes (press Q to toggle Eco / High-Detail mode)'
+        'Open all 9 iconic landmark doors and climb stairs across 28 richly furnished interior floors (press B to toggle 1st/3rd person)',
+        'Collect 1 stamp per building, chat with floor residents, and interact with mechanisms; gather all 9 stamps to unlock the aerial Airship tour (G)',
+        'Includes 3 lighting presets (Sunlit Bridge / Golden Hour / Blue Dusk), Intact/Ruined toggle (R), Overview (V), 3 Detail views (F), clean photo capture, and mobile touch joystick'
       ],
       photos: [
         {
           src: './assets/previews/valley-detail-1.jpg',
-          caption: '油屋與朱紅拱橋 · 104× 細作立體屋瓦、燈籠群與石階造景',
-          captionEn: 'Aburaya Bathhouse & Red Bridge · 104× detailed roof tiles, glowing lanterns, and stonework'
+          caption: '油屋與朱紅拱橋 · 推開九扇門展開 28 層室內與山谷手記之旅',
+          captionEn: 'Aburaya Bathhouse & Red Bridge · Open all 9 doors across 28 floors in the Field Journal'
         },
         {
           src: './assets/previews/valley-detail-2.jpg',
-          caption: '霍爾的移動城堡 · 山谷實景機械巨口、鉚釘鐵板與齒輪步行腿',
-          captionEn: "Howl's Moving Castle · In-valley riveted iron jaw, gears, and mechanical walking legs"
+          caption: '霍爾的移動城堡 · 山谷實景機械巨口、齒輪步行腿與可進入室內樓層',
+          captionEn: "Howl's Moving Castle · In-valley mechanical walking legs, gears, and enterable interior"
         },
         {
           src: './assets/previews/valley-detail-3.jpg',
-          caption: '海上電車與沼底第六站 · 石拱橋鐵道與海面微光實機畫面',
-          captionEn: 'Sea Railway & Sixth Station · Stone arch viaduct over shimmering coastal waters'
+          caption: '海上電車與沼底第六站 · 朱橋晴光、黃金時刻與藍調暮色自由切換',
+          captionEn: 'Sea Railway & Sixth Station · Switch freely between Sunlit Bridge, Golden Hour & Blue Dusk'
         },
         {
           src: './assets/previews/valley-detail-4.jpg',
-          caption: '錢婆婆沼澤木屋 · 星夜螢火、煙囪炊煙與可進入室內探索',
-          captionEn: "Zeniba's Cottage · Starry night fireflies, chimney smoke, and enterable interior"
+          caption: '錢婆婆沼澤木屋 · 拜訪居民、蒐集印章與隨行橘貓探索',
+          captionEn: "Zeniba's Cottage · Meet residents, stamp your Field Journal, and explore with the orange tabby"
         },
         {
           src: './assets/previews/valley-detail-5.jpg',
-          caption: '蘇菲的哈特帽子店 · 歐風木構櫥窗與第一人稱室內陳列漫步',
-          captionEn: "Sophie's Hat Shop · Half-timbered storefront with first-person interior walkthrough"
+          caption: '蘇菲的哈特帽子店 · 歐風木構櫥窗、室內家具陳設與第一人稱漫步',
+          captionEn: "Sophie's Hat Shop · Half-timbered storefront with furnished interior walkthrough"
         }
       ]
     },
