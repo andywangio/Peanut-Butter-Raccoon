@@ -24,22 +24,22 @@
       dateTitle: '最後更新日期',
       sidebarToggleAria: '切換左側導覽列',
       sideQuickTitle: '所有檔案直接開啟',
-      sideFooter: '收錄 Peanut-Butter-Raccoon 倉庫全部 11 項作品與素材包。每張卡片皆可左右滑動預覽實機截圖，點擊立即進入網頁。',
+      sideFooter: '收錄 Peanut-Butter-Raccoon 倉庫全部 13 項作品與素材包。每張卡片皆可左右滑動預覽實機截圖，點擊立即進入網頁。',
       grid3Title: '標準三欄式瀏覽',
       grid2Title: '寬幅雙欄畫廊模式',
       heroTitle: 'Peanut Butter Raccoon 互動作品館',
       heroDesc: '完整收錄倉庫內所有 Three.js 微縮世界、互動遊戲與 3D 典藏檔案。每張卡片均配有可左右滑動的多角度實機截圖，先預覽畫面再一鍵直達完整互動網頁。',
       heroHintHtml: '卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong>',
       spotlightHeading: '優先主打精選',
-      spotlightSub: '最新旗艦雙作 · 優先推薦體驗',
+      spotlightSub: '最新旗艦三作 · 優先推薦體驗',
       mainHeading: '精選互動世界與微縮景觀',
-      mainSub: '日式微縮 3D · 開放原野魔法 · 互動聖誕典藏',
+      mainSub: '台日微縮 3D · 互動遊戲 · 開放原野魔法 · 互動聖誕典藏',
       ghibliHeading: '吉卜力特輯 · 延伸檔案與素材庫',
       ghibliSub: '獨立 3D 互動網頁與 2D/3D 建築參考模型壓縮檔',
       emptyTitle: '找不到符合條件的作品',
-      emptyDesc: '試著更換關鍵字，或點選下方按鈕重設篩選檢視全部 11 項收錄。',
+      emptyDesc: '試著更換關鍵字，或點選下方按鈕重設篩選檢視全部 13 項收錄。',
       emptyReset: '顯示全部作品',
-      footerRightHtml: '全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/21/2026</strong>',
+      footerRightHtml: '全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/24/2026</strong>',
       lbHighlightsTitle: '點進去可以體驗什麼',
       lbPrevAria: '上一張預覽照片',
       lbNextAria: '下一張預覽照片',
@@ -59,7 +59,9 @@
       quickLinkTitle: (fn) => `直接開啟 ${fn}`,
       prevSlideAria: '上一張預覽圖',
       nextSlideAria: '下一張預覽圖',
-      dotAria: (n) => `顯示第 ${n} 張照片`
+      dotAria: (n) => `顯示第 ${n} 張照片`,
+      wipTag: '待開發',
+      wipSub: '已收錄於倉庫並可直接搶先試玩 · 預覽照片待補上'
     },
     en: {
       htmlLang: 'en',
@@ -67,7 +69,7 @@
       skipIntro: 'Skip Intro & Play Chime',
       introAria: 'Andy Wang Studio Opening Animation',
       brandSub: 'Peanut Butter Raccoon · Interactive Archive',
-      searchPlaceholder: 'Search works, tags, or HTML filenames (e.g., Japanese Town, Lunch Run, Mt. Fuji)',
+      searchPlaceholder: 'Search works, tags, or HTML filenames (e.g., Taiwan Town, Marionette, Japanese Town)',
       searchAria: 'Search portfolio works',
       searchClearAria: 'Clear search',
       replayIntro: 'Replay Intro',
@@ -80,22 +82,22 @@
       dateTitle: 'Last Updated Date',
       sidebarToggleAria: 'Toggle navigation sidebar',
       sideQuickTitle: 'Direct File Launch',
-      sideFooter: 'Complete archive of all 11 interactive works and asset packs in Peanut-Butter-Raccoon. Swipe any card to preview screenshots before launching.',
+      sideFooter: 'Complete archive of all 13 interactive works and asset packs in Peanut-Butter-Raccoon. Swipe any card to preview screenshots before launching.',
       grid3Title: '3-Column Standard Grid',
       grid2Title: '2-Column Wide Gallery',
       heroTitle: 'Peanut Butter Raccoon Interactive Portfolio',
       heroDesc: 'Explore every Three.js miniature world, playable web game, and 3D archive in this repository. Swipe multi-angle screenshots on each card before launching directly into the live HTML experience.',
       heroHintHtml: 'Cards support <strong>horizontal swipe</strong> &amp; <strong>fullscreen lightbox preview</strong>',
       spotlightHeading: 'Featured Spotlight',
-      spotlightSub: 'Latest flagship releases · Recommended first',
+      spotlightSub: 'Latest flagship trio · Recommended first',
       mainHeading: 'Interactive Worlds & 3D Dioramas',
-      mainSub: 'Japanese 3D miniatures · Open-world magic · Holiday edition',
+      mainSub: 'TW & JP 3D miniatures · Interactive games · Open-world magic · Holiday edition',
       ghibliHeading: 'Ghibli Collection · Standalone & 3D Assets',
       ghibliSub: 'Standalone 3D worlds & 18-model GLB project archive',
       emptyTitle: 'No matching works found',
-      emptyDesc: 'Try a different keyword or reset the filters below to browse all 11 works.',
+      emptyDesc: 'Try a different keyword or reset the filters below to browse all 13 works.',
       emptyReset: 'Show All Works',
-      footerRightHtml: 'Every work links directly to its HTML / ZIP file in this repository · Updated <strong>12/21/2026</strong>',
+      footerRightHtml: 'Every work links directly to its HTML / ZIP file in this repository · Updated <strong>12/24/2026</strong>',
       lbHighlightsTitle: 'What You Can Experience Inside',
       lbPrevAria: 'Previous preview photo',
       lbNextAria: 'Next preview photo',
@@ -115,7 +117,9 @@
       quickLinkTitle: (fn) => `Open ${fn} directly`,
       prevSlideAria: 'Previous slide',
       nextSlideAria: 'Next slide',
-      dotAria: (n) => `Show photo ${n}`
+      dotAria: (n) => `Show photo ${n}`,
+      wipTag: 'In Dev',
+      wipSub: 'Live prototype in repository · Preview screenshots coming soon'
     }
   };
 
@@ -124,6 +128,53 @@
         Data + Thematic Emoji Badges)
      ======================================================================== */
   const WORKS = [
+    {
+      id: 'taiwan-town',
+      section: 'spotlight',
+      category: 'diorama',
+      priorityLabel: '最新旗艦 · 100× 十二面體雙世界',
+      priorityLabelEn: 'LATEST FLAGSHIP · 100× Dual-World',
+      isHot: true,
+      title: '台式小鎮・島嶼旅人 · 100× 十二面體雙世界',
+      titleEn: 'Taiwan Town · Island Traveller 100× Dual-World',
+      shortTitleEn: 'Taiwan Town (100×)',
+      filename: '台式小鎮・島嶼旅人.html',
+      href: './%E5%8F%B0%E5%BC%8F%E5%B0%8F%E9%8E%AE%E3%83%BB%E5%B3%B6%E5%B6%BC%E6%97%85%E4%BA%BA.html',
+      size: '1.2 MB',
+      badgeTone: 'teal',
+      emblem: '🏝️',
+      summary: '100 倍精雕打造的最新版台灣微縮雙幾何世界！可於「五邊形體十二面島嶼星球」與「經典升級正方體六面漫遊」之間自由切換與平滑折疊展開，收錄台北 101、國家歌劇院、奇美博物館、中正／國父紀念館、高雄港灣、六鐵交通網與 400+ 地標圖鑑。',
+      summaryEn: 'The latest 100× detail Taiwanese miniature world! Switch seamlessly between the 12-Face Pentagonal Dodecahedron Planet and the upgraded 6-Face Cube with smooth folding/unfolding, Taipei 101, National Taichung Theater, Chimei Museum, Kaohsiung Harbor, 6-rail transit, and 400+ landmark encyclopedia.',
+      tags: ['12面五邊展開', '6面正方漫遊', '六鐵交通與 YouBike', '400+ 地標圖鑑'],
+      tagsEn: ['12-Face Dodecahedron', '6-Face Cube Walk', '6-Rail & YouBike 2.0', '400+ Landmarks'],
+      highlights: [
+        '首創「五邊形體十二面島嶼星球」，12 座台灣特色都會可流暢展開為平面並折回立體星球，並內建高架高鐵、台鐵平交道、捷運、草皮輕軌與清潔隊音樂車',
+        '保留並全面升級「正方體六面島嶼漫遊」，支援第一人稱街頭步行、悠遊卡感應、超商購物、夜市小吃與校園巡禮互動',
+        '附 Andy Wang Studio 開場動畫、日夜與天氣切換、雙語介面以及可即時搜尋的 400+ 台灣街景與建築圖鑑'
+      ],
+      highlightsEn: [
+        'Features a foldable 12-face Pentagonal Dodecahedron Taiwan globe with elevated HSR, TRA level crossings, MRT, grass light-rail, buses, and musical garbage trucks',
+        'Includes the upgraded 6-face Cube mode with first-person street strolling, EasyCard tap payments, konbini shopping, and night-market stalls',
+        'Complete with Andy Wang Studio intro, day/night & weather toggles, bilingual UI, and a searchable 400+ landmark atlas'
+      ],
+      photos: [
+        {
+          src: './assets/previews/taiwan-town-1.jpg',
+          caption: '五邊形體十二面島嶼星球 · 台北 101、奇美博物館、紀念堂與立體六鐵環繞',
+          captionEn: '12-Face Pentagonal Dodecahedron · Taipei 101, Chimei Museum, Memorial Hall & 6-rail network'
+        },
+        {
+          src: './assets/previews/taiwan-town-2.jpg',
+          caption: '正方體六面島嶼漫遊 · 升級版六面折疊台灣都會、高架鐵路與第一人稱漫步',
+          captionEn: '6-Face Cube Planet · Upgraded foldable Taiwanese city cube with elevated rails & street walk'
+        },
+        {
+          src: './assets/previews/taiwan-town-3.jpg',
+          caption: '雙幾何型態選擇大廳 · 一鍵啟程十二面星球或經典六面漫遊',
+          captionEn: 'Dual-Geometry Launcher · Choose between 12-Face Dodecahedron Planet or 6-Face Cube'
+        }
+      ]
+    },
     {
       id: 'japanese-town',
       section: 'spotlight',
@@ -217,6 +268,38 @@
           captionEn: 'Version Archive Hall · Pick and play any release from V6 through V17'
         }
       ]
+    },
+    {
+      id: 'marionette',
+      section: 'main',
+      category: 'game',
+      isWip: true,
+      priorityLabel: '待開發 · 懸絲木偶對戰',
+      priorityLabelEn: 'IN DEVELOPMENT · Puppet Duel',
+      title: 'Marionette · 懸絲決戰',
+      titleEn: 'Marionette · Puppet Arena',
+      shortTitleEn: 'Marionette (In Dev)',
+      filename: 'Marionette.html',
+      href: './Marionette.html',
+      size: '349 KB · 待開發',
+      sizeEn: '349 KB · In Dev',
+      badgeTone: 'coral',
+      emblem: '🎭',
+      summary: '【待開發方案】使用 Webcam 21 節點粒子手勢偵測操縱物理提線木偶對戰！支援 1P 雙手完整操偶、2P 同鏡頭四手／雙手對決、物理斷絲剪、完美彈反、拼刀角力、側邊即時教學與血量／回合制設定。',
+      summaryEn: '[In Development] Control articulated physics marionettes with glowing 21-landmark webcam particle hand tracking! Features 1P full dual-hand control, 2P 4-hand & 2-hand shared-camera duels, String Severing, Perfect Parries, Weapon Clashes, live guide, and custom HP/Round rules.',
+      tags: ['待開發', '4 手同鏡頭對戰', '21 節點粒子手勢', '血量／回合制自訂'],
+      tagsEn: ['In Development', '4-Hand 2P Webcam', 'Particle Hand VFX', 'HP & Round Rules'],
+      highlights: [
+        '右側提供即時 Webcam 粒子手勢感測窗與互動教學檢核，支援 1P 雙手完整、2P 同鏡頭 4 手對戰、2P 單手對戰與鍵鼠模擬',
+        '每具木偶皆具 7 根 Verlet 實體提線與木架、斷絲剪、完美彈反、拼刀角力、KO 斷絲倒地與四大終幕奧義',
+        '完整血量上限（60–500 HP）與回合制（BO1/BO3/BO5/BO7/無盡練習）與四座劇院舞台設定'
+      ],
+      highlightsEn: [
+        'Side-by-side Webcam Particle Hand Sensor & interactive tutorial supporting 1P Dual-Hand, 2P 4-Hand, 2P Single-Hand, and Keyboard/Mouse',
+        'Real 7-string Verlet marionettes with wooden crossbars, String Severing, Perfect Parries, Weapon Clashes, KO ragdoll & 4 Grand Ultimates',
+        'Full HP (60–500) & Round Format (BO1/BO3/BO5/BO7/Training) rules across 4 theatre stages'
+      ],
+      photos: []
     },
     {
       id: 'mountain-fuji',
@@ -686,7 +769,7 @@
   const CATEGORIES = [
     { id: 'all', label: '全部作品', labelEn: 'All Works', icon: 'home' },
     { id: 'priority', label: '優先精選', labelEn: 'Top Priority', icon: 'spark' },
-    { id: 'diorama', label: '日式微縮 3D', labelEn: 'Japanese 3D', icon: 'cube' },
+    { id: 'diorama', label: '台日微縮 3D', labelEn: 'TW & JP 3D', icon: 'cube' },
     { id: 'game', label: '互動遊戲與原野', labelEn: 'Games & Worlds', icon: 'gamepad' },
     { id: 'seasonal', label: '節慶典藏', labelEn: 'Holiday Edition', icon: 'star' },
     { id: 'ghibli', label: '吉卜力特輯（後排）', labelEn: 'Ghibli Collection', icon: 'archive' }
@@ -1012,10 +1095,11 @@
       const wt = workText(work);
       const cls = work.section === 'spotlight' ? 'is-priority' : (work.section === 'ghibli' ? 'is-ghibli' : '');
       const downloadAttr = work.isArchive ? ' download' : '';
+      const wipSuffix = work.isWip ? ` (${t.wipTag})` : '';
       return `
         <a class="side-quick-link ${cls}" href="${work.href}"${downloadAttr} title="${escapeHtml(t.quickLinkTitle(work.filename))}">
           <span class="side-quick-dot" aria-hidden="true"></span>
-          <span class="side-quick-text">${escapeHtml(wt.shortTitle)}</span>
+          <span class="side-quick-text">${escapeHtml(wt.shortTitle + wipSuffix)}</span>
         </a>
       `;
     }).join('');
@@ -1038,26 +1122,37 @@
     const wt = workText(work);
     const curIdx = state.slideIndex[work.id] || 0;
     const total = work.photos.length;
+    const hasPhotos = total > 0;
     const isSpotlight = work.section === 'spotlight';
     const card = document.createElement('article');
     card.className = `work-card${isSpotlight ? ' is-spotlight' : ''}`;
     card.dataset.workId = work.id;
 
-    const slidesHtml = work.photos.map((photo, idx) => {
-      const cap = photoCaption(photo);
-      return `
+    const slidesHtml = hasPhotos
+      ? work.photos.map((photo, idx) => {
+          const cap = photoCaption(photo);
+          return `
+            <div class="ig-slide">
+              <a
+                class="ig-slide-link"
+                href="${work.href}"
+                ${work.isArchive ? 'download' : ''}
+                aria-label="${escapeHtml(wt.title)} (${idx + 1})"
+              >
+                <img src="${photo.src}" alt="${escapeHtml(wt.title)} — ${escapeHtml(cap)}" decoding="async">
+              </a>
+            </div>
+          `;
+        }).join('')
+      : `
         <div class="ig-slide">
-          <a
-            class="ig-slide-link"
-            href="${work.href}"
-            ${work.isArchive ? 'download' : ''}
-            aria-label="${escapeHtml(wt.title)} (${idx + 1})"
-          >
-            <img src="${photo.src}" alt="${escapeHtml(wt.title)} — ${escapeHtml(cap)}" decoding="async">
+          <a class="ig-wip-placeholder" href="${work.href}" aria-label="${escapeHtml(wt.title)}">
+            <span class="wip-emblem" aria-hidden="true">${escapeHtml(work.emblem)}</span>
+            <span class="wip-status">${escapeHtml(t.wipTag)} · ${escapeHtml(work.filename)}</span>
+            <span class="wip-sub">${escapeHtml(t.wipSub)}</span>
           </a>
         </div>
       `;
-    }).join('');
 
     const dotsHtml = total > 1
       ? `<div class="ig-dots" role="tablist">
@@ -1070,6 +1165,15 @@
             ></button>
           `).join('')}
         </div>`
+      : '';
+
+    const galleryBtnHtml = hasPhotos
+      ? `
+          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.galleryTitle)}">
+            ${ICONS.images}
+            <span>${escapeHtml(t.galleryBtn(total))}</span>
+          </button>
+        `
       : '';
 
     const footerActionsHtml = work.isArchive && work.archiveFiles.length > 1
@@ -1089,54 +1193,56 @@
             ${ICONS.download}
             <span>${escapeHtml(t.downloadZip(wt.size))}</span>
           </a>
-          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.galleryTitle)}">
-            ${ICONS.images}
-            <span>${escapeHtml(t.galleryBtn(total))}</span>
-          </button>
+          ${galleryBtnHtml}
         `
         : `
           <a class="btn-open" href="${work.href}">
             <span>${escapeHtml(t.openWeb)}</span>
             ${ICONS.arrowRight}
           </a>
-          <button class="btn-preview" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.galleryTitle)}">
-            ${ICONS.images}
-            <span>${escapeHtml(t.galleryBtn(total))}</span>
-          </button>
+          ${galleryBtnHtml}
         `;
+
+    const wipInlineHtml = work.isWip
+      ? `<span class="wip-inline-tag">${escapeHtml(t.wipTag)}</span>`
+      : '';
 
     card.innerHTML = `
       <div class="ig-carousel" data-carousel="${work.id}">
         <div class="ig-track" style="transform: translate3d(-${curIdx * 100}%, 0, 0);">
           ${slidesHtml}
         </div>
-        <div class="ig-gradient" aria-hidden="true"></div>
+        ${hasPhotos ? '<div class="ig-gradient" aria-hidden="true"></div>' : ''}
 
         <span class="ig-badge-left${work.isHot ? ' is-hot' : ''}">${escapeHtml(wt.priorityLabel)}</span>
 
-        <div class="ig-top-right">
-          <span class="ig-counter" data-counter>${curIdx + 1} / ${total}</span>
-          <button class="ig-expand-btn" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.expandTitle)}" aria-label="${escapeHtml(t.expandTitle)}">
-            ${ICONS.expand}
-          </button>
-        </div>
+        ${hasPhotos ? `
+          <div class="ig-top-right">
+            <span class="ig-counter" data-counter>${curIdx + 1} / ${total}</span>
+            <button class="ig-expand-btn" type="button" data-open-lightbox="${work.id}" title="${escapeHtml(t.expandTitle)}" aria-label="${escapeHtml(t.expandTitle)}">
+              ${ICONS.expand}
+            </button>
+          </div>
+        ` : ''}
 
         ${total > 1 ? `
           <button class="ig-nav prev" type="button" data-nav="prev" aria-label="${escapeHtml(t.prevSlideAria)}" ${curIdx === 0 ? 'disabled' : ''}>${ICONS.prev}</button>
           <button class="ig-nav next" type="button" data-nav="next" aria-label="${escapeHtml(t.nextSlideAria)}" ${curIdx === total - 1 ? 'disabled' : ''}>${ICONS.next}</button>
         ` : ''}
 
-        <div class="ig-bottom-bar">
-          <span class="ig-caption" data-caption>${escapeHtml(photoCaption(work.photos[curIdx]))}</span>
-          ${dotsHtml}
-        </div>
+        ${hasPhotos ? `
+          <div class="ig-bottom-bar">
+            <span class="ig-caption" data-caption>${escapeHtml(photoCaption(work.photos[curIdx]))}</span>
+            ${dotsHtml}
+          </div>
+        ` : ''}
       </div>
 
       <div class="card-body">
         <div class="card-head">
           <div class="card-emblem tone-${work.badgeTone}" aria-hidden="true">${escapeHtml(work.emblem)}</div>
           <div class="card-titles">
-            <a class="card-title-link" href="${work.href}" ${work.isArchive ? 'download' : ''}>${escapeHtml(wt.title)}</a>
+            <a class="card-title-link" href="${work.href}" ${work.isArchive ? 'download' : ''}>${escapeHtml(wt.title)}${wipInlineHtml}</a>
             <div class="card-meta-line">
               <span class="card-filename">${escapeHtml(work.filename)}</span>
               <span>·</span>
@@ -1175,6 +1281,8 @@
      10. Instagram-Style Swipe / Drag / Arrow / Dot Carousel Interaction
      ======================================================================== */
   function attachCarousel(card, work) {
+    const total = work.photos.length;
+    if (total === 0) return;
     const carousel = card.querySelector('.ig-carousel');
     const track = card.querySelector('.ig-track');
     const counterEl = card.querySelector('[data-counter]');
@@ -1182,7 +1290,6 @@
     const prevBtn = card.querySelector('[data-nav="prev"]');
     const nextBtn = card.querySelector('[data-nav="next"]');
     const dots = Array.from(card.querySelectorAll('[data-dot]'));
-    const total = work.photos.length;
 
     function goTo(nextIndex) {
       const clamped = Math.max(0, Math.min(total - 1, nextIndex));
@@ -1360,7 +1467,7 @@
   function openLightbox(workId, startIdx) {
     const t = ui();
     const work = WORKS.find((w) => w.id === workId);
-    if (!work) return;
+    if (!work || !work.photos || work.photos.length === 0) return;
     const wt = workText(work);
     state.lightboxWorkId = workId;
     state.lightboxIndex = startIdx || 0;
