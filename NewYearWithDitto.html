@@ -465,6 +465,84 @@
       transform: translateY(0) scale(1);
     }
 
+    /* Top-left character indicator badge (display-only, zero tap misfire) */
+    .char-badge {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 13px 9px;
+      border-radius: 14px;
+      background: rgba(14, 11, 24, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(214, 152, 255, 0.42);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      transition: border-color 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .char-badge.pop {
+      transform: scale(1.07);
+    }
+
+    .char-badge-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff6ff;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .char-badge-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .char-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .char-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      transition: width 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .char-dot.active {
+      width: 16px;
+      background: #ffd75e;
+      box-shadow: 0 0 8px rgba(255, 215, 94, 0.8);
+    }
+
+    .char-swipe-hint {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(235, 224, 255, 0.72);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    #stage-canvas {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #stage-canvas.dragging {
+      cursor: grabbing;
+    }
+
     /* Top-right utility sound button */
     .top-right-tools {
       position: absolute;
@@ -775,11 +853,18 @@
     .manual-swing-btn:hover { filter: brightness(1.08); }
     .manual-swing-btn:active { transform: scale(0.94); }
 
+    @media (max-width: 960px) {
+      .char-badge { top: auto; bottom: max(18px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); padding: 6px 10px 7px; }
+      .char-badge-top { font-size: 12px; }
+      .char-swipe-hint { font-size: 9.5px; }
+    }
+
     @media (max-width: 560px) {
       .counter-pill { padding: 8px 12px 9px; border-radius: 15px; }
       .year-chip { font-size: 11px; padding: 3px 8px; }
       .remaining-text { font-size: 18px; }
       .top-hud { width: calc(100vw - 74px); left: 12px; transform: none; }
+      .char-badge { top: 86px; bottom: auto; left: 12px; padding: 5px 9px; border-radius: 11px; }
       .scanner-viewport { height: clamp(146px, 24vh, 195px); }
       .cta-hint { font-size: 11.5px; padding: 4px 10px; }
       #btn-start-67 { padding: 11px 26px; font-size: 20px; }
@@ -837,6 +922,22 @@
        4. Game HUD Overlay (Top Counter + Bottom "開始 67" + Webcam Scanner)
        ====================================================================== -->
   <div id="hud-layer">
+    <!-- Top-Left Active Character Badge (Display-only, right-swipe on stage to cycle!) -->
+    <div id="char-badge" class="char-badge" aria-live="polite">
+      <div class="char-badge-top">
+        <span id="char-emoji">💜</span>
+        <span id="char-name">紫色百變怪</span>
+      </div>
+      <div class="char-badge-bottom">
+        <div id="char-dots" class="char-dots" aria-hidden="true">
+          <span class="char-dot active"></span>
+          <span class="char-dot"></span>
+          <span class="char-dot"></span>
+        </div>
+        <span class="char-swipe-hint">右滑換角色 →</span>
+      </div>
+    </div>
+
     <!-- Top Progress & Remaining Counter -->
     <header class="top-hud">
       <div id="counter-pill" class="counter-pill">
@@ -912,42 +1013,82 @@
          CONSTANTS & SHARED STATE
          ====================================================================== */
       const TARGET_REPS = 67;
-      const DITTO_SPRITE_B64 =
-        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAdAgMAAAAWQyy/AAAADFBMVEX///+4YOA4ODj4+PhASPNeAAAAAXRSTlMAQObYZgAAAStJREFUeF6l08FqhEAMBuBhbk6fYyj6Pgmul3pZEN9hWV8i9FgvC3X6PELpe2zP9Y/pyCLLFprLoP83STzo/lv+/ZEoGGwMw10RacmePmML4PfOjyqev6WGKDs/Kth40QiEXInxLPzxle+WHUS8kgoi6vU8zzaobIQB31R4QrU4T9RVKl5ngpheaBP1KlmWLlU4z0iCJioORKxCmzm5nDSJAOx0jxthdEBwzOLIkJyFIEGgQpvVqxSMhVRxQKCiEYhozQtbPV/Fmx6iJE5ErYkWgi8mlOYkEiVZxQRpglUojSZB9wJUTDoxkTeMN4J3ot0JT79CTMifRUmUEtV5803EJcD3+5ScS+MmML+feHBhCcKSWOVvw9s07H+LTdwvL/1Fp9yvaggJUx/WD0e0wREEScedAAAAAElFTkSuQmCC';
 
-      // Exact Ditto palette colors
-      const DITTO_OUTLINE = '#383838';
-      const DITTO_PURPLE  = '#b860e0';
-
-      // Per-frame pixel-grid palm specifications in Ditto's 33x29 sprite coordinates.
-      // Each palm fuses seamlessly onto Ditto's left & right arms and moves in strict
-      // alternating 6-7 meme seesaw motion (Left UP / Right DOWN -> Left DOWN / Right UP).
-      // Because digits 6 & 7 compute their exact position directly from these anchors on
-      // every render frame, they NEVER drift or detach from Ditto's hands!
-      const PALM_FRAMES = [
-        // Frame 0: Left HIGH (y=8), Right LOW (y=13)
+      // 3 Playable Pixel-Art Mascots — identical 67-meme hand rhythm & 2026->2027 layout!
+      // All digits lock directly onto each character's original natural hands/paws (no long U-arms).
+      const CHARACTERS = [
         {
-          L: { x0: -5, x1: 4,  y: 8,  cx: -1.0, cy: 8.0 },
-          R: { x0: 26, x1: 35, y: 13, cx: 31.5, cy: 13.0 }
+          id: 'ditto',
+          name: '紫色百變怪',
+          emoji: '💜',
+          accent: '#c77dff',
+          fw: 33,
+          fh: 29,
+          leftRefSp: 2.3,
+          base202YSp: 10.6,
+          leftSpanUnits: 46.5,
+          rightSpanUnits: 21.5,
+          maxPxCap: 19.2,
+          digitCellRatio: 1.36,
+          digitStepRatio: 8.45,
+          spriteB64:
+            'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAdAgMAAAAWQyy/AAAADFBMVEX///+4YOA4ODj4+PhASPNeAAAAAXRSTlMAQObYZgAAAStJREFUeF6l08FqhEAMBuBhbk6fYyj6Pgmul3pZEN9hWV8i9FgvC3X6PELpe2zP9Y/pyCLLFprLoP83STzo/lv+/ZEoGGwMw10RacmePmML4PfOjyqev6WGKDs/Kth40QiEXInxLPzxle+WHUS8kgoi6vU8zzaobIQB31R4QrU4T9RVKl5ngpheaBP1KlmWLlU4z0iCJioORKxCmzm5nDSJAOx0jxthdEBwzOLIkJyFIEGgQpvVqxSMhVRxQKCiEYhozQtbPV/Fmx6iJE5ErYkWgi8mlOYkEiVZxQRpglUojSZB9wJUTDoxkTeMN4J3ot0JT79CTMifRUmUEtV5803EJcD3+5ScS+MmML+feHBhCcKSWOVvw9s07H+LTdwvL/1Fp9yvaggJUx/WD0e0wREEScedAAAAAElFTkSuQmCC',
+          anchors: [
+            { L: { cx: 2.6, cy: 8.4 },  R: { cx: 27.6, cy: 9.8 } },
+            { L: { cx: 2.0, cy: 9.2 },  R: { cx: 28.4, cy: 10.2 } },
+            { L: { cx: 3.8, cy: 12.6 }, R: { cx: 30.0, cy: 7.4 } },
+            { L: { cx: 3.8, cy: 12.0 }, R: { cx: 28.0, cy: 3.8 } }
+          ]
         },
-        // Frame 1: Left MID-HIGH (y=9), Right LOW (y=14)
         {
-          L: { x0: -5, x1: 3,  y: 9,  cx: -1.2, cy: 9.0 },
-          R: { x0: 27, x1: 36, y: 14, cx: 32.0, cy: 14.0 }
+          id: 'raccoon',
+          name: '胖浣熊',
+          emoji: '🦝',
+          accent: '#ffb966',
+          fw: 38,
+          fh: 32,
+          leftRefSp: 4.3,
+          base202YSp: 14.0,
+          leftSpanUnits: 49.5,
+          rightSpanUnits: 23.0,
+          maxPxCap: 16.8,
+          digitCellRatio: 1.36,
+          digitStepRatio: 8.45,
+          spriteB64:
+            'data:image/png;base64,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',
+          anchors: [
+            { L: { cx: 4.4, cy: 11.0 }, R: { cx: 32.4, cy: 16.4 } },
+            { L: { cx: 3.8, cy: 12.4 }, R: { cx: 33.0, cy: 17.0 } },
+            { L: { cx: 5.0, cy: 16.8 }, R: { cx: 34.0, cy: 12.0 } },
+            { L: { cx: 5.2, cy: 16.0 }, R: { cx: 33.2, cy: 9.0 } }
+          ]
         },
-        // Frame 2: Left LOW (y=14), Right MID-HIGH (y=9)
         {
-          L: { x0: -4, x1: 6,  y: 14, cx: -0.4, cy: 14.0 },
-          R: { x0: 29, x1: 37, y: 9,  cx: 33.2, cy: 9.0 }
-        },
-        // Frame 3: Left LOW (y=13), Right HIGH (y=6)
-        {
-          L: { x0: -4, x1: 6,  y: 13, cx: -0.4, cy: 13.0 },
-          R: { x0: 28, x1: 36, y: 6,  cx: 32.4, cy: 6.0 }
+          id: 'tabby',
+          name: '胖橘貓',
+          emoji: '🐱',
+          accent: '#ffa24b',
+          fw: 38,
+          fh: 32,
+          leftRefSp: 4.3,
+          base202YSp: 14.0,
+          leftSpanUnits: 49.5,
+          rightSpanUnits: 23.0,
+          maxPxCap: 16.8,
+          digitCellRatio: 1.36,
+          digitStepRatio: 8.45,
+          spriteB64:
+            'data:image/png;base64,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',
+          anchors: [
+            { L: { cx: 4.4, cy: 11.0 }, R: { cx: 32.4, cy: 16.4 } },
+            { L: { cx: 3.8, cy: 12.4 }, R: { cx: 33.0, cy: 17.0 } },
+            { L: { cx: 5.0, cy: 16.8 }, R: { cx: 34.0, cy: 12.0 } },
+            { L: { cx: 5.2, cy: 16.0 }, R: { cx: 33.2, cy: 9.0 } }
+          ]
         }
       ];
 
-      // Crisp 5x7 pixel-arcade block digit bitmaps (balanced stems for rock-solid seating on palms)
+      // Crisp 5x7 pixel-arcade block digit bitmaps (balanced stems for rock-solid seating on hands)
       const DIGIT_MAPS = {
         '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
         '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
@@ -973,8 +1114,14 @@
         muted: false,
         scannerOpen: false,
         camBackdrop: 'dim', // 'dim' | 'hologram'
-        dittoCenterYFrac: 0.50,
-        targetCenterYFrac: 0.50,
+        charIndex: 0, // 0: Ditto, 1: Chubby Raccoon, 2: Studio Tabby Cat
+        charSlideOffset: 0, // spring slide-in X offset in pixels
+        dragOffsetX: 0, // live right-drag parallax offset
+        dragProgress: 0, // 0..1 visual cue during rightward swipe
+        lastSwitchTime: 0,
+        suppressSwingUntil: 0,
+        dittoCenterYFrac: 0.52,
+        targetCenterYFrac: 0.52,
         leftPunch: 0,
         rightPunch: 0,
         dittoBounce: 0,
@@ -1002,6 +1149,10 @@
         stageWrap: document.getElementById('stage-wrap'),
         stageCanvas: document.getElementById('stage-canvas'),
         hudLayer: document.getElementById('hud-layer'),
+        charBadge: document.getElementById('char-badge'),
+        charEmoji: document.getElementById('char-emoji'),
+        charName: document.getElementById('char-name'),
+        charDots: document.getElementById('char-dots'),
         counterPill: document.getElementById('counter-pill'),
         yearChip: document.getElementById('year-chip'),
         remainingText: document.getElementById('remaining-text'),
@@ -1255,8 +1406,29 @@
       el.skipIntro.addEventListener('click', () => dismissIntro(true));
       introTimer = setTimeout(() => dismissIntro(false), 5000);
 
+      function playCharSwitchSound() {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [587.33, 880.0, 1174.66];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.055);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.055 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.24);
+        });
+      }
+
       /* ======================================================================
-         CONGA DITTO STAGE ENGINE (Authentic matias.me/nsfw/ + 2026->2027 VFX)
+         CONGA STAGE ENGINE (Authentic matias.me/nsfw/ + 3 Pixel Mascots + 2026->2027 VFX)
          ====================================================================== */
       function randInt(min, max) {
         return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -1291,6 +1463,7 @@
           this.colorTimer = 0;
           this.lastTime = null;
           this.globalTime = 0;
+          this.loopStarted = false;
 
           this.bgEntities = [];
           this.protagonist = {
@@ -1298,8 +1471,17 @@
             animationFrameDuration: 0.09,
             time: 0,
             origin: { x: 0, y: 0 },
-            px: 10
+            px: 12
           };
+
+          // Subtle ambient retro pixel stars for extra festive polish
+          this.ambientStars = Array.from({ length: 22 }, () => ({
+            nx: Math.random(),
+            ny: Math.random(),
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.6 + Math.random() * 2.2,
+            size: 2.5 + Math.random() * 2.8
+          }));
 
           // Canvas VFX pools
           this.stageParticles = [];
@@ -1308,23 +1490,34 @@
           this.confetti = [];
           this.autoFireworkTimer = 0;
 
-          // Load iconic 4-frame Ditto sprite sheet
-          this.spriteCanvas = null;
-          this.spriteReady = false;
-          const img = new Image();
-          img.onload = () => {
-            const off = document.createElement('canvas');
-            off.width = img.width;
-            off.height = img.height;
-            off.getContext('2d').drawImage(img, 0, 0);
-            this.spriteCanvas = off;
-            this.spriteReady = true;
-            this.startLoop();
-          };
-          img.src = DITTO_SPRITE_B64;
+          // Preload all 3 pixel-art mascot 4-frame sprite sheets (Ditto, Raccoon, Tabby Cat)
+          this.charSprites = new Array(CHARACTERS.length).fill(null);
+          CHARACTERS.forEach((charDef, idx) => {
+            const img = new Image();
+            img.onload = () => {
+              const off = document.createElement('canvas');
+              off.width = img.width;
+              off.height = img.height;
+              off.getContext('2d').drawImage(img, 0, 0);
+              this.charSprites[idx] = off;
+              if (!this.loopStarted) {
+                this.loopStarted = true;
+                this.startLoop();
+              }
+            };
+            img.src = charDef.spriteB64;
+          });
 
           this.resize();
           window.addEventListener('resize', () => this.resize());
+        }
+
+        getActiveChar() {
+          return CHARACTERS[gameState.charIndex] || CHARACTERS[0];
+        }
+
+        getActiveSprite() {
+          return this.charSprites[gameState.charIndex] || this.charSprites[0];
         }
 
         resize() {
@@ -1357,65 +1550,92 @@
         }
 
         createBgDitto() {
+          const ch = this.getActiveChar();
           const fromLeft = randInt(0, 1) === 1;
-          const scale = randInt(4, 15);
-          const w = 33 * scale;
-          const h = 29 * scale;
+          const scale = randInt(4, 13);
+          const w = ch.fw * scale;
+          const h = ch.fh * scale;
           return {
             frame: randInt(0, 3),
             frameDur: 0.085,
             time: 0,
             speedX: randInt(360, 960) * (fromLeft ? 1 : -1),
+            scale,
             w,
             h,
             x: fromLeft ? -w : this.width,
             y: randInt(0, Math.max(0, this.height - h)),
-            opacity: 0.12 + Math.random() * 0.85
+            opacity: 0.12 + Math.random() * 0.80
           };
         }
 
-        // Compute exact responsive layout keeping Ditto hero-centered
-        // and ensuring [202] + [6/7] + [Ditto] + [7/6] NEVER clip or touch HUD/edges!
+        // Compute bigger, chonkier hero mascot layout with original natural hands
+        // ensuring [202] + [6/7] + [Mascot] + [7/6] fit crisply on all screens!
         computeProtagonistGeometry() {
           const W = this.width;
           const H = this.height;
+          const ch = this.getActiveChar();
           const framePad = W < 560 ? 14 : 32;
           const availH = H - framePad * 2;
 
-          // Center Ditto prominently while leaving generous room on the left for "202" + left digit
-          const cx = W < 640 ? W * 0.61 : W * 0.56;
+          // Hero-centered X with slight right balance so "202" + left digit sit comfortably inside frame
+          const baseCx = W < 640 ? W * 0.62 : W * 0.585;
+          const cx = baseCx + gameState.charSlideOffset + gameState.dragOffsetX;
           const cy = H * gameState.dittoCenterYFrac;
 
-          // Exact outer bounds in sprite units (including max bounceScale 1.09 & digit outline):
-          // Left edge of first "2" sits ~55.5 sprite units left of cx -> use 61 divisor for crisp margin!
-          // Right edge of right digit sits ~24.5 sprite units right of cx -> use 28 divisor!
-          const leftAvail = cx - framePad - 24;
-          const rightAvail = (W - framePad - 24) - cx;
-          const maxPxByLeft = leftAvail / 61;
-          const maxPxByRight = rightAvail / 28;
-          const maxPxByHeight = (availH * (gameState.scannerOpen ? 0.36 : 0.52)) / 29;
-          const maxPxCap = 13.5;
+          const leftAvail = baseCx - framePad - 18;
+          const rightAvail = (W - framePad - 18) - baseCx;
+          const maxPxByLeft = leftAvail / ch.leftSpanUnits;
+          const maxPxByRight = rightAvail / ch.rightSpanUnits;
+          const maxPxByHeight = (availH * (gameState.scannerOpen ? 0.44 : 0.64)) / ch.fh;
 
-          const px = Math.max(2.5, Math.min(maxPxByLeft, maxPxByRight, maxPxByHeight, maxPxCap));
-          const bounceScale = 1 + gameState.dittoBounce * 0.08;
+          const px = Math.max(3.0, Math.min(maxPxByLeft, maxPxByRight, maxPxByHeight, ch.maxPxCap));
+          const bounceScale = 1 + gameState.dittoBounce * 0.075;
           const drawPx = px * bounceScale;
 
-          const ox = Math.round(cx - 16.5 * drawPx);
-          const oy = Math.round(cy - 14.5 * drawPx);
+          const ox = Math.round(cx - ch.fw * 0.5 * drawPx);
+          const oy = Math.round(cy - ch.fh * 0.5 * drawPx);
 
-          return { cx, cy, px: drawPx, basePx: px, ox, oy, framePad };
+          return { cx, cy, baseCx, px: drawPx, basePx: px, ox, oy, framePad, ch };
         }
 
         getHandWorldPos(geo, frameIdx, side) {
-          const spec = PALM_FRAMES[frameIdx][side];
+          const spec = geo.ch.anchors[frameIdx][side];
           const punch = side === 'L' ? gameState.leftPunch : gameState.rightPunch;
-          // Crisp upward micro-pulse strictly along Ditto's hand without detaching!
           const punchLift = punch * 0.35 * geo.px;
           return {
             x: geo.ox + spec.cx * geo.px,
-            y: geo.oy + (spec.cy + 0.65) * geo.px - punchLift,
+            y: geo.oy + spec.cy * geo.px - punchLift,
             spec
           };
+        }
+
+        spawnSwitchBurst(accentColor) {
+          const geo = this.computeProtagonistGeometry();
+          this.shockwaves.push({
+            x: geo.baseCx,
+            y: geo.cy,
+            r: geo.px * 4,
+            maxR: geo.px * 22,
+            alpha: 0.85,
+            color: accentColor,
+            lineWidth: 5
+          });
+          for (let i = 0; i < 28; i++) {
+            const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.25;
+            const spd = 140 + Math.random() * 280;
+            this.stageParticles.push({
+              x: geo.baseCx,
+              y: geo.cy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 30,
+              size: 3.5 + Math.random() * 4.5,
+              life: 0.45 + Math.random() * 0.3,
+              maxLife: 0.75,
+              color: Math.random() < 0.55 ? accentColor : '#fff099',
+              gravity: 220
+            });
+          }
         }
 
         spawnHandBurst(side, repNum) {
@@ -1426,9 +1646,9 @@
 
           this.shockwaves.push({
             x: pos.x,
-            y: pos.y - 4.5 * geo.px,
-            r: geo.px * 2.5,
-            maxR: geo.px * 13,
+            y: pos.y - 4.0 * geo.px,
+            r: geo.px * 2.2,
+            maxR: geo.px * 12,
             alpha: 0.95,
             color: colorMain,
             lineWidth: 4.5
@@ -1439,7 +1659,7 @@
             const spd = 120 + Math.random() * 240;
             this.stageParticles.push({
               x: pos.x,
-              y: pos.y - 4.5 * geo.px,
+              y: pos.y - 4.0 * geo.px,
               vx: Math.cos(ang) * spd,
               vy: Math.sin(ang) * spd - 45,
               size: 3 + Math.random() * 4.5,
@@ -1453,7 +1673,7 @@
           const digitLabel = side === 'L' ? (gameState.swapped ? '7!' : '6!') : (gameState.swapped ? '6!' : '7!');
           this.floatingPops.push({
             x: pos.x + (Math.random() - 0.5) * 18,
-            y: pos.y - 11.5 * geo.px,
+            y: pos.y - 10.0 * geo.px,
             vy: -95,
             text: repNum === TARGET_REPS ? '67!! 🎉' : `${digitLabel} +1`,
             color: colorMain,
@@ -1534,8 +1754,12 @@
           this.globalTime += dt;
 
           // Smooth vertical center shift when webcam scanner opens/closes
-          gameState.targetCenterYFrac = gameState.scannerOpen ? 0.40 : 0.52;
+          gameState.targetCenterYFrac = gameState.scannerOpen ? 0.40 : 0.54;
           gameState.dittoCenterYFrac += (gameState.targetCenterYFrac - gameState.dittoCenterYFrac) * Math.min(1, dt * 7);
+
+          // Elastic spring return for character switch slide-in
+          gameState.charSlideOffset += (0 - gameState.charSlideOffset) * Math.min(1, dt * 11.5);
+          if (Math.abs(gameState.charSlideOffset) < 0.5) gameState.charSlideOffset = 0;
 
           // Decay juicy feedback scalars
           gameState.leftPunch = Math.max(0, gameState.leftPunch - dt * 5.2);
@@ -1544,7 +1768,7 @@
           gameState.screenShake = Math.max(0, gameState.screenShake - dt * 28);
           gameState.celebrateFlash = Math.max(0, gameState.celebrateFlash - dt * 2.2);
 
-          // Exact matias.me/nsfw/ 0.4s color strobe & background Ditto spawn!
+          // Exact matias.me/nsfw/ 0.4s color strobe & background mascot spawn!
           this.colorTimer += dt;
           const strobeInterval = gameState.swapAnim.active ? 0.16 : 0.4;
           if (this.colorTimer >= strobeInterval) {
@@ -1556,7 +1780,7 @@
             }
           }
 
-          // Update background marching Dittos
+          // Update background marching mascots
           for (let i = this.bgEntities.length - 1; i >= 0; i--) {
             const e = this.bgEntities[i];
             e.time += dt;
@@ -1570,7 +1794,7 @@
             }
           }
 
-          // Update center protagonist Ditto animation (always smooth 4-frame Conga sway!)
+          // Update center protagonist animation (always smooth 4-frame Conga sway!)
           const p = this.protagonist;
           p.time += dt;
           if (p.time >= p.animationFrameDuration) {
@@ -1592,10 +1816,10 @@
               if (Math.random() < 0.85) {
                 const target = Math.random() < 0.5 ? posL : posR;
                 const ang = Math.random() * Math.PI * 2;
-                const dist = geo.px * (6 + Math.random() * 8);
+                const dist = geo.px * (5 + Math.random() * 7);
                 this.stageParticles.push({
                   x: target.x + Math.cos(ang) * dist,
-                  y: target.y - 4.5 * geo.px + Math.sin(ang) * dist,
+                  y: target.y - 4.0 * geo.px + Math.sin(ang) * dist,
                   vx: -Math.cos(ang) * 260,
                   vy: -Math.sin(ang) * 260,
                   size: 3.5 + Math.random() * 3.5,
@@ -1609,19 +1833,17 @@
               // Flight comet trails
               const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
               const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-              const arcH = geo.px * 19;
+              const arcH = geo.px * 16;
 
-              // 6 flying L -> R (high upper arc)
               const x6 = posL.x + (posR.x - posL.x) * ease;
               const y6 = posL.y + (posR.y - posL.y) * ease - Math.sin(ease * Math.PI) * arcH;
-              // 7 flying R -> L (blazing lower-front counter-arc)
               const x7 = posR.x + (posL.x - posR.x) * ease;
               const y7 = posR.y + (posL.y - posR.y) * ease + Math.sin(ease * Math.PI) * (arcH * 0.42);
 
               for (let k = 0; k < 2; k++) {
                 this.stageParticles.push({
                   x: x6 + (Math.random() - 0.5) * 14,
-                  y: y6 - 4.5 * geo.px + (Math.random() - 0.5) * 14,
+                  y: y6 - 4.0 * geo.px + (Math.random() - 0.5) * 14,
                   vx: (Math.random() - 0.5) * 70,
                   vy: (Math.random() - 0.5) * 70,
                   size: 4 + Math.random() * 4,
@@ -1632,7 +1854,7 @@
                 });
                 this.stageParticles.push({
                   x: x7 + (Math.random() - 0.5) * 14,
-                  y: y7 - 4.5 * geo.px + (Math.random() - 0.5) * 14,
+                  y: y7 - 4.0 * geo.px + (Math.random() - 0.5) * 14,
                   vx: (Math.random() - 0.5) * 70,
                   vy: (Math.random() - 0.5) * 70,
                   size: 4.5 + Math.random() * 4.5,
@@ -1650,19 +1872,18 @@
                 gameState.swapped = true;
                 gameState.screenShake = 18;
                 gameState.celebrateFlash = 1.0;
-                gameState.dittoBounce = 1.6;
+                gameState.dittoBounce = 1.5;
                 gameState.leftPunch = 1.4;
                 gameState.rightPunch = 1.4;
-                document.title = 'HAPPY 2027! 🎉 Conga Ditto';
+                document.title = 'HAPPY 2027! 🎉 New Year With Ditto';
 
-                // Massive impact shockwaves on both hands
                 this.shockwaves.push({
-                  x: posL.x, y: posL.y - 4.5 * geo.px,
-                  r: 10, maxR: geo.px * 26, alpha: 1, color: '#ffd75e', lineWidth: 8
+                  x: posL.x, y: posL.y - 4.0 * geo.px,
+                  r: 10, maxR: geo.px * 22, alpha: 1, color: '#ffd75e', lineWidth: 8
                 });
                 this.shockwaves.push({
-                  x: posR.x, y: posR.y - 4.5 * geo.px,
-                  r: 10, maxR: geo.px * 18, alpha: 0.9, color: '#64f4ff', lineWidth: 6
+                  x: posR.x, y: posR.y - 4.0 * geo.px,
+                  r: 10, maxR: geo.px * 16, alpha: 0.9, color: '#64f4ff', lineWidth: 6
                 });
 
                 playNewYearFanfare();
@@ -1728,66 +1949,17 @@
           }
         }
 
-        // Draw crisp pixel-grid purple Ditto palm fused directly into Ditto's arms
-        drawDittoPalmBack(ctx, ox, oy, px, spec, side) {
-          const x0 = spec.x0;
-          const x1 = spec.x1;
-          const y = spec.y;
-          const fillCell = (gx, gy, col) => {
-            ctx.fillStyle = col;
-            ctx.fillRect(
-              Math.floor(ox + gx * px),
-              Math.floor(oy + gy * px),
-              Math.ceil(px) + 0.5,
-              Math.ceil(px) + 0.5
-            );
-          };
-
-          // Top & bottom outline
-          for (let gx = x0; gx <= x1; gx++) {
-            fillCell(gx, y - 1, DITTO_OUTLINE);
-            fillCell(gx, y + 3, DITTO_OUTLINE);
-          }
-          // Outer tip outline
-          const tipX = side === 'L' ? x0 - 1 : x1 + 1;
-          for (let gy = y; gy <= y + 2; gy++) {
-            fillCell(tipX, gy, DITTO_OUTLINE);
-          }
-          // Purple interior fused seamlessly into Ditto's body
-          for (let gx = x0; gx <= x1; gx++) {
-            for (let gy = y; gy <= y + 2; gy++) {
-              fillCell(gx, gy, DITTO_PURPLE);
-            }
-          }
-          // Cute upturned outer thumb nub
-          const thumbX = side === 'L' ? x0 : x1;
-          fillCell(thumbX, y - 2, DITTO_OUTLINE);
-          fillCell(side === 'L' ? thumbX - 1 : thumbX + 1, y - 1, DITTO_OUTLINE);
-          fillCell(thumbX, y - 1, DITTO_PURPLE);
+        // Subtle grounded contact shadow where 6 / 7 rests directly on the mascot's hand
+        drawHandContactShadow(ctx, x, y, cell) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(20, 12, 32, 0.32)';
+          ctx.beginPath();
+          ctx.ellipse(x, y + cell * 0.14, cell * 2.1, cell * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
 
-        // Draw foreground purple palm lip cradling bottom of 6 / 7 so they feel physically held!
-        drawDittoPalmFrontLip(ctx, ox, oy, px, spec, side) {
-          const x0 = side === 'L' ? spec.x0 : spec.x0 + 2;
-          const x1 = side === 'L' ? spec.x1 - 2 : spec.x1;
-          const y = spec.y;
-          const fillCell = (gx, gy, col) => {
-            ctx.fillStyle = col;
-            ctx.fillRect(
-              Math.floor(ox + gx * px),
-              Math.floor(oy + gy * px),
-              Math.ceil(px) + 0.5,
-              Math.ceil(px) + 0.5
-            );
-          };
-          for (let gx = x0; gx <= x1; gx++) {
-            fillCell(gx, y + 1, DITTO_PURPLE);
-            fillCell(gx, y + 2, DITTO_PURPLE);
-            fillCell(gx, y + 3, DITTO_OUTLINE);
-          }
-        }
-
-        // Draw crisp 3D pixel-arcade block digit anchored by bottom-center (cx, bottomY)
+        // Draw crisp 3D double-bevel pixel-arcade block digit anchored by bottom-center (cx, bottomY)
         drawBlockDigit(ctx, ch, cx, bottomY, cell, mainFill, opts = {}) {
           const grid = DIGIT_MAPS[ch];
           if (!grid) return;
@@ -1795,7 +1967,7 @@
           const cols = grid[0].length;
           const w = cols * cell;
           const h = rows * cell;
-          const pad = Math.max(2, cell * 0.28);
+          const pad = Math.max(2, cell * 0.27);
           const rot = opts.rot || 0;
           const scale = opts.scale || 1;
           const glow = opts.glow || null;
@@ -1812,15 +1984,15 @@
 
           if (glow) {
             ctx.shadowColor = glow;
-            ctx.shadowBlur = cell * 1.4;
+            ctx.shadowBlur = cell * 1.45;
           }
 
-          // Extruded dark drop shadow
-          ctx.fillStyle = 'rgba(18, 10, 28, 0.55)';
+          // Extruded dark 3D drop shadow
+          ctx.fillStyle = 'rgba(18, 10, 28, 0.52)';
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               if (grid[r][c] === '1') {
-                ctx.fillRect(x0 + c * cell - pad + cell * 0.24, y0 + r * cell - pad + cell * 0.34, cell + pad * 2, cell + pad * 2);
+                ctx.fillRect(x0 + c * cell - pad + cell * 0.26, y0 + r * cell - pad + cell * 0.34, cell + pad * 2, cell + pad * 2);
               }
             }
           }
@@ -1836,7 +2008,7 @@
             }
           }
 
-          // Vibrant main block fill + top glossy highlight
+          // Vibrant main block fill + top glossy specular + bottom pixel bevel depth
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               if (grid[r][c] === '1') {
@@ -1845,8 +2017,12 @@
                 ctx.fillStyle = mainFill;
                 ctx.fillRect(rx, ry, cell + 0.5, cell + 0.5);
                 if (r === 0 || grid[r - 1][c] === '0') {
-                  ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
-                  ctx.fillRect(rx, ry, cell + 0.5, Math.max(2, cell * 0.28));
+                  ctx.fillStyle = 'rgba(255, 255, 255, 0.64)';
+                  ctx.fillRect(rx, ry, cell + 0.5, Math.max(2, cell * 0.27));
+                }
+                if (r === rows - 1 || grid[r + 1][c] === '0') {
+                  ctx.fillStyle = 'rgba(38, 16, 56, 0.22)';
+                  ctx.fillRect(rx, ry + cell * 0.74, cell + 0.5, Math.max(1.5, cell * 0.26));
                 }
               }
             }
@@ -1879,6 +2055,8 @@
           const ctx = this.ctx;
           const W = this.width;
           const H = this.height;
+          const activeChar = this.getActiveChar();
+          const activeSprite = this.getActiveSprite();
 
           ctx.save();
           // Camera shake during swap impact!
@@ -1900,58 +2078,74 @@
             ctx.fill();
           }
 
-          // 2. Background Conga Dittos (pixelated crisp-edges)
-          if (this.spriteReady) {
+          // 1b. Subtle twinkling pixel starlight sparkles inside the Conga frame
+          ctx.save();
+          for (let i = 0; i < this.ambientStars.length; i++) {
+            const st = this.ambientStars[i];
+            const tw = 0.5 + 0.5 * Math.sin(this.globalTime * st.speed + st.phase);
+            if (tw < 0.22) continue;
+            const sx = pad + 18 + st.nx * (W - pad * 2 - 36);
+            const sy = pad + 18 + st.ny * (H - pad * 2 - 36);
+            const sz = st.size * (0.65 + 0.55 * tw);
+            ctx.globalAlpha = tw * 0.42;
+            ctx.fillStyle = '#fff9d6';
+            ctx.fillRect(sx - sz * 0.5, sy - sz * 1.5, sz, sz * 3);
+            ctx.fillRect(sx - sz * 1.5, sy - sz * 0.5, sz * 3, sz);
+          }
+          ctx.restore();
+
+          // 2. Background Conga Crowd (matches the currently selected mascot!)
+          if (activeSprite) {
             ctx.imageSmoothingEnabled = false;
             for (let i = 0; i < this.bgEntities.length; i++) {
               const e = this.bgEntities[i];
+              const bw = activeChar.fw * (e.scale || 8);
+              const bh = activeChar.fh * (e.scale || 8);
               ctx.globalAlpha = e.opacity;
-              ctx.drawImage(this.spriteCanvas, e.frame * 33, 0, 33, 29, e.x | 0, e.y | 0, e.w, e.h);
+              ctx.drawImage(
+                activeSprite,
+                e.frame * activeChar.fw, 0, activeChar.fw, activeChar.fh,
+                e.x | 0, e.y | 0, bw, bh
+              );
             }
             ctx.globalAlpha = 1;
           }
 
-          // 3. Center Protagonist Purple Ditto + 202 + Hand-Locked 6 & 7
-          if (this.spriteReady) {
+          // 3. Center Hero Mascot (Bigger Ditto / Chubby Raccoon / Studio Tabby Cat) + 202 + Hand-Locked 6 & 7
+          if (activeSprite) {
             const geo = this.computeProtagonistGeometry();
             const frame = this.protagonist.animationFrame;
-            const specL = PALM_FRAMES[frame].L;
-            const specR = PALM_FRAMES[frame].R;
 
-            // 3a. Protagonist Ditto sprite (exact crisp pixelated sprite!)
+            // 3a. Hero Mascot Sprite (pure original pixel silhouette — NO artificial U-arms!)
             ctx.imageSmoothingEnabled = false;
             ctx.drawImage(
-              this.spriteCanvas,
-              frame * 33, 0, 33, 29,
+              activeSprite,
+              frame * activeChar.fw, 0, activeChar.fw, activeChar.fh,
               geo.ox, geo.oy,
-              Math.round(33 * geo.px), Math.round(29 * geo.px)
+              Math.round(activeChar.fw * geo.px), Math.round(activeChar.fh * geo.px)
             );
 
-            // 3b. Pixel-fused upturned purple Ditto palms (back/body layer)
-            this.drawDittoPalmBack(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
-            this.drawDittoPalmBack(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
-
-            // 3c. "202" placed cleanly to the LEFT of Ditto's left hand!
-            // Aligned vertically with the midline of Ditto's left hand bob range (y=11.7)
+            // 3b. "202" placed cleanly to the LEFT of the mascot's left hand!
+            // Aligned vertically with the midline of the left hand's 6-7 bob range
             // so [202] + [6] reads "2026" initially and [202] + [7] reads "2027" after swap!
-            const cell = 1.66 * geo.px;
-            const base202Y = geo.oy + 11.75 * geo.px;
-            const stepX = 10.35 * geo.px;
-            const leftRefX = geo.ox - 0.8 * geo.px;
+            const cell = activeChar.digitCellRatio * geo.px;
+            const base202Y = geo.oy + activeChar.base202YSp * geo.px;
+            const stepX = activeChar.digitStepRatio * geo.px;
+            const leftRefX = geo.ox + activeChar.leftRefSp * geo.px;
             const is2027 = gameState.swapped;
             const color202 = is2027 ? '#ffe564' : '#fff6d1';
             const glow202 = is2027 ? 'rgba(255, 224, 92, 0.92)' : 'rgba(255, 240, 178, 0.42)';
 
             ['2', '0', '2'].forEach((ch, idx) => {
-              const dx = leftRefX - (3 - idx) * stepX - 1.55 * geo.px;
-              const celebratoryBob = is2027 ? Math.sin(this.globalTime * 8 + idx * 0.7) * geo.px * 0.45 : 0;
+              const dx = leftRefX - (3 - idx) * stepX - 1.15 * geo.px;
+              const celebratoryBob = is2027 ? Math.sin(this.globalTime * 8 + idx * 0.7) * geo.px * 0.4 : 0;
               this.drawBlockDigit(ctx, ch, dx, base202Y + celebratoryBob, cell, color202, {
                 glow: glow202,
                 scale: is2027 ? 1.04 : 1.0
               });
             });
 
-            // 3d. Digits "6" and "7" — STRICTLY locked to Ditto's two palms (except during swap flight!)
+            // 3c. Digits "6" and "7" — STRICTLY locked onto the mascot's natural left & right hands!
             const posL = this.getHandWorldPos(geo, frame, 'L');
             const posR = this.getHandWorldPos(geo, frame, 'R');
             const sw = gameState.swapAnim;
@@ -1966,8 +2160,11 @@
               const rightCol = is2027 ? '#c8a6ff' : '#6ef4ff';
               const rightGlow = is2027 ? 'rgba(200, 166, 255, 0.45)' : (gameState.rightPunch > 0.1 ? 'rgba(110, 244, 255, 0.95)' : 'rgba(110, 244, 255, 0.5)');
 
-              const scaleL = (is2027 ? 1.06 : 1.0) + gameState.leftPunch * 0.16;
-              const scaleR = 1.0 + gameState.rightPunch * 0.16;
+              const scaleL = (is2027 ? 1.05 : 1.0) + gameState.leftPunch * 0.15;
+              const scaleR = 1.0 + gameState.rightPunch * 0.15;
+
+              this.drawHandContactShadow(ctx, posL.x, posL.y, cell);
+              this.drawHandContactShadow(ctx, posR.x, posR.y, cell);
 
               this.drawBlockDigit(ctx, leftDigit, posL.x, posL.y, cell, leftCol, {
                 glow: leftGlow,
@@ -1976,48 +2173,38 @@
               this.drawBlockDigit(ctx, rightDigit, posR.x, posR.y, cell, rightCol, {
                 glow: rightGlow,
                 scale: scaleR,
-                alpha: is2027 ? 0.88 : 1.0
+                alpha: is2027 ? 0.9 : 1.0
               });
-
-              // Front pixel-art purple palm lip cradling the bottom of BOTH digits!
-              this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
-              this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
             } else {
               // EPIC 6 <-> 7 SWAP ANIMATION!
               if (sw.t < sw.chargeDur) {
-                const vib = (sw.t / sw.chargeDur) * geo.px * 0.85;
+                const vib = (sw.t / sw.chargeDur) * geo.px * 0.75;
                 const jx6 = (Math.random() - 0.5) * vib;
                 const jy6 = (Math.random() - 0.5) * vib;
                 const jx7 = (Math.random() - 0.5) * vib;
                 const jy7 = (Math.random() - 0.5) * vib;
 
-                this.drawLightningArc(ctx, posL.x, posL.y - 4.5 * geo.px, posR.x, posR.y - 4.5 * geo.px, '#fff499');
-                this.drawLightningArc(ctx, posL.x, posL.y - 4.5 * geo.px, posR.x, posR.y - 4.5 * geo.px, '#ff80f0');
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.px, posR.x, posR.y - 4.0 * geo.px, '#fff499');
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.px, posR.x, posR.y - 4.0 * geo.px, '#ff80f0');
 
                 this.drawBlockDigit(ctx, '6', posL.x + jx6, posL.y + jy6, cell, '#fff4a8', {
                   glow: '#ffd75e',
-                  scale: 1 + (sw.t / sw.chargeDur) * 0.25
+                  scale: 1 + (sw.t / sw.chargeDur) * 0.24
                 });
                 this.drawBlockDigit(ctx, '7', posR.x + jx7, posR.y + jy7, cell, '#a8fbff', {
                   glow: '#64f4ff',
-                  scale: 1 + (sw.t / sw.chargeDur) * 0.25
+                  scale: 1 + (sw.t / sw.chargeDur) * 0.24
                 });
-                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
-                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
               } else {
                 // Criss-cross spinning flight!
                 const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
                 const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-                const arcH = geo.px * 19;
-
-                // Empty palms ready to catch!
-                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
-                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
+                const arcH = geo.px * 16;
 
                 // '6' flying L -> R (high arc)
                 const x6 = posL.x + (posR.x - posL.x) * ease;
                 const y6 = posL.y + (posR.y - posL.y) * ease - Math.sin(ease * Math.PI) * arcH;
-                const s6 = 1 + Math.sin(ease * Math.PI) * 0.32;
+                const s6 = 1 + Math.sin(ease * Math.PI) * 0.30;
                 this.drawBlockDigit(ctx, '6', x6, y6, cell, '#ffd75e', {
                   rot: ease * Math.PI * 2,
                   scale: s6,
@@ -2027,7 +2214,7 @@
                 // '7' zooming R -> L into 2027 position!
                 const x7 = posR.x + (posL.x - posR.x) * ease;
                 const y7 = posR.y + (posL.y - posR.y) * ease + Math.sin(ease * Math.PI) * (arcH * 0.42);
-                const s7 = 1 + Math.sin(ease * Math.PI) * 0.45;
+                const s7 = 1 + Math.sin(ease * Math.PI) * 0.42;
                 this.drawBlockDigit(ctx, '7', x7, y7, cell, '#ffe86e', {
                   rot: -ease * Math.PI * 2,
                   scale: s7,
@@ -2036,10 +2223,38 @@
               }
             }
 
-            // 3e. Festive "HAPPY 2027!" floating pixel badge right above Ditto after swap!
+            // 3d. Live right-swipe directional preview ribbon while dragging rightward
+            if (gameState.dragProgress > 0.08) {
+              const nextChar = CHARACTERS[(gameState.charIndex + 1) % CHARACTERS.length];
+              const p = gameState.dragProgress;
+              const pillText = p >= 1
+                ? `✨ 放開切換：${nextChar.emoji} ${nextChar.name}`
+                : `→ 右滑切換：${nextChar.emoji} ${nextChar.name}`;
+              ctx.save();
+              ctx.globalAlpha = Math.min(1, p * 1.2);
+              ctx.font = '800 15px system-ui, "PingFang TC", sans-serif';
+              const tw = ctx.measureText(pillText).width;
+              const pw = tw + 30;
+              const ph = 38;
+              const px0 = pad + 16 + p * 18;
+              const py0 = H * 0.5 - ph * 0.5;
+              drawRoundedRectPath(ctx, px0, py0, pw, ph, 19);
+              ctx.fillStyle = 'rgba(14, 10, 26, 0.88)';
+              ctx.fill();
+              ctx.strokeStyle = p >= 1 ? '#ffd75e' : nextChar.accent;
+              ctx.lineWidth = p >= 1 ? 2.5 : 1.6;
+              ctx.stroke();
+              ctx.fillStyle = p >= 1 ? '#ffe98a' : '#ffffff';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(pillText, px0 + pw * 0.5, py0 + ph * 0.5 + 0.5);
+              ctx.restore();
+            }
+
+            // 3e. Festive "HAPPY 2027!" floating pixel badge safely below top HUD!
             if (is2027) {
-              const badgeY = Math.max(132, geo.oy - 5.2 * geo.px) + Math.sin(this.globalTime * 5) * 4;
-              const fontSize = Math.max(18, Math.round(geo.px * 3.1));
+              const badgeY = Math.max(134, geo.oy - 4.2 * geo.px) + Math.sin(this.globalTime * 5) * 4;
+              const fontSize = Math.max(18, Math.round(geo.px * 2.4));
               ctx.save();
               ctx.font = `900 ${fontSize}px system-ui, "PingFang TC", sans-serif`;
               ctx.textAlign = 'center';
@@ -3081,35 +3296,199 @@
         }
       }
 
-      el.btnStart67.addEventListener('click', () => {
+      /* ======================================================================
+         CHARACTER SWITCHER (RIGHT-SWIPE ONLY) & ANTI-MISFIRE INPUT GUARDS
+         ====================================================================== */
+      function updateCharacterBadgeUI(pop = false) {
+        const ch = CHARACTERS[gameState.charIndex];
+        el.charEmoji.textContent = ch.emoji;
+        el.charName.textContent = ch.name;
+        el.charBadge.style.borderColor = ch.accent;
+        const dots = el.charDots.querySelectorAll('.char-dot');
+        dots.forEach((d, i) => {
+          d.classList.toggle('active', i === gameState.charIndex);
+          d.style.background = i === gameState.charIndex ? ch.accent : '';
+          d.style.boxShadow = i === gameState.charIndex ? `0 0 8px ${ch.accent}` : '';
+        });
+        if (pop) {
+          el.charBadge.classList.remove('pop');
+          void el.charBadge.offsetWidth;
+          el.charBadge.classList.add('pop');
+          setTimeout(() => el.charBadge.classList.remove('pop'), 220);
+        }
+      }
+
+      function switchNextCharacter() {
+        const now = performance.now();
+        // Prevent switching during 6<->7 swap spectacle or rapid accidental double-swipes
+        if (!gameState.started || gameState.swapAnim.active) return;
+        if (now - gameState.lastSwitchTime < 420) return;
+
+        gameState.lastSwitchTime = now;
+        // Brief anti-misfire guard so releasing a swipe NEVER triggers an accidental swing rep
+        gameState.suppressSwingUntil = now + 240;
+
+        gameState.charIndex = (gameState.charIndex + 1) % CHARACTERS.length;
+        const ch = CHARACTERS[gameState.charIndex];
+
+        // Elastic slide-in from the left + joyful bounce & sparkles!
+        gameState.charSlideOffset = -Math.min(260, stage.width * 0.28);
+        gameState.dittoBounce = 1.05;
+
+        updateCharacterBadgeUI(true);
+        stage.spawnSwitchBurst(ch.accent);
+        playCharSwitchSound();
+        showMilestoneToast(`${ch.emoji} 已切換角色：${ch.name}`);
+      }
+
+      // Initialize badge state
+      updateCharacterBadgeUI(false);
+
+      // Right-swipe gesture listener STRICTLY scoped to #stage-canvas (never fires from buttons or scanner dock!)
+      const swipeState = {
+        active: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        startTime: 0,
+        lastX: 0,
+        lastY: 0,
+        horizontalLocked: false
+      };
+
+      const SWIPE_COMMIT_PX = 75;
+      const SWIPE_PREVIEW_PX = 20;
+      const SWIPE_MAX_MS = 900;
+
+      function resetSwipeVisuals() {
+        swipeState.active = false;
+        swipeState.pointerId = null;
+        swipeState.horizontalLocked = false;
+        gameState.dragOffsetX = 0;
+        gameState.dragProgress = 0;
+        el.stageCanvas.classList.remove('dragging');
+      }
+
+      el.stageCanvas.addEventListener('pointerdown', (e) => {
+        if (!gameState.started || gameState.swapAnim.active) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        // Double-check target is strictly the stage canvas, never any overlay/control
+        if (e.target !== el.stageCanvas) return;
+
+        swipeState.active = true;
+        swipeState.pointerId = e.pointerId;
+        swipeState.startX = e.clientX;
+        swipeState.startY = e.clientY;
+        swipeState.lastX = e.clientX;
+        swipeState.lastY = e.clientY;
+        swipeState.startTime = performance.now();
+        swipeState.horizontalLocked = false;
+        el.stageCanvas.classList.add('dragging');
+        try { el.stageCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      el.stageCanvas.addEventListener('pointermove', (e) => {
+        if (!swipeState.active || e.pointerId !== swipeState.pointerId) return;
+        swipeState.lastX = e.clientX;
+        swipeState.lastY = e.clientY;
+
+        const dx = e.clientX - swipeState.startX;
+        const dy = e.clientY - swipeState.startY;
+        const absY = Math.abs(dy);
+
+        // Only preview when clearly dragging RIGHTWARD (horizontal dominance > 1.6x vertical)
+        if (dx > SWIPE_PREVIEW_PX && dx > absY * 1.6) {
+          swipeState.horizontalLocked = true;
+          const clampedProgress = Math.min(1, (dx - SWIPE_PREVIEW_PX) / (SWIPE_COMMIT_PX - SWIPE_PREVIEW_PX));
+          gameState.dragProgress = clampedProgress;
+          // Damped elastic rightward drag parallax
+          gameState.dragOffsetX = Math.min(120, dx * 0.42);
+        } else {
+          gameState.dragOffsetX *= 0.6;
+          gameState.dragProgress = 0;
+        }
+      });
+
+      function finishStageSwipe(e, canceled) {
+        if (!swipeState.active || e.pointerId !== swipeState.pointerId) return;
+        const dx = (e.clientX ?? swipeState.lastX) - swipeState.startX;
+        const dy = (e.clientY ?? swipeState.lastY) - swipeState.startY;
+        const elapsed = performance.now() - swipeState.startTime;
+
+        try { el.stageCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        resetSwipeVisuals();
+
+        if (canceled) return;
+        // Strict right-swipe commit check: rightward >= 75px, strongly horizontal, quick swipe
+        if (dx >= SWIPE_COMMIT_PX && dx > Math.abs(dy) * 1.7 && elapsed <= SWIPE_MAX_MS) {
+          switchNextCharacter();
+        }
+      }
+
+      el.stageCanvas.addEventListener('pointerup', (e) => finishStageSwipe(e, false));
+      el.stageCanvas.addEventListener('pointercancel', (e) => finishStageSwipe(e, true));
+
+      /* ======================================================================
+         BUTTONS & SAFE RAPID-TAP 67 HANDLERS (NEVER MISFIRE CHARACTER SWIPE!)
+         ====================================================================== */
+      el.btnStart67.addEventListener('click', (e) => {
+        e.stopPropagation();
         ensureAudioCtx();
         openWebcamScanner();
       });
 
-      el.btnCloseCam.addEventListener('click', () => {
+      el.btnCloseCam.addEventListener('click', (e) => {
+        e.stopPropagation();
         closeWebcamScanner();
       });
 
-      el.btnCamMode.addEventListener('click', () => {
+      el.btnCamMode.addEventListener('click', (e) => {
+        e.stopPropagation();
         gameState.camBackdrop = gameState.camBackdrop === 'dim' ? 'hologram' : 'dim';
         el.btnCamMode.textContent = gameState.camBackdrop === 'dim' ? '微光鏡頭' : '粒子全息';
         el.btnCamMode.classList.toggle('active', gameState.camBackdrop === 'hologram');
       });
 
-      el.btnManualSwing.addEventListener('click', () => {
+      // Prevent pointerdown inside scanner dock from ever bubbling to stage swipe
+      el.scannerDock.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+
+      el.btnManualSwing.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (performance.now() < gameState.suppressSwingUntil) return;
         ensureAudioCtx();
         scanner.triggerManualSwing();
       });
 
-      el.camCanvas.addEventListener('click', () => {
-        ensureAudioCtx();
-        scanner.triggerManualSwing();
+      // Clean tap-only swing on #cam-canvas (rejects drags/wiggles so rapid tapping never misfires!)
+      const camTap = { active: false, id: null, x: 0, y: 0 };
+      el.camCanvas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        camTap.active = true;
+        camTap.id = e.pointerId;
+        camTap.x = e.clientX;
+        camTap.y = e.clientY;
+      });
+      el.camCanvas.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        if (!camTap.active || e.pointerId !== camTap.id) return;
+        camTap.active = false;
+        const dist = Math.hypot(e.clientX - camTap.x, e.clientY - camTap.y);
+        if (dist <= 20 && performance.now() >= gameState.suppressSwingUntil) {
+          ensureAudioCtx();
+          scanner.triggerManualSwing();
+        }
+      });
+      el.camCanvas.addEventListener('pointercancel', () => {
+        camTap.active = false;
       });
 
       // Keyboard Spacebar shortcut for manual swing when scanner is open
       window.addEventListener('keydown', (e) => {
         if (e.code === 'Space' && gameState.started && gameState.scannerOpen && !gameState.completed) {
           e.preventDefault();
+          if (performance.now() < gameState.suppressSwingUntil) return;
           ensureAudioCtx();
           scanner.triggerManualSwing();
         }
