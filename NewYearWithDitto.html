@@ -183,6 +183,34 @@
       height: 15px !important;
     }
 
+    .intro-lang {
+      position: absolute;
+      left: max(19px, env(safe-area-inset-left));
+      bottom: max(19px, env(safe-area-inset-bottom));
+      border: 1px solid #726584;
+      background: #272540;
+      color: #ede3f2;
+      padding: 8px 14px;
+      min-height: 40px;
+      min-width: 54px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .intro-lang:hover {
+      background: #353257;
+      border-color: #ffd75e;
+      color: #ffe999;
+      transform: translateY(-1px);
+    }
+
     @keyframes name-in {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -332,7 +360,7 @@
       align-items: center;
       gap: 7px;
       pointer-events: auto;
-      width: min(570px, calc(100vw - 116px));
+      width: min(550px, calc(100vw - 240px));
     }
 
     .counter-pill {
@@ -543,35 +571,51 @@
       cursor: grabbing;
     }
 
-    /* Top-right utility sound button */
+    /* Top-right utility buttons (Language + Audio) */
     .top-right-tools {
       position: absolute;
       top: max(14px, env(safe-area-inset-top));
       right: max(14px, env(safe-area-inset-right));
       display: flex;
+      align-items: center;
       gap: 8px;
       pointer-events: auto;
     }
 
-    .tool-icon-btn {
-      width: 42px;
+    .tool-icon-btn,
+    .tool-pill-btn {
       height: 42px;
       border-radius: 12px;
       background: rgba(14, 11, 24, 0.82);
       backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1.5px solid rgba(214, 152, 255, 0.36);
       color: #f3e6ff;
-      font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .tool-icon-btn:hover {
+    .tool-icon-btn {
+      width: 42px;
+      font-size: 18px;
+    }
+
+    .tool-pill-btn {
+      min-width: 50px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .tool-icon-btn:hover,
+    .tool-pill-btn:hover {
       background: rgba(34, 24, 54, 0.92);
-      border-color: rgba(255, 215, 94, 0.75);
+      border-color: rgba(255, 215, 94, 0.78);
+      color: #ffe999;
       transform: scale(1.06);
     }
 
@@ -854,6 +898,7 @@
     .manual-swing-btn:active { transform: scale(0.94); }
 
     @media (max-width: 960px) {
+      .top-hud { width: min(520px, calc(100vw - 228px)); }
       .char-badge { top: auto; bottom: max(18px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); padding: 6px 10px 7px; }
       .char-badge-top { font-size: 12px; }
       .char-swipe-hint { font-size: 9.5px; }
@@ -863,8 +908,11 @@
       .counter-pill { padding: 8px 12px 9px; border-radius: 15px; }
       .year-chip { font-size: 11px; padding: 3px 8px; }
       .remaining-text { font-size: 18px; }
-      .top-hud { width: calc(100vw - 74px); left: 12px; transform: none; }
-      .char-badge { top: 86px; bottom: auto; left: 12px; padding: 5px 9px; border-radius: 11px; }
+      .top-hud { width: calc(100vw - 118px); left: 10px; transform: none; }
+      .top-right-tools { right: 10px; gap: 6px; }
+      .tool-icon-btn { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
+      .tool-pill-btn { height: 38px; min-width: 44px; padding: 0 8px; font-size: 12px; border-radius: 10px; }
+      .char-badge { top: 86px; bottom: auto; left: 10px; padding: 5px 9px; border-radius: 11px; }
       .scanner-viewport { height: clamp(146px, 24vh, 195px); }
       .cta-hint { font-size: 11.5px; padding: 4px 10px; }
       #btn-start-67 { padding: 11px 26px; font-size: 20px; }
@@ -890,8 +938,9 @@
     >
     <div class="intro-name">Andy Wang <em>Studio</em></div>
     <div class="intro-subtitle">New Year With Ditto · 2026 → 2027</div>
+    <button id="btn-lang-intro" class="intro-lang" type="button" title="Switch to English" aria-label="Switch language">EN</button>
     <button id="skip-intro" class="intro-skip" type="button">
-      <span>略過開場並播放鈴聲</span>
+      <span id="skip-intro-label">略過開場並播放鈴聲</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
         <path d="m5 5 10 7-10 7zM18 5v14"/>
       </svg>
@@ -922,7 +971,7 @@
        4. Game HUD Overlay (Top Counter + Bottom "開始 67" + Webcam Scanner)
        ====================================================================== -->
   <div id="hud-layer">
-    <!-- Top-Left Active Character Badge (Display-only, right-swipe on stage to cycle!) -->
+    <!-- Top-Left Active Character Badge (Display-only, swipe left/right on stage to cycle!) -->
     <div id="char-badge" class="char-badge" aria-live="polite">
       <div class="char-badge-top">
         <span id="char-emoji">💜</span>
@@ -934,7 +983,7 @@
           <span class="char-dot"></span>
           <span class="char-dot"></span>
         </div>
-        <span class="char-swipe-hint">右滑換角色 →</span>
+        <span id="char-swipe-hint" class="char-swipe-hint">← 左右滑換角色 →</span>
       </div>
     </div>
 
@@ -957,8 +1006,9 @@
       <div id="milestone-toast" class="milestone-toast" aria-live="polite"></div>
     </header>
 
-    <!-- Top-Right Audio Toggle -->
+    <!-- Top-Right Utility Controls (EN/中文 + Audio) -->
     <div class="top-right-tools">
+      <button id="btn-lang" class="tool-pill-btn" type="button" title="Switch to English" aria-label="Switch to English">EN</button>
       <button id="btn-mute" class="tool-icon-btn" type="button" title="靜音／開啟音樂" aria-label="靜音或開啟音樂">🔊</button>
     </div>
 
@@ -966,7 +1016,7 @@
     <div id="bottom-cta-wrap" class="bottom-cta-wrap">
       <button id="btn-start-67" type="button">
         <span>📷</span>
-        <span>開始 67</span>
+        <span id="btn-start-67-label">開始 67</span>
       </button>
       <div id="cta-hint" class="cta-hint">點擊開啟 Webcam・雙手像 67 迷因上下擺動 67 下切換 2027！</div>
     </div>
@@ -977,7 +1027,7 @@
         <button id="btn-fireworks" class="cele-btn primary" type="button">🎆 施放跨年煙火</button>
         <button id="btn-replay-67" class="cele-btn secondary" type="button">🔄 再玩一次 67</button>
       </div>
-      <div class="cta-hint">🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！</div>
+      <div id="celebrate-hint" class="cta-hint">🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！</div>
     </div>
 
     <!-- Webcam Arm & Palm Particle Scanner Dock -->
@@ -999,7 +1049,7 @@
       </div>
 
       <div class="scanner-foot">
-        <div class="foot-tip">🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）</div>
+        <div id="foot-tip" class="foot-tip">🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）</div>
         <button id="btn-manual-swing" class="manual-swing-btn" type="button" title="無鏡頭時也可按空白鍵或點此擺動">⚡ 手動擺動 (Space)</button>
       </div>
     </section>
@@ -1014,16 +1064,130 @@
          ====================================================================== */
       const TARGET_REPS = 67;
 
+      const I18N = {
+        zh: {
+          htmlLang: 'zh-Hant',
+          introAria: 'Andy Wang Studio 開場動畫',
+          skipIntro: '略過開場並播放鈴聲',
+          langBtn: 'EN',
+          langBtnTitle: 'Switch to English',
+          muteTitle: '靜音／開啟音樂',
+          swipeHint: '← 左右滑換角色 →',
+          yearChipActive: '🎉 2026 → 2027',
+          yearChipSwapping: '⚡ 調換中',
+          yearChipDone: '✨ 2027 ✨',
+          remHtml: (rem) => `<span>還差</span><span class="remaining-num">${rem}</span><span>下</span>`,
+          remSwapping: '🔥 67 下達成！跨年變身！',
+          remDone: '🎆 67 下達成！2027 快樂！',
+          start67: '開始 67',
+          ctaHint: '點擊開啟 Webcam・雙手像 67 迷因上下擺動 67 下切換 2027！',
+          btnFireworks: '🎆 施放跨年煙火',
+          btnReplay: '🔄 再玩一次 67',
+          celebrateHint: '🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！',
+          scannerAria: 'Webcam 67 手臂與手掌粒子掃描',
+          statusLoading: '正在啟動鏡頭與粒子掃描…',
+          statusLive: '鏡頭掃描中 · 雙手交替上下擺動 6-7！',
+          statusOptical: '鏡頭光流粒子模式 · 雙手交替上下擺動！',
+          statusNoCam: '無鏡頭模式 · 點畫面或按空白鍵擺動',
+          camModeDim: '微光鏡頭',
+          camModeHolo: '粒子全息',
+          camModeTitle: '切換鏡頭背景顯示',
+          closeCam: '✕ 關閉',
+          closeCamTitle: '關閉鏡頭',
+          footTip: '🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）',
+          manualSwing: '⚡ 手動擺動 (Space)',
+          manualSwingTitle: '無鏡頭時也可按空白鍵或點此擺動',
+          canvasTipCam: '舉起雙手手臂到鏡頭前，交替上下擺動 6-7！',
+          canvasTipNoCam: '點擊畫面或按空白鍵，跟著粒子雙手擺動 67 下！',
+          swipeRelease: (emoji, name) => `✨ 放開切換：${emoji} ${name}`,
+          swipeRight: (emoji, name) => `→ 右滑切換：${emoji} ${name}`,
+          swipeLeft: (emoji, name) => `← 左滑切換：${emoji} ${name}`,
+          toastSwitched: (emoji, name) => `${emoji} 已切換角色：${name}`,
+          toastLang: '🌐 已切換為繁體中文',
+          toastSwapDone: '🎊 2026 → 2027 調換成功！HAPPY NEW YEAR 2027！',
+          toastReset: '🔄 已重設為 2026！再挑戰一次 67 下！',
+          m1: '🔥 很好！繼續像 67 迷因上下擺動！',
+          m10: '⚡ 已完成 10 下！節奏超棒！',
+          m25: '🚀 25 下達成！繼續衝！',
+          m34: '💜 過半啦！還差 33 下！',
+          m50: '🔥 突破 50 下！2027 快來了！',
+          mRem10: '⏳ 最後倒數 10 下！',
+          mRem5: '💥 最後 5 下！！',
+          mRem1: '🌟 最後一下！！衝啊！！'
+        },
+        en: {
+          htmlLang: 'en',
+          introAria: 'Andy Wang Studio Opening Animation',
+          skipIntro: 'Skip intro & play chime',
+          langBtn: '中文',
+          langBtnTitle: '切換為繁體中文',
+          muteTitle: 'Mute / Unmute music',
+          swipeHint: '← Swipe to switch →',
+          yearChipActive: '🎉 2026 → 2027',
+          yearChipSwapping: '⚡ Swapping',
+          yearChipDone: '✨ 2027 ✨',
+          remHtml: (rem) => `<span class="remaining-num">${rem}</span><span>left</span>`,
+          remSwapping: '🔥 67 Done! Swapping!',
+          remDone: '🎆 67 Done! Happy 2027!',
+          start67: 'Start 67',
+          ctaHint: 'Open Webcam · Pump both arms like the 6-7 meme 67 times for 2027!',
+          btnFireworks: '🎆 Launch Fireworks',
+          btnReplay: '🔄 Play 67 Again',
+          celebrateHint: '🎊 2026 → 2027 Swap Complete! Happy New Year 2027!',
+          scannerAria: 'Webcam 67 Arm and Palm Particle Scanner',
+          statusLoading: 'Starting camera & particle scan…',
+          statusLive: 'Camera live · Pump arms up & down (6-7)!',
+          statusOptical: 'Optical motion mode · Pump arms 6-7!',
+          statusNoCam: 'No-cam mode · Tap view or press Space',
+          camModeDim: 'Dim Cam',
+          camModeHolo: 'Hologram',
+          camModeTitle: 'Toggle camera backdrop',
+          closeCam: '✕ Close',
+          closeCamTitle: 'Close camera',
+          footTip: '🙌 Palms up, alternate arms up & down (6-7 gesture)',
+          manualSwing: '⚡ Swing 67 (Space)',
+          manualSwingTitle: 'Tap here or press Space when no camera is available',
+          canvasTipCam: 'Raise both arms in view & pump 6-7!',
+          canvasTipNoCam: 'Tap here or press Space to pump 67 times!',
+          swipeRelease: (emoji, name) => `✨ Release for ${emoji} ${name}`,
+          swipeRight: (emoji, name) => `→ Swipe right: ${emoji} ${name}`,
+          swipeLeft: (emoji, name) => `← Swipe left: ${emoji} ${name}`,
+          toastSwitched: (emoji, name) => `${emoji} Switched to ${name}`,
+          toastLang: '🌐 Switched to English',
+          toastSwapDone: '🎊 2026 → 2027 Swapped! HAPPY NEW YEAR 2027!',
+          toastReset: '🔄 Reset to 2026! Ready for another 67!',
+          m1: '🔥 Nice! Keep pumping up & down like 6-7!',
+          m10: '⚡ 10 reps done! Great rhythm!',
+          m25: '🚀 25 reps! Keep going!',
+          m34: '💜 Halfway there! 33 left!',
+          m50: '🔥 50 reps! 2027 is almost here!',
+          mRem10: '⏳ Final 10 reps!',
+          mRem5: '💥 Last 5 reps!!',
+          mRem1: '🌟 Final rep!! Go!!'
+        }
+      };
+
+      function getInitialLang() {
+        try {
+          const saved = window.localStorage && window.localStorage.getItem('nywd_lang');
+          if (saved === 'en' || saved === 'zh') return saved;
+        } catch (_) {}
+        return 'zh';
+      }
+
       // 3 Playable Pixel-Art Mascots — identical 67-meme hand rhythm & 2026->2027 layout!
-      // All digits lock directly onto each character's original natural hands/paws (no long U-arms).
+      // Ditto uses original 33x29 hands; Raccoon & Tabby use refined 2x HD 76x64 pixel art at exact same screen size.
       const CHARACTERS = [
         {
           id: 'ditto',
-          name: '紫色百變怪',
+          nameZh: '紫色百變怪',
+          nameEn: 'Purple Ditto',
           emoji: '💜',
           accent: '#c77dff',
           fw: 33,
           fh: 29,
+          unitMult: 1.0,
+          bgScaleMult: 1.0,
           leftRefSp: 2.3,
           base202YSp: 10.6,
           leftSpanUnits: 46.5,
@@ -1031,6 +1195,7 @@
           maxPxCap: 19.2,
           digitCellRatio: 1.36,
           digitStepRatio: 8.45,
+          digitGapRatio: 1.15,
           spriteB64:
             'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAdAgMAAAAWQyy/AAAADFBMVEX///+4YOA4ODj4+PhASPNeAAAAAXRSTlMAQObYZgAAAStJREFUeF6l08FqhEAMBuBhbk6fYyj6Pgmul3pZEN9hWV8i9FgvC3X6PELpe2zP9Y/pyCLLFprLoP83STzo/lv+/ZEoGGwMw10RacmePmML4PfOjyqev6WGKDs/Kth40QiEXInxLPzxle+WHUS8kgoi6vU8zzaobIQB31R4QrU4T9RVKl5ngpheaBP1KlmWLlU4z0iCJioORKxCmzm5nDSJAOx0jxthdEBwzOLIkJyFIEGgQpvVqxSMhVRxQKCiEYhozQtbPV/Fmx6iJE5ErYkWgi8mlOYkEiVZxQRpglUojSZB9wJUTDoxkTeMN4J3ot0JT79CTMifRUmUEtV5803EJcD3+5ScS+MmML+feHBhCcKSWOVvw9s07H+LTdwvL/1Fp9yvaggJUx/WD0e0wREEScedAAAAAElFTkSuQmCC',
           anchors: [
@@ -1042,48 +1207,56 @@
         },
         {
           id: 'raccoon',
-          name: '胖浣熊',
+          nameZh: '胖浣熊',
+          nameEn: 'Chubby Raccoon',
           emoji: '🦝',
           accent: '#ffb966',
-          fw: 38,
-          fh: 32,
-          leftRefSp: 4.3,
-          base202YSp: 14.0,
-          leftSpanUnits: 49.5,
-          rightSpanUnits: 23.0,
-          maxPxCap: 16.8,
-          digitCellRatio: 1.36,
-          digitStepRatio: 8.45,
+          fw: 76,
+          fh: 64,
+          unitMult: 2.0,
+          bgScaleMult: 0.5,
+          leftRefSp: 8.6,
+          base202YSp: 28.0,
+          leftSpanUnits: 99.0,
+          rightSpanUnits: 46.0,
+          maxPxCap: 8.4,
+          digitCellRatio: 2.72,
+          digitStepRatio: 16.9,
+          digitGapRatio: 2.3,
           spriteB64:
-            'data:image/png;base64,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',
+            'data:image/png;base64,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',
           anchors: [
-            { L: { cx: 4.4, cy: 11.0 }, R: { cx: 32.4, cy: 16.4 } },
-            { L: { cx: 3.8, cy: 12.4 }, R: { cx: 33.0, cy: 17.0 } },
-            { L: { cx: 5.0, cy: 16.8 }, R: { cx: 34.0, cy: 12.0 } },
-            { L: { cx: 5.2, cy: 16.0 }, R: { cx: 33.2, cy: 9.0 } }
+            { L: { cx: 9.2, cy: 21.4 },  R: { cx: 64.6, cy: 32.6 } },
+            { L: { cx: 8.2, cy: 24.4 },  R: { cx: 65.8, cy: 33.8 } },
+            { L: { cx: 10.4, cy: 33.4 }, R: { cx: 67.8, cy: 23.8 } },
+            { L: { cx: 10.8, cy: 31.6 }, R: { cx: 66.2, cy: 17.8 } }
           ]
         },
         {
           id: 'tabby',
-          name: '胖橘貓',
+          nameZh: '胖橘貓',
+          nameEn: 'Orange Tabby',
           emoji: '🐱',
           accent: '#ffa24b',
-          fw: 38,
-          fh: 32,
-          leftRefSp: 4.3,
-          base202YSp: 14.0,
-          leftSpanUnits: 49.5,
-          rightSpanUnits: 23.0,
-          maxPxCap: 16.8,
-          digitCellRatio: 1.36,
-          digitStepRatio: 8.45,
+          fw: 76,
+          fh: 64,
+          unitMult: 2.0,
+          bgScaleMult: 0.5,
+          leftRefSp: 8.6,
+          base202YSp: 28.0,
+          leftSpanUnits: 99.0,
+          rightSpanUnits: 46.0,
+          maxPxCap: 8.4,
+          digitCellRatio: 2.72,
+          digitStepRatio: 16.9,
+          digitGapRatio: 2.3,
           spriteB64:
-            'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJgAAAAgCAYAAADuW7E5AAAF6UlEQVR42u1bPWgjVxAe5XRVCnEuTM7GBvsIXOEr3AQZEasJWITkCndpfCRx0qpymcplmqiNnTPnJp2bg0MqdSHIpFHj4uCwDqL4bFSIU3GQJiiFMqvZ0fub3ffWguw0Erurt9+b75t5s/NWALnllltuueWW221YeWNznHthfrmZK36kYMobm+N3R4/HucjmU1zvjh5H/Eg4klxblAzarK9ArQHj84tuQXVDehyvBwDQ/c63wyTjqzCHDsws7iW168tlaNYn32sN0AoHsZt0kEpgaDg4PfbD5h0AADiEqbJRXNeXy3D/wVVwAiWTpuLPQvjSe9EMkYUokSPk8fMnZXjx7Dx2DXKLc/GewbjISmurMyA6P1WiY9eXy5lHo0r8uuumGPtziy+LAACAmQQwevOn0WeShFGUKn1qsyAosPsPrqC0tqoEGyJD4MSb9RX4/eVbbSRWtpdic8li+aZ+a9YhwodGcVJ8oTM/AMDDz+7A6I1sHjwweU1GfVmUkahWvM5QXKW11UwyxZTIt9pIzLqQdvEbx5ll9pf4CPFP6rZpNu6c7ceu29o9jgK2aHtCoGrkDsJooxGJx/gkssgUiK935XbtJMOGJ1GaibKqWblR7lQ8cnzN+gqUqjvuS2R5Y3OsUqOtsDOBGfSG3lsk/IkmKSlZZLi0ZQINTFV7QBqwOnG5GuVzcX0h+v7q6QU8/GYDMKNhFiuYxBUR0W7pHahQML2eA6o1+omcQrFt7R4DOjyps3zgyorIvefvQbUUUV+kxVVr9LX3wPuoniJV/FNMyhqMqlEnKrxhp2o+n8bJOuFjhMD/xCZZLEwNi1yhj+l3Khh6nnJKkwliVBb55xfdwtbu8bhzth8T1/ffPgMAgB/3PorUym948kV58kTy3+90gA5Ob+DRvbtwnlBcXPg+IzELiwVmCny2BGCyR/fuwsHpTYxPigW/v3p6EXGqOj9qt+Dg9CbShi4QCpLUbirobJMetVvaKDSleN3SzSeYJBI7Z/uxcY5++8PbEvndp5+MbYHpmikQ38+/PBEtkaYtHV2Bjhj4p2vZxEsNq8A4iWkA6cbCqDU5io7JJ2cTPs2uOkeZliBbANgapjp8Nmw2IiU+02UdF051uPhYqjq2IC1QkwByFYQtGjkmk/h9CN+GS5JdfQWmLlO44pKuTBIuVX4q6iKWbmmoijo6ME5GFTEmS1NLcIdzcyHPZRwf2Ebt1gyJkmWI4ytVdwAax044qI9L1R0lJ/SYrSsw0/eE6dxUvc6iaVnQZTIc0Na+wAkhIN4vk4iLil6FSSL8EOJ3qUFVIpMEpiTTqHzsOi4XHD2vGuPF4YlbozXJU5HTNS9PIuVXtpdmnI0PALZ+Dp6vNcDYY7KJh94bMZmIkRIpWWJMxndI6G9NOyPYEVDVgy4cmngtVXegAu5zKIYQFbfK9lLkLCSUqt60E5AEm6vwkTAqMnoMAOCw+49W+JxIk+gl2HRC5JvkLsE4rdkg0es2LsKP8dftywU26A1j2wI+zJeo0ghfFY2cRNseKj2uI9EXthmfdfsiwYV4s9gm+qJL3XP65YdeBEWFatsgz8qM0Sg03yRybJIMZuMzacIYtVuRjwa9Ibz+6+/0S+Ti+kIkDlWxKrFao++ti+4js1JnqSLStESGIlGHzael5RN/v7gOxtbJB24O68cmKilUR+0WDHpDGPSGsPf8fTQeZovK9pJ4ozktJl7n4Bi+9/t8Y6M+kwqf+g43z6X4VJjQZzoORbvwdKlcXF8wKp+DQXHxxmmatxgoJswW0iKa4+OtmaT4QmLz8eaHik9bH4y/4UFfm9LhEQmsc7YPr09+VS6hqshF+/jrrwBgttMr/SdQWke5OMuX+ENi8+Ez7L2p+DSZjkudFaSAqNnAIRg06btLt+mseSEyhN+kfHIeJbhSNVopQdRM2zIhjTpC6ixbH+m2sIUIShNG31yK/6jK3yxVkaF6AzUEaRxbmsf3UKTNKzYdn7o/VSfls5DGYa6vsczjP5pzy4bPfwHKOYRa7uStvwAAAABJRU5ErkJggg==',
+            'data:image/png;base64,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',
           anchors: [
-            { L: { cx: 4.4, cy: 11.0 }, R: { cx: 32.4, cy: 16.4 } },
-            { L: { cx: 3.8, cy: 12.4 }, R: { cx: 33.0, cy: 17.0 } },
-            { L: { cx: 5.0, cy: 16.8 }, R: { cx: 34.0, cy: 12.0 } },
-            { L: { cx: 5.2, cy: 16.0 }, R: { cx: 33.2, cy: 9.0 } }
+            { L: { cx: 9.2, cy: 21.4 },  R: { cx: 64.6, cy: 32.6 } },
+            { L: { cx: 8.2, cy: 24.4 },  R: { cx: 65.8, cy: 33.8 } },
+            { L: { cx: 10.4, cy: 33.4 }, R: { cx: 67.8, cy: 23.8 } },
+            { L: { cx: 10.8, cy: 31.6 }, R: { cx: 66.2, cy: 17.8 } }
           ]
         }
       ];
@@ -1107,6 +1280,7 @@
       const FINGERTIPS = [4, 8, 12, 16, 20];
 
       const gameState = {
+        lang: getInitialLang(), // 'zh' | 'en'
         started: false,
         reps: 0,
         completed: false,
@@ -1116,8 +1290,9 @@
         camBackdrop: 'dim', // 'dim' | 'hologram'
         charIndex: 0, // 0: Ditto, 1: Chubby Raccoon, 2: Studio Tabby Cat
         charSlideOffset: 0, // spring slide-in X offset in pixels
-        dragOffsetX: 0, // live right-drag parallax offset
-        dragProgress: 0, // 0..1 visual cue during rightward swipe
+        dragOffsetX: 0, // live horizontal drag parallax offset
+        dragProgress: 0, // 0..1 visual cue during horizontal swipe
+        dragDir: 0, // +1 right-swipe (next), -1 left-swipe (prev)
         lastSwitchTime: 0,
         suppressSwingUntil: 0,
         dittoCenterYFrac: 0.52,
@@ -1136,12 +1311,24 @@
         }
       };
 
+      function t(key, ...args) {
+        const dict = I18N[gameState.lang] || I18N.zh;
+        const val = dict[key];
+        return typeof val === 'function' ? val(...args) : val;
+      }
+
+      function getCharName(ch) {
+        return gameState.lang === 'en' ? ch.nameEn : ch.nameZh;
+      }
+
       /* ======================================================================
          DOM REFERENCES
          ====================================================================== */
       const el = {
         intro: document.getElementById('studio-intro'),
+        btnLangIntro: document.getElementById('btn-lang-intro'),
         skipIntro: document.getElementById('skip-intro'),
+        skipIntroLabel: document.getElementById('skip-intro-label'),
         trustScreen: document.getElementById('trust-screen'),
         trustBtn: document.getElementById('trust-btn'),
         preparingLabel: document.getElementById('preparing-label'),
@@ -1153,6 +1340,7 @@
         charEmoji: document.getElementById('char-emoji'),
         charName: document.getElementById('char-name'),
         charDots: document.getElementById('char-dots'),
+        charSwipeHint: document.getElementById('char-swipe-hint'),
         counterPill: document.getElementById('counter-pill'),
         yearChip: document.getElementById('year-chip'),
         remainingText: document.getElementById('remaining-text'),
@@ -1160,17 +1348,22 @@
         progressSub: document.getElementById('progress-sub'),
         progressFill: document.getElementById('progress-fill'),
         milestoneToast: document.getElementById('milestone-toast'),
+        btnLang: document.getElementById('btn-lang'),
         btnMute: document.getElementById('btn-mute'),
         bottomCtaWrap: document.getElementById('bottom-cta-wrap'),
         btnStart67: document.getElementById('btn-start-67'),
+        btnStart67Label: document.getElementById('btn-start-67-label'),
+        ctaHint: document.getElementById('cta-hint'),
         celebrateWrap: document.getElementById('celebrate-wrap'),
         btnFireworks: document.getElementById('btn-fireworks'),
         btnReplay67: document.getElementById('btn-replay-67'),
+        celebrateHint: document.getElementById('celebrate-hint'),
         scannerDock: document.getElementById('scanner-dock'),
         statusDot: document.getElementById('status-dot'),
         scannerStatus: document.getElementById('scanner-status'),
         btnCamMode: document.getElementById('btn-cam-mode'),
         btnCloseCam: document.getElementById('btn-close-cam'),
+        footTip: document.getElementById('foot-tip'),
         btnManualSwing: document.getElementById('btn-manual-swing'),
         webcamVideo: document.getElementById('webcam-video'),
         camCanvas: document.getElementById('cam-canvas')
@@ -1406,12 +1599,12 @@
       el.skipIntro.addEventListener('click', () => dismissIntro(true));
       introTimer = setTimeout(() => dismissIntro(false), 5000);
 
-      function playCharSwitchSound() {
+      function playCharSwitchSound(dir = 1) {
         if (gameState.muted) return;
         const ctx = ensureAudioCtx();
         if (!ctx) return;
         const now = ctx.currentTime;
-        const notes = [587.33, 880.0, 1174.66];
+        const notes = dir > 0 ? [587.33, 880.0, 1174.66] : [880.0, 659.25, 1046.5];
         notes.forEach((f, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -1553,8 +1746,9 @@
           const ch = this.getActiveChar();
           const fromLeft = randInt(0, 1) === 1;
           const scale = randInt(4, 13);
-          const w = ch.fw * scale;
-          const h = ch.fh * scale;
+          const effScale = scale * ch.bgScaleMult;
+          const w = ch.fw * effScale;
+          const h = ch.fh * effScale;
           return {
             frame: randInt(0, 3),
             frameDur: 0.085,
@@ -1570,7 +1764,7 @@
         }
 
         // Compute bigger, chonkier hero mascot layout with original natural hands
-        // ensuring [202] + [6/7] + [Mascot] + [7/6] fit crisply on all screens!
+        // ensuring [202] + [6/7] + [Mascot] + [7/6] fit crisply at identical physical size across all 3 mascots!
         computeProtagonistGeometry() {
           const W = this.width;
           const H = this.height;
@@ -1589,20 +1783,22 @@
           const maxPxByRight = rightAvail / ch.rightSpanUnits;
           const maxPxByHeight = (availH * (gameState.scannerOpen ? 0.44 : 0.64)) / ch.fh;
 
-          const px = Math.max(3.0, Math.min(maxPxByLeft, maxPxByRight, maxPxByHeight, ch.maxPxCap));
+          const minPx = 3.0 / ch.unitMult;
+          const px = Math.max(minPx, Math.min(maxPxByLeft, maxPxByRight, maxPxByHeight, ch.maxPxCap));
           const bounceScale = 1 + gameState.dittoBounce * 0.075;
           const drawPx = px * bounceScale;
+          const unitPx = drawPx * ch.unitMult;
 
           const ox = Math.round(cx - ch.fw * 0.5 * drawPx);
           const oy = Math.round(cy - ch.fh * 0.5 * drawPx);
 
-          return { cx, cy, baseCx, px: drawPx, basePx: px, ox, oy, framePad, ch };
+          return { cx, cy, baseCx, px: drawPx, unitPx, basePx: px, ox, oy, framePad, ch };
         }
 
         getHandWorldPos(geo, frameIdx, side) {
           const spec = geo.ch.anchors[frameIdx][side];
           const punch = side === 'L' ? gameState.leftPunch : gameState.rightPunch;
-          const punchLift = punch * 0.35 * geo.px;
+          const punchLift = punch * 0.35 * geo.unitPx;
           return {
             x: geo.ox + spec.cx * geo.px,
             y: geo.oy + spec.cy * geo.px - punchLift,
@@ -1615,8 +1811,8 @@
           this.shockwaves.push({
             x: geo.baseCx,
             y: geo.cy,
-            r: geo.px * 4,
-            maxR: geo.px * 22,
+            r: geo.unitPx * 4,
+            maxR: geo.unitPx * 22,
             alpha: 0.85,
             color: accentColor,
             lineWidth: 5
@@ -1646,9 +1842,9 @@
 
           this.shockwaves.push({
             x: pos.x,
-            y: pos.y - 4.0 * geo.px,
-            r: geo.px * 2.2,
-            maxR: geo.px * 12,
+            y: pos.y - 4.0 * geo.unitPx,
+            r: geo.unitPx * 2.2,
+            maxR: geo.unitPx * 12,
             alpha: 0.95,
             color: colorMain,
             lineWidth: 4.5
@@ -1659,7 +1855,7 @@
             const spd = 120 + Math.random() * 240;
             this.stageParticles.push({
               x: pos.x,
-              y: pos.y - 4.0 * geo.px,
+              y: pos.y - 4.0 * geo.unitPx,
               vx: Math.cos(ang) * spd,
               vy: Math.sin(ang) * spd - 45,
               size: 3 + Math.random() * 4.5,
@@ -1673,7 +1869,7 @@
           const digitLabel = side === 'L' ? (gameState.swapped ? '7!' : '6!') : (gameState.swapped ? '6!' : '7!');
           this.floatingPops.push({
             x: pos.x + (Math.random() - 0.5) * 18,
-            y: pos.y - 10.0 * geo.px,
+            y: pos.y - 10.0 * geo.unitPx,
             vy: -95,
             text: repNum === TARGET_REPS ? '67!! 🎉' : `${digitLabel} +1`,
             color: colorMain,
@@ -1781,6 +1977,7 @@
           }
 
           // Update background marching mascots
+          const activeCharForBg = this.getActiveChar();
           for (let i = this.bgEntities.length - 1; i >= 0; i--) {
             const e = this.bgEntities[i];
             e.time += dt;
@@ -1789,7 +1986,8 @@
               e.frame = (e.frame + 1) % 4;
             }
             e.x += (e.speedX * dt) | 0;
-            if (e.x > this.width || e.x <= -e.w) {
+            const curW = activeCharForBg.fw * (e.scale || 8) * activeCharForBg.bgScaleMult;
+            if (e.x > this.width || e.x <= -curW) {
               this.bgEntities.splice(i, 1);
             }
           }
@@ -1816,10 +2014,10 @@
               if (Math.random() < 0.85) {
                 const target = Math.random() < 0.5 ? posL : posR;
                 const ang = Math.random() * Math.PI * 2;
-                const dist = geo.px * (5 + Math.random() * 7);
+                const dist = geo.unitPx * (5 + Math.random() * 7);
                 this.stageParticles.push({
                   x: target.x + Math.cos(ang) * dist,
-                  y: target.y - 4.0 * geo.px + Math.sin(ang) * dist,
+                  y: target.y - 4.0 * geo.unitPx + Math.sin(ang) * dist,
                   vx: -Math.cos(ang) * 260,
                   vy: -Math.sin(ang) * 260,
                   size: 3.5 + Math.random() * 3.5,
@@ -1833,7 +2031,7 @@
               // Flight comet trails
               const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
               const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-              const arcH = geo.px * 16;
+              const arcH = geo.unitPx * 16;
 
               const x6 = posL.x + (posR.x - posL.x) * ease;
               const y6 = posL.y + (posR.y - posL.y) * ease - Math.sin(ease * Math.PI) * arcH;
@@ -1843,7 +2041,7 @@
               for (let k = 0; k < 2; k++) {
                 this.stageParticles.push({
                   x: x6 + (Math.random() - 0.5) * 14,
-                  y: y6 - 4.0 * geo.px + (Math.random() - 0.5) * 14,
+                  y: y6 - 4.0 * geo.unitPx + (Math.random() - 0.5) * 14,
                   vx: (Math.random() - 0.5) * 70,
                   vy: (Math.random() - 0.5) * 70,
                   size: 4 + Math.random() * 4,
@@ -1854,7 +2052,7 @@
                 });
                 this.stageParticles.push({
                   x: x7 + (Math.random() - 0.5) * 14,
-                  y: y7 - 4.0 * geo.px + (Math.random() - 0.5) * 14,
+                  y: y7 - 4.0 * geo.unitPx + (Math.random() - 0.5) * 14,
                   vx: (Math.random() - 0.5) * 70,
                   vy: (Math.random() - 0.5) * 70,
                   size: 4.5 + Math.random() * 4.5,
@@ -1878,12 +2076,12 @@
                 document.title = 'HAPPY 2027! 🎉 New Year With Ditto';
 
                 this.shockwaves.push({
-                  x: posL.x, y: posL.y - 4.0 * geo.px,
-                  r: 10, maxR: geo.px * 22, alpha: 1, color: '#ffd75e', lineWidth: 8
+                  x: posL.x, y: posL.y - 4.0 * geo.unitPx,
+                  r: 10, maxR: geo.unitPx * 22, alpha: 1, color: '#ffd75e', lineWidth: 8
                 });
                 this.shockwaves.push({
-                  x: posR.x, y: posR.y - 4.0 * geo.px,
-                  r: 10, maxR: geo.px * 16, alpha: 0.9, color: '#64f4ff', lineWidth: 6
+                  x: posR.x, y: posR.y - 4.0 * geo.unitPx,
+                  r: 10, maxR: geo.unitPx * 16, alpha: 0.9, color: '#64f4ff', lineWidth: 6
                 });
 
                 playNewYearFanfare();
@@ -2094,13 +2292,14 @@
           }
           ctx.restore();
 
-          // 2. Background Conga Crowd (matches the currently selected mascot!)
+          // 2. Background Conga Crowd (matches the currently selected mascot at uniform visual size!)
           if (activeSprite) {
             ctx.imageSmoothingEnabled = false;
             for (let i = 0; i < this.bgEntities.length; i++) {
               const e = this.bgEntities[i];
-              const bw = activeChar.fw * (e.scale || 8);
-              const bh = activeChar.fh * (e.scale || 8);
+              const effScale = (e.scale || 8) * activeChar.bgScaleMult;
+              const bw = activeChar.fw * effScale;
+              const bh = activeChar.fh * effScale;
               ctx.globalAlpha = e.opacity;
               ctx.drawImage(
                 activeSprite,
@@ -2111,7 +2310,7 @@
             ctx.globalAlpha = 1;
           }
 
-          // 3. Center Hero Mascot (Bigger Ditto / Chubby Raccoon / Studio Tabby Cat) + 202 + Hand-Locked 6 & 7
+          // 3. Center Hero Mascot (Bigger Ditto / HD Chubby Raccoon / HD Studio Tabby Cat) + 202 + Hand-Locked 6 & 7
           if (activeSprite) {
             const geo = this.computeProtagonistGeometry();
             const frame = this.protagonist.animationFrame;
@@ -2137,8 +2336,8 @@
             const glow202 = is2027 ? 'rgba(255, 224, 92, 0.92)' : 'rgba(255, 240, 178, 0.42)';
 
             ['2', '0', '2'].forEach((ch, idx) => {
-              const dx = leftRefX - (3 - idx) * stepX - 1.15 * geo.px;
-              const celebratoryBob = is2027 ? Math.sin(this.globalTime * 8 + idx * 0.7) * geo.px * 0.4 : 0;
+              const dx = leftRefX - (3 - idx) * stepX - activeChar.digitGapRatio * geo.px;
+              const celebratoryBob = is2027 ? Math.sin(this.globalTime * 8 + idx * 0.7) * geo.unitPx * 0.4 : 0;
               this.drawBlockDigit(ctx, ch, dx, base202Y + celebratoryBob, cell, color202, {
                 glow: glow202,
                 scale: is2027 ? 1.04 : 1.0
@@ -2178,14 +2377,14 @@
             } else {
               // EPIC 6 <-> 7 SWAP ANIMATION!
               if (sw.t < sw.chargeDur) {
-                const vib = (sw.t / sw.chargeDur) * geo.px * 0.75;
+                const vib = (sw.t / sw.chargeDur) * geo.unitPx * 0.75;
                 const jx6 = (Math.random() - 0.5) * vib;
                 const jy6 = (Math.random() - 0.5) * vib;
                 const jx7 = (Math.random() - 0.5) * vib;
                 const jy7 = (Math.random() - 0.5) * vib;
 
-                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.px, posR.x, posR.y - 4.0 * geo.px, '#fff499');
-                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.px, posR.x, posR.y - 4.0 * geo.px, '#ff80f0');
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.unitPx, posR.x, posR.y - 4.0 * geo.unitPx, '#fff499');
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.0 * geo.unitPx, posR.x, posR.y - 4.0 * geo.unitPx, '#ff80f0');
 
                 this.drawBlockDigit(ctx, '6', posL.x + jx6, posL.y + jy6, cell, '#fff4a8', {
                   glow: '#ffd75e',
@@ -2199,7 +2398,7 @@
                 // Criss-cross spinning flight!
                 const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
                 const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
-                const arcH = geo.px * 16;
+                const arcH = geo.unitPx * 16;
 
                 // '6' flying L -> R (high arc)
                 const x6 = posL.x + (posR.x - posL.x) * ease;
@@ -2223,25 +2422,30 @@
               }
             }
 
-            // 3d. Live right-swipe directional preview ribbon while dragging rightward
-            if (gameState.dragProgress > 0.08) {
-              const nextChar = CHARACTERS[(gameState.charIndex + 1) % CHARACTERS.length];
+            // 3d. Live bidirectional swipe directional preview ribbon (right-swipe -> left edge, left-swipe -> right edge)
+            if (gameState.dragProgress > 0.08 && gameState.dragDir !== 0) {
+              const dir = gameState.dragDir;
+              const n = CHARACTERS.length;
+              const targetChar = CHARACTERS[(gameState.charIndex + (dir > 0 ? 1 : -1) + n) % n];
+              const targetName = getCharName(targetChar);
               const p = gameState.dragProgress;
               const pillText = p >= 1
-                ? `✨ 放開切換：${nextChar.emoji} ${nextChar.name}`
-                : `→ 右滑切換：${nextChar.emoji} ${nextChar.name}`;
+                ? t('swipeRelease', targetChar.emoji, targetName)
+                : (dir > 0 ? t('swipeRight', targetChar.emoji, targetName) : t('swipeLeft', targetChar.emoji, targetName));
               ctx.save();
               ctx.globalAlpha = Math.min(1, p * 1.2);
               ctx.font = '800 15px system-ui, "PingFang TC", sans-serif';
               const tw = ctx.measureText(pillText).width;
               const pw = tw + 30;
               const ph = 38;
-              const px0 = pad + 16 + p * 18;
+              const px0 = dir > 0
+                ? (pad + 16 + p * 18)
+                : (W - pad - 16 - pw - p * 18);
               const py0 = H * 0.5 - ph * 0.5;
               drawRoundedRectPath(ctx, px0, py0, pw, ph, 19);
               ctx.fillStyle = 'rgba(14, 10, 26, 0.88)';
               ctx.fill();
-              ctx.strokeStyle = p >= 1 ? '#ffd75e' : nextChar.accent;
+              ctx.strokeStyle = p >= 1 ? '#ffd75e' : targetChar.accent;
               ctx.lineWidth = p >= 1 ? 2.5 : 1.6;
               ctx.stroke();
               ctx.fillStyle = p >= 1 ? '#ffe98a' : '#ffffff';
@@ -2253,8 +2457,8 @@
 
             // 3e. Festive "HAPPY 2027!" floating pixel badge safely below top HUD!
             if (is2027) {
-              const badgeY = Math.max(134, geo.oy - 4.2 * geo.px) + Math.sin(this.globalTime * 5) * 4;
-              const fontSize = Math.max(18, Math.round(geo.px * 2.4));
+              const badgeY = Math.max(134, geo.oy - 4.2 * geo.unitPx) + Math.sin(this.globalTime * 5) * 4;
+              const fontSize = Math.max(18, Math.round(geo.unitPx * 2.4));
               ctx.save();
               ctx.font = `900 ${fontSize}px system-ui, "PingFang TC", sans-serif`;
               ctx.textAlign = 'center';
@@ -2358,16 +2562,16 @@
         el.progressSub.textContent = `${gameState.reps} / ${TARGET_REPS}`;
 
         if (!gameState.completed) {
-          el.yearChip.textContent = '🎉 2026 → 2027';
-          el.remainingText.innerHTML = `<span>還差</span><span class="remaining-num">${rem}</span><span>下</span>`;
+          el.yearChip.textContent = t('yearChipActive');
+          el.remainingText.innerHTML = t('remHtml', rem);
           el.counterPill.classList.remove('completed');
         } else if (!gameState.swapped) {
-          el.yearChip.textContent = '⚡ 調換中';
-          el.remainingText.textContent = '🔥 67 下達成！跨年變身！';
+          el.yearChip.textContent = t('yearChipSwapping');
+          el.remainingText.textContent = t('remSwapping');
           el.counterPill.classList.add('completed');
         } else {
-          el.yearChip.textContent = '✨ 2027 ✨';
-          el.remainingText.textContent = '🎆 67 下達成！2027 快樂！';
+          el.yearChip.textContent = t('yearChipDone');
+          el.remainingText.textContent = t('remDone');
           el.counterPill.classList.add('completed');
         }
 
@@ -2381,7 +2585,7 @@
 
       function onSwapFinishedUI() {
         updateCounterUI(true);
-        showMilestoneToast('🎊 2026 → 2027 調換成功！HAPPY NEW YEAR 2027！');
+        showMilestoneToast(t('toastSwapDone'));
         if (gameState.scannerOpen) {
           closeWebcamScanner();
         }
@@ -2401,14 +2605,14 @@
         updateCounterUI(true);
 
         const rem = TARGET_REPS - gameState.reps;
-        if (gameState.reps === 1) showMilestoneToast('🔥 很好！繼續像 67 迷因上下擺動！');
-        else if (gameState.reps === 10) showMilestoneToast('⚡ 已完成 10 下！節奏超棒！');
-        else if (gameState.reps === 25) showMilestoneToast('🚀 25 下達成！繼續衝！');
-        else if (gameState.reps === 34) showMilestoneToast('💜 過半啦！還差 33 下！');
-        else if (gameState.reps === 50) showMilestoneToast('🔥 突破 50 下！2027 快來了！');
-        else if (rem === 10) showMilestoneToast('⏳ 最後倒數 10 下！');
-        else if (rem === 5) showMilestoneToast('💥 最後 5 下！！');
-        else if (rem === 1) showMilestoneToast('🌟 最後一下！！衝啊！！');
+        if (gameState.reps === 1) showMilestoneToast(t('m1'));
+        else if (gameState.reps === 10) showMilestoneToast(t('m10'));
+        else if (gameState.reps === 25) showMilestoneToast(t('m25'));
+        else if (gameState.reps === 34) showMilestoneToast(t('m34'));
+        else if (gameState.reps === 50) showMilestoneToast(t('m50'));
+        else if (rem === 10) showMilestoneToast(t('mRem10'));
+        else if (rem === 5) showMilestoneToast(t('mRem5'));
+        else if (rem === 1) showMilestoneToast(t('mRem1'));
 
         if (gameState.reps >= TARGET_REPS) {
           gameState.completed = true;
@@ -2428,7 +2632,7 @@
         el.celebrateWrap.hidden = true;
         el.bottomCtaWrap.hidden = false;
         updateCounterUI(false);
-        showMilestoneToast('🔄 已重設為 2026！再挑戰一次 67 下！');
+        showMilestoneToast(t('toastReset'));
       }
 
       /* ======================================================================
@@ -2483,17 +2687,20 @@
         }, 2000);
       });
 
-      el.btnMute.addEventListener('click', () => {
+      el.btnMute.addEventListener('click', (e) => {
+        e.stopPropagation();
         gameState.muted = !gameState.muted;
         el.congaAudio.muted = gameState.muted;
         el.btnMute.textContent = gameState.muted ? '🔇' : '🔊';
       });
 
-      el.btnFireworks.addEventListener('click', () => {
+      el.btnFireworks.addEventListener('click', (e) => {
+        e.stopPropagation();
         stage.launchCelebrationVolley();
       });
 
-      el.btnReplay67.addEventListener('click', () => {
+      el.btnReplay67.addEventListener('click', (e) => {
+        e.stopPropagation();
         reset67Game();
       });
 
@@ -2522,6 +2729,8 @@
           this.rafId = 0;
           this.lastTime = 0;
           this.clock = 0;
+          this.statusMode = 'loading';
+          this.statusKey = 'statusLoading';
 
           this.rawHands = []; // latest MediaPipe hands (mirrored screen coords)
           this.particles = [];
@@ -2546,11 +2755,19 @@
           this.virtualFlash = { L: 0, R: 0 };
         }
 
-        setStatus(mode, msg) {
-          el.scannerStatus.textContent = msg;
+        setStatus(mode, key) {
+          this.statusMode = mode;
+          this.statusKey = key;
+          el.scannerStatus.textContent = t(key);
           el.statusDot.classList.remove('live', 'error');
           if (mode === 'live') el.statusDot.classList.add('live');
           if (mode === 'error') el.statusDot.classList.add('error');
+        }
+
+        refreshStatus() {
+          if (this.statusKey) {
+            el.scannerStatus.textContent = t(this.statusKey);
+          }
         }
 
         async ensureMediaPipeLoaded() {
@@ -2594,11 +2811,11 @@
           this.particles = [];
           this.lastTime = performance.now();
 
-          this.setStatus('loading', '正在啟動鏡頭與粒子掃描…');
+          this.setStatus('loading', 'statusLoading');
           this.startRenderLoop();
 
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            this.setStatus('error', '無鏡頭模式 · 點畫面或按空白鍵擺動');
+            this.setStatus('error', 'statusNoCam');
             return;
           }
 
@@ -2617,7 +2834,7 @@
             this.video.srcObject = stream;
             await this.video.play();
             this.camReady = true;
-            this.setStatus('live', '鏡頭掃描中 · 雙手交替上下擺動 6-7！');
+            this.setStatus('live', 'statusLive');
 
             // Load MediaPipe Hands (local ./oneirium/hands/ first, then jsDelivr CDN);
             // if blocked/offline, optical motion arm-particle tracker keeps working seamlessly!
@@ -2640,12 +2857,12 @@
             } catch (mpErr) {
               console.warn('MediaPipe unavailable, using optical arm-particle tracking:', mpErr);
               this.mpReady = false;
-              this.setStatus('live', '鏡頭光流粒子模式 · 雙手交替上下擺動！');
+              this.setStatus('live', 'statusOptical');
             }
           } catch (err) {
             console.warn('Webcam scanner fallback:', err);
             this.camReady = false;
-            this.setStatus('error', '無鏡頭模式 · 點畫面或按空白鍵擺動');
+            this.setStatus('error', 'statusNoCam');
           }
         }
 
@@ -3223,9 +3440,7 @@
               ctx.restore();
 
               // Crisp top-center prompt pill so it never overlaps glowing wrists/arms
-              const tipMsg = this.camReady
-                ? '舉起雙手手臂到鏡頭前，交替上下擺動 6-7！'
-                : '點擊畫面或按空白鍵，跟著粒子雙手擺動 67 下！';
+              const tipMsg = this.camReady ? t('canvasTipCam') : t('canvasTipNoCam');
               ctx.save();
               ctx.font = '700 11.5px system-ui, "PingFang TC", sans-serif';
               const tw = ctx.measureText(tipMsg).width;
@@ -3297,12 +3512,65 @@
       }
 
       /* ======================================================================
-         CHARACTER SWITCHER (RIGHT-SWIPE ONLY) & ANTI-MISFIRE INPUT GUARDS
+         BILINGUAL (ZH / EN) LANGUAGE SWITCHER
+         ====================================================================== */
+      function applyLanguage(showToast = false) {
+        document.documentElement.lang = t('htmlLang');
+        el.intro.setAttribute('aria-label', t('introAria'));
+        el.skipIntroLabel.textContent = t('skipIntro');
+
+        el.btnLang.textContent = t('langBtn');
+        el.btnLang.title = t('langBtnTitle');
+        el.btnLang.setAttribute('aria-label', t('langBtnTitle'));
+        if (el.btnLangIntro) {
+          el.btnLangIntro.textContent = t('langBtn');
+          el.btnLangIntro.title = t('langBtnTitle');
+          el.btnLangIntro.setAttribute('aria-label', t('langBtnTitle'));
+        }
+
+        el.btnMute.title = t('muteTitle');
+        el.btnMute.setAttribute('aria-label', t('muteTitle'));
+        el.charSwipeHint.textContent = t('swipeHint');
+
+        el.btnStart67Label.textContent = t('start67');
+        el.ctaHint.textContent = t('ctaHint');
+        el.btnFireworks.textContent = t('btnFireworks');
+        el.btnReplay67.textContent = t('btnReplay');
+        el.celebrateHint.textContent = t('celebrateHint');
+
+        el.scannerDock.setAttribute('aria-label', t('scannerAria'));
+        el.btnCamMode.textContent = gameState.camBackdrop === 'dim' ? t('camModeDim') : t('camModeHolo');
+        el.btnCamMode.title = t('camModeTitle');
+        el.btnCloseCam.textContent = t('closeCam');
+        el.btnCloseCam.title = t('closeCamTitle');
+        el.footTip.textContent = t('footTip');
+        el.btnManualSwing.textContent = t('manualSwing');
+        el.btnManualSwing.title = t('manualSwingTitle');
+
+        updateCharacterBadgeUI(false);
+        updateCounterUI(false);
+        scanner.refreshStatus();
+
+        if (showToast && gameState.started) {
+          showMilestoneToast(t('toastLang'));
+        }
+      }
+
+      function toggleLanguage() {
+        gameState.lang = gameState.lang === 'zh' ? 'en' : 'zh';
+        try {
+          if (window.localStorage) window.localStorage.setItem('nywd_lang', gameState.lang);
+        } catch (_) {}
+        applyLanguage(true);
+      }
+
+      /* ======================================================================
+         CHARACTER SWITCHER (LEFT & RIGHT SWIPE) & ANTI-MISFIRE INPUT GUARDS
          ====================================================================== */
       function updateCharacterBadgeUI(pop = false) {
         const ch = CHARACTERS[gameState.charIndex];
         el.charEmoji.textContent = ch.emoji;
-        el.charName.textContent = ch.name;
+        el.charName.textContent = getCharName(ch);
         el.charBadge.style.borderColor = ch.accent;
         const dots = el.charDots.querySelectorAll('.char-dot');
         dots.forEach((d, i) => {
@@ -3318,7 +3586,9 @@
         }
       }
 
-      function switchNextCharacter() {
+      // dir = +1 (right-swipe -> next mascot, enters from left)
+      // dir = -1 (left-swipe  -> prev mascot, enters from right)
+      function switchCharacter(dir = 1) {
         const now = performance.now();
         // Prevent switching during 6<->7 swap spectacle or rapid accidental double-swipes
         if (!gameState.started || gameState.swapAnim.active) return;
@@ -3328,23 +3598,25 @@
         // Brief anti-misfire guard so releasing a swipe NEVER triggers an accidental swing rep
         gameState.suppressSwingUntil = now + 240;
 
-        gameState.charIndex = (gameState.charIndex + 1) % CHARACTERS.length;
+        const n = CHARACTERS.length;
+        gameState.charIndex = (gameState.charIndex + (dir > 0 ? 1 : -1) + n) % n;
         const ch = CHARACTERS[gameState.charIndex];
 
-        // Elastic slide-in from the left + joyful bounce & sparkles!
-        gameState.charSlideOffset = -Math.min(260, stage.width * 0.28);
+        // Elastic slide-in from the swipe origin side + joyful bounce & sparkles!
+        const slideDist = Math.min(260, stage.width * 0.28);
+        gameState.charSlideOffset = dir > 0 ? -slideDist : slideDist;
         gameState.dittoBounce = 1.05;
 
         updateCharacterBadgeUI(true);
         stage.spawnSwitchBurst(ch.accent);
-        playCharSwitchSound();
-        showMilestoneToast(`${ch.emoji} 已切換角色：${ch.name}`);
+        playCharSwitchSound(dir);
+        showMilestoneToast(t('toastSwitched', ch.emoji, getCharName(ch)));
       }
 
-      // Initialize badge state
-      updateCharacterBadgeUI(false);
+      // Initialize language & badge state
+      applyLanguage(false);
 
-      // Right-swipe gesture listener STRICTLY scoped to #stage-canvas (never fires from buttons or scanner dock!)
+      // Left/right swipe gesture listener STRICTLY scoped to #stage-canvas (never fires from buttons or scanner dock!)
       const swipeState = {
         active: false,
         pointerId: null,
@@ -3366,6 +3638,7 @@
         swipeState.horizontalLocked = false;
         gameState.dragOffsetX = 0;
         gameState.dragProgress = 0;
+        gameState.dragDir = 0;
         el.stageCanvas.classList.remove('dragging');
       }
 
@@ -3394,18 +3667,22 @@
 
         const dx = e.clientX - swipeState.startX;
         const dy = e.clientY - swipeState.startY;
+        const absX = Math.abs(dx);
         const absY = Math.abs(dy);
 
-        // Only preview when clearly dragging RIGHTWARD (horizontal dominance > 1.6x vertical)
-        if (dx > SWIPE_PREVIEW_PX && dx > absY * 1.6) {
+        // Preview when clearly dragging horizontally (left OR right, horizontal dominance > 1.6x vertical)
+        if (absX > SWIPE_PREVIEW_PX && absX > absY * 1.6) {
+          const dir = dx > 0 ? 1 : -1;
           swipeState.horizontalLocked = true;
-          const clampedProgress = Math.min(1, (dx - SWIPE_PREVIEW_PX) / (SWIPE_COMMIT_PX - SWIPE_PREVIEW_PX));
+          gameState.dragDir = dir;
+          const clampedProgress = Math.min(1, (absX - SWIPE_PREVIEW_PX) / (SWIPE_COMMIT_PX - SWIPE_PREVIEW_PX));
           gameState.dragProgress = clampedProgress;
-          // Damped elastic rightward drag parallax
-          gameState.dragOffsetX = Math.min(120, dx * 0.42);
+          // Damped elastic horizontal drag parallax
+          gameState.dragOffsetX = dir * Math.min(120, absX * 0.42);
         } else {
           gameState.dragOffsetX *= 0.6;
           gameState.dragProgress = 0;
+          gameState.dragDir = 0;
         }
       });
 
@@ -3413,15 +3690,16 @@
         if (!swipeState.active || e.pointerId !== swipeState.pointerId) return;
         const dx = (e.clientX ?? swipeState.lastX) - swipeState.startX;
         const dy = (e.clientY ?? swipeState.lastY) - swipeState.startY;
+        const absX = Math.abs(dx);
         const elapsed = performance.now() - swipeState.startTime;
 
         try { el.stageCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
         resetSwipeVisuals();
 
         if (canceled) return;
-        // Strict right-swipe commit check: rightward >= 75px, strongly horizontal, quick swipe
-        if (dx >= SWIPE_COMMIT_PX && dx > Math.abs(dy) * 1.7 && elapsed <= SWIPE_MAX_MS) {
-          switchNextCharacter();
+        // Strict bidirectional swipe commit check: |dx| >= 75px, strongly horizontal, quick swipe
+        if (absX >= SWIPE_COMMIT_PX && absX > Math.abs(dy) * 1.7 && elapsed <= SWIPE_MAX_MS) {
+          switchCharacter(dx > 0 ? 1 : -1);
         }
       }
 
@@ -3431,6 +3709,18 @@
       /* ======================================================================
          BUTTONS & SAFE RAPID-TAP 67 HANDLERS (NEVER MISFIRE CHARACTER SWIPE!)
          ====================================================================== */
+      el.btnLang.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleLanguage();
+      });
+
+      if (el.btnLangIntro) {
+        el.btnLangIntro.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLanguage();
+        });
+      }
+
       el.btnStart67.addEventListener('click', (e) => {
         e.stopPropagation();
         ensureAudioCtx();
@@ -3445,7 +3735,7 @@
       el.btnCamMode.addEventListener('click', (e) => {
         e.stopPropagation();
         gameState.camBackdrop = gameState.camBackdrop === 'dim' ? 'hologram' : 'dim';
-        el.btnCamMode.textContent = gameState.camBackdrop === 'dim' ? '微光鏡頭' : '粒子全息';
+        el.btnCamMode.textContent = gameState.camBackdrop === 'dim' ? t('camModeDim') : t('camModeHolo');
         el.btnCamMode.classList.toggle('active', gameState.camBackdrop === 'hologram');
       });
 
