@@ -1,0 +1,3120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>? · Andy Wang Studio</title>
+  <meta name="description" content="New Year With Ditto (2026 → 2027) — 67 迷因跨年互動小遊戲 by Andy Wang Studio">
+  <link rel="icon" type="image/gif" href="./assets/studio-tabby.gif">
+  <style>
+    /* ==========================================================================
+       Base Reset & Authentic matias.me/nsfw/ Foundation
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, span, button, canvas, audio, embed {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      vertical-align: baseline;
+    }
+    [hidden] { display: none !important; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000;
+      color: #444;
+      font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      position: relative;
+      perspective: 1000px;
+      -webkit-perspective: 1000px;
+    }
+
+    /* ==========================================================================
+       1. Official Andy Wang Studio Cat Opening Animation (Authentic Bumper)
+       Copied directly from Andy Wang Studio / Peanut-Butter-Raccoon
+       ========================================================================== */
+    #studio-intro {
+      --studio-motion-duration: 4.8s;
+      --stage-width: min(90vw, 32rem, 102vh);
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      grid-template-columns: var(--stage-width);
+      grid-template-rows: auto auto auto;
+      justify-content: center;
+      align-content: center;
+      justify-items: center;
+      row-gap: 0.5rem;
+      background: radial-gradient(ellipse at 50% 48%, #33444a 0%, #1c3038 45%, #131f29 85%);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    #studio-intro::before {
+      content: "";
+      inset: 0;
+      position: absolute;
+      background-image: radial-gradient(#d5f3ad2a 1px, transparent 1px);
+      background-size: 23px 23px;
+      mask-image: radial-gradient(ellipse at center, #000, transparent 71%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000, transparent 71%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    #studio-intro.ended {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .studio-stage {
+      width: var(--stage-width);
+      aspect-ratio: 260 / 88;
+      background: url("data:image/png;base64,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") center/100% 100% no-repeat;
+      image-rendering: pixelated;
+      position: relative;
+      grid-area: 1 / 1;
+    }
+
+    .studio-tabby {
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+
+    .studio-stage + .studio-tabby {
+      grid-area: 1 / 1;
+      align-self: end;
+      position: relative;
+      width: calc(var(--stage-width) * 0.22);
+      height: auto;
+      transform: translate(-7%, -26%);
+      pointer-events: none;
+    }
+
+    .studio-scooter {
+      position: absolute;
+      width: 15%;
+      aspect-ratio: 39 / 30;
+      left: 12%;
+      bottom: 13%;
+      background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAeCAYAAACv1gdQAAACC0lEQVR42mNkIBOUbV/xH5t4l2cEIwOVACO5DgtQ08AQ33DrBlUdyEitEKNFCDLRwmGkqqWK4+gNSAp68/QskkPj5MxpZEcvCyEF1xZmwB20QMyOIeHVAQZZLWWsas3ytzEwMDAwnJroxfDs6BkG9YKVjHSL1oRXB0gy/OaE8P83J4T/p1nIkQJOTfTC6UgGBgaSQxKn4xan+/+PnbmRomihNFoZ/z9cQDDYrx84gcLHlebQAa9pKSMDAwPD+uO74XYEWroyUjVazx57zsDAwMBgbCXJwMDAwPD42l0Uea34GYw0K0ruzoj7z8DAwCBpb8PAwMDA8PzgEbiCY+c/YmiCOZIUx8FCj5SQI6sQhoUkrQFBx6GHEgzIiQnhdeSX7VVY0/KfZwv+o2Oi0hxydBLjwMAAbaIcBYtSlaVzGBiqPMmrvr4eaCG5wPz//RuGGI9nGyO641SWzkFRozuFcDFDseOQHYnuKAYGBobLOfhrCHyOxJB4MTOVJAdKpM/GaTghhxFyIEqa2xEb9P/CkbeDpslE0/bcnegUotThCmFG9JAj1uLvWZlEqUPPCKREL9a4ltQ0+s/AwMBQ314BF2us7IAUN9fPYdSXhBynO2UlIzFmEswQ6IasX76ZITDSlyjDcAFyzRzUfYih18EhJ32QGrVkpTlkg7ABSh1HipmMxBpIrqPoYeaAAAD3yPS+a7y5WgAAAABJRU5ErkJggg==") center/contain no-repeat;
+      animation: studio-delivery var(--studio-motion-duration) cubic-bezier(0.27, 0.57, 0.38, 1) both;
+    }
+
+    .studio-receipt {
+      position: absolute;
+      left: 38%;
+      bottom: 42%;
+      width: 2.5%;
+      aspect-ratio: 3 / 4;
+      background: repeating-linear-gradient(#a78e75 0 1px, transparent 1px 3px) center 58%/58% 50% no-repeat, #ffe9ba;
+      border-bottom: 2px dotted #b49874;
+      animation: studio-bill var(--studio-motion-duration) ease-out both;
+    }
+
+    .intro-name {
+      color: #f8faee;
+      font-weight: 900;
+      font-size: clamp(30px, 5.4vw, 58px);
+      letter-spacing: -0.055em;
+      white-space: nowrap;
+      text-align: center;
+      position: relative;
+      margin-top: 7px;
+      animation: name-in 0.95s 1.35s both;
+    }
+
+    .intro-name em {
+      color: #ffb752;
+      font-style: normal;
+      font-size: 0.62em;
+      letter-spacing: 0.045em;
+    }
+
+    .intro-subtitle {
+      color: rgba(244, 240, 228, 0.72);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      animation: name-in 0.8s 1.75s both;
+    }
+
+    .intro-skip {
+      position: absolute;
+      right: max(19px, env(safe-area-inset-right));
+      bottom: max(19px, env(safe-area-inset-bottom));
+      border: 1px solid #726584;
+      background: #272540;
+      color: #ede3f2;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .intro-skip:hover {
+      background: #353257;
+      border-color: #9e8cb8;
+      transform: translateY(-1px);
+    }
+
+    .intro-skip svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+
+    @keyframes name-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes studio-delivery {
+      0% { transform: translateX(-150%); }
+      35% { transform: translateX(15%) rotate(-5deg); }
+      60% { transform: translateX(70%); }
+      100% { transform: translateX(92%); }
+    }
+
+    @keyframes studio-bill {
+      0%, 20% { opacity: 0; transform: translate(-460%, 170%) rotate(9deg); }
+      35% { opacity: 1; transform: translate(-160%, -90%) rotate(-26deg); }
+      60% { transform: translate(96%, -185%) rotate(30deg); }
+      100% { transform: translate(250%, 45%) rotate(-13deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .studio-scooter, .studio-receipt, .intro-name, .intro-subtitle {
+        animation-duration: 1ms !important;
+        animation-delay: 0s !important;
+      }
+    }
+
+    /* ==========================================================================
+       2. Authentic matias.me/nsfw/ "Trust me" Gate & Cue-In Animation
+       ========================================================================== */
+    #trust-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #000;
+      font-family: sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    #trust-btn {
+      font-family: sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1;
+      appearance: none;
+      -webkit-appearance: none;
+      color: #000;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      background-color: #ad68d9;
+      background-image: linear-gradient(#ad68d9 0%, #a960d7 100%);
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      padding: 8px 16px;
+      transition: all 0.15s ease-out;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.15);
+    }
+
+    #trust-btn:hover {
+      background-image: linear-gradient(#c391e3 0%, #bf89e1 100%);
+      transform: scale(1.05);
+    }
+
+    #trust-btn:active {
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+
+    #preparing-label {
+      color: #444;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    audio {
+      visibility: hidden;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    @keyframes Cue-In {
+      0% {
+        opacity: 0;
+        transform: scale(0.1) rotateX(45deg);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) rotateX(0);
+      }
+    }
+
+    #stage-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 10;
+    }
+
+    #stage-wrap.active {
+      display: block;
+    }
+
+    #stage-wrap.cue-in {
+      animation: 2s ease-in-out Cue-In;
+    }
+
+    #stage-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       3. Game HUD Overlay (Top Counter + Bottom "開始 67" + Webcam Scanner)
+       ========================================================================== */
+    #hud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #hud-layer.visible {
+      opacity: 1;
+    }
+
+    /* Top Countdown Bar */
+    .top-hud {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      pointer-events: auto;
+      width: min(570px, calc(100vw - 116px));
+    }
+
+    .counter-pill {
+      width: 100%;
+      background: rgba(14, 11, 24, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(214, 152, 255, 0.42);
+      border-radius: 18px;
+      padding: 10px 18px 11px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #fff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.12s ease;
+    }
+
+    .counter-pill.pulse {
+      transform: scale(1.03);
+      border-color: rgba(255, 217, 102, 0.9);
+      box-shadow: 0 10px 36px rgba(173, 104, 217, 0.5), 0 0 22px rgba(255, 217, 102, 0.4);
+    }
+
+    .counter-pill.completed {
+      border-color: rgba(255, 215, 84, 0.95);
+      background: linear-gradient(135deg, rgba(28, 16, 42, 0.92), rgba(46, 26, 12, 0.92));
+      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.65), 0 0 32px rgba(255, 212, 74, 0.48);
+    }
+
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .year-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(173, 104, 217, 0.24);
+      border: 1px solid rgba(206, 146, 248, 0.48);
+      color: #f4d8ff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .counter-pill.completed .year-chip {
+      background: rgba(255, 212, 74, 0.24);
+      border-color: rgba(255, 218, 98, 0.85);
+      color: #ffe88f;
+    }
+
+    .remaining-text {
+      font-size: clamp(19px, 2.8vw, 25px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .remaining-num {
+      font-variant-numeric: tabular-nums;
+      color: #ffd75e;
+      font-size: 1.24em;
+      text-shadow: 0 0 14px rgba(255, 215, 94, 0.55);
+    }
+
+    .counter-pill.completed .remaining-text {
+      color: #ffe787;
+      font-size: clamp(14.5px, 2vw, 19px);
+    }
+
+    .progress-sub {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: rgba(235, 224, 250, 0.78);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ad68d9 0%, #ff6ec7 50%, #ffd75e 100%);
+      box-shadow: 0 0 12px rgba(255, 198, 96, 0.65);
+      transition: width 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .milestone-toast {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffe999;
+      background: rgba(16, 12, 26, 0.85);
+      border: 1px solid rgba(255, 224, 114, 0.55);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.94);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+
+    .milestone-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Top-right utility sound button */
+    .top-right-tools {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .tool-icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(14, 11, 24, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(214, 152, 255, 0.36);
+      color: #f3e6ff;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-icon-btn:hover {
+      background: rgba(34, 24, 54, 0.92);
+      border-color: rgba(255, 215, 94, 0.75);
+      transform: scale(1.06);
+    }
+
+    /* Bottom Start 67 CTA */
+    .bottom-cta-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      pointer-events: auto;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+    }
+
+    #btn-start-67 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 34px;
+      border-radius: 14px;
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #12081c;
+      background: linear-gradient(180deg, #d79eff 0%, #b46ae2 55%, #9d50cf 100%);
+      border: 2.5px solid #221330;
+      box-shadow:
+        0 6px 0 #221330,
+        0 14px 34px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(184, 96, 224, 0.65),
+        inset 0 2px 0 rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      animation: ctaFloat 2.1s ease-in-out infinite;
+    }
+
+    #btn-start-67:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow:
+        0 8px 0 #221330,
+        0 18px 40px rgba(0, 0, 0, 0.62),
+        0 0 34px rgba(255, 215, 94, 0.75),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    #btn-start-67:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 3px 0 #221330, 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes ctaFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .cta-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f6ecff;
+      background: rgba(14, 11, 24, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Post-Completion Action Bar */
+    .celebrate-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cele-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 22px;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid #221330;
+      box-shadow: 0 4px 0 #221330, 0 10px 26px rgba(0, 0, 0, 0.5);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .cele-btn.primary {
+      background: linear-gradient(180deg, #ffe784 0%, #ffb938 100%);
+      color: #211200;
+    }
+
+    .cele-btn.secondary {
+      background: linear-gradient(180deg, #d79eff 0%, #a960d7 100%);
+      color: #14081f;
+    }
+
+    .cele-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .cele-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* ==========================================================================
+       4. Webcam Arm & Palm Particle Scanner Dock
+       ========================================================================== */
+    #scanner-dock {
+      position: absolute;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(500px, calc(100vw - 24px));
+      background: rgba(11, 9, 20, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(206, 140, 255, 0.58);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.72),
+        0 0 32px rgba(173, 104, 217, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scanner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(24, 18, 40, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .scanner-status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffd75e;
+      box-shadow: 0 0 10px #ffd75e;
+      flex-shrink: 0;
+    }
+
+    .status-dot.live {
+      background: #4ef2b8;
+      box-shadow: 0 0 12px #4ef2b8;
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    .status-dot.error {
+      background: #ff6b8b;
+      box-shadow: 0 0 10px #ff6b8b;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.72; }
+    }
+
+    #scanner-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f4ebff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scanner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #eee2ff;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      background: rgba(184, 96, 224, 0.36);
+      border-color: rgba(226, 178, 255, 0.65);
+    }
+
+    .mini-btn.active {
+      background: rgba(255, 215, 94, 0.25);
+      border-color: rgba(255, 215, 94, 0.78);
+      color: #ffe899;
+    }
+
+    .scanner-viewport {
+      position: relative;
+      width: 100%;
+      height: clamp(160px, 26vh, 224px);
+      background: #080611;
+    }
+
+    #webcam-video {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #cam-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .scanner-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: rgba(18, 13, 30, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: rgba(235, 224, 255, 0.8);
+    }
+
+    .foot-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .manual-swing-btn {
+      padding: 5px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffe278 0%, #f5b336 100%);
+      color: #211200;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 12px rgba(255, 200, 72, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .manual-swing-btn:hover { filter: brightness(1.08); }
+    .manual-swing-btn:active { transform: scale(0.94); }
+
+    @media (max-width: 560px) {
+      .counter-pill { padding: 8px 12px 9px; border-radius: 15px; }
+      .year-chip { font-size: 11px; padding: 3px 8px; }
+      .remaining-text { font-size: 18px; }
+      .top-hud { width: calc(100vw - 74px); left: 12px; transform: none; }
+      .scanner-viewport { height: clamp(146px, 24vh, 195px); }
+      .cta-hint { font-size: 11.5px; padding: 4px 10px; }
+      #btn-start-67 { padding: 11px 26px; font-size: 20px; }
+      .scanner-foot { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       1. Official Andy Wang Studio Cat Opening Animation (Before "Trust me")
+       ====================================================================== -->
+  <div id="studio-intro" role="dialog" aria-modal="true" aria-label="Andy Wang Studio 開場動畫">
+    <div class="studio-stage" aria-hidden="true">
+      <i class="studio-scooter"></i>
+      <i class="studio-receipt"></i>
+    </div>
+    <img
+      class="studio-tabby"
+      src="data:image/gif;base64,R0lGODlhVgA4AIcAAAkJCjgsMYtJNrVdNNp5PPCbTv+8bP/alf/wvNd4afmjhzk5OYxyeWU9Nu6PQ//68AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJCQAAACwAAAAAVgA4AAAI/wABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatyYMADHjxsDiBQJkqJHjiNHlpyY8qTFkQViulz5sCVJkyJjyqQZMWdLljl1FrjJs2FQmSoRzhQIU2eCoUuLdgwgFCpRpjZbCk3w9KrUqVWRZqWadStXqF8ZBn0q1OaAtwNixg3L9azXtAbXnm1LtQDcuX+d1mUbFS9BvXsD+4Url7HgvYUNY405mKviv5jpQo5sGDHbxW9BY55bdXNKyQMRC70cWjFdsTYlrw0rGrRt2nwJ6I69kHPPvrgvN8ZddaTu47wPnq7YlHhoudCJR4d5fPfygj+ZB3juXDptxTnjVv+3HpWAAQInfU/t69i79/Y6RTIen3SgeQPn69dkT9p92JRVHaBTAyNxV119AeB3nnW/AReTgFY5iJuDVB1goYUNNHBAgf0VgNxNCeL3oXrY9XXhhQGcKGFxOqF4YYYXQsWdTh8KpCB9D2WY04kWpsjjigHyeACMJ8oYV4cjBmBedRNlSKSQPBZQmVBQaiikkbd5SJ6STAKFoZVQXlhZmGT2KF9j/dXIJX0kplZhmTwKICecXzpp53PwaUnSeDU6JJKdYJYZKJ0WWsVdnh/yyeBCgMIkqIaQDjlomBH6pROi1h03QJ8NFgAnmJOGqVVV8B245l93+dkcoWTCdtSlM2r/memBA6SqKoAPsgphhCIpiB+sSJrKJwBt9oZri1C6OpKvzOIXq6yzIofSWCMJSG2IzTY7gAFC8SkSm9Nea1O25JILbaKchvStolyW6y653iq5ZrENCjmeAUK+++6I6MlLb0Rl6lamvvD2yyWxtmKkK5kEi+grb/9C5OMBBFxYMZQXU4wiuQIwe58BcmZHk0gWZpwxySVbbCbHHd+In5wCiLxRo8apvCzJJi8LL8w8wwxohhn9bKe4XFJ7r8Ej9SyA0D9PxAADTA9N9NRjRW310ww4hPXWUFv9M9U2eR0111trTfbZT4uttthot01R23DHLffcZ0tF991uo6b33nz3B+3334APFBAAIfkECRwAAAAsBQAEAEsAMACHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMju7DDy19ej6QbGLXai7N+0v0r9WfX15bPIefc9XeD37J7EV349jluzcpd+SZp1/tw2AQMEbC//3en6enXqsAFzlz7wuwEDS4nvNr+aI9IDLhtQpO6cfYD3Bvg2HFAl4ZeUU7wheFMBBzTYYAMNHLCfdc11txSAwEm1k4MOBsChgmkh2KGDEDo4FHolZagQhv1lBCFJHDboYYwgphXjgxFyeCJpSKkY23fcGQRhiTfeCNpjLhWZY4w7WuaSjz/KdhiORcaYWJVYyjgRXej5yN1zIzGYZYwClDkmjkOmeVx5FVb0JZjjpblklnOe2WBS1LGZ4ZvhLSRnS3RGKOgBRI554HKj9fjcbwOoeBCgdJJop4T2IVVei4yWNdxIVU1a5WkEJmoTpv0NsCmnQHlq4IETAfgediiu6BflbwCIV5BK9xUJKkeu9voeihXu2V9MV1GEX7H/+arsAAaMKqusxCLLlLLUUhssqXBGy+eP1XZL7ZcCAsfSRDdyZ8CN3nqbYWwC2upQlrJlme63ff5Y66kQqVrlvO+59x5t7m7kIAEDV0lwgwdLSK0Avfpb5kwwkXtAwglLPHHBlC7MMIbvlSkAxBf9SRHFlP5HLsUUVUuAxyx7LCeEEL2cprQ/FmtuvRS1LIDMLyPEAAM8z0zz0FcFbfTPDAyE9NJAG/0y0Uw5HTTTSytN9dU/S6211Fh3nVDXYIct9thXF0X22V5fFBAAIfkECRMAAAAsBQAEAEsAMACHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMju/DDywaqrFwd+HTe27Nkzqa68jTu3Zrq8XaJt+Rv48J89iV9Orjm5Tb8kzTZ3jpCAAQK2Qcr/nW7dumvYgLc/H+jdgIHDu8u/5oj0gMsGFMk3Xx/AvYHwQJVkX1JOJVfgTQUcoKCCDTRwQH7VFfDbcLH5NyFROy24YAAaHphWgRsu2OCCQ5Hn0oVLWYgiAA2SpKGCHL7oYVovMuighiWShtSKvn23okANjlhjjaA95tKQN76Yo2UnAqfQdk4uFaOQQy6YWJVYwjgRXSai6Jt6GB6VZY0ClDmmjUGmOd15EoK3EJRRgpRmklnSCeOYSZHH5oVwuslimi3V6eCgB4yo0pAE9qWciW26+dsAPxYUaJ0iPkiRpTWqlNZ5+305l1SSAnUmphtyeFqAo+3I534DgBoqfQJi9TmRAgpsSOBE/rm3aIRgQglAeK8WJ+OstWpJUa7Iusdoo8CpF9NVl06UKa7JVjuAATZBORGYz0J76bDVhpsrs6vGmdK2cEoro7jsuqdtbF8Ca1SMGl7YYX/ttnshvPyKlOVs9+arr5u+/epqRGcSbKnA1bbnHm3ybrQgARPX+/CxAguArMNlBoeSuhQrGPKDyOKbscYWulemAB5bNCdHI1OMMcMbr2zzynM2CFHOgHr7ZZ/bfcfUzQLwnDNCDDBgdM8+Nw3t0lAnzcBAUletNNQ5O90U1ktbXTXVXoedNNdkcy322QmdrfbabLcddlFux432RQEBACH5BAkcAAAALAUAAwBLADEAhwkJCjgsMYtJNrVdNNp5PPCbTv+8bP/alf/wvNd4afmjhzk5OYxyeWU9Nu6PQ//68AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj/AAEIHEiwoMGDCAUGSMiwocOHEAkGmDgxokWECy82pEhRo0eFHD9KnFigZEaRFjl2/EixpEmUF0mq9NjSZYGKMCGSdBkSo8GaJRPcPJlzYwCbQ3EOVMn0qMsEQpUWZbgTadOWTW1CjUp0KkanQm0yHUB2QEmzSAts5erVaFCoVp2WRTv36dqXbRPuvFugbt+yZwHbhXszr16waxP4ncs47VaTXQ2DfEv4L1nLjNEiJcxU8mS1lTEHNuvXMeSmhvemFQ1Y8GqeAQjI7uy16urFgV/HjS179kyqDoG+vny2uG7jLXv7XvlVasGJxHVrPm7TL0mzypc3d750p2vqx79D/y6bnQB3gQQMmD+cG/xrjkgPuGxAkXj28+kNGGge/7TT4//dVMABBBLYQAMH1KeZcswppJ8BkX1WYIEBTBhgWv9RWOCBBQ4VXUm9MRfbgyFmdCBJExJYYYoXppWigQhO6CFpNpW4FIk2DnQghy++CNpjLvUYY4ozWuZSjryplyNIMPaYYmJORqkidKRFh2R55hGFopQpCuAllzDuKCZx39nI231aBiDmkFKyqSKXSQkmnm8AYJklAGu21CaCfB7AoUo9JhVAdHP6Zud5erZZoAIKcJTgihbC15dLhWbZ2wBL/gQUl4xOFKl8gtpG6YcMnjnXed1JOmCPnQbAKIWhBvxgwG0fFlDqfQOg+pyqJb040atTUvTgsLOOhhSa5QEQ4XZXPerrRMRGq1+ttt7KoEZXMfWstNwOUCyIyJYa00R2Zrktt+jOiiW5mUZEUbmQUpjuvOWRe+aywXmaYomRzutvibHZi69DUs7Wr7/pLiebsroSzGWWFUKLcLT56UfbwBsVSIDGE+bH0cQCEFuxl7+hpO/GBKKcILGyghwyifp5KUDJFuX5LsfCTkyxzDzLvOaBEP0sZrbvllueekz1LIDQPyPEAANMD0301FRHbfXTDAyE9dZQW/0z1Vd5HTXXW2tN9tlPi6222Gi3nVDbcMct99xnF0X33W5fFBAAIfkECQkAAAAsBQADAEsAMQCHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMju7LXq6sWBX8eNLXv2TL0Pgb6+fLa4buMte/teebDnV+K6NR+36ZekWeXLmzv/udP19OPeIZf/xU5A6kACBspTlSv9+26nLg+4bECROHbzANAbMLC0oPAC8iUFn24DHnXAgQc20MAB9WmmHHMABLCfAROV19VOCCIYQIYDpgWfhggqiOBQ0JXUG3MS7nciTgqSlOGBG77YYVovJrhghiSSZtOKCk14H1EKilhjjaA9Fl+NN76Yo2Uu8chbespxZ+OQLyZG5ZUwTnSZa07yJtthAGL5ogBkimljkGgS552T5Fk4EppJYhknjGImJVh4vuXXZkVwtiTngoAeIKJKQwoIHZ6+tekmdwbKiaACCnDEYIwccmQckzsmKtsAPH5VlZiQTlRpgEzdVuKDXs6F30iWlkRlqAFA/aqhgBMZYGp7qN43wKqM2hZmpbJmSdGExNo6GlI/khdhRFdJKqqMtRYrrQElmpjrgxo1Syi003Y7gLHWXtspsxUq+myl3aa7XwF7erloTOXuWWOK6qZLXoVeRqbTuQiuiG699a4YG776QoTlbP8CbK+FvEXI60NmMjypwtPqtx9tBQfX78b9XjyswgIUazGZv6H0LAEcM1gsvQCTSax+ZApQskV9UoTygSh/TLHIMfccM5wKQgQ0mtrGqyh26THlswBDA40QAww0TXTRVGsr9dVQMzBQ1lxHfTXQVTf1tdRdc7112WhDPfbaY6ftdkJuxy333HSjXVTdeL99UUAAIfkECRMAAAAsBQADAEsAMQCHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMju7LXq6sWBX8eNLXv2TL0Pgb6+fLa4buMte/teebDnV+K6NR+36ZekWeXLmzv/udP19OPeIZf/xU5A6kACBspTlSv9+26nLg+4bECROHbzANAbMLC0oPAC8iUFn24DHnXAgQc20MAB9WmmHHMABLCfAROV19VOCCIYQIYDpgWfhggqiOBQ0JXUG3MS7nciTgqSlOGBG77YYVovJrhghiSSZtOKCk14H1EKilhjjaA9Fl+NN76Yo2Uu8chbespxZ+OQLyZG5ZUwTnSZa07yJtthAGL5ogBkimljkGgS552T5Fk4EppJYhknjGImJVh4vuXXZkVwtiTngoAeIKJKQwoIHZ6+tekmdwbKGSKDFEFao0rGMbljorINwONXVZkpqYYbnvbfaJdiSsBc+I3E0ZFUTqSAAhoK/ziRAbeVWMCDXs42QKqM2hYmhwG8CipFExZLK6mlmtpbhBFdxdGnwKZo7LS23orrfRo5S6iM0k5L7bEm/vhjTBUqOtGk3XqrrrXibkpurvdNqu68xZJXoZeR6XTuiysCS++/Ki5n4aIeYTmbvwDTKzABEfL6kJkWbjhrwtPqtx9t+eqEIAEbZ6gfRxQLYKzFZP6G0r4cH5gyg8amSy+Z9e5HpgAmW9QnRStzTCzFFc/s88xwKghR0GhqW66i5KXH1M8CEB00Qgww4HTRRlet7dRYR83AQFp3LTXWQVvdFNhTe90112anHTXZbJOt9tsJvS333HTXnXZRducN90UBAQAh+QQJCQAAACwFAAMASwAxAIcJCQo4LDGLSTa1XTTaeTzwm07/vGz/2pX/8LzXeGn5o4c5OTmMcnllPTbuj0P/+vAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI/wABCBxIsKDBgwgFBkjIsKHDhxAJBpg4MaJFhAsvNqRIUaNHhRw/SpxYoGRGkRY5dvxIsaRJlBdJqvTY0mWBijAhknQZEqPBmiUT3DyZc2MAm0NxDlTJ9KjLBEKVFmW4E2nTlk1tQo1KdCpGp0JtMh1AdkBJs0gLbOXq1WhQqFadlkU79+nal20T7rxboG7fsmcB24V7M69esGsT+J3LOO1Wk10Ng3xL+C9Zy4zRIiXMVPJktZUxBzbr1zHkpob3phUNWPBqngEIyO7sterqxYFfx40te/ZMnw+Bvr58trhu4y17+175k/lX4ro1H7fpl6RZ5cubO9c+erp3y2knlv/FTkCqQAIGyiv8mvv7ao5ID7hsQJE4dvPoDaTfDkB4AflJOXWcgDf9d8CBBzTQwAH1aaYccwHol55vzZWEIIIBXEhgeC5hiKCCCA4FXUm9rRShfiUqpSBJFx6YYYsbptXigSBeKCJpNqUokIT3GaRgjTO2CNpjHc644Iw3gkficrFNKNtXNB4ZJIKJTWmli+KRBl2KE2F3mIFXXijAmGFG+eOZxLlWgI683UfURGdKeaWcLoaZlGBqrlneQuRRGGdLcy4oaIILqhRkgNDlmWKfex4E6JwIKqAARwy+qCF8fbmkqG+9DaDjV1WFKelElwLI1G0jPtjmXOYVdKqFQY7/GoCkGAY4kQGoSqcnpw8O0KqjmBZ5Ka1YUiThsbh2l6Oq5PUX0VWUkgrjrchWa8CISy76oEbQGjqtteAOkGy22n76bJeMSnspuOzqtyuz5qaEbp+WYtjuveR12WZkOqmLYIrr3ovvcns2+tGVswUsMLsEE9DfrxCVuWeG1C6MbH760cavTv92/G/Gxi4swMUSjvkbStIS4DGDyJ4o8sg86jemACdb9CdFKh+ocsgWXzzzzzPHqSBEQp/Z7byMYrefSkALULTQCDHAwNNGH211t1RnLTUDA23t9dRZC311U2FT/bXXXZ+tttRlt1322nAnBPfcdNdtt9pF3a133BcFAQQAIfkECRwAAAAsBQADAEsAMQCHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMju7LXq6sWBX8eNLXv2zIORDzvVffmscd3HW/b2vbJgT6oBihNHflswSbPLmTsPGRykXOnUkbv/hl02OwGpAAgYOA+g+fbc4V9zRHrAZQOKxbNLVW9g/fOlthVQX1LD6VbgUQckmGADDRyAn2bLrRRAf+sx19VOCioYQIYFpjWchgoyqOBQ4BXQW0cT9hchUQySlGGCG77YYVovLthghiSSZtOJC1Fo3kEMilhjjaA95tKQN76Yo2Uu8Rhbhb19ZeOQLyZG5ZUwTnSZa07++JWAWL4owJhh2hjkmcWN5yRv+hE10ZlJYhknjGEmJdh4Jp63kHm+AQBnS3I2KOgBIqo0JIHS4ckjn3oC56KcCiqgAEcOxsjhfH25pKhvvQ3Ao3AfYinpRJcOyFR1muXJqWxzobcdpmDW/zhqAJJqSOBEBqCK1Ir6DeCqo0CVVONEtWZJEYXI5jrarrxm115EV1FKqoy4JmutASWquuqJGkVrKLXXhjuAsiWZN1GbMZ3L6LSXhutuf9ou+mm36vJpqYbv5mtubGx25xBFNfLYbr76Mqdnox9hOdvABLtrMAHt/QpRmXpuWG3DyfLXH23+/qsgAR9nyB9HGAuQMYVj/obStCAn2LKDyabY8JjI8jemACpb9CdFL4N8LMbWEnDz0DfDySBERp/pbb2MZuefSkQLkLTRCDHAwNRKL621t1h3bTUDA30t9tVdG711U2VjPbbYYa/tttVpx53223QnRPfdeOett9tF7Qbtd90XBQQAIfkECS8AAAAsBQAEAEsAMACHCQkKOCwxi0k2tV002nk88JtO/7xs/9qV//C813hp+aOHOTk5jHJ5ZT027o9D//rwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP8AAQgcSLCgwYMIBQZIyLChw4cQCQaYODGiRYQLLzakSFGjR4UcP0qcWKBkRpEWOXb8SLGkSZQXSar02NJlgYowIZJ0GRKjwZolE9w8mXNjAJtDcQ5UyfSoywRClRZluBNp05ZNbUKNSnQqRqdCbTIdQHZASbNIC2zl6tVoUKhWnZZFO/fp2pdtE+68W6Bu37JnAduFezOvXrBrE/idyzjtVpNdDYN8S/gvWcuM0SIlzFTyZLWVMQc269cx5KaG96YVDVjwap4BCMjurDem09eLA7+OG1v27Jk/Vxq9jVsz3d0u0bb0/Vs4yJ5UA1xGrhm5Tb8kzTJvTpCAAQLQD9b/dG2d+nSx0i9vF+7dwPfwI3WXf80R6QGXDSieZ94xgPvvzUUGVEn3JUUcfWIVcMCCCzbQwAH6VVeAbxz9t554TjHIYAAaHmiVSxsy6CCDQ53nEoX+ubedbAU5SJKGC3IIo4f2wXjAiBqWSBpSKHq3IkIO4mgjjKA9BqKND9qoo2Un/rYiAYc1mOSQDCZG5ZUxTkSXiShO9KRUL2IJowBkiillkGhOR96E4C30ZJsjoTkllnOauWBS563Z45cLydkSnQ8GemOdVBrYV3ImstmmbwOg+NVRYk5JKJUqpUUef70RMJdUBdVHoJ2FGlgVohJiut4AnHZa6aegwlbhfwaQ7MqjqdsBEBmGAyo45Gkqweqre4kq6iR/tl010X3GpvjrrwPE2iStjqaUbFPLVlutsHv+RpOXX8pm7bfVruhlprc+RJGN2xlgI7jgdrloqhFhKRuW7IbbZm+2wgsRqPTW+x2stJVrLoMEEExlwQsiDGG1AvjangFkAofSsQcorDDFFRsMobK+kglre2QKILFFflJk8cb+HWsxRdYSEPLLIcvpIEQyozltb8amey9FMAtQs8wIMcDAzzbfbPRVRCctNAMDLe300EnLfDRTURP9tNNNX6210FV3XfXWYCcE9thkl2221kWdrXbYFwUEACH5BAkcAAAALAUABABLADAAhwkJCjgsMYtJNrVdNNp5PPCbTv+8bP/alf/wvNd4afmjhzk5OYxyeWU9Nu6PQ//68AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAj/AAEIHEiwoMGDCAUGSMiwocOHEAkGmDgxokWECy82pEhRo0eFHD9KnFigZEaRFjl2/EixpEmUF0mq9NjSZYGKMCGSdBkSo8GaJRPcPJlzYwCbQ3EOVMn0qMsEQpUWZbgTadOWTW1CjUp0KkanQm0yHUB2QEmzSAts5erVaFCoVp2WRTv36dqXbRPuvFugbt+yZwHbhXszr16waxP4ncs47VaTXQ2DfEv4L1nLjNEiJcxU8mS1lTEHNuvXMeSmhvemFQ1Y8GqeAQjI7kw1pdPXiwO/jhtb9uyZB3tSrYpbM93dLtG29P175ciOkUdeRq4ZuU2/JM0yb16QgAECC50X/6zp2jr16WIDAN4u3ruB78JH6jb/miPSAy4bUETPfGWA99811xVQJeGX1G27IXjUAQwy2EADB+xXXQG+QQdgf5Ht1GCDAWyIYFq3cdjggw0OhZ5LFS504XYFPUjShgx2COOHacHoIIQbmkgaUinGFqBvCD1Ioo02gvaYS0TiCKOOlqHY3HYEHHYjkTAmRuWVMU5E14k99sYeUS9iCaMAZIp5o5BoTlceheAtBOVvI6GpJJZzmslgUuitmeKbbQIgZ0t0QijoAUOKeWBfyZ3IZpu+DZDiVwvSOaKdEdqHVHkYNlqWVOMBRSmVpxE4Go979jcAp51aWsCnBh44EYDvJew64ZdQAhDdT6oWSGSoHMHq63uKLvobezFdRRF+xv7367IDGGATlBN9WWyyTC1rrbXClgqnRhTx2du14FoLbWxe3urQsTBuZ4CN4YbbI6OoRoSlbFi2K26bvdkaL0SsUmnve+69R5u55zZIgMFUHsygwhFaK4CvAZMJHEoTLYxwlhcfoPCry5IJq3tkCjCxRX92izBFBlTMML7XEhDyyyHL+SBEMqNJbW/GqosvRTALULPMCDHAwM8232z0VUQnLTQDAy3t9NBJy3w0U1ET/bTTTV+ttdBVd1311mAnBPbYZJdtttZFna122BcFBAA7"
+      width="172"
+      height="112"
+      alt="Andy Wang Studio 正在舔爪的胖橘貓"
+    >
+    <div class="intro-name">Andy Wang <em>Studio</em></div>
+    <div class="intro-subtitle">New Year With Ditto · 2026 → 2027</div>
+    <button id="skip-intro" class="intro-skip" type="button">
+      <span>略過開場並播放鈴聲</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 5 10 7-10 7zM18 5v14"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       2. Authentic matias.me/nsfw/ "Trust me" Gate
+       ====================================================================== -->
+  <div id="trust-screen" aria-label="進入 Conga Ditto 跨年派對">
+    <button id="trust-btn" type="button">Trust me</button>
+    <span id="preparing-label" hidden>Preparing…</span>
+  </div>
+
+  <!-- Authentic Conga Audio (with automatic Web Audio groove fallback) -->
+  <audio id="conga-audio" controls preload="auto" loop>
+    <source src="https://matias.me/nsfw/_astro/konga.BJU9fb1d.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ======================================================================
+       3. Fullscreen Conga Ditto 2026 → 2027 Canvas Stage
+       ====================================================================== -->
+  <div id="stage-wrap">
+    <canvas id="stage-canvas"></canvas>
+  </div>
+
+  <!-- ======================================================================
+       4. Game HUD Overlay (Top Counter + Bottom "開始 67" + Webcam Scanner)
+       ====================================================================== -->
+  <div id="hud-layer">
+    <!-- Top Progress & Remaining Counter -->
+    <header class="top-hud">
+      <div id="counter-pill" class="counter-pill">
+        <div class="counter-row">
+          <span id="year-chip" class="year-chip">🎉 2026 → 2027</span>
+          <div id="remaining-text" class="remaining-text">
+            <span>還差</span>
+            <span id="remaining-num" class="remaining-num">67</span>
+            <span>下</span>
+          </div>
+          <span id="progress-sub" class="progress-sub">0 / 67</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <div id="milestone-toast" class="milestone-toast" aria-live="polite"></div>
+    </header>
+
+    <!-- Top-Right Audio Toggle -->
+    <div class="top-right-tools">
+      <button id="btn-mute" class="tool-icon-btn" type="button" title="靜音／開啟音樂" aria-label="靜音或開啟音樂">🔊</button>
+    </div>
+
+    <!-- Bottom CTA ("開始 67") -->
+    <div id="bottom-cta-wrap" class="bottom-cta-wrap">
+      <button id="btn-start-67" type="button">
+        <span>📷</span>
+        <span>開始 67</span>
+      </button>
+      <div id="cta-hint" class="cta-hint">點擊開啟 Webcam・雙手像 67 迷因上下擺動 67 下切換 2027！</div>
+    </div>
+
+    <!-- Bottom Celebration Actions (Shown After 67 Reps & Swap) -->
+    <div id="celebrate-wrap" class="bottom-cta-wrap" hidden>
+      <div class="celebrate-bar">
+        <button id="btn-fireworks" class="cele-btn primary" type="button">🎆 施放跨年煙火</button>
+        <button id="btn-replay-67" class="cele-btn secondary" type="button">🔄 再玩一次 67</button>
+      </div>
+      <div class="cta-hint">🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！</div>
+    </div>
+
+    <!-- Webcam Arm & Palm Particle Scanner Dock -->
+    <section id="scanner-dock" aria-label="Webcam 67 手臂與手掌粒子掃描" hidden>
+      <div class="scanner-head">
+        <div class="scanner-status-wrap">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="scanner-status">正在啟動鏡頭與粒子掃描…</span>
+        </div>
+        <div class="scanner-actions">
+          <button id="btn-cam-mode" class="mini-btn" type="button" title="切換鏡頭背景顯示">微光鏡頭</button>
+          <button id="btn-close-cam" class="mini-btn" type="button" title="關閉鏡頭">✕ 關閉</button>
+        </div>
+      </div>
+
+      <div class="scanner-viewport">
+        <video id="webcam-video" playsinline muted autoplay></video>
+        <canvas id="cam-canvas"></canvas>
+      </div>
+
+      <div class="scanner-foot">
+        <div class="foot-tip">🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）</div>
+        <button id="btn-manual-swing" class="manual-swing-btn" type="button" title="無鏡頭時也可按空白鍵或點此擺動">⚡ 手動擺動 (Space)</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ======================================================================
+         CONSTANTS & SHARED STATE
+         ====================================================================== */
+      const TARGET_REPS = 67;
+      const DITTO_SPRITE_B64 =
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAAAdAgMAAAAWQyy/AAAADFBMVEX///+4YOA4ODj4+PhASPNeAAAAAXRSTlMAQObYZgAAAStJREFUeF6l08FqhEAMBuBhbk6fYyj6Pgmul3pZEN9hWV8i9FgvC3X6PELpe2zP9Y/pyCLLFprLoP83STzo/lv+/ZEoGGwMw10RacmePmML4PfOjyqev6WGKDs/Kth40QiEXInxLPzxle+WHUS8kgoi6vU8zzaobIQB31R4QrU4T9RVKl5ngpheaBP1KlmWLlU4z0iCJioORKxCmzm5nDSJAOx0jxthdEBwzOLIkJyFIEGgQpvVqxSMhVRxQKCiEYhozQtbPV/Fmx6iJE5ErYkWgi8mlOYkEiVZxQRpglUojSZB9wJUTDoxkTeMN4J3ot0JT79CTMifRUmUEtV5803EJcD3+5ScS+MmML+feHBhCcKSWOVvw9s07H+LTdwvL/1Fp9yvaggJUx/WD0e0wREEScedAAAAAElFTkSuQmCC';
+
+      // Exact Ditto palette colors
+      const DITTO_OUTLINE = '#383838';
+      const DITTO_PURPLE  = '#b860e0';
+
+      // Per-frame pixel-grid palm specifications in Ditto's 33x29 sprite coordinates.
+      // Each palm fuses seamlessly onto Ditto's left & right arms and moves in strict
+      // alternating 6-7 meme seesaw motion (Left UP / Right DOWN -> Left DOWN / Right UP).
+      // Because digits 6 & 7 compute their exact position directly from these anchors on
+      // every render frame, they NEVER drift or detach from Ditto's hands!
+      const PALM_FRAMES = [
+        // Frame 0: Left HIGH (y=8), Right LOW (y=13)
+        {
+          L: { x0: -5, x1: 4,  y: 8,  cx: -1.0, cy: 8.0 },
+          R: { x0: 26, x1: 35, y: 13, cx: 31.5, cy: 13.0 }
+        },
+        // Frame 1: Left MID-HIGH (y=9), Right LOW (y=14)
+        {
+          L: { x0: -5, x1: 3,  y: 9,  cx: -1.2, cy: 9.0 },
+          R: { x0: 27, x1: 36, y: 14, cx: 32.0, cy: 14.0 }
+        },
+        // Frame 2: Left LOW (y=14), Right MID-HIGH (y=9)
+        {
+          L: { x0: -4, x1: 6,  y: 14, cx: -0.4, cy: 14.0 },
+          R: { x0: 29, x1: 37, y: 9,  cx: 33.2, cy: 9.0 }
+        },
+        // Frame 3: Left LOW (y=13), Right HIGH (y=6)
+        {
+          L: { x0: -4, x1: 6,  y: 13, cx: -0.4, cy: 13.0 },
+          R: { x0: 28, x1: 36, y: 6,  cx: 32.4, cy: 6.0 }
+        }
+      ];
+
+      // Crisp 5x7 pixel-arcade block digit bitmaps (balanced stems for rock-solid seating on palms)
+      const DIGIT_MAPS = {
+        '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
+        '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
+        '6': ['01110', '10001', '10000', '11110', '10001', '10001', '01110'],
+        '7': ['11111', '10001', '00010', '00100', '00100', '00100', '00100']
+      };
+
+      const HAND_BONES = [
+        [0, 1], [1, 2], [2, 3], [3, 4],
+        [0, 5], [5, 6], [6, 7], [7, 8],
+        [5, 9], [9, 10], [10, 11], [11, 12],
+        [9, 13], [13, 14], [14, 15], [15, 16],
+        [13, 17], [17, 18], [18, 19], [19, 20],
+        [0, 17]
+      ];
+      const FINGERTIPS = [4, 8, 12, 16, 20];
+
+      const gameState = {
+        started: false,
+        reps: 0,
+        completed: false,
+        swapped: false,
+        muted: false,
+        scannerOpen: false,
+        camBackdrop: 'dim', // 'dim' | 'hologram'
+        dittoCenterYFrac: 0.50,
+        targetCenterYFrac: 0.50,
+        leftPunch: 0,
+        rightPunch: 0,
+        dittoBounce: 0,
+        screenShake: 0,
+        celebrateFlash: 0,
+        swapAnim: {
+          active: false,
+          t: 0,
+          chargeDur: 0.48,
+          flightDur: 1.02,
+          impacted: false
+        }
+      };
+
+      /* ======================================================================
+         DOM REFERENCES
+         ====================================================================== */
+      const el = {
+        intro: document.getElementById('studio-intro'),
+        skipIntro: document.getElementById('skip-intro'),
+        trustScreen: document.getElementById('trust-screen'),
+        trustBtn: document.getElementById('trust-btn'),
+        preparingLabel: document.getElementById('preparing-label'),
+        congaAudio: document.getElementById('conga-audio'),
+        stageWrap: document.getElementById('stage-wrap'),
+        stageCanvas: document.getElementById('stage-canvas'),
+        hudLayer: document.getElementById('hud-layer'),
+        counterPill: document.getElementById('counter-pill'),
+        yearChip: document.getElementById('year-chip'),
+        remainingText: document.getElementById('remaining-text'),
+        remainingNum: document.getElementById('remaining-num'),
+        progressSub: document.getElementById('progress-sub'),
+        progressFill: document.getElementById('progress-fill'),
+        milestoneToast: document.getElementById('milestone-toast'),
+        btnMute: document.getElementById('btn-mute'),
+        bottomCtaWrap: document.getElementById('bottom-cta-wrap'),
+        btnStart67: document.getElementById('btn-start-67'),
+        celebrateWrap: document.getElementById('celebrate-wrap'),
+        btnFireworks: document.getElementById('btn-fireworks'),
+        btnReplay67: document.getElementById('btn-replay-67'),
+        scannerDock: document.getElementById('scanner-dock'),
+        statusDot: document.getElementById('status-dot'),
+        scannerStatus: document.getElementById('scanner-status'),
+        btnCamMode: document.getElementById('btn-cam-mode'),
+        btnCloseCam: document.getElementById('btn-close-cam'),
+        btnManualSwing: document.getElementById('btn-manual-swing'),
+        webcamVideo: document.getElementById('webcam-video'),
+        camCanvas: document.getElementById('cam-canvas')
+      };
+
+      /* ======================================================================
+         WEB AUDIO ENGINE (Studio Chime + Rep Pops + Fanfare + Conga Fallback)
+         ====================================================================== */
+      let audioCtx = null;
+      let fallbackGrooveTimer = null;
+      let fallbackGrooveActive = false;
+
+      function ensureAudioCtx() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      // Authentic Andy Wang Studio Chime Synth (C6 E6 G6 C7)
+      function playStudioChime() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.085);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.11 / (1 + i * 0.15), now + i * 0.085 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + 0.72);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.085);
+          osc.stop(now + i * 0.085 + 0.76);
+        });
+      }
+
+      function playRepPop(repCount, side) {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const progress = Math.min(1, repCount / TARGET_REPS);
+        // Pitch climbs excitedly as player approaches 67; alternates slightly for 6 vs 7
+        const baseFreq = (side === 'L' ? 420 : 510) + progress * 340;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = side === 'L' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.38, now + 0.075);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+
+      function playSwapChargeSound() {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Rising shimmer sweep
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.48);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.55);
+
+        // Swooshing launch chime at t=0.48s
+        const swoo = ctx.createOscillator();
+        const sg = ctx.createGain();
+        swoo.type = 'triangle';
+        swoo.frequency.setValueAtTime(660, now + 0.46);
+        swoo.frequency.exponentialRampToValueAtTime(1760, now + 1.15);
+        sg.gain.setValueAtTime(0.0001, now + 0.46);
+        sg.gain.exponentialRampToValueAtTime(0.13, now + 0.65);
+        sg.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        swoo.connect(sg);
+        sg.connect(ctx.destination);
+        swoo.start(now + 0.46);
+        swoo.stop(now + 1.4);
+      }
+
+      function playNewYearFanfare() {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Celebratory New Year brass/chime chord progression
+        const seq = [
+          { t: 0.00, f: 523.25, d: 0.24 },
+          { t: 0.10, f: 659.25, d: 0.24 },
+          { t: 0.20, f: 783.99, d: 0.28 },
+          { t: 0.32, f: 1046.5, d: 0.72 },
+          { t: 0.32, f: 1318.5, d: 0.72 },
+          { t: 0.32, f: 1567.98, d: 0.78 },
+          { t: 0.62, f: 2093.0, d: 0.95 }
+        ];
+        seq.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.0001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.04);
+        });
+      }
+
+      function playFireworkPop() {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const bufSize = Math.floor(ctx.sampleRate * 0.22);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 2.2);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900 + Math.random() * 1100, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      }
+
+      // Procedural upbeat Conga synth fallback if external konga.mp3 is blocked/offline
+      function startFallbackCongaGroove() {
+        if (fallbackGrooveActive) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        fallbackGrooveActive = true;
+        const bassNotes = [130.81, 130.81, 164.81, 196.0, 146.83, 146.83, 196.0, 220.0];
+        const hornNotes = [523.25, 0, 659.25, 783.99, 0, 659.25, 783.99, 880.0];
+        let step = 0;
+        fallbackGrooveTimer = setInterval(() => {
+          if (gameState.muted || !gameState.started) return;
+          const now = ctx.currentTime;
+          // Conga kick/tom
+          const drum = ctx.createOscillator();
+          const dg = ctx.createGain();
+          const isAccent = step % 4 === 0 || step % 4 === 3;
+          drum.type = 'sine';
+          drum.frequency.setValueAtTime(isAccent ? 185 : 275, now);
+          drum.frequency.exponentialRampToValueAtTime(isAccent ? 58 : 115, now + 0.11);
+          dg.gain.setValueAtTime(isAccent ? 0.14 : 0.08, now);
+          dg.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          drum.connect(dg);
+          dg.connect(ctx.destination);
+          drum.start(now);
+          drum.stop(now + 0.14);
+
+          // Funky bassline
+          const bf = bassNotes[step % bassNotes.length];
+          const bass = ctx.createOscillator();
+          const bg = ctx.createGain();
+          bass.type = 'triangle';
+          bass.frequency.setValueAtTime(bf, now);
+          bg.gain.setValueAtTime(0.08, now);
+          bg.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          bass.connect(bg);
+          bg.connect(ctx.destination);
+          bass.start(now);
+          bass.stop(now + 0.16);
+
+          // Party brass stabs
+          const hf = hornNotes[step % hornNotes.length];
+          if (hf) {
+            const horn = ctx.createOscillator();
+            const hg = ctx.createGain();
+            horn.type = 'sawtooth';
+            const flt = ctx.createBiquadFilter();
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(1600, now);
+            horn.frequency.setValueAtTime(hf, now);
+            hg.gain.setValueAtTime(0.035, now);
+            hg.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            horn.connect(flt);
+            flt.connect(hg);
+            hg.connect(ctx.destination);
+            horn.start(now);
+            horn.stop(now + 0.14);
+          }
+          step++;
+        }, 165);
+      }
+
+      /* ======================================================================
+         PHASE 1: ANDY WANG STUDIO CAT INTRO CONTROLLER
+         ====================================================================== */
+      let introTimer = null;
+      function dismissIntro(withChime) {
+        if (!el.intro || el.intro.classList.contains('ended')) return;
+        if (introTimer) {
+          clearTimeout(introTimer);
+          introTimer = null;
+        }
+        if (withChime) playStudioChime();
+        el.intro.classList.add('ended');
+        el.intro.setAttribute('aria-hidden', 'true');
+      }
+
+      el.skipIntro.addEventListener('click', () => dismissIntro(true));
+      introTimer = setTimeout(() => dismissIntro(false), 5000);
+
+      /* ======================================================================
+         CONGA DITTO STAGE ENGINE (Authentic matias.me/nsfw/ + 2026->2027 VFX)
+         ====================================================================== */
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function randHexColor() {
+        return '#' + ('00000' + Math.floor(16777215 * Math.random()).toString(16)).slice(-6);
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      class CongaDittoStage {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext('2d');
+          this.width = window.innerWidth;
+          this.height = window.innerHeight;
+          this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          this.backgroundColor = '#000';
+          this.containerColor = '#000';
+          this.colorTimer = 0;
+          this.lastTime = null;
+          this.globalTime = 0;
+
+          this.bgEntities = [];
+          this.protagonist = {
+            animationFrame: 0,
+            animationFrameDuration: 0.09,
+            time: 0,
+            origin: { x: 0, y: 0 },
+            px: 10
+          };
+
+          // Canvas VFX pools
+          this.stageParticles = [];
+          this.shockwaves = [];
+          this.floatingPops = [];
+          this.confetti = [];
+          this.autoFireworkTimer = 0;
+
+          // Load iconic 4-frame Ditto sprite sheet
+          this.spriteCanvas = null;
+          this.spriteReady = false;
+          const img = new Image();
+          img.onload = () => {
+            const off = document.createElement('canvas');
+            off.width = img.width;
+            off.height = img.height;
+            off.getContext('2d').drawImage(img, 0, 0);
+            this.spriteCanvas = off;
+            this.spriteReady = true;
+            this.startLoop();
+          };
+          img.src = DITTO_SPRITE_B64;
+
+          this.resize();
+          window.addEventListener('resize', () => this.resize());
+        }
+
+        resize() {
+          this.width = Math.max(320, Math.floor(window.innerWidth));
+          this.height = Math.max(320, Math.floor(window.innerHeight));
+          this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+          this.canvas.width = Math.floor(this.width * this.dpr);
+          this.canvas.height = Math.floor(this.height * this.dpr);
+          this.canvas.style.width = this.width + 'px';
+          this.canvas.style.height = this.height + 'px';
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        }
+
+        startLoop() {
+          const tick = (now) => {
+            if (this.lastTime === null) {
+              this.lastTime = now;
+              requestAnimationFrame(tick);
+              return;
+            }
+            let dt = (now - this.lastTime) / 1000;
+            this.lastTime = now;
+            if (!isFinite(dt) || dt < 0) dt = 0;
+            if (dt > 0.1) dt = 0.1;
+            this.update(dt);
+            this.render();
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+
+        createBgDitto() {
+          const fromLeft = randInt(0, 1) === 1;
+          const scale = randInt(4, 15);
+          const w = 33 * scale;
+          const h = 29 * scale;
+          return {
+            frame: randInt(0, 3),
+            frameDur: 0.085,
+            time: 0,
+            speedX: randInt(360, 960) * (fromLeft ? 1 : -1),
+            w,
+            h,
+            x: fromLeft ? -w : this.width,
+            y: randInt(0, Math.max(0, this.height - h)),
+            opacity: 0.12 + Math.random() * 0.85
+          };
+        }
+
+        // Compute exact responsive layout keeping Ditto hero-centered
+        // and ensuring [202] + [6/7] + [Ditto] + [7/6] NEVER clip or touch HUD/edges!
+        computeProtagonistGeometry() {
+          const W = this.width;
+          const H = this.height;
+          const framePad = W < 560 ? 14 : 32;
+          const availH = H - framePad * 2;
+
+          // Center Ditto prominently while leaving generous room on the left for "202" + left digit
+          const cx = W < 640 ? W * 0.61 : W * 0.56;
+          const cy = H * gameState.dittoCenterYFrac;
+
+          // Exact outer bounds in sprite units (including max bounceScale 1.09 & digit outline):
+          // Left edge of first "2" sits ~55.5 sprite units left of cx -> use 61 divisor for crisp margin!
+          // Right edge of right digit sits ~24.5 sprite units right of cx -> use 28 divisor!
+          const leftAvail = cx - framePad - 24;
+          const rightAvail = (W - framePad - 24) - cx;
+          const maxPxByLeft = leftAvail / 61;
+          const maxPxByRight = rightAvail / 28;
+          const maxPxByHeight = (availH * (gameState.scannerOpen ? 0.36 : 0.52)) / 29;
+          const maxPxCap = 13.5;
+
+          const px = Math.max(2.5, Math.min(maxPxByLeft, maxPxByRight, maxPxByHeight, maxPxCap));
+          const bounceScale = 1 + gameState.dittoBounce * 0.08;
+          const drawPx = px * bounceScale;
+
+          const ox = Math.round(cx - 16.5 * drawPx);
+          const oy = Math.round(cy - 14.5 * drawPx);
+
+          return { cx, cy, px: drawPx, basePx: px, ox, oy, framePad };
+        }
+
+        getHandWorldPos(geo, frameIdx, side) {
+          const spec = PALM_FRAMES[frameIdx][side];
+          const punch = side === 'L' ? gameState.leftPunch : gameState.rightPunch;
+          // Crisp upward micro-pulse strictly along Ditto's hand without detaching!
+          const punchLift = punch * 0.35 * geo.px;
+          return {
+            x: geo.ox + spec.cx * geo.px,
+            y: geo.oy + (spec.cy + 0.65) * geo.px - punchLift,
+            spec
+          };
+        }
+
+        spawnHandBurst(side, repNum) {
+          const geo = this.computeProtagonistGeometry();
+          const pos = this.getHandWorldPos(geo, this.protagonist.animationFrame, side);
+          const colorMain = side === 'L' ? '#ffd75e' : '#64f4ff';
+          const colorAlt  = side === 'L' ? '#ff85d8' : '#d291ff';
+
+          this.shockwaves.push({
+            x: pos.x,
+            y: pos.y - 4.5 * geo.px,
+            r: geo.px * 2.5,
+            maxR: geo.px * 13,
+            alpha: 0.95,
+            color: colorMain,
+            lineWidth: 4.5
+          });
+
+          for (let i = 0; i < 18; i++) {
+            const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.3;
+            const spd = 120 + Math.random() * 240;
+            this.stageParticles.push({
+              x: pos.x,
+              y: pos.y - 4.5 * geo.px,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 45,
+              size: 3 + Math.random() * 4.5,
+              life: 0.45 + Math.random() * 0.32,
+              maxLife: 0.77,
+              color: Math.random() < 0.55 ? colorMain : colorAlt,
+              gravity: 340
+            });
+          }
+
+          const digitLabel = side === 'L' ? (gameState.swapped ? '7!' : '6!') : (gameState.swapped ? '6!' : '7!');
+          this.floatingPops.push({
+            x: pos.x + (Math.random() - 0.5) * 18,
+            y: pos.y - 11.5 * geo.px,
+            vy: -95,
+            text: repNum === TARGET_REPS ? '67!! 🎉' : `${digitLabel} +1`,
+            color: colorMain,
+            life: 0.72,
+            maxLife: 0.72,
+            scale: repNum === TARGET_REPS ? 1.5 : 1.0
+          });
+        }
+
+        launchFirework(x, y, big = false) {
+          const palette = ['#ffd75e', '#ff6ec7', '#64f4ff', '#ad68d9', '#7bff9e', '#ffffff', '#ff9e5e'];
+          const mainCol = palette[Math.floor(Math.random() * palette.length)];
+          const secCol = palette[Math.floor(Math.random() * palette.length)];
+          const count = big ? 76 : 44;
+
+          this.shockwaves.push({
+            x, y,
+            r: 8,
+            maxR: big ? 175 : 110,
+            alpha: 0.9,
+            color: mainCol,
+            lineWidth: big ? 5 : 3.2
+          });
+
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = (big ? 140 : 90) + Math.random() * (big ? 360 : 220);
+            this.stageParticles.push({
+              x, y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 35,
+              size: (big ? 3.5 : 2.6) + Math.random() * 4.2,
+              life: 0.75 + Math.random() * 0.75,
+              maxLife: 1.5,
+              color: Math.random() < 0.65 ? mainCol : secCol,
+              gravity: 250
+            });
+          }
+          playFireworkPop();
+        }
+
+        launchCelebrationVolley() {
+          const W = this.width;
+          const H = this.height;
+          this.launchFirework(W * 0.22, H * 0.26, true);
+          setTimeout(() => this.launchFirework(W * 0.78, H * 0.24, true), 160);
+          setTimeout(() => this.launchFirework(W * 0.50, H * 0.20, true), 340);
+          setTimeout(() => this.launchFirework(W * 0.34, H * 0.34, false), 520);
+          setTimeout(() => this.launchFirework(W * 0.68, H * 0.32, false), 680);
+
+          // Metallic confetti shower
+          const colors = ['#ffd75e', '#ff6ec7', '#64f4ff', '#c97bff', '#7bff9e', '#fff6d6'];
+          for (let i = 0; i < 110; i++) {
+            this.confetti.push({
+              x: Math.random() * W,
+              y: -20 - Math.random() * H * 0.35,
+              vx: (Math.random() - 0.5) * 160,
+              vy: 110 + Math.random() * 210,
+              w: 7 + Math.random() * 8,
+              h: 5 + Math.random() * 5,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 10,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              life: 3.6 + Math.random() * 2.2
+            });
+          }
+        }
+
+        triggerSwapSpectacle() {
+          gameState.swapAnim.active = true;
+          gameState.swapAnim.t = 0;
+          gameState.swapAnim.impacted = false;
+          gameState.screenShake = 10;
+          playSwapChargeSound();
+        }
+
+        update(dt) {
+          this.globalTime += dt;
+
+          // Smooth vertical center shift when webcam scanner opens/closes
+          gameState.targetCenterYFrac = gameState.scannerOpen ? 0.40 : 0.52;
+          gameState.dittoCenterYFrac += (gameState.targetCenterYFrac - gameState.dittoCenterYFrac) * Math.min(1, dt * 7);
+
+          // Decay juicy feedback scalars
+          gameState.leftPunch = Math.max(0, gameState.leftPunch - dt * 5.2);
+          gameState.rightPunch = Math.max(0, gameState.rightPunch - dt * 5.2);
+          gameState.dittoBounce = Math.max(0, gameState.dittoBounce - dt * 5.5);
+          gameState.screenShake = Math.max(0, gameState.screenShake - dt * 28);
+          gameState.celebrateFlash = Math.max(0, gameState.celebrateFlash - dt * 2.2);
+
+          // Exact matias.me/nsfw/ 0.4s color strobe & background Ditto spawn!
+          this.colorTimer += dt;
+          const strobeInterval = gameState.swapAnim.active ? 0.16 : 0.4;
+          if (this.colorTimer >= strobeInterval) {
+            this.colorTimer = 0;
+            this.backgroundColor = randHexColor();
+            this.containerColor = randHexColor();
+            if (this.bgEntities.length < 36) {
+              this.bgEntities.push(this.createBgDitto());
+            }
+          }
+
+          // Update background marching Dittos
+          for (let i = this.bgEntities.length - 1; i >= 0; i--) {
+            const e = this.bgEntities[i];
+            e.time += dt;
+            if (e.time >= e.frameDur) {
+              e.time = 0;
+              e.frame = (e.frame + 1) % 4;
+            }
+            e.x += (e.speedX * dt) | 0;
+            if (e.x > this.width || e.x <= -e.w) {
+              this.bgEntities.splice(i, 1);
+            }
+          }
+
+          // Update center protagonist Ditto animation (always smooth 4-frame Conga sway!)
+          const p = this.protagonist;
+          p.time += dt;
+          if (p.time >= p.animationFrameDuration) {
+            p.time = 0;
+            p.animationFrame = (p.animationFrame + 1) % 4;
+          }
+
+          // Update 6 <-> 7 Swap Spectacle!
+          const sw = gameState.swapAnim;
+          if (sw.active) {
+            sw.t += dt;
+            const geo = this.computeProtagonistGeometry();
+            const posL = this.getHandWorldPos(geo, p.animationFrame, 'L');
+            const posR = this.getHandWorldPos(geo, p.animationFrame, 'R');
+
+            // Charge sparkles swirling into hands
+            if (sw.t < sw.chargeDur) {
+              gameState.screenShake = 5.5;
+              if (Math.random() < 0.85) {
+                const target = Math.random() < 0.5 ? posL : posR;
+                const ang = Math.random() * Math.PI * 2;
+                const dist = geo.px * (6 + Math.random() * 8);
+                this.stageParticles.push({
+                  x: target.x + Math.cos(ang) * dist,
+                  y: target.y - 4.5 * geo.px + Math.sin(ang) * dist,
+                  vx: -Math.cos(ang) * 260,
+                  vy: -Math.sin(ang) * 260,
+                  size: 3.5 + Math.random() * 3.5,
+                  life: 0.25,
+                  maxLife: 0.25,
+                  color: Math.random() < 0.5 ? '#ffd75e' : '#ff85ff',
+                  gravity: 0
+                });
+              }
+            } else {
+              // Flight comet trails
+              const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
+              const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+              const arcH = geo.px * 19;
+
+              // 6 flying L -> R (high upper arc)
+              const x6 = posL.x + (posR.x - posL.x) * ease;
+              const y6 = posL.y + (posR.y - posL.y) * ease - Math.sin(ease * Math.PI) * arcH;
+              // 7 flying R -> L (blazing lower-front counter-arc)
+              const x7 = posR.x + (posL.x - posR.x) * ease;
+              const y7 = posR.y + (posL.y - posR.y) * ease + Math.sin(ease * Math.PI) * (arcH * 0.42);
+
+              for (let k = 0; k < 2; k++) {
+                this.stageParticles.push({
+                  x: x6 + (Math.random() - 0.5) * 14,
+                  y: y6 - 4.5 * geo.px + (Math.random() - 0.5) * 14,
+                  vx: (Math.random() - 0.5) * 70,
+                  vy: (Math.random() - 0.5) * 70,
+                  size: 4 + Math.random() * 4,
+                  life: 0.35,
+                  maxLife: 0.35,
+                  color: '#ffd75e',
+                  gravity: 80
+                });
+                this.stageParticles.push({
+                  x: x7 + (Math.random() - 0.5) * 14,
+                  y: y7 - 4.5 * geo.px + (Math.random() - 0.5) * 14,
+                  vx: (Math.random() - 0.5) * 70,
+                  vy: (Math.random() - 0.5) * 70,
+                  size: 4.5 + Math.random() * 4.5,
+                  life: 0.38,
+                  maxLife: 0.38,
+                  color: Math.random() < 0.5 ? '#64f4ff' : '#fff08a',
+                  gravity: 60
+                });
+              }
+
+              // Impact moment when flight completes!
+              if (u >= 1 && !sw.impacted) {
+                sw.impacted = true;
+                sw.active = false;
+                gameState.swapped = true;
+                gameState.screenShake = 18;
+                gameState.celebrateFlash = 1.0;
+                gameState.dittoBounce = 1.6;
+                gameState.leftPunch = 1.4;
+                gameState.rightPunch = 1.4;
+                document.title = 'HAPPY 2027! 🎉 Conga Ditto';
+
+                // Massive impact shockwaves on both hands
+                this.shockwaves.push({
+                  x: posL.x, y: posL.y - 4.5 * geo.px,
+                  r: 10, maxR: geo.px * 26, alpha: 1, color: '#ffd75e', lineWidth: 8
+                });
+                this.shockwaves.push({
+                  x: posR.x, y: posR.y - 4.5 * geo.px,
+                  r: 10, maxR: geo.px * 18, alpha: 0.9, color: '#64f4ff', lineWidth: 6
+                });
+
+                playNewYearFanfare();
+                this.launchCelebrationVolley();
+                onSwapFinishedUI();
+              }
+            }
+          }
+
+          // Ongoing festive fireworks in 2027 mode!
+          if (gameState.swapped) {
+            this.autoFireworkTimer += dt;
+            if (this.autoFireworkTimer >= 1.95) {
+              this.autoFireworkTimer = 0;
+              this.launchFirework(
+                this.width * (0.15 + Math.random() * 0.7),
+                this.height * (0.14 + Math.random() * 0.32),
+                Math.random() < 0.45
+              );
+            }
+          }
+
+          // Update particles
+          for (let i = this.stageParticles.length - 1; i >= 0; i--) {
+            const pt = this.stageParticles[i];
+            pt.life -= dt;
+            if (pt.life <= 0) {
+              this.stageParticles.splice(i, 1);
+              continue;
+            }
+            pt.vy += pt.gravity * dt;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+          }
+
+          // Update shockwaves
+          for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+            const s = this.shockwaves[i];
+            s.r += (s.maxR - s.r) * Math.min(1, dt * 8.5);
+            s.alpha -= dt * 2.1;
+            if (s.alpha <= 0.02) this.shockwaves.splice(i, 1);
+          }
+
+          // Update floating pops
+          for (let i = this.floatingPops.length - 1; i >= 0; i--) {
+            const f = this.floatingPops[i];
+            f.life -= dt;
+            f.y += f.vy * dt;
+            f.vy *= 0.94;
+            if (f.life <= 0) this.floatingPops.splice(i, 1);
+          }
+
+          // Update confetti
+          for (let i = this.confetti.length - 1; i >= 0; i--) {
+            const c = this.confetti[i];
+            c.life -= dt;
+            c.x += c.vx * dt + Math.sin(this.globalTime * 4 + i) * 28 * dt;
+            c.y += c.vy * dt;
+            c.rot += c.vrot * dt;
+            if (c.life <= 0 || c.y > this.height + 40) {
+              this.confetti.splice(i, 1);
+            }
+          }
+        }
+
+        // Draw crisp pixel-grid purple Ditto palm fused directly into Ditto's arms
+        drawDittoPalmBack(ctx, ox, oy, px, spec, side) {
+          const x0 = spec.x0;
+          const x1 = spec.x1;
+          const y = spec.y;
+          const fillCell = (gx, gy, col) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(
+              Math.floor(ox + gx * px),
+              Math.floor(oy + gy * px),
+              Math.ceil(px) + 0.5,
+              Math.ceil(px) + 0.5
+            );
+          };
+
+          // Top & bottom outline
+          for (let gx = x0; gx <= x1; gx++) {
+            fillCell(gx, y - 1, DITTO_OUTLINE);
+            fillCell(gx, y + 3, DITTO_OUTLINE);
+          }
+          // Outer tip outline
+          const tipX = side === 'L' ? x0 - 1 : x1 + 1;
+          for (let gy = y; gy <= y + 2; gy++) {
+            fillCell(tipX, gy, DITTO_OUTLINE);
+          }
+          // Purple interior fused seamlessly into Ditto's body
+          for (let gx = x0; gx <= x1; gx++) {
+            for (let gy = y; gy <= y + 2; gy++) {
+              fillCell(gx, gy, DITTO_PURPLE);
+            }
+          }
+          // Cute upturned outer thumb nub
+          const thumbX = side === 'L' ? x0 : x1;
+          fillCell(thumbX, y - 2, DITTO_OUTLINE);
+          fillCell(side === 'L' ? thumbX - 1 : thumbX + 1, y - 1, DITTO_OUTLINE);
+          fillCell(thumbX, y - 1, DITTO_PURPLE);
+        }
+
+        // Draw foreground purple palm lip cradling bottom of 6 / 7 so they feel physically held!
+        drawDittoPalmFrontLip(ctx, ox, oy, px, spec, side) {
+          const x0 = side === 'L' ? spec.x0 : spec.x0 + 2;
+          const x1 = side === 'L' ? spec.x1 - 2 : spec.x1;
+          const y = spec.y;
+          const fillCell = (gx, gy, col) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(
+              Math.floor(ox + gx * px),
+              Math.floor(oy + gy * px),
+              Math.ceil(px) + 0.5,
+              Math.ceil(px) + 0.5
+            );
+          };
+          for (let gx = x0; gx <= x1; gx++) {
+            fillCell(gx, y + 1, DITTO_PURPLE);
+            fillCell(gx, y + 2, DITTO_PURPLE);
+            fillCell(gx, y + 3, DITTO_OUTLINE);
+          }
+        }
+
+        // Draw crisp 3D pixel-arcade block digit anchored by bottom-center (cx, bottomY)
+        drawBlockDigit(ctx, ch, cx, bottomY, cell, mainFill, opts = {}) {
+          const grid = DIGIT_MAPS[ch];
+          if (!grid) return;
+          const rows = grid.length;
+          const cols = grid[0].length;
+          const w = cols * cell;
+          const h = rows * cell;
+          const pad = Math.max(2, cell * 0.28);
+          const rot = opts.rot || 0;
+          const scale = opts.scale || 1;
+          const glow = opts.glow || null;
+          const alpha = opts.alpha !== undefined ? opts.alpha : 1;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(cx, bottomY - h * 0.5);
+          if (rot) ctx.rotate(rot);
+          if (scale !== 1) ctx.scale(scale, scale);
+
+          const x0 = -w * 0.5;
+          const y0 = -h * 0.5;
+
+          if (glow) {
+            ctx.shadowColor = glow;
+            ctx.shadowBlur = cell * 1.4;
+          }
+
+          // Extruded dark drop shadow
+          ctx.fillStyle = 'rgba(18, 10, 28, 0.55)';
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (grid[r][c] === '1') {
+                ctx.fillRect(x0 + c * cell - pad + cell * 0.24, y0 + r * cell - pad + cell * 0.34, cell + pad * 2, cell + pad * 2);
+              }
+            }
+          }
+
+          // Crisp dark pixel outline
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#20132d';
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (grid[r][c] === '1') {
+                ctx.fillRect(x0 + c * cell - pad, y0 + r * cell - pad, cell + pad * 2, cell + pad * 2);
+              }
+            }
+          }
+
+          // Vibrant main block fill + top glossy highlight
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (grid[r][c] === '1') {
+                const rx = x0 + c * cell;
+                const ry = y0 + r * cell;
+                ctx.fillStyle = mainFill;
+                ctx.fillRect(rx, ry, cell + 0.5, cell + 0.5);
+                if (r === 0 || grid[r - 1][c] === '0') {
+                  ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+                  ctx.fillRect(rx, ry, cell + 0.5, Math.max(2, cell * 0.28));
+                }
+              }
+            }
+          }
+
+          ctx.restore();
+        }
+
+        drawLightningArc(ctx, x1, y1, x2, y2, color) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 14;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          const segs = 8;
+          for (let i = 1; i < segs; i++) {
+            const t = i / segs;
+            const mx = x1 + (x2 - x1) * t + (Math.random() - 0.5) * 26;
+            const my = y1 + (y2 - y1) * t + (Math.random() - 0.5) * 26;
+            ctx.lineTo(mx, my);
+          }
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        render() {
+          const ctx = this.ctx;
+          const W = this.width;
+          const H = this.height;
+
+          ctx.save();
+          // Camera shake during swap impact!
+          if (gameState.screenShake > 0.2) {
+            const sx = (Math.random() - 0.5) * gameState.screenShake;
+            const sy = (Math.random() - 0.5) * gameState.screenShake;
+            ctx.translate(sx, sy);
+          }
+
+          // 1. Exact matias.me/nsfw/ double-color rounded rectangle backdrop
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = this.backgroundColor;
+          ctx.fillRect(-20, -20, W + 40, H + 40);
+
+          const pad = W < 560 ? 14 : 32;
+          if (W > pad * 2 + 8 && H > pad * 2 + 8) {
+            drawRoundedRectPath(ctx, pad, pad, W - pad * 2, H - pad * 2, 12);
+            ctx.fillStyle = this.containerColor;
+            ctx.fill();
+          }
+
+          // 2. Background Conga Dittos (pixelated crisp-edges)
+          if (this.spriteReady) {
+            ctx.imageSmoothingEnabled = false;
+            for (let i = 0; i < this.bgEntities.length; i++) {
+              const e = this.bgEntities[i];
+              ctx.globalAlpha = e.opacity;
+              ctx.drawImage(this.spriteCanvas, e.frame * 33, 0, 33, 29, e.x | 0, e.y | 0, e.w, e.h);
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          // 3. Center Protagonist Purple Ditto + 202 + Hand-Locked 6 & 7
+          if (this.spriteReady) {
+            const geo = this.computeProtagonistGeometry();
+            const frame = this.protagonist.animationFrame;
+            const specL = PALM_FRAMES[frame].L;
+            const specR = PALM_FRAMES[frame].R;
+
+            // 3a. Protagonist Ditto sprite (exact crisp pixelated sprite!)
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(
+              this.spriteCanvas,
+              frame * 33, 0, 33, 29,
+              geo.ox, geo.oy,
+              Math.round(33 * geo.px), Math.round(29 * geo.px)
+            );
+
+            // 3b. Pixel-fused upturned purple Ditto palms (back/body layer)
+            this.drawDittoPalmBack(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
+            this.drawDittoPalmBack(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
+
+            // 3c. "202" placed cleanly to the LEFT of Ditto's left hand!
+            // Aligned vertically with the midline of Ditto's left hand bob range (y=11.7)
+            // so [202] + [6] reads "2026" initially and [202] + [7] reads "2027" after swap!
+            const cell = 1.66 * geo.px;
+            const base202Y = geo.oy + 11.75 * geo.px;
+            const stepX = 10.35 * geo.px;
+            const leftRefX = geo.ox - 0.8 * geo.px;
+            const is2027 = gameState.swapped;
+            const color202 = is2027 ? '#ffe564' : '#fff6d1';
+            const glow202 = is2027 ? 'rgba(255, 224, 92, 0.92)' : 'rgba(255, 240, 178, 0.42)';
+
+            ['2', '0', '2'].forEach((ch, idx) => {
+              const dx = leftRefX - (3 - idx) * stepX - 1.55 * geo.px;
+              const celebratoryBob = is2027 ? Math.sin(this.globalTime * 8 + idx * 0.7) * geo.px * 0.45 : 0;
+              this.drawBlockDigit(ctx, ch, dx, base202Y + celebratoryBob, cell, color202, {
+                glow: glow202,
+                scale: is2027 ? 1.04 : 1.0
+              });
+            });
+
+            // 3d. Digits "6" and "7" — STRICTLY locked to Ditto's two palms (except during swap flight!)
+            const posL = this.getHandWorldPos(geo, frame, 'L');
+            const posR = this.getHandWorldPos(geo, frame, 'R');
+            const sw = gameState.swapAnim;
+
+            if (!sw.active) {
+              const leftDigit = is2027 ? '7' : '6';
+              const rightDigit = is2027 ? '6' : '7';
+
+              const leftCol = is2027 ? '#ffe564' : '#ffd24c';
+              const leftGlow = is2027 ? 'rgba(255, 224, 92, 0.95)' : (gameState.leftPunch > 0.1 ? 'rgba(255, 222, 92, 0.95)' : 'rgba(255, 210, 76, 0.5)');
+
+              const rightCol = is2027 ? '#c8a6ff' : '#6ef4ff';
+              const rightGlow = is2027 ? 'rgba(200, 166, 255, 0.45)' : (gameState.rightPunch > 0.1 ? 'rgba(110, 244, 255, 0.95)' : 'rgba(110, 244, 255, 0.5)');
+
+              const scaleL = (is2027 ? 1.06 : 1.0) + gameState.leftPunch * 0.16;
+              const scaleR = 1.0 + gameState.rightPunch * 0.16;
+
+              this.drawBlockDigit(ctx, leftDigit, posL.x, posL.y, cell, leftCol, {
+                glow: leftGlow,
+                scale: scaleL
+              });
+              this.drawBlockDigit(ctx, rightDigit, posR.x, posR.y, cell, rightCol, {
+                glow: rightGlow,
+                scale: scaleR,
+                alpha: is2027 ? 0.88 : 1.0
+              });
+
+              // Front pixel-art purple palm lip cradling the bottom of BOTH digits!
+              this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
+              this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
+            } else {
+              // EPIC 6 <-> 7 SWAP ANIMATION!
+              if (sw.t < sw.chargeDur) {
+                const vib = (sw.t / sw.chargeDur) * geo.px * 0.85;
+                const jx6 = (Math.random() - 0.5) * vib;
+                const jy6 = (Math.random() - 0.5) * vib;
+                const jx7 = (Math.random() - 0.5) * vib;
+                const jy7 = (Math.random() - 0.5) * vib;
+
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.5 * geo.px, posR.x, posR.y - 4.5 * geo.px, '#fff499');
+                this.drawLightningArc(ctx, posL.x, posL.y - 4.5 * geo.px, posR.x, posR.y - 4.5 * geo.px, '#ff80f0');
+
+                this.drawBlockDigit(ctx, '6', posL.x + jx6, posL.y + jy6, cell, '#fff4a8', {
+                  glow: '#ffd75e',
+                  scale: 1 + (sw.t / sw.chargeDur) * 0.25
+                });
+                this.drawBlockDigit(ctx, '7', posR.x + jx7, posR.y + jy7, cell, '#a8fbff', {
+                  glow: '#64f4ff',
+                  scale: 1 + (sw.t / sw.chargeDur) * 0.25
+                });
+                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
+                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
+              } else {
+                // Criss-cross spinning flight!
+                const u = Math.min(1, (sw.t - sw.chargeDur) / sw.flightDur);
+                const ease = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+                const arcH = geo.px * 19;
+
+                // Empty palms ready to catch!
+                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specL, 'L');
+                this.drawDittoPalmFrontLip(ctx, geo.ox, geo.oy, geo.px, specR, 'R');
+
+                // '6' flying L -> R (high arc)
+                const x6 = posL.x + (posR.x - posL.x) * ease;
+                const y6 = posL.y + (posR.y - posL.y) * ease - Math.sin(ease * Math.PI) * arcH;
+                const s6 = 1 + Math.sin(ease * Math.PI) * 0.32;
+                this.drawBlockDigit(ctx, '6', x6, y6, cell, '#ffd75e', {
+                  rot: ease * Math.PI * 2,
+                  scale: s6,
+                  glow: '#ffd75e'
+                });
+
+                // '7' zooming R -> L into 2027 position!
+                const x7 = posR.x + (posL.x - posR.x) * ease;
+                const y7 = posR.y + (posL.y - posR.y) * ease + Math.sin(ease * Math.PI) * (arcH * 0.42);
+                const s7 = 1 + Math.sin(ease * Math.PI) * 0.45;
+                this.drawBlockDigit(ctx, '7', x7, y7, cell, '#ffe86e', {
+                  rot: -ease * Math.PI * 2,
+                  scale: s7,
+                  glow: '#fff08a'
+                });
+              }
+            }
+
+            // 3e. Festive "HAPPY 2027!" floating pixel badge right above Ditto after swap!
+            if (is2027) {
+              const badgeY = Math.max(132, geo.oy - 5.2 * geo.px) + Math.sin(this.globalTime * 5) * 4;
+              const fontSize = Math.max(18, Math.round(geo.px * 3.1));
+              ctx.save();
+              ctx.font = `900 ${fontSize}px system-ui, "PingFang TC", sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = Math.max(4, fontSize * 0.22);
+              ctx.strokeStyle = '#1f102c';
+              ctx.strokeText('✨ HAPPY NEW YEAR 2027 ✨', W * 0.5, badgeY);
+              ctx.fillStyle = '#ffe97a';
+              ctx.shadowColor = 'rgba(255, 224, 96, 0.9)';
+              ctx.shadowBlur = 16;
+              ctx.fillText('✨ HAPPY NEW YEAR 2027 ✨', W * 0.5, badgeY);
+              ctx.restore();
+            }
+          }
+
+          // 4. Shockwaves
+          for (let i = 0; i < this.shockwaves.length; i++) {
+            const s = this.shockwaves[i];
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, s.alpha);
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = s.lineWidth;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 5. Stage Sparkle & Firework Particles
+          for (let i = 0; i < this.stageParticles.length; i++) {
+            const pt = this.stageParticles[i];
+            const frac = Math.max(0, pt.life / pt.maxLife);
+            ctx.save();
+            ctx.globalAlpha = frac;
+            ctx.fillStyle = pt.color;
+            ctx.shadowColor = pt.color;
+            ctx.shadowBlur = 8;
+            ctx.fillRect(pt.x - pt.size * 0.5, pt.y - pt.size * 0.5, pt.size, pt.size);
+            ctx.restore();
+          }
+
+          // 6. Confetti
+          for (let i = 0; i < this.confetti.length; i++) {
+            const c = this.confetti[i];
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+            ctx.restore();
+          }
+
+          // 7. Floating "+1 / 6! / 7!" Pops
+          for (let i = 0; i < this.floatingPops.length; i++) {
+            const f = this.floatingPops[i];
+            const frac = Math.max(0, f.life / f.maxLife);
+            ctx.save();
+            ctx.globalAlpha = frac;
+            const fs = Math.round(24 * f.scale);
+            ctx.font = `900 ${fs}px system-ui, "PingFang TC", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = '#1b0f26';
+            ctx.strokeText(f.text, f.x, f.y);
+            ctx.fillStyle = f.color;
+            ctx.fillText(f.text, f.x, f.y);
+            ctx.restore();
+          }
+
+          // 8. Swap Impact Screen Flash
+          if (gameState.celebrateFlash > 0.01) {
+            ctx.save();
+            ctx.globalAlpha = gameState.celebrateFlash * 0.72;
+            ctx.fillStyle = '#fff9d6';
+            ctx.fillRect(0, 0, W, H);
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      const stage = new CongaDittoStage(el.stageCanvas);
+
+      /* ======================================================================
+         HUD & GAMEPLAY COUNTER LOGIC
+         ====================================================================== */
+      let toastTimer = null;
+      function showMilestoneToast(msg) {
+        el.milestoneToast.textContent = msg;
+        el.milestoneToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.milestoneToast.classList.remove('show'), 1800);
+      }
+
+      function updateCounterUI(pulse = false) {
+        const rem = Math.max(0, TARGET_REPS - gameState.reps);
+        const pct = Math.min(100, (gameState.reps / TARGET_REPS) * 100);
+        el.progressFill.style.width = pct.toFixed(1) + '%';
+        el.progressSub.textContent = `${gameState.reps} / ${TARGET_REPS}`;
+
+        if (!gameState.completed) {
+          el.yearChip.textContent = '🎉 2026 → 2027';
+          el.remainingText.innerHTML = `<span>還差</span><span class="remaining-num">${rem}</span><span>下</span>`;
+          el.counterPill.classList.remove('completed');
+        } else if (!gameState.swapped) {
+          el.yearChip.textContent = '⚡ 調換中';
+          el.remainingText.textContent = '🔥 67 下達成！跨年變身！';
+          el.counterPill.classList.add('completed');
+        } else {
+          el.yearChip.textContent = '✨ 2027 ✨';
+          el.remainingText.textContent = '🎆 67 下達成！2027 快樂！';
+          el.counterPill.classList.add('completed');
+        }
+
+        if (pulse) {
+          el.counterPill.classList.remove('pulse');
+          void el.counterPill.offsetWidth;
+          el.counterPill.classList.add('pulse');
+          setTimeout(() => el.counterPill.classList.remove('pulse'), 150);
+        }
+      }
+
+      function onSwapFinishedUI() {
+        updateCounterUI(true);
+        showMilestoneToast('🎊 2026 → 2027 調換成功！HAPPY NEW YEAR 2027！');
+        if (gameState.scannerOpen) {
+          closeWebcamScanner();
+        }
+        el.bottomCtaWrap.hidden = true;
+        el.celebrateWrap.hidden = false;
+      }
+
+      function registerSwingRep(side) {
+        if (!gameState.started || gameState.completed) return;
+        gameState.reps = Math.min(TARGET_REPS, gameState.reps + 1);
+        gameState.dittoBounce = 1.0;
+        if (side === 'L') gameState.leftPunch = 1.0;
+        else gameState.rightPunch = 1.0;
+
+        stage.spawnHandBurst(side, gameState.reps);
+        playRepPop(gameState.reps, side);
+        updateCounterUI(true);
+
+        const rem = TARGET_REPS - gameState.reps;
+        if (gameState.reps === 1) showMilestoneToast('🔥 很好！繼續像 67 迷因上下擺動！');
+        else if (gameState.reps === 10) showMilestoneToast('⚡ 已完成 10 下！節奏超棒！');
+        else if (gameState.reps === 25) showMilestoneToast('🚀 25 下達成！繼續衝！');
+        else if (gameState.reps === 34) showMilestoneToast('💜 過半啦！還差 33 下！');
+        else if (gameState.reps === 50) showMilestoneToast('🔥 突破 50 下！2027 快來了！');
+        else if (rem === 10) showMilestoneToast('⏳ 最後倒數 10 下！');
+        else if (rem === 5) showMilestoneToast('💥 最後 5 下！！');
+        else if (rem === 1) showMilestoneToast('🌟 最後一下！！衝啊！！');
+
+        if (gameState.reps >= TARGET_REPS) {
+          gameState.completed = true;
+          updateCounterUI(true);
+          stage.triggerSwapSpectacle();
+        }
+      }
+
+      function reset67Game() {
+        gameState.reps = 0;
+        gameState.completed = false;
+        gameState.swapped = false;
+        gameState.swapAnim.active = false;
+        gameState.swapAnim.t = 0;
+        gameState.swapAnim.impacted = false;
+        document.title = 'Conga! 2026 → 2027';
+        el.celebrateWrap.hidden = true;
+        el.bottomCtaWrap.hidden = false;
+        updateCounterUI(false);
+        showMilestoneToast('🔄 已重設為 2026！再挑戰一次 67 下！');
+      }
+
+      /* ======================================================================
+         PHASE 2: AUTHENTIC "TRUST ME" LAUNCH FLOW
+         ====================================================================== */
+      let cueTimeout = null;
+      function enterCongaStage(useFallbackAudio = false) {
+        if (gameState.started) return;
+        gameState.started = true;
+        if (cueTimeout) {
+          clearTimeout(cueTimeout);
+          cueTimeout = null;
+        }
+        el.trustScreen.hidden = true;
+        el.stageWrap.classList.add('active', 'cue-in');
+        document.title = 'Conga! 2026 → 2027';
+        stage.resize();
+        updateCounterUI(false);
+
+        if (useFallbackAudio) {
+          startFallbackCongaGroove();
+        }
+
+        // Reveal clean game HUD right as Cue-In lands
+        setTimeout(() => {
+          el.hudLayer.classList.add('visible');
+        }, 700);
+      }
+
+      el.congaAudio.addEventListener('playing', () => {
+        enterCongaStage(false);
+      });
+
+      el.congaAudio.addEventListener('error', () => {
+        if (!gameState.started && !el.preparingLabel.hidden) {
+          enterCongaStage(true);
+        }
+      });
+
+      el.trustBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        el.trustBtn.hidden = true;
+        el.preparingLabel.hidden = false;
+
+        // Try original matias.me/nsfw Conga MP3; fallback cleanly if blocked/slow
+        const p = el.congaAudio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => enterCongaStage(true));
+        }
+        cueTimeout = setTimeout(() => {
+          if (!gameState.started) enterCongaStage(true);
+        }, 2000);
+      });
+
+      el.btnMute.addEventListener('click', () => {
+        gameState.muted = !gameState.muted;
+        el.congaAudio.muted = gameState.muted;
+        el.btnMute.textContent = gameState.muted ? '🔇' : '🔊';
+      });
+
+      el.btnFireworks.addEventListener('click', () => {
+        stage.launchCelebrationVolley();
+      });
+
+      el.btnReplay67.addEventListener('click', () => {
+        reset67Game();
+      });
+
+      /* ======================================================================
+         PHASE 3: WEBCAM ARM & PALM PARTICLE SCANNER + 6-7 GESTURE ENGINE
+         Uses local repo MediaPipe Hands (./oneirium/hands/) with CDN fallback,
+         plus live forearm/elbow tracking & luminous particle rendering!
+         ====================================================================== */
+      class SixSevenParticleScanner {
+        constructor(videoEl, canvasEl) {
+          this.video = videoEl;
+          this.canvas = canvasEl;
+          this.ctx = canvasEl.getContext('2d');
+          this.offCanvas = document.createElement('canvas');
+          this.offCanvas.width = 96;
+          this.offCanvas.height = 72;
+          this.offCtx = this.offCanvas.getContext('2d', { willReadFrequently: true });
+          this.prevLuma = null;
+
+          this.running = false;
+          this.camReady = false;
+          this.stream = null;
+          this.mpHands = null;
+          this.mpBase = null;
+          this.busyFrame = false;
+          this.rafId = 0;
+          this.lastTime = 0;
+          this.clock = 0;
+
+          this.rawHands = []; // latest MediaPipe hands (mirrored screen coords)
+          this.particles = [];
+          this.trails = { L: [], R: [] };
+
+          // Smoothed palm/elbow state for stable 6-7 gesture recognition
+          this.leftSmoothY = null;
+          this.rightSmoothY = null;
+          this.leftElbow = { x: 0.20, y: 0.96 };
+          this.rightElbow = { x: 0.80, y: 0.96 };
+
+          // 6-7 Seesaw + Single-Hand Oscillation Detector
+          this.seesawPhase = 'neutral'; // 'neutral' | 'L_up' | 'R_up'
+          this.lastRepTime = 0;
+          this.singleHandRefY = null;
+          this.singleHandDir = 0; // +1 going down, -1 going up
+
+          // Virtual interactive swing state (for no-webcam / Spacebar / click fallback)
+          this.virtualPhase = 0; // -1 (L up) to +1 (R up)
+          this.virtualTarget = -1;
+          this.virtualNextSide = 'L';
+          this.virtualFlash = { L: 0, R: 0 };
+        }
+
+        setStatus(mode, msg) {
+          el.scannerStatus.textContent = msg;
+          el.statusDot.classList.remove('live', 'error');
+          if (mode === 'live') el.statusDot.classList.add('live');
+          if (mode === 'error') el.statusDot.classList.add('error');
+        }
+
+        async ensureMediaPipeLoaded() {
+          if (typeof window.Hands === 'function') return this.mpBase || './oneirium/hands/';
+          const bases = [
+            './oneirium/hands/',
+            'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/'
+          ];
+          for (const base of bases) {
+            try {
+              await new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = base + 'hands.js';
+                s.async = true;
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+              });
+              if (typeof window.Hands === 'function') {
+                this.mpBase = base;
+                return base;
+              }
+            } catch (_) {
+              // try next base
+            }
+          }
+          throw new Error('MediaPipe Hands unavailable');
+        }
+
+        async start() {
+          if (this.running) return;
+          this.running = true;
+          this.camReady = false;
+          this.mpReady = false;
+          this.rawHands = [];
+          this.seesawPhase = 'neutral';
+          this.leftSmoothY = null;
+          this.rightSmoothY = null;
+          this.singleHandRefY = null;
+          this.singleHandDir = 0;
+          this.particles = [];
+          this.lastTime = performance.now();
+
+          this.setStatus('loading', '正在啟動鏡頭與粒子掃描…');
+          this.startRenderLoop();
+
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            this.setStatus('error', '無鏡頭模式 · 點畫面或按空白鍵擺動');
+            return;
+          }
+
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
+              audio: false
+            });
+
+            if (!this.running) {
+              stream.getTracks().forEach((t) => t.stop());
+              return;
+            }
+
+            this.stream = stream;
+            this.video.srcObject = stream;
+            await this.video.play();
+            this.camReady = true;
+            this.setStatus('live', '鏡頭掃描中 · 雙手交替上下擺動 6-7！');
+
+            // Load MediaPipe Hands (local ./oneirium/hands/ first, then jsDelivr CDN);
+            // if blocked/offline, optical motion arm-particle tracker keeps working seamlessly!
+            try {
+              const base = await this.ensureMediaPipeLoaded();
+              if (!this.running) return;
+              if (!this.mpHands) {
+                this.mpHands = new window.Hands({
+                  locateFile: (file) => base + file
+                });
+                this.mpHands.setOptions({
+                  maxNumHands: 2,
+                  modelComplexity: 0,
+                  minDetectionConfidence: 0.52,
+                  minTrackingConfidence: 0.50
+                });
+                this.mpHands.onResults((res) => this.handleMediaPipeResults(res));
+              }
+              this.mpReady = true;
+            } catch (mpErr) {
+              console.warn('MediaPipe unavailable, using optical arm-particle tracking:', mpErr);
+              this.mpReady = false;
+              this.setStatus('live', '鏡頭光流粒子模式 · 雙手交替上下擺動！');
+            }
+          } catch (err) {
+            console.warn('Webcam scanner fallback:', err);
+            this.camReady = false;
+            this.setStatus('error', '無鏡頭模式 · 點畫面或按空白鍵擺動');
+          }
+        }
+
+        stop() {
+          this.running = false;
+          this.camReady = false;
+          if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = 0;
+          }
+          if (this.stream) {
+            this.stream.getTracks().forEach((t) => t.stop());
+            this.stream = null;
+          }
+          this.video.srcObject = null;
+          this.rawHands = [];
+        }
+
+        // Manual / Spacebar virtual 6-7 swing (for testing or users without webcam)
+        triggerManualSwing() {
+          const side = this.virtualNextSide;
+          this.virtualNextSide = side === 'L' ? 'R' : 'L';
+          this.virtualTarget = side === 'L' ? -1 : 1;
+          this.virtualFlash[side] = 1.0;
+          registerSwingRep(side);
+        }
+
+        handleMediaPipeResults(res) {
+          const lms = res && res.multiHandLandmarks ? res.multiHandLandmarks : [];
+          const mapped = lms.map((pts) => {
+            // Mirror X so left side of screen corresponds to viewer's left!
+            const mpts = pts.map((p) => ({ x: 1 - p.x, y: p.y, z: p.z || 0 }));
+            const wrist = mpts[0];
+            const mid = mpts[9];
+            const palmX = (wrist.x + mid.x + mpts[5].x + mpts[17].x) * 0.25;
+            const palmY = (wrist.y + mid.y + mpts[5].y + mpts[17].y) * 0.25;
+            return { landmarks: mpts, wrist, mid, palmX, palmY };
+          });
+
+          // Sort left-to-right on mirrored screen
+          mapped.sort((a, b) => a.palmX - b.palmX);
+          this.rawHands = mapped;
+          this.process67Gesture(mapped);
+        }
+
+        process67Gesture(hands) {
+          const now = performance.now();
+          const MIN_REP_MS = 115;
+
+          if (hands.length >= 2) {
+            const hL = hands[0];
+            const hR = hands[hands.length - 1];
+            const alpha = 0.46;
+            this.leftSmoothY = this.leftSmoothY === null ? hL.palmY : this.leftSmoothY + (hL.palmY - this.leftSmoothY) * alpha;
+            this.rightSmoothY = this.rightSmoothY === null ? hR.palmY : this.rightSmoothY + (hR.palmY - this.rightSmoothY) * alpha;
+
+            // Positive diff => Left hand HIGHER (smaller Y) than Right hand => "6 UP!"
+            // Negative diff => Right hand HIGHER (smaller Y) than Left hand => "7 UP!"
+            const diff = this.rightSmoothY - this.leftSmoothY;
+            const THRESH = 0.042;
+
+            if (now - this.lastRepTime >= MIN_REP_MS) {
+              if (diff > THRESH && this.seesawPhase !== 'L_up') {
+                this.seesawPhase = 'L_up';
+                this.lastRepTime = now;
+                this.virtualFlash.L = 1.0;
+                registerSwingRep('L');
+              } else if (diff < -THRESH && this.seesawPhase !== 'R_up') {
+                this.seesawPhase = 'R_up';
+                this.lastRepTime = now;
+                this.virtualFlash.R = 1.0;
+                registerSwingRep('R');
+              }
+            }
+            this.singleHandRefY = null;
+            this.singleHandDir = 0;
+          } else if (hands.length === 1) {
+            // Single-hand graceful fallback: detect vertical up-down pumping!
+            const h = hands[0];
+            const isLeftSide = h.palmX < 0.5;
+            const y = h.palmY;
+            if (isLeftSide) {
+              this.leftSmoothY = this.leftSmoothY === null ? y : this.leftSmoothY * 0.55 + y * 0.45;
+              this.rightSmoothY = null;
+            } else {
+              this.rightSmoothY = this.rightSmoothY === null ? y : this.rightSmoothY * 0.55 + y * 0.45;
+              this.leftSmoothY = null;
+            }
+
+            if (this.singleHandRefY === null) {
+              this.singleHandRefY = y;
+              this.singleHandDir = 0;
+            } else {
+              const dy = y - this.singleHandRefY;
+              const ONE_HAND_THRESH = 0.058;
+              if (dy < -ONE_HAND_THRESH && this.singleHandDir !== -1 && now - this.lastRepTime >= MIN_REP_MS) {
+                this.singleHandDir = -1;
+                this.singleHandRefY = y;
+                this.lastRepTime = now;
+                const side = isLeftSide ? 'L' : 'R';
+                this.virtualFlash[side] = 1.0;
+                registerSwingRep(side);
+              } else if (dy > ONE_HAND_THRESH && this.singleHandDir !== 1 && now - this.lastRepTime >= MIN_REP_MS) {
+                this.singleHandDir = 1;
+                this.singleHandRefY = y;
+                this.lastRepTime = now;
+                const side = isLeftSide ? 'R' : 'L';
+                this.virtualFlash[side] = 1.0;
+                registerSwingRep(side);
+              } else {
+                // Track extreme while moving in same direction
+                if (this.singleHandDir === -1 && y < this.singleHandRefY) this.singleHandRefY = y;
+                if (this.singleHandDir === 1 && y > this.singleHandRefY) this.singleHandRefY = y;
+              }
+            }
+          } else {
+            this.leftSmoothY = null;
+            this.rightSmoothY = null;
+            this.singleHandRefY = null;
+            this.singleHandDir = 0;
+          }
+        }
+
+        // Estimate forearm & elbow position from wrist/palm orientation + live video motion corridor
+        estimateArmJoints(hand, side) {
+          const wrist = hand.wrist;
+          const mid = hand.mid;
+          // Vector from middle-knuckle through wrist pointing down the forearm
+          let dx = wrist.x - mid.x;
+          let dy = wrist.y - mid.y;
+          const len = Math.hypot(dx, dy) || 0.08;
+          dx /= len;
+          dy /= len;
+
+          // Blend with natural ergonomic elbow direction (downward & slightly outward)
+          const naturalX = side === 'L' ? -0.32 : 0.32;
+          const naturalY = 0.94;
+          let ax = dx * 0.45 + naturalX * 0.55;
+          let ay = Math.max(0.45, dy * 0.45 + naturalY * 0.55);
+          const al = Math.hypot(ax, ay) || 1;
+          ax /= al;
+          ay /= al;
+
+          // Forearm length proportional to palm size
+          const palmLen = Math.max(0.09, Math.min(0.24, len));
+          const forearmLen = palmLen * 2.15;
+
+          const targetElbowX = Math.max(0.04, Math.min(0.96, wrist.x + ax * forearmLen));
+          const targetElbowY = Math.min(1.06, wrist.y + ay * forearmLen);
+
+          const prev = side === 'L' ? this.leftElbow : this.rightElbow;
+          prev.x += (targetElbowX - prev.x) * 0.32;
+          prev.y += (targetElbowY - prev.y) * 0.32;
+
+          const midForearm = {
+            x: (wrist.x + prev.x) * 0.5,
+            y: (wrist.y + prev.y) * 0.5
+          };
+          const shoulderHint = {
+            x: side === 'L' ? Math.max(0.02, prev.x - 0.08) : Math.min(0.98, prev.x + 0.08),
+            y: Math.min(1.12, prev.y + 0.16)
+          };
+          return { wrist, midForearm, elbow: { x: prev.x, y: prev.y }, shoulderHint };
+        }
+
+        // Emit subtle motion particles from moving arm/hand pixels in webcam video
+        // (and drive optical left/right arm centroids when MediaPipe WASM is unavailable!)
+        sampleArmMotionParticles(W, H) {
+          if (!this.camReady || this.video.readyState < 2) return;
+          const ow = this.offCanvas.width;
+          const oh = this.offCanvas.height;
+          this.offCtx.save();
+          this.offCtx.translate(ow, 0);
+          this.offCtx.scale(-1, 1);
+          this.offCtx.drawImage(this.video, 0, 0, ow, oh);
+          this.offCtx.restore();
+
+          const frame = this.offCtx.getImageData(0, 0, ow, oh).data;
+          const luma = new Uint8Array(ow * oh);
+          for (let i = 0, j = 0; i < frame.length; i += 4, j++) {
+            luma[j] = (frame[i] * 77 + frame[i + 1] * 150 + frame[i + 2] * 29) >> 8;
+          }
+
+          if (this.prevLuma) {
+            let emitted = 0;
+            let lSumX = 0, lSumY = 0, lCnt = 0;
+            let rSumX = 0, rSumY = 0, rCnt = 0;
+
+            for (let y = 6; y < oh - 4; y += 3) {
+              for (let x = 6; x < ow - 6; x += 3) {
+                const idx = y * ow + x;
+                const diff = Math.abs(luma[idx] - this.prevLuma[idx]);
+                if (diff > 26) {
+                  const nx = x / ow;
+                  const ny = y / oh;
+                  if (nx < 0.48) { lSumX += nx; lSumY += ny; lCnt++; }
+                  else if (nx > 0.52) { rSumX += nx; rSumY += ny; rCnt++; }
+
+                  if (emitted < 22 && this.particles.length < 380 && Math.random() < 0.34) {
+                    this.particles.push({
+                      x: nx * W,
+                      y: ny * H,
+                      vx: (Math.random() - 0.5) * 28,
+                      vy: -18 - Math.random() * 35,
+                      r: 1.5 + Math.random() * 2.3,
+                      life: 0.34 + Math.random() * 0.26,
+                      maxLife: 0.6,
+                      color: nx < 0.5 ? '#ffd75e' : '#64f4ff'
+                    });
+                    emitted++;
+                  }
+                }
+              }
+            }
+
+            // Optical fallback: synthesize smooth arm+palm particle tracks if MediaPipe isn't loaded
+            if (!this.mpReady) {
+              const synth = [];
+              if (lCnt >= 6) {
+                const hL = this.buildVirtualHand('L', 0);
+                const cx = lSumX / lCnt;
+                const cy = lSumY / lCnt;
+                const dx = cx - hL.palmX;
+                const dy = cy - hL.palmY;
+                hL.landmarks.forEach((p) => { p.x += dx; p.y += dy; });
+                hL.wrist = hL.landmarks[0];
+                hL.mid = hL.landmarks[9];
+                hL.palmX = cx;
+                hL.palmY = cy;
+                synth.push(hL);
+              }
+              if (rCnt >= 6) {
+                const hR = this.buildVirtualHand('R', 0);
+                const cx = rSumX / rCnt;
+                const cy = rSumY / rCnt;
+                const dx = cx - hR.palmX;
+                const dy = cy - hR.palmY;
+                hR.landmarks.forEach((p) => { p.x += dx; p.y += dy; });
+                hR.wrist = hR.landmarks[0];
+                hR.mid = hR.landmarks[9];
+                hR.palmX = cx;
+                hR.palmY = cy;
+                synth.push(hR);
+              }
+              if (synth.length > 0) {
+                this.rawHands = synth;
+                this.process67Gesture(synth);
+              }
+            }
+          }
+          this.prevLuma = luma;
+        }
+
+        // Build clean virtual particle hand+arm when webcam isn't showing hands yet
+        buildVirtualHand(side, phase) {
+          const isL = side === 'L';
+          const cx = isL ? 0.31 : 0.69;
+          const lift = isL ? -phase * 0.13 : phase * 0.13;
+          const cy = 0.54 + lift;
+          const dir = isL ? -1 : 1;
+          const wrist = { x: cx, y: cy + 0.08 };
+          const pts = [];
+          // Approximate 21-point palm-up open hand silhouette
+          const offsets = [
+            [0, 0.08], // 0 wrist
+            [dir * 0.04, 0.05], [dir * 0.065, 0.02], [dir * 0.085, -0.01], [dir * 0.10, -0.04], // thumb
+            [dir * 0.032, -0.02], [dir * 0.04, -0.07], [dir * 0.044, -0.11], [dir * 0.046, -0.145], // index
+            [0.0, -0.03], [0.0, -0.085], [0.0, -0.13], [0.0, -0.165], // middle
+            [-dir * 0.03, -0.02], [-dir * 0.036, -0.072], [-dir * 0.04, -0.112], [-dir * 0.042, -0.145], // ring
+            [-dir * 0.056, 0.0], [-dir * 0.065, -0.045], [-dir * 0.072, -0.08], [-dir * 0.076, -0.11] // pinky
+          ];
+          for (let i = 0; i < 21; i++) {
+            pts.push({ x: cx + offsets[i][0], y: cy + offsets[i][1] });
+          }
+          return {
+            landmarks: pts,
+            wrist,
+            mid: pts[9],
+            palmX: cx,
+            palmY: cy - 0.01,
+            isVirtual: true
+          };
+        }
+
+        drawArmAndPalmParticles(ctx, W, H, hand, side) {
+          const pts = hand.landmarks;
+          const isL = side === 'L';
+          const mainCol = isL ? '#ffd75e' : '#64f4ff';
+          const secCol  = isL ? '#ff7ae5' : '#c47dff';
+          const flash = this.virtualFlash[side];
+          const arm = this.estimateArmJoints(hand, side);
+
+          // Spawn luminous stardust along forearm & palm bones!
+          if (this.particles.length < 440) {
+            // Arm stream particles (elbow -> midForearm -> wrist)
+            for (let i = 0; i < 5; i++) {
+              const t = Math.random();
+              const ax = arm.elbow.x + (arm.wrist.x - arm.elbow.x) * t + (Math.random() - 0.5) * 0.035;
+              const ay = arm.elbow.y + (arm.wrist.y - arm.elbow.y) * t + (Math.random() - 0.5) * 0.02;
+              this.particles.push({
+                x: ax * W,
+                y: ay * H,
+                vx: (Math.random() - 0.5) * 26,
+                vy: -24 - Math.random() * 44,
+                r: 1.5 + Math.random() * 2.5,
+                life: 0.32 + Math.random() * 0.28,
+                maxLife: 0.6,
+                color: Math.random() < 0.6 ? secCol : mainCol
+              });
+            }
+            // Palm & finger bone particles
+            for (let i = 0; i < 6; i++) {
+              const b = HAND_BONES[Math.floor(Math.random() * HAND_BONES.length)];
+              const t = Math.random();
+              const px = pts[b[0]].x + (pts[b[1]].x - pts[b[0]].x) * t + (Math.random() - 0.5) * 0.014;
+              const py = pts[b[0]].y + (pts[b[1]].y - pts[b[0]].y) * t + (Math.random() - 0.5) * 0.014;
+              this.particles.push({
+                x: px * W,
+                y: py * H,
+                vx: (Math.random() - 0.5) * 24,
+                vy: -20 - Math.random() * 38,
+                r: 1.2 + Math.random() * 2.2,
+                life: 0.28 + Math.random() * 0.28,
+                maxLife: 0.56,
+                color: Math.random() < 0.65 ? mainCol : '#ffffff'
+              });
+            }
+          }
+
+          // Track vertical palm comet trail
+          const tr = this.trails[side];
+          tr.push({ x: hand.palmX * W, y: hand.palmY * H });
+          if (tr.length > 10) tr.shift();
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // 1. Velocity comet trail
+          if (tr.length > 2) {
+            for (let i = 1; i < tr.length; i++) {
+              const frac = i / tr.length;
+              ctx.strokeStyle = isL
+                ? `rgba(255, 215, 94, ${(frac * 0.45).toFixed(2)})`
+                : `rgba(100, 244, 255, ${(frac * 0.45).toFixed(2)})`;
+              ctx.lineWidth = frac * 7;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(tr[i - 1].x, tr[i - 1].y);
+              ctx.lineTo(tr[i].x, tr[i].y);
+              ctx.stroke();
+            }
+          }
+
+          // 2. Luminous Forearm & Elbow Energy Ribbon (雙臂掃描粒子骨架!)
+          const wx = arm.wrist.x * W, wy = arm.wrist.y * H;
+          const mx = arm.midForearm.x * W, my = arm.midForearm.y * H;
+          const ex = arm.elbow.x * W, ey = arm.elbow.y * H;
+
+          // Outer glowing forearm sheath
+          ctx.shadowColor = secCol;
+          ctx.shadowBlur = 16;
+          ctx.strokeStyle = isL ? 'rgba(255, 130, 224, 0.55)' : 'rgba(180, 120, 255, 0.55)';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.quadraticCurveTo(mx, my, wx, wy);
+          ctx.stroke();
+
+          // Inner neon arm core bone
+          ctx.strokeStyle = mainCol;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(mx, my);
+          ctx.lineTo(wx, wy);
+          ctx.stroke();
+
+          // Forearm joint particle nodes (elbow, mid-forearm, wrist)
+          [[ex, ey, 6], [mx, my, 4.5], [wx, wy, 5.5]].forEach(([jx, jy, jr]) => {
+            const g = ctx.createRadialGradient(jx, jy, 1, jx, jy, jr * 2.8);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.45, mainCol);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(jx, jy, jr * 2.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 3. 21-Landmark Holographic Palm & Finger Skeleton
+          ctx.shadowColor = mainCol;
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = isL ? 'rgba(255, 220, 118, 0.85)' : 'rgba(110, 245, 255, 0.85)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (const [a, b] of HAND_BONES) {
+            ctx.moveTo(pts[a].x * W, pts[a].y * H);
+            ctx.lineTo(pts[b].x * W, pts[b].y * H);
+          }
+          ctx.stroke();
+
+          // 21 Glowing Joint Particles
+          for (let i = 0; i < 21; i++) {
+            const jx = pts[i].x * W;
+            const jy = pts[i].y * H;
+            const isTip = FINGERTIPS.includes(i);
+            const r = isTip ? 4.4 : 2.6;
+            const rg = ctx.createRadialGradient(jx, jy, 0.5, jx, jy, r * 2.6);
+            rg.addColorStop(0, '#ffffff');
+            rg.addColorStop(0.42, isTip ? mainCol : secCol);
+            rg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(jx, jy, r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 4. Floating Holographic "6" / "7" Orb hovering right over the palm!
+          const ox = hand.palmX * W;
+          const oy = hand.palmY * H - 18 - flash * 8;
+          const orbR = 17 + flash * 6;
+          const og = ctx.createRadialGradient(ox, oy, 2, ox, oy, orbR * 1.65);
+          og.addColorStop(0, isL ? 'rgba(255, 232, 128, 0.92)' : 'rgba(130, 248, 255, 0.92)');
+          og.addColorStop(0.55, isL ? 'rgba(255, 160, 70, 0.36)' : 'rgba(120, 120, 255, 0.36)');
+          og.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = og;
+          ctx.beginPath();
+          ctx.arc(ox, oy, orbR * 1.65, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.shadowBlur = 0;
+          ctx.font = `900 ${Math.round(20 + flash * 6)}px system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#180d24';
+          const digitChar = isL ? (gameState.swapped ? '7' : '6') : (gameState.swapped ? '6' : '7');
+          ctx.strokeText(digitChar, ox, oy);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(digitChar, ox, oy);
+
+          ctx.restore();
+        }
+
+        drawSeesawMeters(ctx, W, H) {
+          // Left (6) & Right (7) live height bars along scanner edges
+          const drawBar = (x, normY, label, col, flash) => {
+            const top = 18;
+            const bot = H - 18;
+            const barH = bot - top;
+            ctx.save();
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(x - 3, top, 6, barH);
+
+            if (normY !== null) {
+              const clamped = Math.max(0.05, Math.min(0.95, normY));
+              const py = top + clamped * barH;
+              ctx.fillStyle = col;
+              ctx.shadowColor = col;
+              ctx.shadowBlur = 10 + flash * 10;
+              ctx.beginPath();
+              ctx.arc(x, py, 7 + flash * 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.shadowBlur = 0;
+            ctx.font = '800 11px system-ui, sans-serif';
+            ctx.fillStyle = col;
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, 11);
+            ctx.restore();
+          };
+
+          const leftY = this.leftSmoothY !== null ? this.leftSmoothY : (0.5 - this.virtualPhase * 0.16);
+          const rightY = this.rightSmoothY !== null ? this.rightSmoothY : (0.5 + this.virtualPhase * 0.16);
+          drawBar(14, leftY, '6', '#ffd75e', this.virtualFlash.L);
+          drawBar(W - 14, rightY, '7', '#64f4ff', this.virtualFlash.R);
+        }
+
+        startRenderLoop() {
+          const loop = async (now) => {
+            if (!this.running) return;
+            const dt = Math.min(0.08, Math.max(0.001, (now - this.lastTime) / 1000));
+            this.lastTime = now;
+            this.clock += dt;
+
+            // Send webcam frame to MediaPipe Hands asynchronously
+            if (this.camReady && this.mpReady && this.mpHands && this.video.readyState >= 2 && !this.busyFrame) {
+              this.busyFrame = true;
+              try {
+                await this.mpHands.send({ image: this.video });
+              } catch (_) {}
+              this.busyFrame = false;
+            }
+
+            // Smooth virtual preview/manual seesaw phase
+            this.virtualPhase += (this.virtualTarget - this.virtualPhase) * Math.min(1, dt * 11);
+            this.virtualFlash.L = Math.max(0, this.virtualFlash.L - dt * 4);
+            this.virtualFlash.R = Math.max(0, this.virtualFlash.R - dt * 4);
+
+            // Resize canvas to crisp HiDPI
+            const rect = this.canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W = Math.max(200, Math.round(rect.width * dpr));
+            const H = Math.max(120, Math.round(rect.height * dpr));
+            if (this.canvas.width !== W || this.canvas.height !== H) {
+              this.canvas.width = W;
+              this.canvas.height = H;
+            }
+
+            const ctx = this.ctx;
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            const cw = rect.width;
+            const ch = rect.height;
+            ctx.clearRect(0, 0, cw, ch);
+
+            // 1. Webcam backdrop or obsidian hologram grid
+            if (this.camReady && this.video.readyState >= 2 && gameState.camBackdrop === 'dim') {
+              ctx.save();
+              ctx.translate(cw, 0);
+              ctx.scale(-1, 1);
+              const vw = this.video.videoWidth || 640;
+              const vh = this.video.videoHeight || 480;
+              const sc = Math.max(cw / vw, ch / vh);
+              ctx.drawImage(this.video, (cw - vw * sc) * 0.5, (ch - vh * sc) * 0.5, vw * sc, vh * sc);
+              ctx.restore();
+              ctx.fillStyle = 'rgba(10, 7, 20, 0.58)';
+              ctx.fillRect(0, 0, cw, ch);
+            } else {
+              const bg = ctx.createRadialGradient(cw * 0.5, ch * 0.5, 10, cw * 0.5, ch * 0.5, cw * 0.7);
+              bg.addColorStop(0, '#1e1330');
+              bg.addColorStop(1, '#080511');
+              ctx.fillStyle = bg;
+              ctx.fillRect(0, 0, cw, ch);
+            }
+
+            // Subtle holographic scan grid + center divider
+            ctx.strokeStyle = 'rgba(206, 146, 255, 0.11)';
+            ctx.lineWidth = 1;
+            for (let gx = 36; gx < cw; gx += 36) {
+              ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, ch); ctx.stroke();
+            }
+            for (let gy = 36; gy < ch; gy += 36) {
+              ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(cw, gy); ctx.stroke();
+            }
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.beginPath();
+            ctx.moveTo(cw * 0.5, 12);
+            ctx.lineTo(cw * 0.5, ch - 12);
+            ctx.stroke();
+            ctx.restore();
+
+            // Sample real motion particles from arms in camera video
+            this.sampleArmMotionParticles(cw, ch);
+
+            // 2. Draw real tracked arm+palm particles OR interactive virtual guide arms
+            if (this.rawHands.length >= 2) {
+              this.drawArmAndPalmParticles(ctx, cw, ch, this.rawHands[0], 'L');
+              this.drawArmAndPalmParticles(ctx, cw, ch, this.rawHands[this.rawHands.length - 1], 'R');
+            } else if (this.rawHands.length === 1) {
+              const h = this.rawHands[0];
+              this.drawArmAndPalmParticles(ctx, cw, ch, h, h.palmX < 0.5 ? 'L' : 'R');
+            } else {
+              // Gentle demo/manual virtual particle arms showing exact 6-7 motion!
+              const demoPhase = this.camReady ? Math.sin(this.clock * 4.5) : this.virtualPhase;
+              ctx.save();
+              ctx.globalAlpha = this.camReady ? 0.45 : 0.92;
+              this.drawArmAndPalmParticles(ctx, cw, ch, this.buildVirtualHand('L', demoPhase), 'L');
+              this.drawArmAndPalmParticles(ctx, cw, ch, this.buildVirtualHand('R', demoPhase), 'R');
+              ctx.restore();
+
+              // Crisp top-center prompt pill so it never overlaps glowing wrists/arms
+              const tipMsg = this.camReady
+                ? '舉起雙手手臂到鏡頭前，交替上下擺動 6-7！'
+                : '點擊畫面或按空白鍵，跟著粒子雙手擺動 67 下！';
+              ctx.save();
+              ctx.font = '700 11.5px system-ui, "PingFang TC", sans-serif';
+              const tw = ctx.measureText(tipMsg).width;
+              const pillW = tw + 20;
+              const pillH = 22;
+              const pillX = (cw - pillW) * 0.5;
+              const pillY = 8;
+              drawRoundedRectPath(ctx, pillX, pillY, pillW, pillH, 11);
+              ctx.fillStyle = 'rgba(14, 9, 26, 0.84)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(255, 224, 130, 0.35)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = 'rgba(255, 240, 198, 0.95)';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(tipMsg, cw * 0.5, pillY + pillH * 0.5 + 0.5);
+              ctx.restore();
+            }
+
+            // 3. Update & render all luminous arm/palm stardust particles
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = this.particles.length - 1; i >= 0; i--) {
+              const pt = this.particles[i];
+              pt.life -= dt;
+              if (pt.life <= 0) {
+                this.particles.splice(i, 1);
+                continue;
+              }
+              pt.x += pt.vx * dt;
+              pt.y += pt.vy * dt;
+              const a = Math.max(0, pt.life / pt.maxLife);
+              ctx.globalAlpha = a * 0.9;
+              ctx.fillStyle = pt.color;
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r * (0.4 + 0.6 * a), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+
+            // 4. Seesaw height gauges
+            this.drawSeesawMeters(ctx, cw, ch);
+
+            ctx.restore();
+            this.rafId = requestAnimationFrame(loop);
+          };
+          this.rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      const scanner = new SixSevenParticleScanner(el.webcamVideo, el.camCanvas);
+
+      function openWebcamScanner() {
+        if (gameState.completed) return;
+        gameState.scannerOpen = true;
+        el.bottomCtaWrap.hidden = true;
+        el.scannerDock.hidden = false;
+        scanner.start();
+      }
+
+      function closeWebcamScanner() {
+        gameState.scannerOpen = false;
+        scanner.stop();
+        el.scannerDock.hidden = true;
+        if (!gameState.completed) {
+          el.bottomCtaWrap.hidden = false;
+        }
+      }
+
+      el.btnStart67.addEventListener('click', () => {
+        ensureAudioCtx();
+        openWebcamScanner();
+      });
+
+      el.btnCloseCam.addEventListener('click', () => {
+        closeWebcamScanner();
+      });
+
+      el.btnCamMode.addEventListener('click', () => {
+        gameState.camBackdrop = gameState.camBackdrop === 'dim' ? 'hologram' : 'dim';
+        el.btnCamMode.textContent = gameState.camBackdrop === 'dim' ? '微光鏡頭' : '粒子全息';
+        el.btnCamMode.classList.toggle('active', gameState.camBackdrop === 'hologram');
+      });
+
+      el.btnManualSwing.addEventListener('click', () => {
+        ensureAudioCtx();
+        scanner.triggerManualSwing();
+      });
+
+      el.camCanvas.addEventListener('click', () => {
+        ensureAudioCtx();
+        scanner.triggerManualSwing();
+      });
+
+      // Keyboard Spacebar shortcut for manual swing when scanner is open
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && gameState.started && gameState.scannerOpen && !gameState.completed) {
+          e.preventDefault();
+          ensureAudioCtx();
+          scanner.triggerManualSwing();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
