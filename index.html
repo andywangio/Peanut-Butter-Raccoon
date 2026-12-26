@@ -123,7 +123,7 @@
       <div id="date-badge" class="date-badge" title="最後更新日期">
         <span class="date-dot" aria-hidden="true"></span>
         <span class="date-label" data-i18n="dateLabel">更新</span>
-        <time datetime="2026-12-24">12/24/2026</time>
+        <time datetime="2026-12-26">12/26/2026</time>
       </div>
     </div>
   </header>
@@ -180,7 +180,7 @@
       <div class="feed-container">
         <!-- Editorial Header -->
         <section class="studio-hero-header" aria-label="作品館說明">
-          <div>
+          <div class="hero-copy">
             <div class="hero-eyebrow">
               <span>ANDY WANG STUDIO</span>
               <span>·</span>
@@ -192,16 +192,57 @@
             </p>
           </div>
 
-          <div class="hero-hint">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="3"/>
-              <path d="m10 9-3 3 3 3M14 9l3 3-3 3"/>
-            </svg>
-            <span id="hero-hint-text">卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong></span>
+          <div class="hero-right-cluster">
+            <div class="book-cta-group">
+              <span class="book-gradient-arrow" aria-hidden="true">
+                <svg viewBox="0 0 60 26" fill="none">
+                  <defs>
+                    <linearGradient id="book-arrow-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#f0b455" stop-opacity="0.18"/>
+                      <stop offset="42%" stop-color="#e84c93"/>
+                      <stop offset="76%" stop-color="#8b5cf6"/>
+                      <stop offset="100%" stop-color="#22c1b4"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="arrow-stem" d="M3 13h44" stroke="url(#book-arrow-grad)" stroke-width="2.4" stroke-linecap="round"/>
+                  <path class="arrow-chev c1" d="M25 7.5 30.5 13 25 18.5" stroke="url(#book-arrow-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="arrow-chev c2" d="M34.5 6.2 41 13 34.5 19.8" stroke="url(#book-arrow-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="arrow-head" d="M44.5 5 53 13 44.5 21" stroke="url(#book-arrow-grad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+
+              <button
+                id="btn-book-mode"
+                class="book-mode-btn"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="stripe-book-reader"
+                title="切換為 Stripe Press 風格 3D 立體書頁瀏覽模式"
+              >
+                <span class="book-btn-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 5.5C4.6 4.2 8.2 4.2 12 6c3.8-1.8 7.4-1.8 10-.5v13c-2.6-1.3-6.2-1.3-10 .5-3.8-1.8-7.4-1.8-10-.5v-13Z"/>
+                    <path d="M12 6v13"/>
+                  </svg>
+                </span>
+                <span class="book-btn-copy">
+                  <span class="book-btn-title" data-i18n="bookBtnTitle">立體書頁瀏覽</span>
+                  <span class="book-btn-sub" data-i18n="bookBtnSub">3D PRESS BOOK</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="hero-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="m10 9-3 3 3 3M14 9l3 3-3 3"/>
+              </svg>
+              <span id="hero-hint-text">卡片照片支援 <strong>左右拖曳滑動</strong> 與 <strong>全螢幕大圖預覽</strong></span>
+            </div>
           </div>
         </section>
 
-        <!-- Priority Spotlight: 台式小鎮・島嶼旅人, 日式小鎮 & Lunch Run v6-v17 -->
+        <!-- Priority Spotlight: 台式小鎮・島嶼都心, 日式小鎮 & Lunch Run v6-v17 -->
         <section id="spotlight-section" class="section-block" aria-labelledby="spotlight-heading">
           <div class="section-head">
             <div class="section-title-group">
@@ -252,7 +293,7 @@
           <strong>Andy Wang Studio</strong> · Peanut Butter Raccoon Interactive Archive
         </div>
         <div id="footer-right-text">
-          全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/24/2026</strong>
+          全部作品均直接連結至倉庫內對應 HTML / ZIP 檔案 · 更新日期 <strong>12/26/2026</strong>
         </div>
       </footer>
     </main>
@@ -307,6 +348,229 @@
         <div class="lb-footer" id="lb-footer"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ======================================================================
+       Stripe Press–Faithful 3D Open-Book Reader Overlay
+       ====================================================================== -->
+  <div
+    id="stripe-book-reader"
+    class="sp-reader"
+    data-sp-theme="day"
+    data-sp-zoom="false"
+    data-sp-hl="none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Andy Wang Press 3D 立體書頁瀏覽模式"
+    hidden
+  >
+    <div class="sp-film-grain" aria-hidden="true"></div>
+
+    <!-- Top Swiss-Mono Header (Matches Stripe Press) -->
+    <header class="sp-header">
+      <div class="sp-header-left">
+        <span class="sp-brand-title">ANDY WANG PRESS</span>
+      </div>
+      <div class="sp-header-right">
+        <button id="sp-btn-works" class="sp-mono-btn" type="button" title="展開作品目錄">
+          <span class="sp-bracket">[</span>
+          <span id="sp-works-count-label">WORKS 13</span>
+          <span class="sp-bracket">]</span>
+        </button>
+        <button id="sp-btn-lang" class="sp-mono-btn sp-lang-switch" type="button" title="切換中文 / English">
+          <span id="sp-lang-code">ZH</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-Navigation Bar (Return to Shelf / Theme Crescent Moon) -->
+    <div class="sp-subbar">
+      <div class="sp-subbar-left">
+        <button id="sp-btn-return" class="sp-return-btn" type="button">
+          <span aria-hidden="true">←</span>
+          <span id="sp-return-desktop" class="sp-only-desktop">[ESC] TO GALLERY</span>
+          <span id="sp-return-mobile" class="sp-only-mobile">RETURN TO GALLERY</span>
+        </button>
+        <span id="sp-subbar-tag" class="sp-subbar-tag sp-only-desktop">[ NEW &amp; FEATURED RELEASES ]</span>
+      </div>
+      <div class="sp-subbar-right">
+        <button id="sp-btn-theme" class="sp-moon-btn" type="button" title="切換日間紙張／夜間閱讀模式" aria-label="切換閱讀日夜模式">
+          <svg id="sp-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg id="sp-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Editorial Body: Left 3D Hardcover Book Stage + Right Manuscript Panel -->
+    <div class="sp-body">
+      <section class="sp-stage-col" aria-label="立體書頁閱讀區">
+        <div class="sp-backdrop-card" id="sp-backdrop-card">
+          <div class="sp-backdrop-art" id="sp-backdrop-art" aria-hidden="true"></div>
+          <div class="sp-backdrop-wash" aria-hidden="true"></div>
+
+          <!-- Floating Top-Right Magnifier (Desktop, Matches Stripe Press) -->
+          <button id="sp-float-mag" class="sp-float-mag" type="button" title="切換全幅雙頁放大檢視" aria-label="全幅雙頁放大檢視">
+            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+              <circle cx="7.5" cy="7.5" r="5.5"/>
+              <path d="M11.6 11.6 16.5 16.5M7.5 5v5M5 7.5h5"/>
+            </svg>
+          </button>
+
+          <!-- Physical 3D Open Hardcover Book Rig -->
+          <div class="sp-book-scene" id="sp-book-scene">
+            <div class="sp-book-shadow" aria-hidden="true"></div>
+
+            <div class="sp-book-rig" id="sp-book-rig">
+              <div class="sp-cover-board" aria-hidden="true">
+                <div class="sp-cover-spine"></div>
+              </div>
+
+              <div class="sp-book-pages-shell">
+                <div class="sp-stack sp-stack-left" id="sp-stack-left" aria-hidden="true">
+                  <span class="sp-ribbon-stripe"></span>
+                </div>
+
+                <div class="sp-spread" id="sp-spread">
+                  <!-- Left Page (Verso) -->
+                  <article class="sp-page sp-page-verso" id="sp-page-verso" aria-label="左頁內容">
+                    <div class="sp-page-inner" id="sp-verso-content"></div>
+                    <div class="sp-page-lighting" aria-hidden="true"></div>
+                    <button class="sp-corner-turn prev" id="sp-edge-prev" type="button" aria-label="翻至上一跨頁"></button>
+                  </article>
+
+                  <!-- Center Shadowed V-Gutter Crease -->
+                  <div class="sp-gutter-crease" aria-hidden="true"></div>
+
+                  <!-- Right Page (Recto) -->
+                  <article class="sp-page sp-page-recto" id="sp-page-recto" aria-label="右頁內容">
+                    <div class="sp-page-inner" id="sp-recto-content"></div>
+                    <div class="sp-page-lighting" aria-hidden="true"></div>
+                    <button class="sp-corner-turn next" id="sp-edge-next" type="button" aria-label="翻至下一跨頁"></button>
+                  </article>
+
+                  <!-- 3D Cylindrical Page-Turn Curl Layer -->
+                  <div class="sp-flip-layer" id="sp-flip-layer" aria-hidden="true">
+                    <div class="sp-under-shadow" id="sp-under-shadow"></div>
+                    <div class="sp-turn-leaf" id="sp-turn-leaf">
+                      <div class="sp-leaf-face sp-leaf-front" id="sp-leaf-front">
+                        <div class="sp-leaf-content" id="sp-leaf-front-content"></div>
+                        <div class="sp-leaf-sheen"></div>
+                      </div>
+                      <div class="sp-leaf-face sp-leaf-back" id="sp-leaf-back">
+                        <div class="sp-leaf-content" id="sp-leaf-back-content"></div>
+                        <div class="sp-leaf-sheen"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sp-stack sp-stack-right" id="sp-stack-right" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authentic Stripe Press LookInsideControlBar -->
+        <div class="sp-control-bar" role="toolbar" aria-label="立體書頁控制列">
+          <div class="sp-bar-group sp-bar-paging">
+            <button id="sp-prev" class="sp-ctrl-btn" type="button" title="上一頁 (←)" aria-label="上一頁">
+              <span class="sp-bracket">[</span>
+              <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 9.5H3M9 3.5 3 9.5l6 6"/>
+              </svg>
+              <span class="sp-bracket">]</span>
+            </button>
+
+            <button id="sp-spread-link" class="sp-spread-readout" type="button" title="複製此跨頁連結">
+              <span id="sp-folio-left">02</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.8-1.8a3.2 3.2 0 0 0-4.5-4.5L7.5 4"/>
+                <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.9 8.6a3.2 3.2 0 0 0 4.5 4.5L8.5 12"/>
+              </svg>
+              <span id="sp-folio-right">03</span>
+            </button>
+
+            <button id="sp-next" class="sp-ctrl-btn" type="button" title="下一頁 (→)" aria-label="下一頁">
+              <span class="sp-bracket">[</span>
+              <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 9.5h15M11 3.5l6 6-6 6"/>
+              </svg>
+              <span class="sp-bracket">]</span>
+            </button>
+          </div>
+
+          <div class="sp-bar-group sp-bar-tools">
+            <button id="sp-btn-mag" class="sp-tool-btn" type="button" title="全幅放大閱讀" aria-label="全幅放大閱讀" aria-pressed="false">
+              <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+                <circle cx="7.5" cy="7.5" r="5.5"/>
+                <path d="M11.6 11.6 16.5 16.5M7.5 5v5M5 7.5h5"/>
+              </svg>
+            </button>
+
+            <div class="sp-highlighter-swatch" role="group" aria-label="螢光筆標記工具">
+              <button id="sp-hl-pink" class="sp-swatch-half is-pink" type="button" title="粉紅螢光筆標記段落" aria-label="粉紅螢光筆" aria-pressed="false"></button>
+              <button id="sp-hl-yellow" class="sp-swatch-half is-yellow" type="button" title="黃色螢光筆標記段落" aria-label="黃色螢光筆" aria-pressed="false"></button>
+            </div>
+          </div>
+
+          <div class="sp-bar-group sp-bar-close">
+            <button id="sp-close" class="sp-ctrl-btn" type="button" title="關閉立體書頁 (Esc)" aria-label="關閉立體書頁">
+              <span class="sp-bracket">[</span>
+              <span>X</span>
+              <span class="sp-bracket">]</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop Right Editorial Manuscript Sidebar (Matches Stripe Press 40% Column) -->
+      <aside class="sp-manuscript-col" id="sp-manuscript-col" aria-label="當前作品手稿資訊">
+        <div class="sp-ms-section">
+          <div class="sp-ms-label" id="sp-ms-kicker">[ MANUSCRIPT + EDITION ]</div>
+          <h2 class="sp-ms-title" id="sp-ms-title">台式小鎮・島嶼都心</h2>
+          <p class="sp-ms-byline" id="sp-ms-byline">+ by Andy Wang Studio +</p>
+        </div>
+
+        <div class="sp-ms-section sp-ms-desc-block">
+          <div class="sp-ms-label" id="sp-ms-desc-label">[ DESCRIPTION ]</div>
+          <p class="sp-ms-desc" id="sp-ms-desc"></p>
+          <div class="sp-ms-tags" id="sp-ms-tags"></div>
+        </div>
+
+        <div class="sp-ms-actions" id="sp-ms-actions"></div>
+      </aside>
+    </div>
+
+    <!-- Chapter Index Shelf Popover -->
+    <div id="sp-index-drawer" class="sp-index-drawer" role="region" aria-label="書籍章節目錄" hidden>
+      <div class="sp-index-head">
+        <span id="sp-index-heading">[ TABLE OF CONTENTS · 14 SPREADS ]</span>
+        <button id="sp-index-close" class="sp-mono-btn" type="button" aria-label="關閉目錄">[ X ]</button>
+      </div>
+      <div id="sp-index-list" class="sp-index-list"></div>
+    </div>
+
+    <!-- Bottom Transport Bar (Matches Stripe Press "[▶] THE SCALING ERA") -->
+    <footer class="sp-transport-bar">
+      <div class="sp-transport-left">
+        <button id="sp-tour-toggle" class="sp-mono-btn" type="button" title="自動翻頁導覽" aria-label="自動翻頁導覽" aria-pressed="false">
+          <span id="sp-tour-icon">[ ▶ ]</span>
+        </button>
+        <button id="sp-transport-title" class="sp-transport-title" type="button" title="點此展開全部章節目錄">
+          PEANUT BUTTER RACCOON · 01 / 13
+        </button>
+      </div>
+      <div class="sp-transport-right">
+        <span id="sp-copy-toast" class="sp-copy-toast" aria-live="polite"></span>
+        <button id="sp-btn-index" class="sp-mono-btn" type="button">[ INDEX ]</button>
+      </div>
+    </footer>
   </div>
 
   <script src="./app.js"></script>
