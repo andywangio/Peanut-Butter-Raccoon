@@ -436,29 +436,35 @@ body.no-scroll {
 }
 
 /* ==========================================================================
-   3. Main Desk Layout (Left Charm | Center Letter | Right Pixel Button)
+   3. Main Desk Layout (Top-Center Letter | Bottom-Left Charm | Bottom-Right Ticket)
    ========================================================================== */
 .desk-stage {
   position: relative;
   z-index: 10;
-  min-height: calc(100vh - 68px);
-  max-width: 1360px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 10px 28px 56px;
+  padding: 6px 28px 60px;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 256px;
-  align-items: center;
-  gap: 22px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  align-items: start;
+  row-gap: 28px;
+  column-gap: 32px;
   overflow-x: clip;
 }
 
 /* ==========================================================================
-   4. Prominent Luxury Acrylic Figurine Charm (Grounded Brass Chain)
+   4. Prominent Luxury Acrylic Figurine Charm (Bottom-Left Zone)
    ========================================================================== */
 .charm-zone {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
   position: relative;
   z-index: 15;
-  height: 460px;
+  height: 318px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -722,9 +728,12 @@ body.no-scroll {
 }
 
 /* ==========================================================================
-   5. Center Zone: Luxury Envelope & 3D Flat Rotatable Letter (ZERO Overlap!)
+   5. Top-Center Zone: Seamless Envelope & 3D Flat Rotatable Letter
    ========================================================================== */
 .letter-zone {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
   position: relative;
   z-index: 10;
   display: flex;
@@ -774,18 +783,17 @@ body.no-scroll {
   line-height: 1.5;
 }
 
-/* Generous arena height so rotated 3D letter NEVER extends into buttons below */
+/* Generous arena height + top margin so open pointed flap NEVER touches subtitle and 3D letter NEVER touches buttons */
 .mail-arena {
   position: relative;
   width: min(100%, 600px);
   height: clamp(390px, 44vw, 455px);
-  margin-top: 10px;
+  margin-top: 24px;
   display: grid;
   place-items: center;
   perspective: 1600px;
 }
 
-/* Soft warm champagne spotlight halo behind envelope/letter */
 .arena-halo {
   position: absolute;
   width: min(92%, 520px);
@@ -841,40 +849,39 @@ body.no-scroll {
   100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(190deg); }
 }
 
-/* --- Luxury Cotton Envelope --- */
+/* --- Seamless Luxury Cotton Envelope (Deterministic Z-Index + Bonded SVG Hinge) --- */
 .envelope-wrapper {
   position: relative;
   width: min(92%, 472px);
   aspect-ratio: 1.44 / 1;
   cursor: pointer;
-  transform-style: preserve-3d;
-  transition: transform 0.7s var(--ease-out), opacity 0.6s ease;
+  transition: transform 0.56s var(--ease-out), opacity 0.48s ease;
   outline: none;
   z-index: 12;
 }
 
-.envelope-wrapper:hover {
-  transform: translateY(-7px) rotate(-0.7deg);
+.mail-arena[data-state="closed"] .envelope-wrapper:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
 }
 
 .envelope-wrapper:focus-visible {
   outline: 3px solid rgba(183, 59, 54, 0.45);
   outline-offset: 8px;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .envelope-shadow {
   position: absolute;
   inset: 18px 10px -22px 10px;
   border-radius: 20px;
-  background: radial-gradient(ellipse at center, rgba(62, 42, 22, 0.32) 0%, rgba(62, 42, 22, 0.1) 56%, transparent 78%);
+  background: radial-gradient(ellipse at center, rgba(62, 42, 22, 0.3) 0%, rgba(62, 42, 22, 0.09) 56%, transparent 78%);
   filter: blur(12px);
   transition: transform 0.55s var(--ease-out), opacity 0.55s ease;
   pointer-events: none;
 }
 
-.envelope-wrapper:hover .envelope-shadow {
-  transform: scale(1.04) translateY(7px);
+.mail-arena[data-state="closed"] .envelope-wrapper:hover .envelope-shadow {
+  transform: scale(1.04) translateY(6px);
   opacity: 0.88;
 }
 
@@ -882,36 +889,27 @@ body.no-scroll {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 10px;
-  transform-style: preserve-3d;
+  border-radius: 3px;
+  perspective: 1400px;
 }
 
+/* Layer 1: Back Wall (z-index: 1) */
 .env-back {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  z-index: 1;
+  border-radius: 3px;
   background: linear-gradient(180deg, #e7d6ba 0%, #efe2ca 100%);
   border: 1.5px solid var(--env-border);
   overflow: hidden;
-  box-shadow: inset 0 12px 26px rgba(105, 79, 49, 0.15);
+  box-shadow: inset 0 12px 24px rgba(105, 79, 49, 0.14);
 }
 
-.env-top-seam {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(180deg, #eadac0 0%, rgba(154, 124, 88, 0.28) 70%, transparent 100%);
-  z-index: 3;
-}
-
-/* Luxury gold-flecked terracotta envelope lining */
 .env-inner-lining {
   position: absolute;
-  inset: 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(207, 160, 82, 0.32);
+  inset: 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(207, 160, 82, 0.34);
   background:
     repeating-linear-gradient(
       -45deg,
@@ -921,22 +919,28 @@ body.no-scroll {
     );
 }
 
-/* Letter sliding out smoothly after top flap clears 90deg */
+/* Layer 2: Inner Letter Sheet (z-index: 4 — IN FRONT of open flap z:2, BEHIND front pocket z:6) */
+.env-letter-slot {
+  position: absolute;
+  left: 4.5%;
+  right: 4.5%;
+  top: 6%;
+  bottom: 6%;
+  z-index: 4;
+  pointer-events: none;
+}
+
 .env-letter-peek {
   position: absolute;
-  left: 5%;
-  right: 5%;
-  bottom: 6%;
-  height: 86%;
+  inset: 0;
   background: #fffefb;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1px solid rgba(207, 160, 82, 0.45);
-  box-shadow: 0 10px 26px rgba(48, 34, 18, 0.18);
+  box-shadow: 0 8px 22px rgba(48, 34, 18, 0.18);
   overflow: hidden;
-  transform: translateY(0%) scale(0.95);
+  transform: translateY(4%);
   opacity: 0;
-  transition: transform 0.68s var(--ease-out) 0.28s, opacity 0.24s ease 0.24s;
-  z-index: 5;
+  will-change: transform, opacity;
 }
 
 .env-letter-peek img {
@@ -946,46 +950,30 @@ body.no-scroll {
   display: block;
 }
 
-/* Front Pocket with subtle embossed champagne-gold inner border */
+/* Layer 3: Front Pocket Folds (z-index: 6 — ALWAYS cleanly masks bottom of letter) */
 .env-pocket {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
+  z-index: 6;
+  border-radius: 3px;
   overflow: hidden;
-  z-index: 8;
   pointer-events: none;
 }
 
-.env-fold-left {
+.env-pocket-svg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(108deg, #f6ecda 0%, #eadac0 100%);
-  clip-path: polygon(0 0, 52% 52%, 0 100%);
-  border-left: 1.5px solid var(--env-border);
-}
-
-.env-fold-right {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(252deg, #f7eddb 0%, #e9d8bc 100%);
-  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
-  border-right: 1.5px solid var(--env-border);
-}
-
-.env-fold-bottom {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #faf2e2 0%, #ead9be 100%);
-  clip-path: polygon(0 100%, 46% 49%, 54% 49%, 100% 100%);
-  border-bottom: 1.5px solid var(--env-border);
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .env-gold-trim {
   position: absolute;
   inset: 7px;
-  border-radius: 6px;
+  border-radius: 2px;
   border: 1px solid rgba(207, 160, 82, 0.28);
-  z-index: 9;
+  z-index: 2;
 }
 
 .env-stamp-area {
@@ -995,7 +983,7 @@ body.no-scroll {
   display: flex;
   align-items: center;
   gap: 8px;
-  z-index: 9;
+  z-index: 3;
 }
 
 .env-postmark {
@@ -1058,7 +1046,7 @@ body.no-scroll {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 9;
+  z-index: 3;
 }
 
 .env-to-label {
@@ -1083,61 +1071,56 @@ body.no-scroll {
   margin-top: 2px;
 }
 
-/* Seamless 3D Rotating Top Flap */
+/* Layer 4: Mathematically Bonded SVG Top Flap (rotateY(180deg) inner face keeps wide base locked at y = 0!) */
 .env-flap-hinge {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 57%;
+  height: 58.2%;
+  z-index: 12;
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
-  transition: transform 0.62s var(--ease-out), z-index 0s linear 0.28s;
-  z-index: 12;
+  transform: rotateX(0deg);
   pointer-events: none;
 }
 
-.env-flap-outer {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  background: linear-gradient(180deg, #f2e5ce 0%, #e7d4b5 94%, #d3ba94 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 97%);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
+.env-flap-outer,
 .env-flap-inner {
   position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-  background:
-    linear-gradient(180deg, rgba(162, 128, 92, 0.16) 0%, transparent 18%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(178, 66, 54, 0.16) 0 8px,
-      #f5ebda 8px 15px,
-      rgba(207, 160, 82, 0.18) 15px 17px
-    );
-  clip-path: polygon(0 0, 100% 0, 50% 97%);
-  transform: rotateX(180deg);
+  inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* Sculpted Liquid-Gloss Crimson Wax Seal with Golden Shimmer Halo */
+/* CRITICAL 3D MATH: rotateY(180deg) flips normal to -Z WITHOUT inverting top/bottom!
+   Wide base stays bonded flush to y = 0, pointed apex rises smoothly upward when flap opens! */
+.env-flap-inner {
+  transform: rotateY(180deg);
+}
+
+.env-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes env-flap-open {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(176deg); }
+}
+
+@keyframes env-flap-close {
+  0%   { transform: rotateX(176deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Layer 5: Sculpted Liquid-Gloss Crimson Wax Seal (z-index: 15) */
 .wax-seal {
   position: absolute;
   left: 50%;
   top: 52%;
+  z-index: 15;
   transform: translate(-50%, -50%);
   width: 80px;
   height: 80px;
@@ -1149,7 +1132,6 @@ body.no-scroll {
     radial-gradient(circle at 34% 30%, var(--wax-red-light) 0%, var(--wax-red) 48%, var(--wax-red-dark) 100%);
   color: #fce2d4;
   cursor: pointer;
-  z-index: 16;
   display: grid;
   place-items: center;
   box-shadow:
@@ -1157,7 +1139,7 @@ body.no-scroll {
     0 0 0 2px rgba(246, 226, 179, 0.35),
     inset 0 2px 5px rgba(255, 214, 204, 0.52),
     inset 0 -5px 9px rgba(66, 12, 12, 0.56);
-  transition: transform 0.35s var(--ease-spring), opacity 0.32s ease, box-shadow 0.25s ease;
+  transition: transform 0.32s var(--ease-spring), opacity 0.28s ease, box-shadow 0.25s ease;
 }
 
 .wax-aura {
@@ -1174,7 +1156,7 @@ body.no-scroll {
   50% { transform: scale(1.1); opacity: 0.78; }
 }
 
-.wax-seal:hover {
+.mail-arena[data-state="closed"] .wax-seal:hover {
   transform: translate(-50%, -50%) scale(1.09);
   box-shadow:
     0 12px 26px rgba(130, 32, 26, 0.48),
@@ -1216,42 +1198,81 @@ body.no-scroll {
   box-shadow: 0 6px 14px rgba(44, 32, 24, 0.24);
 }
 
-/* --- Opening Choreography States --- */
-.mail-arena[data-state="opening"] .wax-seal,
-.mail-arena[data-state="open"] .wax-seal {
+@keyframes wax-stamp-back {
+  0%   { opacity: 0; transform: translate(-50%, -62%) scale(1.24); }
+  70%  { opacity: 1; transform: translate(-50%, -48%) scale(0.95); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes letter-slide-out {
+  0%   { opacity: 1; transform: translateY(4%); }
+  100% { opacity: 1; transform: translateY(-64%); }
+}
+
+@keyframes letter-slide-in {
+  0%   { opacity: 1; transform: translateY(-64%); }
+  88%  { opacity: 1; transform: translateY(3%); }
+  100% { opacity: 0; transform: translateY(4%); }
+}
+
+/* --- Continuous 6-State Open & Close Choreography ---
+   Open:  closed -> unsealing -> extracting -> open
+   Close: open   -> returning -> tucking    -> resealing -> closed
+   --------------------------------------------------------------- */
+.mail-arena[data-state="unsealing"] .wax-seal,
+.mail-arena[data-state="extracting"] .wax-seal,
+.mail-arena[data-state="open"] .wax-seal,
+.mail-arena[data-state="returning"] .wax-seal,
+.mail-arena[data-state="tucking"] .wax-seal {
   opacity: 0;
-  transform: translate(-50%, -76%) scale(1.32) rotate(14deg);
+  transform: translate(-50%, -74%) scale(1.26) rotate(12deg);
   pointer-events: none;
 }
 
-.mail-arena[data-state="opening"] .env-flap-hinge,
-.mail-arena[data-state="open"] .env-flap-hinge {
-  transform: rotateX(178deg);
-  z-index: 2;
+.mail-arena[data-state="resealing"] .wax-seal {
+  pointer-events: none;
+  animation: wax-stamp-back 0.36s var(--ease-spring) 0.44s both;
 }
 
-.mail-arena[data-state="opening"] .env-letter-peek {
-  opacity: 1;
-  transform: translateY(-62%) scale(1.03);
-}
-
-.mail-arena[data-state="closing"] .env-flap-hinge {
-  transform: rotateX(0deg);
+.mail-arena[data-state="unsealing"] .env-flap-hinge {
   z-index: 12;
-  transition: transform 0.55s var(--ease-out) 0.12s, z-index 0s linear 0.32s;
+  animation: env-flap-open 0.54s var(--ease-out) forwards;
 }
 
-/* Keep tucked envelope neatly inside arena bounds, never interfering with buttons below */
+/* Once open, flap drops cleanly behind the letter slot (z: 2 < letter z: 4 < pocket z: 6) */
+.mail-arena[data-state="extracting"] .env-flap-hinge,
+.mail-arena[data-state="open"] .env-flap-hinge,
+.mail-arena[data-state="returning"] .env-flap-hinge,
+.mail-arena[data-state="tucking"] .env-flap-hinge {
+  z-index: 2;
+  transform: rotateX(176deg);
+}
+
+.mail-arena[data-state="resealing"] .env-flap-hinge {
+  z-index: 12;
+  animation: env-flap-close 0.52s var(--ease-out) forwards;
+}
+
+.mail-arena[data-state="extracting"] .env-letter-peek {
+  animation: letter-slide-out 0.56s var(--ease-out) forwards;
+}
+
+.mail-arena[data-state="tucking"] .env-letter-peek {
+  animation: letter-slide-in 0.56s var(--ease-out) forwards;
+}
+
 .mail-arena[data-state="open"] .envelope-wrapper {
-  transform: translateY(72px) scale(0.68) rotate(-2deg);
-  opacity: 0.24;
+  transform: translateY(56px) scale(0.76);
+  opacity: 0.16;
   pointer-events: none;
-  filter: blur(0.6px);
 }
 
-.mail-arena[data-state="open"] .env-letter-peek {
-  opacity: 0;
-  transition: opacity 0.14s ease;
+.mail-arena[data-state="returning"] .envelope-wrapper,
+.mail-arena[data-state="tucking"] .envelope-wrapper,
+.mail-arena[data-state="resealing"] .envelope-wrapper {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -1265,8 +1286,8 @@ body.no-scroll {
   perspective: 1400px;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(38px) scale(0.86);
-  transition: opacity 0.5s var(--ease-out), transform 0.62s var(--ease-out);
+  transform: translateY(-28px) scale(0.9);
+  transition: opacity 0.4s var(--ease-out), transform 0.52s var(--ease-out);
   z-index: 20;
   touch-action: pan-y;
 }
@@ -1274,7 +1295,21 @@ body.no-scroll {
 .mail-arena[data-state="open"] .letter-3d-stage {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(-6px) scale(1);
+  transform: translateY(-4px) scale(1);
+}
+
+.mail-arena[data-state="returning"] .letter-3d-stage {
+  opacity: 0.92;
+  pointer-events: none;
+  transform: translateY(-26px) scale(0.88);
+  transition: opacity 0.34s ease, transform 0.38s var(--ease-out);
+}
+
+.mail-arena[data-state="tucking"] .letter-3d-stage,
+.mail-arena[data-state="resealing"] .letter-3d-stage {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
 }
 
 .letter-ground-shadow {
@@ -1650,6 +1685,10 @@ body.no-scroll {
    7. Cohesive Warm Cute Pixel Art Button ("扁Andy號碼牌進度")
    ========================================================================== */
 .ticket-zone {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  align-self: center;
   position: relative;
   z-index: 15;
   display: flex;
@@ -2698,22 +2737,40 @@ body.no-scroll {
           <div class="envelope-shadow" aria-hidden="true"></div>
 
           <div class="envelope" id="envelope">
-            <!-- Back inner wall with luxury foil-striped lining -->
+            <!-- 1. Back inner wall with luxury gold-terracotta lining (z = 0) -->
             <div class="env-back">
               <div class="env-inner-lining"></div>
-              <div class="env-top-seam" aria-hidden="true"></div>
             </div>
 
-            <!-- Letter peeking inside the envelope before extraction -->
-            <div class="env-letter-peek" id="env-letter-peek" aria-hidden="true">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="./assets/letter.png" alt="" draggable="false">
+            <!-- 2. Inner letter slot (z = 1.5px, emerges cleanly from behind front pocket) -->
+            <div class="env-letter-slot" aria-hidden="true">
+              <div class="env-letter-peek" id="env-letter-peek">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-asset="./assets/letter.png" alt="" draggable="false">
+              </div>
             </div>
 
-            <!-- Front pocket folds with embossed gold hairline frame -->
+            <!-- 3. Front pocket folds (z = 3px, masks letter cleanly inside envelope) -->
             <div class="env-pocket">
-              <div class="env-fold-left"></div>
-              <div class="env-fold-right"></div>
-              <div class="env-fold-bottom"></div>
+              <svg class="env-pocket-svg" viewBox="0 0 480 330" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="env-left-g" x1="0%" y1="0%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#f6ecda"/>
+                    <stop offset="100%" stop-color="#e8d7bc"/>
+                  </linearGradient>
+                  <linearGradient id="env-right-g" x1="100%" y1="0%" x2="0%" y2="50%">
+                    <stop offset="0%" stop-color="#f7eddb"/>
+                    <stop offset="100%" stop-color="#e7d6ba"/>
+                  </linearGradient>
+                  <linearGradient id="env-bot-g" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#faf2e2"/>
+                    <stop offset="100%" stop-color="#e9d8bc"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="0,0 246,170 0,330" fill="url(#env-left-g)" stroke="#cbb592" stroke-width="1"/>
+                <polygon points="480,0 234,170 480,330" fill="url(#env-right-g)" stroke="#cbb592" stroke-width="1"/>
+                <polygon points="0,330 222,162 258,162 480,330" fill="url(#env-bot-g)" stroke="#cbb592" stroke-width="1.2"/>
+                <polyline points="8,323 222,168 258,168 472,323" fill="none" stroke="rgba(207,160,82,0.35)" stroke-width="1"/>
+              </svg>
               <div class="env-gold-trim" aria-hidden="true"></div>
 
               <!-- Postage stamp & playful Germany postmark (lower-right, unobstructed) -->
@@ -2737,13 +2794,37 @@ body.no-scroll {
               </div>
             </div>
 
-            <!-- Seamless 3D Rotating Top Flap -->
+            <!-- 4. Seamless 3D Rotating Top Flap (bonded flush to y = 0 crease) -->
             <div class="env-flap-hinge" id="env-flap-hinge">
-              <div class="env-flap-outer"></div>
-              <div class="env-flap-inner"></div>
+              <div class="env-flap-outer">
+                <svg class="env-flap-svg" viewBox="0 0 480 192" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="flap-out-g" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#f3e6cf"/>
+                      <stop offset="86%" stop-color="#e6d3b4"/>
+                      <stop offset="100%" stop-color="#d5bd96"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="0,0 480,0 240,186" fill="url(#flap-out-g)" stroke="#cbb592" stroke-width="1.4" stroke-linejoin="round"/>
+                  <polyline points="14,5 240,175 466,5" fill="none" stroke="rgba(207,160,82,0.36)" stroke-width="1"/>
+                </svg>
+              </div>
+              <div class="env-flap-inner">
+                <svg class="env-flap-svg" viewBox="0 0 480 192" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="flap-lining-pat" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="16" height="16" fill="#f5ebda"/>
+                      <rect width="7" height="16" fill="rgba(178,66,54,0.16)"/>
+                      <rect x="7" width="2" height="16" fill="rgba(207,160,82,0.2)"/>
+                    </pattern>
+                  </defs>
+                  <polygon points="0,0 480,0 240,186" fill="#f3e7d2" stroke="#cbb592" stroke-width="1.4" stroke-linejoin="round"/>
+                  <polygon points="16,4 464,4 240,174" fill="url(#flap-lining-pat)" stroke="rgba(207,160,82,0.38)" stroke-width="1"/>
+                </svg>
+              </div>
             </div>
 
-            <!-- Sculpted Liquid-Gloss Wax Seal with Gold Flecks -->
+            <!-- 5. Sculpted Liquid-Gloss Wax Seal with Gold Flecks -->
             <button
               class="wax-seal"
               id="wax-seal"
@@ -3465,15 +3546,70 @@ body.no-scroll {
     }
   }
 
+  function playWaxStampSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(72, now + 0.09);
+      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.13);
+    } catch (_) {}
+  }
+
+  function playPaperSlideSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const bufferSize = Math.floor(ctx.sampleRate * 0.24);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1350, now);
+      filter.Q.setValueAtTime(1.1, now);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.0001, now);
+      nGain.gain.exponentialRampToValueAtTime(0.065, now + 0.06);
+      nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      noise.connect(filter);
+      filter.connect(nGain);
+      nGain.connect(ctx.destination);
+      noise.start(now);
+    } catch (_) {}
+  }
+
   function openEnvelope() {
     if (letterState.opened || letterState.animating) return;
     letterState.animating = true;
     playEnvelopeOpenSound();
     spawnSealSparkles();
 
-    mailArena.dataset.state = 'opening';
+    // Phase 1: Lift wax seal & smoothly swing flap open along y=0 crease
+    mailArena.dataset.state = 'unsealing';
     stageTitle.textContent = '正在拆開信封…';
 
+    // Phase 2: Slide letter smoothly UP out of the open envelope pocket
+    setTimeout(() => {
+      mailArena.dataset.state = 'extracting';
+      playPaperSlideSound();
+    }, 540);
+
+    // Phase 3: Present interactive 3D rotatable flat letter cleanly
     setTimeout(() => {
       mailArena.dataset.state = 'open';
       letterState.opened = true;
@@ -3481,8 +3617,8 @@ body.no-scroll {
       letter3dStage.removeAttribute('aria-hidden');
       letterControls.hidden = false;
 
-      letterState.rotX = 12;
-      letterState.rotY = -20;
+      letterState.rotX = 6;
+      letterState.rotY = -10;
       letterState.targetRotX = 0;
       letterState.targetRotY = 0;
       letterState.velX = 0;
@@ -3493,24 +3629,54 @@ body.no-scroll {
 
       stageTitle.textContent = 'To Zypher · 2026';
       stageSubtitle.textContent = '按住信紙拖曳即可 360° 立體旋轉，翻到背面還有明信片小彩蛋';
-    }, 960);
+    }, 1080);
   }
 
   function closeEnvelope() {
     if (!letterState.opened || letterState.animating) return;
     letterState.animating = true;
     letterState.opened = false;
+    letterState.returning = true;
+    letterState.dragging = false;
     letterControls.hidden = true;
     letter3dStage.setAttribute('aria-hidden', 'true');
-    mailArena.dataset.state = 'closing';
+
+    // Phase 1: Smoothly square up the 3D letter flat front-facing while envelope rises back
+    letterState.targetRotX = 0;
+    letterState.targetRotY = Math.round(letterState.rotY / 360) * 360;
+    letterState.velX = 0;
+    letterState.velY = 0;
+    letterState.hoverTiltX = 0;
+    letterState.hoverTiltY = 0;
+
+    mailArena.dataset.state = 'returning';
+    stageTitle.textContent = '正在收回信封…';
     playAcrylicClink();
 
+    // Phase 2: Hand off seamlessly and glide letter DOWN back inside the envelope pocket
+    setTimeout(() => {
+      letterState.returning = false;
+      letterState.rotX = 0;
+      letterState.rotY = 0;
+      letterState.targetRotX = 0;
+      letterState.targetRotY = 0;
+      mailArena.dataset.state = 'tucking';
+      playPaperSlideSound();
+    }, 380);
+
+    // Phase 3: Fold top triangular flap smoothly shut & stamp wax seal back on
+    setTimeout(() => {
+      mailArena.dataset.state = 'resealing';
+      setTimeout(() => playWaxStampSound(), 440);
+    }, 940);
+
+    // Phase 4: Back to pristine sealed resting state
     setTimeout(() => {
       mailArena.dataset.state = 'closed';
       letterState.animating = false;
       stageTitle.textContent = 'To Zypher';
       stageSubtitle.textContent = '點擊蠟封拆開信封，取出立體信紙後可 360° 自由旋轉把玩';
-    }, 640);
+    }, 1780);
   }
 
   envelopeWrapper.addEventListener('click', openEnvelope);
@@ -3625,9 +3791,9 @@ body.no-scroll {
   btnCloseEnvelope.addEventListener('click', closeEnvelope);
 
   function tickLetter3D() {
-    if (letterState.opened) {
+    if (letterState.opened || letterState.returning) {
       if (!letterState.dragging) {
-        if (Math.abs(letterState.velX) > 0.02 || Math.abs(letterState.velY) > 0.02) {
+        if (!letterState.returning && (Math.abs(letterState.velX) > 0.02 || Math.abs(letterState.velY) > 0.02)) {
           letterState.rotY += letterState.velY;
           letterState.rotX = Math.max(-52, Math.min(52, letterState.rotX + letterState.velX));
           letterState.targetRotX = letterState.rotX;
@@ -3635,8 +3801,9 @@ body.no-scroll {
           letterState.velX *= 0.92;
           letterState.velY *= 0.92;
         } else {
-          letterState.rotX += (letterState.targetRotX - letterState.rotX) * 0.12;
-          letterState.rotY += (letterState.targetRotY - letterState.rotY) * 0.12;
+          const ease = letterState.returning ? 0.24 : 0.12;
+          letterState.rotX += (letterState.targetRotX - letterState.rotX) * ease;
+          letterState.rotY += (letterState.targetRotY - letterState.rotY) * ease;
         }
       }
 
@@ -3854,9 +4021,8 @@ body.no-scroll {
   });
 
   function tickCharmPhysics() {
-    const isCompact = window.innerWidth <= 1060;
     const isMobile = window.innerWidth <= 600;
-    charmPhys.restLen = isMobile ? 54 : isCompact ? 68 : 100;
+    charmPhys.restLen = isMobile ? 54 : 74;
 
     if (!charmPhys.dragging) {
       const gravity = 0.72;
