@@ -281,24 +281,47 @@ body.no-scroll {
   position: absolute;
   right: max(19px, env(safe-area-inset-right));
   bottom: max(19px, env(safe-area-inset-bottom));
-  border: 1px solid #726584;
-  background: #272540;
+  border: 1px solid #7a6d90;
+  background: linear-gradient(180deg, #302d4e 0%, #24223c 100%);
   color: #ede3f2;
   padding: 8px 14px;
   min-height: 40px;
-  border-radius: 6px;
+  border-radius: 7px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+  overflow: hidden;
+  box-shadow:
+    0 3px 0 #161428,
+    0 6px 14px rgba(8, 6, 18, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.16s var(--ease-spring),
+    box-shadow 0.16s var(--ease-out),
+    background 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .intro-skip:hover {
-  background: #353257;
-  border-color: #9e8cb8;
+  background: linear-gradient(180deg, #3b3760 0%, #2b2847 100%);
+  border-color: #a694c2;
   transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 #161428,
+    0 8px 18px rgba(8, 6, 18, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.intro-skip:active,
+.intro-skip.is-pressing {
+  transform: translateY(2.5px) scale(0.985);
+  box-shadow:
+    0 0.5px 0 #161428,
+    0 2px 5px rgba(8, 6, 18, 0.3),
+    inset 0 2px 5px rgba(8, 6, 18, 0.4);
+  transition-duration: 0.05s;
 }
 
 .intro-skip svg {
@@ -406,33 +429,71 @@ body.no-scroll {
 }
 
 .pill-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 36px;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(186, 146, 84, 0.34);
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.94), rgba(248, 240, 226, 0.86));
+  border: 1px solid rgba(186, 146, 84, 0.42);
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(247, 238, 222, 0.92) 100%);
   color: var(--ink);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   box-shadow:
-    0 2px 8px rgba(62, 46, 26, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+    0 2.5px 0 rgba(182, 146, 92, 0.52),
+    0 5px 12px rgba(62, 46, 26, 0.08),
+    inset 0 1px 0 #ffffff;
+  transition:
+    transform 0.18s var(--ease-spring),
+    border-color 0.18s ease,
+    box-shadow 0.16s var(--ease-out);
 }
 
 .pill-btn:hover {
-  border-color: rgba(186, 146, 84, 0.72);
+  border-color: rgba(186, 146, 84, 0.78);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(62, 46, 26, 0.13), inset 0 1px 0 #ffffff;
+  box-shadow:
+    0 3.5px 0 rgba(182, 146, 92, 0.58),
+    0 8px 16px rgba(62, 46, 26, 0.13),
+    inset 0 1px 0 #ffffff;
 }
 
-.pill-btn:active {
-  transform: translateY(0);
+.pill-btn:active,
+.pill-btn.is-pressing {
+  transform: translateY(2px) scale(0.98);
+  box-shadow:
+    0 0.5px 0 rgba(182, 146, 92, 0.48),
+    0 2px 4px rgba(62, 46, 26, 0.08),
+    inset 0 2px 4px rgba(96, 70, 32, 0.14);
+  transition-duration: 0.05s;
+}
+
+/* Pointer-origin tactile champagne ripple shared across luxury buttons */
+.tactile-ripple {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 186, 102, 0.48) 0%, rgba(255, 244, 214, 0.18) 55%, transparent 75%);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  z-index: 1;
+  animation: tactile-ripple-out 0.52s var(--ease-out) forwards;
+}
+
+.ctrl-btn-accent .tactile-ripple,
+.intro-skip .tactile-ripple {
+  background: radial-gradient(circle, rgba(255, 232, 176, 0.38) 0%, rgba(255, 244, 214, 0.12) 55%, transparent 75%);
+}
+
+@keyframes tactile-ripple-out {
+  0%   { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(10.5); }
 }
 
 /* ==========================================================================
@@ -1164,6 +1225,16 @@ body.no-scroll {
     inset 0 2px 6px rgba(255, 226, 218, 0.6);
 }
 
+.mail-arena[data-state="closed"] .wax-seal:active,
+.mail-arena[data-state="closed"] .wax-seal.is-pressing {
+  transform: translate(-50%, -50%) scale(0.93);
+  box-shadow:
+    0 3px 8px rgba(96, 24, 20, 0.42),
+    0 0 10px rgba(235, 192, 114, 0.35),
+    inset 0 4px 8px rgba(66, 12, 12, 0.62);
+  transition-duration: 0.06s;
+}
+
 .wax-rim {
   position: absolute;
   inset: 8px;
@@ -1636,41 +1707,118 @@ body.no-scroll {
 }
 
 .ctrl-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 42px;
-  padding: 9px 17px;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 19px;
   border-radius: 999px;
-  border: 1px solid rgba(186, 146, 84, 0.38);
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.96), rgba(246, 237, 222, 0.92));
+  border: 1px solid rgba(186, 146, 84, 0.48);
+  background: linear-gradient(180deg, #fffdf9 0%, #f5ebd9 100%);
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   box-shadow:
-    0 4px 14px rgba(64, 46, 24, 0.09),
-    inset 0 1px 0 #ffffff;
-  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+    0 3px 0 #cdb58b,
+    0 7px 16px rgba(64, 46, 24, 0.11),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgba(186, 146, 84, 0.22);
+  transition:
+    transform 0.18s var(--ease-spring),
+    border-color 0.18s ease,
+    box-shadow 0.16s var(--ease-out),
+    background 0.18s ease;
+}
+
+/* Soft diagonal brass sheen sweep across button on hover */
+.ctrl-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 250, 232, 0.65) 48%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.55s var(--ease-out);
+  pointer-events: none;
+}
+
+.ctrl-btn:hover::after {
+  transform: translateX(130%);
+}
+
+.ctrl-btn svg,
+.ctrl-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+.ctrl-btn svg {
+  transition: transform 0.34s var(--ease-spring);
 }
 
 .ctrl-btn:hover {
-  border-color: rgba(186, 146, 84, 0.8);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(64, 46, 24, 0.14), inset 0 1px 0 #ffffff;
+  border-color: rgba(186, 146, 84, 0.85);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 4.5px 0 #cdb58b,
+    0 10px 20px rgba(64, 46, 24, 0.15),
+    inset 0 1px 0 #ffffff;
+}
+
+/* Locked-pedestal mechanical press down (3px lip compresses cleanly to 0.5px) */
+.ctrl-btn:active,
+.ctrl-btn.is-pressing {
+  transform: translateY(2.5px) scale(0.985);
+  box-shadow:
+    0 0.5px 0 #cdb58b,
+    0 2px 5px rgba(64, 46, 24, 0.1),
+    inset 0 2px 5px rgba(102, 74, 34, 0.18);
+  transition-duration: 0.05s;
+}
+
+.ctrl-btn.is-icon-spin-flip svg {
+  transform: rotate(180deg);
+}
+
+.ctrl-btn.is-icon-spin-reset svg {
+  transform: rotate(-360deg);
 }
 
 .ctrl-btn-accent {
-  background: linear-gradient(180deg, #433430, #2c211f);
+  background: linear-gradient(180deg, #473732 0%, #2d221f 100%);
   color: #fff6e4;
-  border-color: rgba(207, 160, 82, 0.55);
-  box-shadow: 0 5px 14px rgba(44, 30, 22, 0.22), inset 0 1px 0 rgba(255, 244, 214, 0.18);
+  border-color: rgba(214, 170, 96, 0.62);
+  box-shadow:
+    0 3px 0 #18110f,
+    0 7px 16px rgba(44, 30, 22, 0.26),
+    inset 0 1px 0 rgba(255, 244, 214, 0.24);
+}
+
+.ctrl-btn-accent::after {
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 232, 176, 0.22) 48%, transparent 72%);
 }
 
 .ctrl-btn-accent:hover {
-  background: linear-gradient(180deg, #52403b, #382a27);
-  border-color: rgba(230, 188, 114, 0.85);
+  background: linear-gradient(180deg, #54413c 0%, #362925 100%);
+  border-color: rgba(235, 194, 120, 0.9);
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 4.5px 0 #18110f,
+    0 11px 22px rgba(44, 30, 22, 0.32),
+    inset 0 1px 0 rgba(255, 244, 214, 0.3);
+}
+
+.ctrl-btn-accent:active,
+.ctrl-btn-accent.is-pressing {
+  transform: translateY(2.5px) scale(0.985);
+  box-shadow:
+    0 0.5px 0 #18110f,
+    0 2px 6px rgba(44, 30, 22, 0.22),
+    inset 0 2px 6px rgba(12, 8, 6, 0.45);
+  transition-duration: 0.05s;
 }
 
 .controls-hint {
@@ -1682,7 +1830,7 @@ body.no-scroll {
 }
 
 /* ==========================================================================
-   7. Cohesive Warm Cute Pixel Art Button ("扁Andy號碼牌進度")
+   7. Cohesive Warm Cute Pixel Art Keycap Button ("扁Andy號碼牌進度")
    ========================================================================== */
 .ticket-zone {
   grid-column: 2;
@@ -1697,12 +1845,13 @@ body.no-scroll {
   justify-content: center;
 }
 
+/* Clean chamfered pixel-cartridge keycap (no floating corner ears; locked pedestal!) */
 .pixel-ticket-btn {
   position: relative;
-  width: 238px;
+  width: 242px;
   padding: 0 0 14px;
   border: 4px solid var(--px-outline);
-  border-radius: 0;
+  border-radius: 4px;
   background: var(--px-cream);
   color: var(--px-outline);
   cursor: pointer;
@@ -1714,54 +1863,48 @@ body.no-scroll {
   box-shadow:
     inset -4px -4px 0 var(--px-cream-shade),
     inset 4px 4px 0 #ffffff,
-    0 8px 0 var(--px-outline),
-    10px 12px 24px rgba(56, 40, 24, 0.18);
-  transition: transform 0.14s steps(2), box-shadow 0.14s steps(2);
-  overflow: visible;
-}
-
-.pixel-ticket-btn::before,
-.pixel-ticket-btn::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--px-honey);
-  border: 3px solid var(--px-outline);
-}
-
-.pixel-ticket-btn::before {
-  top: -8px;
-  left: -8px;
-}
-
-.pixel-ticket-btn::after {
-  top: -8px;
-  right: -8px;
-  background: var(--px-amber);
+    0 7px 0 var(--px-outline),
+    0 14px 26px rgba(56, 40, 24, 0.2);
+  transition:
+    transform 0.18s var(--ease-spring),
+    box-shadow 0.16s var(--ease-out),
+    background 0.15s ease;
+  overflow: hidden;
 }
 
 .pixel-ticket-btn:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
+  background: #fffcf3;
   box-shadow:
     inset -4px -4px 0 var(--px-cream-shade),
     inset 4px 4px 0 #ffffff,
-    0 12px 0 var(--px-outline),
-    12px 16px 28px rgba(56, 40, 24, 0.24);
+    0 9px 0 var(--px-outline),
+    0 18px 30px rgba(56, 40, 24, 0.25);
 }
 
-.pixel-ticket-btn:active {
-  transform: translateY(4px);
+/* True mechanical keycap bottom-out: 6px drop + 1px lip = exact 7px pedestal lock! */
+.pixel-ticket-btn:active,
+.pixel-ticket-btn.is-pressing {
+  transform: translateY(6px);
+  background: #fdf3dc;
   box-shadow:
-    inset -4px -4px 0 var(--px-cream-shade),
-    inset 4px 4px 0 #ffffff,
-    0 4px 0 var(--px-outline),
-    4px 6px 12px rgba(56, 40, 24, 0.18);
+    inset 4px 4px 0 rgba(56, 44, 49, 0.14),
+    inset -4px -4px 0 rgba(255, 255, 255, 0.6),
+    0 1px 0 var(--px-outline),
+    0 3px 7px rgba(56, 40, 24, 0.18);
+  transition-duration: 0.05s;
+}
+
+.pixel-ticket-btn:active .px-btn-sub,
+.pixel-ticket-btn.is-pressing .px-btn-sub {
+  background: var(--px-honey);
+  box-shadow: inset 2px 2px 0 rgba(56, 44, 49, 0.14);
 }
 
 .px-top-bar {
+  position: relative;
   width: 100%;
-  height: 12px;
+  height: 15px;
   border-bottom: 4px solid var(--px-outline);
   background: repeating-linear-gradient(
     90deg,
@@ -1770,6 +1913,22 @@ body.no-scroll {
   );
   display: block;
 }
+
+/* Crisp pixel cartridge rivets tucked neatly INSIDE the top bar */
+.px-top-bar::before,
+.px-top-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--px-cream);
+  border: 2px solid var(--px-outline);
+}
+
+.px-top-bar::before { left: 7px; }
+.px-top-bar::after  { right: 7px; }
 
 .px-btn-badge {
   display: inline-block;
@@ -1990,24 +2149,37 @@ body.no-scroll {
   height: 36px;
   background: var(--px-cream);
   border: 3px solid var(--px-outline);
+  border-radius: 3px;
   color: var(--px-outline);
   font-size: 16px;
   font-weight: 900;
   cursor: pointer;
   display: grid;
   place-items: center;
-  box-shadow: 0 3px 0 var(--px-outline);
-  transition: transform 0.1s steps(2);
+  box-shadow:
+    inset -2px -2px 0 var(--px-cream-shade),
+    inset 2px 2px 0 #ffffff,
+    0 3px 0 var(--px-outline);
+  transition: transform 0.14s var(--ease-spring), box-shadow 0.12s var(--ease-out), background 0.12s ease;
 }
 
 .px-close-btn:hover {
   background: var(--px-honey);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow:
+    inset -2px -2px 0 var(--px-honey-deep),
+    inset 2px 2px 0 #fff7d6,
+    0 4px 0 var(--px-outline);
 }
 
-.px-close-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--px-outline);
+.px-close-btn:active,
+.px-close-btn.is-pressing {
+  transform: translateY(3px);
+  background: #f2d58a;
+  box-shadow:
+    inset 2px 2px 0 rgba(56, 44, 49, 0.2),
+    0 0 0 var(--px-outline);
+  transition-duration: 0.04s;
 }
 
 .px-modal-scene {
@@ -2317,26 +2489,40 @@ body.no-scroll {
 
 .px-bonk-action-btn {
   width: 100%;
-  min-height: 46px;
+  min-height: 48px;
   padding: 11px 16px;
   background: var(--px-honey);
   border: 4px solid var(--px-outline);
+  border-radius: 4px;
   color: var(--px-outline);
   font-size: 15px;
   font-weight: 900;
   cursor: pointer;
-  box-shadow: inset -4px -4px 0 var(--px-honey-deep), 0 5px 0 var(--px-outline);
-  transition: transform 0.1s steps(2);
+  box-shadow:
+    inset -4px -4px 0 var(--px-honey-deep),
+    inset 4px 4px 0 #fff7d4,
+    0 5px 0 var(--px-outline);
+  transition: transform 0.14s var(--ease-spring), box-shadow 0.12s var(--ease-out), background 0.12s ease;
 }
 
 .px-bonk-action-btn:hover {
   background: #fbd780;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow:
+    inset -4px -4px 0 var(--px-honey-deep),
+    inset 4px 4px 0 #fff9df,
+    0 6px 0 var(--px-outline);
 }
 
-.px-bonk-action-btn:active {
-  transform: translateY(3px);
-  box-shadow: inset -4px -4px 0 var(--px-honey-deep), 0 2px 0 var(--px-outline);
+.px-bonk-action-btn:active,
+.px-bonk-action-btn.is-pressing {
+  transform: translateY(5px);
+  background: #efc057;
+  box-shadow:
+    inset 4px 4px 0 rgba(56, 44, 49, 0.18),
+    inset -3px -3px 0 rgba(255, 249, 223, 0.55),
+    0 0 0 var(--px-outline);
+  transition-duration: 0.04s;
 }
 
 /* ==========================================================================
@@ -4281,7 +4467,127 @@ body.no-scroll {
   });
 
   /* ========================================================================
-     6. Main Animation Loop & Boot
+     6. Universal Tactile Button Feedback (Ripple, Press Hold, Micro-Audio, Haptics)
+     ======================================================================== */
+  function playTactileClick(variant) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      if (variant === 'pixel') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(760, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.028);
+        gain.gain.setValueAtTime(0.048, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      } else if (variant === 'wax') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(92, now + 0.042);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(940, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.026);
+        gain.gain.setValueAtTime(0.038, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.034);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.038);
+      }
+    } catch (_) {}
+  }
+
+  function spawnTactileRipple(btn, clientX, clientY) {
+    const rect = btn.getBoundingClientRect();
+    const x = typeof clientX === 'number' && clientX > 0 ? clientX - rect.left : rect.width * 0.5;
+    const y = typeof clientY === 'number' && clientY > 0 ? clientY - rect.top : rect.height * 0.5;
+    const ripple = document.createElement('span');
+    ripple.className = 'tactile-ripple';
+    ripple.style.left = `${x.toFixed(1)}px`;
+    ripple.style.top = `${y.toFixed(1)}px`;
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 540);
+  }
+
+  function initTactileButtons() {
+    const selector = '.ctrl-btn, .pill-btn, .pixel-ticket-btn, .px-close-btn, .px-bonk-action-btn, .intro-skip, .wax-seal';
+    document.querySelectorAll(selector).forEach((btn) => {
+      let pressStartedAt = 0;
+      let releaseTimer = null;
+
+      const isPixel = btn.classList.contains('pixel-ticket-btn') ||
+        btn.classList.contains('px-close-btn') ||
+        btn.classList.contains('px-bonk-action-btn');
+      const isWax = btn.classList.contains('wax-seal');
+      const wantsRipple = btn.classList.contains('ctrl-btn') ||
+        btn.classList.contains('pill-btn') ||
+        btn.classList.contains('intro-skip');
+
+      function engagePress(e) {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = null;
+        }
+        pressStartedAt = performance.now();
+        btn.classList.add('is-pressing');
+
+        if (wantsRipple) {
+          spawnTactileRipple(btn, e && e.clientX, e && e.clientY);
+        }
+        playTactileClick(isPixel ? 'pixel' : isWax ? 'wax' : 'brass');
+
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          try { navigator.vibrate(8); } catch (_) {}
+        }
+      }
+
+      function releasePress() {
+        const elapsed = performance.now() - pressStartedAt;
+        const holdLeft = Math.max(0, 95 - elapsed);
+        if (releaseTimer) clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => {
+          btn.classList.remove('is-pressing');
+          releaseTimer = null;
+        }, holdLeft);
+      }
+
+      btn.addEventListener('pointerdown', engagePress);
+      btn.addEventListener('pointerup', releasePress);
+      btn.addEventListener('pointercancel', releasePress);
+      btn.addEventListener('pointerleave', () => {
+        if (btn.classList.contains('is-pressing')) releasePress();
+      });
+    });
+
+    // Crisp icon micro-animations for flip & reset letter buttons
+    btnFlipLetter.addEventListener('click', () => {
+      btnFlipLetter.classList.toggle('is-icon-spin-flip');
+    });
+    btnResetAngle.addEventListener('click', () => {
+      btnResetAngle.classList.remove('is-icon-spin-reset');
+      void btnResetAngle.offsetWidth;
+      btnResetAngle.classList.add('is-icon-spin-reset');
+      setTimeout(() => btnResetAngle.classList.remove('is-icon-spin-reset'), 420);
+    });
+  }
+
+  initTactileButtons();
+
+  /* ========================================================================
+     7. Main Animation Loop & Boot
      ======================================================================== */
   function mainLoop(now) {
     tickAmbientCanvas(now || performance.now());
