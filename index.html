@@ -351,12 +351,13 @@
   </div>
 
   <!-- ======================================================================
-       Stripe Press–Faithful 3D Open-Book Reader Overlay
+       Stripe Press–Faithful 13-Book Interactive 3D Shelf & Look Inside Reader
        ====================================================================== -->
   <div
     id="stripe-book-reader"
     class="sp-reader"
-    data-sp-theme="day"
+    data-sp-theme="book"
+    data-sp-mode="closed"
     data-sp-zoom="false"
     data-sp-hl="none"
     role="dialog"
@@ -372,7 +373,7 @@
         <span class="sp-brand-title">ANDY WANG PRESS</span>
       </div>
       <div class="sp-header-right">
-        <button id="sp-btn-works" class="sp-mono-btn" type="button" title="展開作品目錄">
+        <button id="sp-btn-works" class="sp-mono-btn" type="button" title="展開 13 本作品書架目錄">
           <span class="sp-bracket">[</span>
           <span id="sp-works-count-label">WORKS 13</span>
           <span class="sp-bracket">]</span>
@@ -384,18 +385,21 @@
       </div>
     </header>
 
-    <!-- Sub-Navigation Bar (Return to Shelf / Theme Crescent Moon) -->
+    <!-- Sub-Navigation Bar (Matches Stripe Press Left Release Tag + Right ESC & Theme Toggle) -->
     <div class="sp-subbar">
       <div class="sp-subbar-left">
-        <button id="sp-btn-return" class="sp-return-btn" type="button">
-          <span aria-hidden="true">←</span>
-          <span id="sp-return-desktop" class="sp-only-desktop">[ESC] TO GALLERY</span>
-          <span id="sp-return-mobile" class="sp-only-mobile">RETURN TO GALLERY</span>
-        </button>
         <span id="sp-subbar-tag" class="sp-subbar-tag sp-only-desktop">[ NEW &amp; FEATURED RELEASES ]</span>
+        <button id="sp-btn-return-mobile" class="sp-return-btn sp-only-mobile" type="button">
+          <span aria-hidden="true">←</span>
+          <span id="sp-return-mobile">返回作品館</span>
+        </button>
       </div>
       <div class="sp-subbar-right">
-        <button id="sp-btn-theme" class="sp-moon-btn" type="button" title="切換日間紙張／夜間閱讀模式" aria-label="切換閱讀日夜模式">
+        <button id="sp-btn-return" class="sp-return-btn sp-only-desktop" type="button">
+          <span aria-hidden="true">←</span>
+          <span id="sp-return-desktop">[ESC] 返回作品館</span>
+        </button>
+        <button id="sp-btn-theme" class="sp-moon-btn" type="button" title="切換書冊主題色／夜間閱讀模式" aria-label="切換閱讀日夜模式">
           <svg id="sp-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
           </svg>
@@ -407,129 +411,148 @@
       </div>
     </div>
 
-    <!-- Main Editorial Body: Left 3D Hardcover Book Stage + Right Manuscript Panel -->
-    <div class="sp-body">
-      <section class="sp-stage-col" aria-label="立體書頁閱讀區">
-        <div class="sp-backdrop-card" id="sp-backdrop-card">
-          <div class="sp-backdrop-art" id="sp-backdrop-art" aria-hidden="true"></div>
-          <div class="sp-backdrop-wash" aria-hidden="true"></div>
+    <!-- Main Editorial Body: Left 60% 3D Book Stage + Right 40% Manuscript Column -->
+    <div class="sp-body" id="sp-body">
+      <section class="sp-stage-col" aria-label="3D 立體書本展示與閱讀區">
+        <!-- Horizontal Edge-Faded Book Title Carousel (Matches Stripe Press FeaturedTitleList) -->
+        <div class="sp-title-carousel" id="sp-title-carousel" aria-label="書架作品橫向選單">
+          <div class="sp-title-track" id="sp-title-track"></div>
+        </div>
 
-          <!-- Floating Top-Right Magnifier (Desktop, Matches Stripe Press) -->
-          <button id="sp-float-mag" class="sp-float-mag" type="button" title="切換全幅雙頁放大檢視" aria-label="全幅雙頁放大檢視">
+        <!-- Rounded Painterly Backdrop Card + Real Three.js 3D Book Stage -->
+        <div class="sp-backdrop-card" id="sp-backdrop-card">
+          <div class="sp-backdrop-art is-active" id="sp-backdrop-art-a" aria-hidden="true"></div>
+          <div class="sp-backdrop-art" id="sp-backdrop-art-b" aria-hidden="true"></div>
+          <div class="sp-backdrop-wash" id="sp-backdrop-wash" aria-hidden="true"></div>
+
+          <!-- Real WebGL 3D Hardcover & Curved Page-Turn Canvas -->
+          <canvas id="sp-webgl-canvas" class="sp-webgl-canvas" aria-label="3D 互動立體精裝書畫布"></canvas>
+
+          <!-- Top-Right Circular Magnifier (Matches pages__FloatingMagnifier) -->
+          <button id="sp-float-mag" class="sp-float-mag" type="button" title="切換全幅放大檢視" aria-label="切換全幅放大檢視" aria-pressed="false">
             <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
               <circle cx="7.5" cy="7.5" r="5.5"/>
               <path d="M11.6 11.6 16.5 16.5M7.5 5v5M5 7.5h5"/>
             </svg>
           </button>
 
-          <!-- Physical 3D Open Hardcover Book Rig -->
-          <div class="sp-book-scene" id="sp-book-scene">
-            <div class="sp-book-shadow" aria-hidden="true"></div>
-
-            <div class="sp-book-rig" id="sp-book-rig">
-              <div class="sp-cover-board" aria-hidden="true">
-                <div class="sp-cover-spine"></div>
-              </div>
-
-              <div class="sp-book-pages-shell">
-                <div class="sp-stack sp-stack-left" id="sp-stack-left" aria-hidden="true">
-                  <span class="sp-ribbon-stripe"></span>
-                </div>
-
-                <div class="sp-spread" id="sp-spread">
-                  <!-- Left Page (Verso) -->
-                  <article class="sp-page sp-page-verso" id="sp-page-verso" aria-label="左頁內容">
-                    <div class="sp-page-inner" id="sp-verso-content"></div>
-                    <div class="sp-page-lighting" aria-hidden="true"></div>
-                    <button class="sp-corner-turn prev" id="sp-edge-prev" type="button" aria-label="翻至上一跨頁"></button>
-                  </article>
-
-                  <!-- Center Shadowed V-Gutter Crease -->
-                  <div class="sp-gutter-crease" aria-hidden="true"></div>
-
-                  <!-- Right Page (Recto) -->
-                  <article class="sp-page sp-page-recto" id="sp-page-recto" aria-label="右頁內容">
-                    <div class="sp-page-inner" id="sp-recto-content"></div>
-                    <div class="sp-page-lighting" aria-hidden="true"></div>
-                    <button class="sp-corner-turn next" id="sp-edge-next" type="button" aria-label="翻至下一跨頁"></button>
-                  </article>
-
-                  <!-- 3D Cylindrical Page-Turn Curl Layer -->
-                  <div class="sp-flip-layer" id="sp-flip-layer" aria-hidden="true">
-                    <div class="sp-under-shadow" id="sp-under-shadow"></div>
-                    <div class="sp-turn-leaf" id="sp-turn-leaf">
-                      <div class="sp-leaf-face sp-leaf-front" id="sp-leaf-front">
-                        <div class="sp-leaf-content" id="sp-leaf-front-content"></div>
-                        <div class="sp-leaf-sheen"></div>
-                      </div>
-                      <div class="sp-leaf-face sp-leaf-back" id="sp-leaf-back">
-                        <div class="sp-leaf-content" id="sp-leaf-back-content"></div>
-                        <div class="sp-leaf-sheen"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="sp-stack sp-stack-right" id="sp-stack-right" aria-hidden="true"></div>
-              </div>
-            </div>
+          <!-- Stripe Press Hover / Tap Peek Pill Cluster ("+ Open book +") -->
+          <div class="sp-peek-cluster" id="sp-peek-cluster">
+            <button id="sp-peek-open" class="sp-peek-pill" type="button">
+              <span>+</span>
+              <span id="sp-peek-open-label">翻開內頁</span>
+              <span>+</span>
+            </button>
           </div>
+
+          <!-- Subtle Gesture Hint Pill (Closed Mode Only) -->
+          <div class="sp-gesture-hint" id="sp-gesture-hint" aria-hidden="true">
+            <span id="sp-gesture-hint-text">左右拖曳 360° 旋轉 · 快速滑動微開書頁 · 下滑切換下一本書</span>
+          </div>
+
+          <!-- Right-Edge Vertical 13-Book Scroll Progress Rail -->
+          <div class="sp-scroll-rail" id="sp-scroll-rail" aria-label="書籍切換進度列"></div>
         </div>
 
-        <!-- Authentic Stripe Press LookInsideControlBar -->
-        <div class="sp-control-bar" role="toolbar" aria-label="立體書頁控制列">
-          <div class="sp-bar-group sp-bar-paging">
-            <button id="sp-prev" class="sp-ctrl-btn" type="button" title="上一頁 (←)" aria-label="上一頁">
-              <span class="sp-bracket">[</span>
-              <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 9.5H3M9 3.5 3 9.5l6 6"/>
-              </svg>
-              <span class="sp-bracket">]</span>
-            </button>
+        <!-- Dual-Mode Control Bar: Closed Book Navigation vs Open LookInsideControlBar -->
+        <div class="sp-control-bar" role="toolbar" aria-label="立體書本控制列">
+          <!-- Closed Book Controls -->
+          <div class="sp-bar-mode sp-bar-closed" id="sp-bar-closed">
+            <div class="sp-bar-group">
+              <button id="sp-book-prev" class="sp-ctrl-btn" type="button" title="上一本書 (↑)" aria-label="上一本書">
+                <span class="sp-bracket">[</span>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 17V3M4 9l6-6 6 6"/>
+                </svg>
+                <span class="sp-bracket">]</span>
+              </button>
+              <button id="sp-book-counter-btn" class="sp-spread-readout" type="button" title="檢視 13 本作品書架">
+                <span id="sp-book-num">01</span>
+                <span class="sp-readout-sep">/</span>
+                <span id="sp-book-total">13</span>
+              </button>
+              <button id="sp-book-next" class="sp-ctrl-btn" type="button" title="下一本書 (↓)" aria-label="下一本書">
+                <span class="sp-bracket">[</span>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3v14M4 11l6 6 6-6"/>
+                </svg>
+                <span class="sp-bracket">]</span>
+              </button>
+            </div>
 
-            <button id="sp-spread-link" class="sp-spread-readout" type="button" title="複製此跨頁連結">
-              <span id="sp-folio-left">02</span>
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.8-1.8a3.2 3.2 0 0 0-4.5-4.5L7.5 4"/>
-                <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.9 8.6a3.2 3.2 0 0 0 4.5 4.5L8.5 12"/>
-              </svg>
-              <span id="sp-folio-right">03</span>
-            </button>
+            <div class="sp-bar-group sp-bar-closed-mid">
+              <button id="sp-btn-open-book" class="sp-action-chip is-primary" type="button">
+                <span id="sp-btn-open-book-label">+ 翻開內頁 +</span>
+              </button>
+              <button id="sp-btn-flick" class="sp-action-chip" type="button" title="快速甩轉 360° 並微開書頁">
+                <span id="sp-btn-flick-label">↻ 360°</span>
+              </button>
+            </div>
 
-            <button id="sp-next" class="sp-ctrl-btn" type="button" title="下一頁 (→)" aria-label="下一頁">
-              <span class="sp-bracket">[</span>
-              <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 9.5h15M11 3.5l6 6-6 6"/>
-              </svg>
-              <span class="sp-bracket">]</span>
-            </button>
-          </div>
-
-          <div class="sp-bar-group sp-bar-tools">
-            <button id="sp-btn-mag" class="sp-tool-btn" type="button" title="全幅放大閱讀" aria-label="全幅放大閱讀" aria-pressed="false">
-              <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
-                <circle cx="7.5" cy="7.5" r="5.5"/>
-                <path d="M11.6 11.6 16.5 16.5M7.5 5v5M5 7.5h5"/>
-              </svg>
-            </button>
-
-            <div class="sp-highlighter-swatch" role="group" aria-label="螢光筆標記工具">
-              <button id="sp-hl-pink" class="sp-swatch-half is-pink" type="button" title="粉紅螢光筆標記段落" aria-label="粉紅螢光筆" aria-pressed="false"></button>
-              <button id="sp-hl-yellow" class="sp-swatch-half is-yellow" type="button" title="黃色螢光筆標記段落" aria-label="黃色螢光筆" aria-pressed="false"></button>
+            <div class="sp-bar-group">
+              <a id="sp-bar-launch" class="sp-ctrl-btn sp-bar-launch-link" href="#">
+                <span class="sp-bracket">[</span>
+                <span id="sp-bar-launch-label">開啟 ↗</span>
+                <span class="sp-bracket">]</span>
+              </a>
             </div>
           </div>
 
-          <div class="sp-bar-group sp-bar-close">
-            <button id="sp-close" class="sp-ctrl-btn" type="button" title="關閉立體書頁 (Esc)" aria-label="關閉立體書頁">
-              <span class="sp-bracket">[</span>
-              <span>X</span>
-              <span class="sp-bracket">]</span>
-            </button>
+          <!-- Open Book LookInsideControlBar (Exact Stripe Press Fidelity) -->
+          <div class="sp-bar-mode sp-bar-open" id="sp-bar-open">
+            <div class="sp-bar-group sp-bar-paging">
+              <button id="sp-prev" class="sp-ctrl-btn" type="button" title="上一頁 (←)" aria-label="上一頁">
+                <span class="sp-bracket">[</span>
+                <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 9.5H3M9 3.5 3 9.5l6 6"/>
+                </svg>
+                <span class="sp-bracket">]</span>
+              </button>
+
+              <button id="sp-spread-link" class="sp-spread-readout" type="button" title="複製此書頁連結">
+                <span id="sp-folio-left">00</span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6.8 9.2a3.2 3.2 0 0 0 4.5 0l1.8-1.8a3.2 3.2 0 0 0-4.5-4.5L7.5 4"/>
+                  <path d="M9.2 6.8a3.2 3.2 0 0 0-4.5 0L2.9 8.6a3.2 3.2 0 0 0 4.5 4.5L8.5 12"/>
+                </svg>
+                <span id="sp-folio-right">01</span>
+              </button>
+
+              <button id="sp-next" class="sp-ctrl-btn" type="button" title="下一頁 (→)" aria-label="下一頁">
+                <span class="sp-bracket">[</span>
+                <svg width="16" height="15" viewBox="0 0 20 19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 9.5h15M11 3.5l6 6-6 6"/>
+                </svg>
+                <span class="sp-bracket">]</span>
+              </button>
+            </div>
+
+            <div class="sp-bar-group sp-bar-tools">
+              <button id="sp-btn-mag" class="sp-tool-btn" type="button" title="全幅放大閱讀" aria-label="全幅放大閱讀" aria-pressed="false">
+                <svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+                  <circle cx="7.5" cy="7.5" r="5.5"/>
+                  <path d="M11.6 11.6 16.5 16.5M7.5 5v5M5 7.5h5"/>
+                </svg>
+              </button>
+
+              <div class="sp-highlighter-swatch" role="group" aria-label="螢光筆標記工具">
+                <button id="sp-hl-pink" class="sp-swatch-half is-pink" type="button" title="粉紅螢光筆標記書頁段落" aria-label="粉紅螢光筆" aria-pressed="false"></button>
+                <button id="sp-hl-yellow" class="sp-swatch-half is-yellow" type="button" title="黃色螢光筆標記書頁段落" aria-label="黃色螢光筆" aria-pressed="false"></button>
+              </div>
+            </div>
+
+            <div class="sp-bar-group sp-bar-close">
+              <button id="sp-close-book" class="sp-ctrl-btn" type="button" title="闔上書本 (Esc)" aria-label="闔上書本">
+                <span class="sp-bracket">[</span>
+                <span>X</span>
+                <span class="sp-bracket">]</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Desktop Right Editorial Manuscript Sidebar (Matches Stripe Press 40% Column) -->
+      <!-- Right 40% Editorial Manuscript Sidebar (Matches Stripe Press DetailPanelStyles) -->
       <aside class="sp-manuscript-col" id="sp-manuscript-col" aria-label="當前作品手稿資訊">
         <div class="sp-ms-section">
           <div class="sp-ms-label" id="sp-ms-kicker">[ MANUSCRIPT + EDITION ]</div>
@@ -544,35 +567,42 @@
         </div>
 
         <div class="sp-ms-actions" id="sp-ms-actions"></div>
+
+        <div class="sp-ms-section sp-ms-colophon">
+          <div class="sp-ms-label">[ COLOPHON ]</div>
+          <div class="sp-ms-colophon-grid" id="sp-ms-colophon-grid"></div>
+        </div>
       </aside>
     </div>
 
-    <!-- Chapter Index Shelf Popover -->
-    <div id="sp-index-drawer" class="sp-index-drawer" role="region" aria-label="書籍章節目錄" hidden>
+    <!-- 13-Book Shelf Index Popover -->
+    <div id="sp-index-drawer" class="sp-index-drawer" role="region" aria-label="13 本作品書架目錄" hidden>
       <div class="sp-index-head">
-        <span id="sp-index-heading">[ TABLE OF CONTENTS · 14 SPREADS ]</span>
-        <button id="sp-index-close" class="sp-mono-btn" type="button" aria-label="關閉目錄">[ X ]</button>
+        <span id="sp-index-heading">[ LIBRARY · 13 HARDCOVER BOOKS ]</span>
+        <button id="sp-index-close" class="sp-mono-btn" type="button" aria-label="關閉書架目錄">[ X ]</button>
       </div>
       <div id="sp-index-list" class="sp-index-list"></div>
     </div>
 
-    <!-- Bottom Transport Bar (Matches Stripe Press "[▶] THE SCALING ERA") -->
+    <!-- Bottom Sticky Transport Bar (Matches Stripe Press "[▶] THE SCALING ERA") -->
     <footer class="sp-transport-bar">
       <div class="sp-transport-left">
-        <button id="sp-tour-toggle" class="sp-mono-btn" type="button" title="自動翻頁導覽" aria-label="自動翻頁導覽" aria-pressed="false">
+        <button id="sp-tour-toggle" class="sp-mono-btn" type="button" title="自動瀏覽書架" aria-label="自動瀏覽書架" aria-pressed="false">
           <span id="sp-tour-icon">[ ▶ ]</span>
         </button>
-        <button id="sp-transport-title" class="sp-transport-title" type="button" title="點此展開全部章節目錄">
-          PEANUT BUTTER RACCOON · 01 / 13
+        <button id="sp-transport-title" class="sp-transport-title" type="button" title="點此展開全部 13 本書架目錄">
+          01 / 13 · 台式小鎮・島嶼都心
         </button>
       </div>
       <div class="sp-transport-right">
         <span id="sp-copy-toast" class="sp-copy-toast" aria-live="polite"></span>
-        <button id="sp-btn-index" class="sp-mono-btn" type="button">[ INDEX ]</button>
+        <button id="sp-btn-index" class="sp-mono-btn" type="button">[ LIBRARY ]</button>
       </div>
     </footer>
   </div>
 
+  <script src="./assets/vendor/three.min.js"></script>
   <script src="./app.js"></script>
+  <script src="./book-press.js"></script>
 </body>
 </html>

@@ -1671,7 +1671,7 @@
   function closeLightbox() {
     if (!state.lightboxWorkId) return;
     el.lightbox.classList.remove('open');
-    if (!bookState.open) {
+    if (!isBookPressOpen()) {
       document.body.classList.remove('no-scroll');
     }
     setTimeout(() => {
@@ -1720,722 +1720,15 @@
     }
   }
 
-  /* ========================================================================
-     14. Stripe Press–Faithful 3D Open-Book Reader Controller
-     ======================================================================== */
-  const SPREAD_COUNT = WORKS.length + 1; // 0 = 00·01 Preface & TOC, 1..WORKS.length = works
-  const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-
-  function pad2(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function isBookMobileView() {
-    return window.innerWidth <= 900;
-  }
-
-  function categoryDisplayLabel(catId) {
-    const found = CATEGORIES.find((c) => c.id === catId);
-    return found ? pick(found.label, found.labelEn) : catId;
-  }
-
-  function hlClassFor(hlId) {
-    const c = bookState.highlights[hlId];
-    if (c === 'pink') return ' hl-pink';
-    if (c === 'yellow') return ' hl-yellow';
-    return '';
-  }
-
-  function playPageTurnSound() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const duration = 0.16;
-      const sampleRate = ctx.sampleRate;
-      const buffer = ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < data.length; i++) {
-        const env = Math.sin((i / data.length) * Math.PI);
-        data[i] = (Math.random() * 2 - 1) * env * 0.22;
-      }
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1450, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + duration);
-      filter.Q.value = 1.4;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.14, ctx.currentTime + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + duration);
-      source.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      source.start();
-      source.stop(ctx.currentTime + duration + 0.02);
-    } catch (_) {
-      // Audio playback blocked or unavailable; ignore gracefully
-    }
-  }
-
-  function buildPlateHtml(work, spreadIdx, compact) {
-    const t = ui();
-    const wt = workText(work);
-    const photos = work.photos || [];
-    const pIdx = Math.max(0, Math.min(photos.length - 1, bookState.plateIndex[work.id] || 0));
-    const photo = photos[pIdx];
-
-    const mediaHtml = photo
-      ? `<img src="${photo.src}" alt="${escapeHtml(photoCaption(photo))}" data-sp-open-lb="${work.id}" data-sp-lb-idx="${pIdx}">`
-      : `
-        <div class="sp-plate-wip">
-          <span class="sp-plate-wip-emblem" aria-hidden="true">${work.emblem}</span>
-          <span class="sp-plate-wip-note">${escapeHtml(t.wipTag)} · ${escapeHtml(work.filename)}</span>
-        </div>
-      `;
-
-    const captionText = photo
-      ? `${t.spFigurePrefix(spreadIdx, pIdx + 1)}${photoCaption(photo)}`
-      : t.wipSub;
-
-    const dotsHtml = photos.length > 1
-      ? `<div class="sp-plate-dots" role="tablist">${photos.map((_, idx) => `
-          <button
-            class="sp-plate-dot${idx === pIdx ? ' active' : ''}"
-            type="button"
-            data-sp-plate-work="${work.id}"
-            data-sp-plate-idx="${idx}"
-            aria-label="${escapeHtml(t.dotAria(idx + 1))}"
-          ></button>
-        `).join('')}</div>`
-      : '';
-
-    let primaryCtaHtml = '';
-    if (work.isArchive && work.archiveFiles && work.archiveFiles.length) {
-      const f = work.archiveFiles[0];
-      primaryCtaHtml = `<a class="sp-page-launch-btn" href="${f.href}" download><span>${escapeHtml(t.downloadZip(wt.size))}</span> ↓</a>`;
-    } else {
-      primaryCtaHtml = `<a class="sp-page-launch-btn" href="${work.href}"><span>${escapeHtml(t.openWeb)}</span> ↗</a>`;
-    }
-
-    const secCtaHtml = photos.length > 0
-      ? `<button class="sp-page-sec-btn" type="button" data-sp-open-lb="${work.id}" data-sp-lb-idx="${pIdx}">${escapeHtml(compact ? t.spMobilePlateLink : t.galleryBtn(photos.length))}</button>`
-      : '';
-
-    return `
-      <div class="sp-plate-frame">${mediaHtml}</div>
-      <div class="sp-plate-bar">
-        <div class="sp-plate-caption">${escapeHtml(captionText)}</div>
-        ${dotsHtml}
-      </div>
-      ${compact
-        ? `<div class="sp-page-cta-row">${primaryCtaHtml}${secCtaHtml}</div>`
-        : `
-          <div class="sp-recto-specs">
-            <div class="sp-spec-row">
-              <span>${escapeHtml(work.filename)}</span>
-              <span>${escapeHtml(wt.size)}</span>
-            </div>
-            <div class="sp-page-cta-row">
-              ${primaryCtaHtml}
-              ${secCtaHtml}
-            </div>
-          </div>
-        `
-      }
-    `;
-  }
-
-  function buildVersoHtml(spreadIdx) {
-    const t = ui();
-
-    // Spread 0: Colophon & Preface (Folio 00)
-    if (spreadIdx === 0) {
-      const colophonLines = t.spColophonText.split('\n').map((line) => escapeHtml(line)).join('<br>');
-      const mobileTocRows = WORKS.map((w, idx) => {
-        const wt = workText(w);
-        const target = idx + 1;
-        return `
-          <button class="sp-toc-row" type="button" data-sp-goto="${target}">
-            <span>${pad2(target)} · ${escapeHtml(wt.shortTitle)}</span>
-            <span class="sp-toc-dots"></span>
-            <span class="sp-toc-folio">${pad2(target * 2)}–${pad2(target * 2 + 1)}</span>
-          </button>
-        `;
-      }).join('');
-
-      return `
-        <div class="sp-running-head is-verso">
-          <span>00</span>
-          <span class="sp-running-rule"></span>
-        </div>
-        <div class="sp-verso-grid">
-          <div class="sp-margin-col">
-            <div class="sp-glossary-item">
-              <span class="sp-glossary-term">${escapeHtml(t.spColophonTerm)}</span>
-              <span>${colophonLines}</span>
-            </div>
-            <div class="sp-glossary-item">
-              <span class="sp-glossary-term">EDITION</span>
-              <span>12/26/2026 · ${WORKS.length} WORKS</span>
-            </div>
-          </div>
-          <div class="sp-main-col">
-            <div class="sp-speaker-kicker">ANDY WANG STUDIO · MONOGRAPH</div>
-            <h3 class="sp-book-h2">${escapeHtml(t.spPrefaceTitle)}</h3>
-            <p class="sp-book-p sp-hl-target${hlClassFor('s0-preface')}" data-hl-id="s0-preface">${escapeHtml(t.spPrefaceBody)}</p>
-            <div class="sp-mobile-plate-slot">
-              <div class="sp-speaker-kicker" style="margin-top:4px;">${escapeHtml(t.spTocTitle)}</div>
-              <div class="sp-toc-list">${mobileTocRows}</div>
-            </div>
-            <div class="sp-colophon-box">
-              <div>← / → · ${escapeHtml(pick('鍵盤或書角翻頁 · 支援手勢滑動', 'Keyboard, corners & swipe paging'))}</div>
-              <div>■ · ${escapeHtml(pick('點選下方雙色螢光筆標記閱讀重點', 'Use pink/yellow swatch to highlight prose'))}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // Spreads 1..WORKS.length: Editorial Manuscript Verso (Folios 02..26)
-    const work = WORKS[spreadIdx - 1];
-    const wt = workText(work);
-    const folioLeft = pad2(spreadIdx * 2);
-    const chapterNo = pad2(spreadIdx);
-
-    const romanHtml = wt.highlights.map((item, idx) => {
-      const hlId = `s${spreadIdx}-h${idx}`;
-      return `
-        <div class="sp-roman-row sp-hl-target${hlClassFor(hlId)}" data-hl-id="${hlId}">
-          <span class="sp-roman-num">${ROMAN_NUMERALS[idx] || idx + 1}.</span>
-          <span>${escapeHtml(item)}</span>
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <div class="sp-running-head is-verso">
-        <span>${folioLeft}</span>
-        <span class="sp-running-rule"></span>
-      </div>
-      <div class="sp-verso-grid">
-        <div class="sp-margin-col">
-          <div class="sp-glossary-item">
-            <span class="sp-glossary-term">${escapeHtml(t.spCategoryTerm)}</span>
-            <span>${escapeHtml(categoryDisplayLabel(work.category))} · ${escapeHtml(wt.priorityLabel)}</span>
-          </div>
-          <div class="sp-glossary-item">
-            <span class="sp-glossary-term">${escapeHtml(t.spArchiveTerm)}</span>
-            <span>${escapeHtml(work.filename)} (${escapeHtml(wt.size)})</span>
-          </div>
-          <div class="sp-glossary-item">
-            <span class="sp-glossary-term">${escapeHtml(t.spTagsTerm)}</span>
-            <span>${escapeHtml(wt.tags.join(' · '))}</span>
-          </div>
-        </div>
-        <div class="sp-main-col">
-          <div class="sp-speaker-kicker">CHAPTER ${chapterNo} · ${work.emblem}</div>
-          <h3 class="sp-book-h2">${escapeHtml(wt.title)}</h3>
-          <div class="sp-mobile-plate-slot">
-            ${buildPlateHtml(work, spreadIdx, true)}
-          </div>
-          <p class="sp-book-p sp-hl-target${hlClassFor(`s${spreadIdx}-sum`)}" data-hl-id="s${spreadIdx}-sum">${escapeHtml(wt.summary)}</p>
-          <div class="sp-roman-block">${romanHtml}</div>
-        </div>
-      </div>
-    `;
-  }
-
-  function buildRectoHtml(spreadIdx) {
-    const t = ui();
-
-    // Spread 0: Interactive Table of Contents (Folio 01)
-    if (spreadIdx === 0) {
-      const rowsHtml = WORKS.map((w, idx) => {
-        const wt = workText(w);
-        const target = idx + 1;
-        return `
-          <button class="sp-toc-row" type="button" data-sp-goto="${target}">
-            <span>${pad2(target)} · ${escapeHtml(wt.shortTitle)}</span>
-            <span class="sp-toc-dots"></span>
-            <span class="sp-toc-folio">${pad2(target * 2)}–${pad2(target * 2 + 1)}</span>
-          </button>
-        `;
-      }).join('');
-
-      return `
-        <div class="sp-running-head">
-          <span class="sp-running-title">${escapeHtml(t.spTocKicker)}</span>
-          <span>01</span>
-        </div>
-        <div class="sp-recto-body">
-          <div class="sp-speaker-kicker">${escapeHtml(t.spTocTitle)}</div>
-          <div class="sp-toc-list">${rowsHtml}</div>
-        </div>
-      `;
-    }
-
-    // Spreads 1..WORKS.length: Exhibition Plate & Direct Launch Sheet (Folios 03..27)
-    const work = WORKS[spreadIdx - 1];
-    const wt = workText(work);
-    const folioRight = pad2(spreadIdx * 2 + 1);
-
-    return `
-      <div class="sp-running-head">
-        <span class="sp-running-title">${escapeHtml(wt.shortTitle)}</span>
-        <span>${folioRight}</span>
-      </div>
-      <div class="sp-recto-body">
-        ${buildPlateHtml(work, spreadIdx, false)}
-      </div>
-    `;
-  }
-
-  function wirePageInteractions(rootNode) {
-    if (!rootNode) return;
-
-    rootNode.querySelectorAll('[data-sp-goto]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        flipToSpread(Number(btn.dataset.spGoto));
-      });
-    });
-
-    rootNode.querySelectorAll('[data-sp-plate-work]').forEach((dot) => {
-      dot.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const workId = dot.dataset.spPlateWork;
-        const idx = Number(dot.dataset.spPlateIdx);
-        bookState.plateIndex[workId] = idx;
-        renderBookSpread(bookState.spreadIndex);
-      });
-    });
-
-    rootNode.querySelectorAll('[data-sp-open-lb]').forEach((node) => {
-      node.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const workId = node.dataset.spOpenLb;
-        const idx = Number(node.dataset.spLbIdx || 0);
-        openLightbox(workId, idx);
-      });
-    });
-
-    rootNode.querySelectorAll('.sp-hl-target').forEach((node) => {
-      node.addEventListener('click', (e) => {
-        if (bookState.highlighter === 'none') return;
-        e.stopPropagation();
-        const hlId = node.dataset.hlId;
-        if (!hlId) return;
-        if (bookState.highlights[hlId] === bookState.highlighter) {
-          delete bookState.highlights[hlId];
-          node.classList.remove('hl-pink', 'hl-yellow');
-        } else {
-          bookState.highlights[hlId] = bookState.highlighter;
-          node.classList.remove('hl-pink', 'hl-yellow');
-          node.classList.add(bookState.highlighter === 'pink' ? 'hl-pink' : 'hl-yellow');
-        }
-      });
-    });
-  }
-
-  function renderManuscriptPanel(spreadIdx) {
-    const t = ui();
-    el.spMsKicker.textContent = t.spManuscriptKicker;
-    el.spMsDescLabel.textContent = t.spDescLabel;
-    el.spMsByline.textContent = t.spByline;
-
-    if (spreadIdx === 0) {
-      el.spMsTitle.textContent = t.spPrefaceTitle;
-      el.spMsDesc.textContent = t.spPrefaceBody;
-      el.spMsTags.innerHTML = [
-        'THREE.JS',
-        'WEBGL 3D',
-        `${WORKS.length} WORKS`,
-        '12/26/2026'
-      ].map((tag) => `<span class="sp-ms-tag">${escapeHtml(tag)}</span>`).join('');
-
-      el.spMsActions.innerHTML = `
-        <button class="sp-ms-action-row" type="button" data-sp-ms-goto="1">
-          <span>${escapeHtml(pick('開始翻閱第一章 · 台式小鎮・島嶼都心', 'Start Chapter 01 — Taiwan Town Metropolis'))}</span>
-          <span class="sp-ms-action-meta">02 · 03 →</span>
-        </button>
-        <button class="sp-ms-action-row" type="button" data-sp-ms-index="1">
-          <span>${escapeHtml(t.spIndexAction)}</span>
-          <span class="sp-ms-action-meta">${SPREAD_COUNT} SPREADS</span>
-        </button>
-      `;
-    } else {
-      const work = WORKS[spreadIdx - 1];
-      const wt = workText(work);
-      el.spMsTitle.textContent = wt.title;
-      el.spMsDesc.textContent = wt.summary;
-      el.spMsTags.innerHTML = wt.tags
-        .map((tag) => `<span class="sp-ms-tag">${escapeHtml(tag)}</span>`)
-        .join('');
-
-      const rows = [];
-      if (work.isArchive && work.archiveFiles && work.archiveFiles.length) {
-        work.archiveFiles.forEach((f) => {
-          rows.push(`
-            <a class="sp-ms-action-row" href="${f.href}" download>
-              <span>${escapeHtml(t.downloadFile(f.label, f.size))}</span>
-              <span class="sp-ms-action-meta">ZIP ↓</span>
-            </a>
-          `);
-        });
-      } else {
-        rows.push(`
-          <a class="sp-ms-action-row" href="${work.href}">
-            <span>${escapeHtml(t.spLaunchAction)}</span>
-            <span class="sp-ms-action-meta">${escapeHtml(wt.size)} ↗</span>
-          </a>
-        `);
-        if (work.extraLink) {
-          rows.push(`
-            <a class="sp-ms-action-row" href="${work.extraLink.href}">
-              <span>${escapeHtml(wt.extraLinkLabel)}</span>
-              <span class="sp-ms-action-meta">HTML ↗</span>
-            </a>
-          `);
-        }
-      }
-
-      if (work.photos && work.photos.length > 0) {
-        const pIdx = bookState.plateIndex[work.id] || 0;
-        rows.push(`
-          <button class="sp-ms-action-row" type="button" data-sp-ms-lb="${work.id}" data-sp-ms-idx="${pIdx}">
-            <span>${escapeHtml(t.spGalleryAction)}</span>
-            <span class="sp-ms-action-meta">${work.photos.length} PLATES</span>
-          </button>
-        `);
-      }
-
-      el.spMsActions.innerHTML = rows.join('');
-    }
-
-    el.spMsActions.querySelectorAll('[data-sp-ms-goto]').forEach((btn) => {
-      btn.addEventListener('click', () => flipToSpread(Number(btn.dataset.spMsGoto)));
-    });
-    el.spMsActions.querySelectorAll('[data-sp-ms-index]').forEach((btn) => {
-      btn.addEventListener('click', () => toggleBookIndex(true));
-    });
-    el.spMsActions.querySelectorAll('[data-sp-ms-lb]').forEach((btn) => {
-      btn.addEventListener('click', () => openLightbox(btn.dataset.spMsLb, Number(btn.dataset.spMsIdx || 0)));
-    });
-  }
-
-  function renderBookIndex() {
-    if (!el.spIndexList) return;
-    const t = ui();
-    el.spIndexHeading.textContent = t.spIndexHeading(SPREAD_COUNT);
-
-    const items = [
-      {
-        spread: 0,
-        title: `00 · ${t.spTocTitle}`,
-        folio: '00–01'
-      },
-      ...WORKS.map((w, idx) => {
-        const wt = workText(w);
-        const s = idx + 1;
-        return {
-          spread: s,
-          title: `${pad2(s)} · ${w.emblem} ${wt.shortTitle}`,
-          folio: `${pad2(s * 2)}–${pad2(s * 2 + 1)}`
-        };
-      })
-    ];
-
-    el.spIndexList.innerHTML = items.map((item) => `
-      <button
-        class="sp-index-item${item.spread === bookState.spreadIndex ? ' active' : ''}"
-        type="button"
-        data-sp-index-goto="${item.spread}"
-      >
-        <span>${escapeHtml(item.title)}</span>
-        <span class="sp-index-item-folio">${item.folio}</span>
-      </button>
-    `).join('');
-
-    el.spIndexList.querySelectorAll('[data-sp-index-goto]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = Number(btn.dataset.spIndexGoto);
-        toggleBookIndex(false);
-        flipToSpread(target);
-      });
-    });
-  }
-
-  function syncBookStackThickness(spreadIdx) {
-    if (!el.spBookRig) return;
-    if (isBookMobileView()) {
-      el.spBookRig.style.removeProperty('--left-stack');
-      el.spBookRig.style.removeProperty('--right-stack');
-      return;
-    }
-    const progress = SPREAD_COUNT > 1 ? spreadIdx / (SPREAD_COUNT - 1) : 0;
-    const leftPx = 5 + Math.round(progress * 10);
-    const rightPx = 15 - Math.round(progress * 10);
-    el.spBookRig.style.setProperty('--left-stack', `${leftPx}px`);
-    el.spBookRig.style.setProperty('--right-stack', `${rightPx}px`);
-  }
-
-  function renderBookSpread(spreadIdx) {
-    if (!el.spReader) return;
-    bookState.spreadIndex = Math.max(0, Math.min(SPREAD_COUNT - 1, spreadIdx));
-    const idx = bookState.spreadIndex;
-
-    el.spVersoContent.innerHTML = buildVersoHtml(idx);
-    el.spRectoContent.innerHTML = buildRectoHtml(idx);
-    el.spVersoContent.scrollTop = 0;
-    el.spRectoContent.scrollTop = 0;
-
-    wirePageInteractions(el.spVersoContent);
-    wirePageInteractions(el.spRectoContent);
-
-    syncBookStackThickness(idx);
-
-    // Update soft painterly backdrop from active work's photo
-    const backdropWork = idx === 0 ? WORKS[0] : WORKS[idx - 1];
-    const photos = backdropWork && backdropWork.photos ? backdropWork.photos : [];
-    const pIdx = Math.max(0, Math.min(photos.length - 1, bookState.plateIndex[backdropWork.id] || 0));
-    const bgSrc = (photos[pIdx] && photos[pIdx].src) || (WORKS[0].photos[0] && WORKS[0].photos[0].src) || '';
-    if (bgSrc && el.spBackdropArt) {
-      el.spBackdropArt.style.backgroundImage = `url("${bgSrc}")`;
-    }
-
-    // Update folios & prev/next controls
-    el.spFolioLeft.textContent = pad2(idx * 2);
-    el.spFolioRight.textContent = pad2(idx * 2 + 1);
-
-    const atStart = idx <= 0;
-    const atEnd = idx >= SPREAD_COUNT - 1;
-    el.spPrev.disabled = atStart;
-    el.spNext.disabled = atEnd;
-    el.spEdgePrev.disabled = atStart;
-    el.spEdgeNext.disabled = atEnd;
-
-    // Update bottom transport title
-    const t = ui();
-    if (idx === 0) {
-      el.spTransportTitle.textContent = `PEANUT BUTTER RACCOON · ${t.spTocKicker}`;
-    } else {
-      const wt = workText(WORKS[idx - 1]);
-      el.spTransportTitle.textContent = `PEANUT BUTTER RACCOON · ${pad2(idx)} / ${pad2(WORKS.length)} · ${wt.shortTitle}`;
-    }
-
-    renderManuscriptPanel(idx);
-    renderBookIndex();
-  }
-
-  function flipToSpread(targetIdx, instant = false) {
-    const clamped = Math.max(0, Math.min(SPREAD_COUNT - 1, targetIdx));
-    if (clamped === bookState.spreadIndex) {
-      if (instant) renderBookSpread(clamped);
-      return;
-    }
-
-    if (bookState.flipping) {
-      clearTimeout(bookState.flipTimer);
-      bookState.flipping = false;
-      el.spFlipLayer.classList.remove('active', 'dir-next', 'dir-prev');
-    }
-
-    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (instant || reduceMotion || !bookState.open) {
-      renderBookSpread(clamped);
-      return;
-    }
-
-    const goingNext = clamped > bookState.spreadIndex;
-    const currentIdx = bookState.spreadIndex;
-    const mobile = isBookMobileView();
-
-    bookState.flipping = true;
-    playPageTurnSound();
-
-    if (mobile) {
-      if (goingNext) {
-        // Current single page lifts from right and turns left, revealing target page underneath
-        el.spLeafFrontContent.innerHTML = buildVersoHtml(currentIdx);
-        el.spLeafBackContent.innerHTML = '';
-        el.spVersoContent.innerHTML = buildVersoHtml(clamped);
-      } else {
-        // Target page sweeps smoothly back in from left over current page
-        el.spLeafFrontContent.innerHTML = buildVersoHtml(clamped);
-        el.spLeafBackContent.innerHTML = '';
-      }
-    } else if (goingNext) {
-      // Right recto turns over to become target verso; underlying recto immediately displays target recto
-      el.spLeafFrontContent.innerHTML = buildRectoHtml(currentIdx);
-      el.spLeafBackContent.innerHTML = buildVersoHtml(clamped);
-      el.spRectoContent.innerHTML = buildRectoHtml(clamped);
-    } else {
-      // Left verso turns back to become target recto; underlying verso immediately displays target verso
-      el.spLeafFrontContent.innerHTML = buildVersoHtml(currentIdx);
-      el.spLeafBackContent.innerHTML = buildRectoHtml(clamped);
-      el.spVersoContent.innerHTML = buildVersoHtml(clamped);
-    }
-
-    // Force reflow so CSS keyframe animation restarts crisply every turn
-    el.spFlipLayer.classList.remove('active', 'dir-next', 'dir-prev');
-    void el.spFlipLayer.offsetWidth;
-    el.spFlipLayer.classList.add('active', goingNext ? 'dir-next' : 'dir-prev');
-
-    // Immediately update folios & sidebar metadata so controls feel snappy
-    el.spFolioLeft.textContent = pad2(clamped * 2);
-    el.spFolioRight.textContent = pad2(clamped * 2 + 1);
-    syncBookStackThickness(clamped);
-    renderManuscriptPanel(clamped);
-
-    bookState.flipTimer = setTimeout(() => {
-      bookState.flipping = false;
-      el.spFlipLayer.classList.remove('active', 'dir-next', 'dir-prev');
-      el.spLeafFrontContent.innerHTML = '';
-      el.spLeafBackContent.innerHTML = '';
-      renderBookSpread(clamped);
-    }, 720);
-  }
-
-  function setBookTheme(nextTheme) {
-    bookState.theme = nextTheme === 'night' ? 'night' : 'day';
-    if (!el.spReader) return;
-    el.spReader.setAttribute('data-sp-theme', bookState.theme);
-    el.spIconMoon.toggleAttribute('hidden', bookState.theme === 'night');
-    el.spIconSun.toggleAttribute('hidden', bookState.theme !== 'night');
-    try { localStorage.setItem('aws-book-theme', bookState.theme); } catch (_) {}
-  }
-
-  function toggleBookZoom(forceState) {
-    if (!el.spReader) return;
-    bookState.zoom = typeof forceState === 'boolean' ? forceState : !bookState.zoom;
-    el.spReader.setAttribute('data-sp-zoom', String(bookState.zoom));
-    el.spBtnMag.setAttribute('aria-pressed', String(bookState.zoom));
-    el.spFloatMag.setAttribute('aria-pressed', String(bookState.zoom));
-  }
-
-  function toggleBookHighlighter(color) {
-    if (!el.spReader) return;
-    bookState.highlighter = bookState.highlighter === color ? 'none' : color;
-    el.spReader.setAttribute('data-sp-hl', bookState.highlighter);
-    el.spHlPink.setAttribute('aria-pressed', String(bookState.highlighter === 'pink'));
-    el.spHlYellow.setAttribute('aria-pressed', String(bookState.highlighter === 'yellow'));
-  }
-
-  function toggleBookIndex(forceState) {
-    if (!el.spIndexDrawer) return;
-    bookState.indexOpen = typeof forceState === 'boolean' ? forceState : !bookState.indexOpen;
-    el.spIndexDrawer.hidden = !bookState.indexOpen;
-    if (bookState.indexOpen) renderBookIndex();
-  }
-
-  function stopBookTour() {
-    if (bookState.tourTimer) {
-      clearInterval(bookState.tourTimer);
-      bookState.tourTimer = null;
-    }
-    if (el.spTourIcon) el.spTourIcon.textContent = '[ ▶ ]';
-    if (el.spTourToggle) el.spTourToggle.setAttribute('aria-pressed', 'false');
-  }
-
-  function toggleBookTour() {
-    if (bookState.tourTimer) {
-      stopBookTour();
-      return;
-    }
-    el.spTourIcon.textContent = '[ ❚❚ ]';
-    el.spTourToggle.setAttribute('aria-pressed', 'true');
-    bookState.tourTimer = setInterval(() => {
-      if (!bookState.open) {
-        stopBookTour();
-        return;
-      }
-      const next = bookState.spreadIndex >= SPREAD_COUNT - 1 ? 0 : bookState.spreadIndex + 1;
-      flipToSpread(next);
-    }, 4400);
-  }
-
-  function copySpreadLink() {
-    const t = ui();
-    const url = `${window.location.origin}${window.location.pathname}#book=${bookState.spreadIndex}`;
-    try {
-      window.history.replaceState(null, '', `#book=${bookState.spreadIndex}`);
-    } catch (_) {}
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).catch(() => {});
-    }
-    if (el.spCopyToast) {
-      el.spCopyToast.textContent = t.spCopied;
-      el.spCopyToast.classList.add('show');
-      if (bookState.copyTimer) clearTimeout(bookState.copyTimer);
-      bookState.copyTimer = setTimeout(() => {
-        el.spCopyToast.classList.remove('show');
-      }, 2200);
-    }
-  }
-
   function syncBookReaderLanguage() {
     syncMobileSidebarTools();
-    if (!el.spReader) return;
-    const t = ui();
-    el.spWorksCountLabel.textContent = t.spWorksCount(WORKS.length);
-    el.spLangCode.textContent = state.lang === 'en' ? 'EN' : 'ZH';
-    el.spReturnDesktop.textContent = t.spReturnDesktop;
-    el.spReturnMobile.textContent = t.spReturnMobile;
-    el.spSubbarTag.textContent = t.spSubbarTag;
-    el.spBtnIndex.textContent = t.spIndexBtn;
-    if (bookState.open) {
-      renderBookSpread(bookState.spreadIndex);
+    if (window.AWSBookPress && typeof window.AWSBookPress.syncLanguage === 'function') {
+      window.AWSBookPress.syncLanguage();
     }
-  }
-
-  function openBookReader(startSpread) {
-    if (!el.spReader) return;
-    closeMobileSidebar();
-    const target = typeof startSpread === 'number' && Number.isFinite(startSpread)
-      ? Math.max(0, Math.min(SPREAD_COUNT - 1, startSpread))
-      : bookState.spreadIndex;
-
-    bookState.open = true;
-    el.spReader.hidden = false;
-    syncBookReaderLanguage();
-    renderBookSpread(target);
-    document.body.classList.add('no-scroll');
-    requestAnimationFrame(() => el.spReader.classList.add('open'));
-
-    try {
-      window.history.replaceState(null, '', `#book=${bookState.spreadIndex}`);
-    } catch (_) {}
-  }
-
-  function closeBookReader() {
-    if (!bookState.open || !el.spReader) return;
-    stopBookTour();
-    toggleBookIndex(false);
-    if (bookState.flipTimer) {
-      clearTimeout(bookState.flipTimer);
-      bookState.flipTimer = null;
-      bookState.flipping = false;
-      el.spFlipLayer.classList.remove('active', 'dir-next', 'dir-prev');
-    }
-    bookState.open = false;
-    el.spReader.classList.remove('open');
-    if (!state.lightboxWorkId && el.intro.classList.contains('ended')) {
-      document.body.classList.remove('no-scroll');
-    }
-    setTimeout(() => {
-      if (!bookState.open) el.spReader.hidden = true;
-    }, 280);
-    try {
-      if (window.location.hash.startsWith('#book')) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    } catch (_) {}
   }
 
   /* ========================================================================
-     15. Sidebar, Theme, Language, Search, Book Reader & Keyboard Wiring
+     14. Sidebar, Theme, Language, Search & Keyboard Wiring
      ======================================================================== */
   function isMobile() {
     return window.innerWidth <= 960;
@@ -2538,55 +1831,11 @@
       el.ghibliWorksGrid.classList.add('wide-mode');
     });
 
-    // Stripe Press 3D Book Reader Triggers & Controls
+    // Launch Stripe Press 13-Book 3D Showcase
     if (el.btnBookMode) {
-      el.btnBookMode.addEventListener('click', () => openBookReader(bookState.spreadIndex));
-    }
-    if (el.spBtnReturn) el.spBtnReturn.addEventListener('click', closeBookReader);
-    if (el.spClose) el.spClose.addEventListener('click', closeBookReader);
-    if (el.spBtnWorks) el.spBtnWorks.addEventListener('click', () => toggleBookIndex());
-    if (el.spBtnIndex) el.spBtnIndex.addEventListener('click', () => toggleBookIndex());
-    if (el.spTransportTitle) el.spTransportTitle.addEventListener('click', () => toggleBookIndex());
-    if (el.spIndexClose) el.spIndexClose.addEventListener('click', () => toggleBookIndex(false));
-    if (el.spBtnLang) {
-      el.spBtnLang.addEventListener('click', () => {
-        applyLanguage(state.lang === 'zh' ? 'en' : 'zh');
-      });
-    }
-    if (el.spBtnTheme) {
-      el.spBtnTheme.addEventListener('click', () => {
-        setBookTheme(bookState.theme === 'day' ? 'night' : 'day');
-      });
-    }
-    if (el.spPrev) el.spPrev.addEventListener('click', () => flipToSpread(bookState.spreadIndex - 1));
-    if (el.spNext) el.spNext.addEventListener('click', () => flipToSpread(bookState.spreadIndex + 1));
-    if (el.spEdgePrev) el.spEdgePrev.addEventListener('click', () => flipToSpread(bookState.spreadIndex - 1));
-    if (el.spEdgeNext) el.spEdgeNext.addEventListener('click', () => flipToSpread(bookState.spreadIndex + 1));
-    if (el.spSpreadLink) el.spSpreadLink.addEventListener('click', copySpreadLink);
-    if (el.spBtnMag) el.spBtnMag.addEventListener('click', () => toggleBookZoom());
-    if (el.spFloatMag) el.spFloatMag.addEventListener('click', () => toggleBookZoom());
-    if (el.spHlPink) el.spHlPink.addEventListener('click', () => toggleBookHighlighter('pink'));
-    if (el.spHlYellow) el.spHlYellow.addEventListener('click', () => toggleBookHighlighter('yellow'));
-    if (el.spTourToggle) el.spTourToggle.addEventListener('click', toggleBookTour);
-
-    // Swipe gesture on 3D book stage (with horizontal dominance guard for mobile scrolling)
-    if (el.spBookScene) {
-      let spStartX = 0;
-      let spStartY = 0;
-      el.spBookScene.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button, a')) return;
-        spStartX = e.clientX;
-        spStartY = e.clientY;
-      });
-      el.spBookScene.addEventListener('pointerup', (e) => {
-        if (!spStartX && !spStartY) return;
-        const dx = e.clientX - spStartX;
-        const dy = e.clientY - spStartY;
-        spStartX = 0;
-        spStartY = 0;
-        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-          if (dx < 0) flipToSpread(bookState.spreadIndex + 1);
-          else flipToSpread(bookState.spreadIndex - 1);
+      el.btnBookMode.addEventListener('click', () => {
+        if (window.AWSBookPress && typeof window.AWSBookPress.open === 'function') {
+          window.AWSBookPress.open();
         }
       });
     }
@@ -2618,16 +1867,13 @@
       else if (dx >= 42) { state.lightboxIndex--; renderLightboxSlide(); }
     });
 
-    // Dynamic topbar & book stack sync on viewport resize
+    // Dynamic topbar height sync
     syncTopbarHeight();
     if (typeof ResizeObserver === 'function' && el.topbar) {
       const ro = new ResizeObserver(syncTopbarHeight);
       ro.observe(el.topbar);
     }
-    window.addEventListener('resize', () => {
-      syncTopbarHeight();
-      if (bookState.open) syncBookStackThickness(bookState.spreadIndex);
-    });
+    window.addEventListener('resize', syncTopbarHeight);
     window.addEventListener('orientationchange', () => {
       setTimeout(syncTopbarHeight, 120);
     });
@@ -2649,17 +1895,9 @@
         return;
       }
 
-      if (bookState.open) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          if (bookState.indexOpen) toggleBookIndex(false);
-          else closeBookReader();
-        } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-          e.preventDefault();
-          flipToSpread(bookState.spreadIndex + 1);
-        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-          e.preventDefault();
-          flipToSpread(bookState.spreadIndex - 1);
+      if (isBookPressOpen()) {
+        if (window.AWSBookPress && typeof window.AWSBookPress.handleKeydown === 'function') {
+          window.AWSBookPress.handleKeydown(e);
         }
         return;
       }
@@ -2672,25 +1910,38 @@
   }
 
   /* ========================================================================
-     16. Boot (Restore Saved Preferences & Optional #book Deep-Link)
+     15. Public Bridge for book-press.js (13-Book 3D Engine)
+     ======================================================================== */
+  window.AWS_PORTFOLIO = {
+    works: WORKS,
+    categories: CATEGORIES,
+    getLang: () => state.lang,
+    toggleLang: () => applyLanguage(state.lang === 'zh' ? 'en' : 'zh'),
+    workText,
+    photoCaption,
+    ui,
+    openLightbox,
+    closeMobileSidebar,
+    dismissIntro,
+    isIntroVisible: () => Boolean(el.intro && !el.intro.classList.contains('ended')),
+    isLightboxOpen: () => Boolean(state.lightboxWorkId)
+  };
+
+  /* ========================================================================
+     16. Boot (Restore Saved Preferences; #book Deep-Link handled by book-press.js)
      ======================================================================== */
   try {
     const savedTheme = localStorage.getItem('aws-showcase-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
     const savedLang = localStorage.getItem('aws-showcase-lang');
     if (savedLang === 'en' || savedLang === 'zh') state.lang = savedLang;
-    const savedBookTheme = localStorage.getItem('aws-book-theme');
-    if (savedBookTheme === 'day' || savedBookTheme === 'night') setBookTheme(savedBookTheme);
   } catch (_) {}
 
   applyLanguage(state.lang);
   initEvents();
 
-  const bookHashMatch = window.location.hash.match(/^#book(?:=(\d+))?$/);
-  if (bookHashMatch) {
+  if (/^#book(?:=|$)/.test(window.location.hash)) {
     dismissIntro(false);
-    const targetSpread = bookHashMatch[1] !== undefined ? Number(bookHashMatch[1]) : 1;
-    openBookReader(targetSpread);
   } else {
     startIntro();
   }
