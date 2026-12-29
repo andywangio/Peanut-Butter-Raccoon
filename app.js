@@ -341,23 +341,23 @@
       shortTitleEn: 'Marionette 3D (In Dev)',
       filename: 'Marionette.html',
       href: './Marionette.html',
-      size: '362 KB + 3D · 待開發',
-      sizeEn: '362 KB + 3D · In Dev',
+      size: '475 KB + 3D · 待開發',
+      sizeEn: '475 KB + 3D · In Dev',
       badgeTone: 'coral',
       emblem: '🎭',
-      summary: '【待開發方案 · 100× AAA 電影級光影＋全平台觸控】雕塑 6 位 1:8 纖細瓷木球關節（BJD）人偶與巴洛克黑金大理石劇院，完整強化 12 項即時渲染（程序雜訊、法線／粗糙度／AO、HDRI 體積雲天空、2048px 柔影、液態人字紋地板平面反射、雙光源 SSS、散景粒子、體積光束、8-Tap 動態模糊、分離式 Bloom＋色差＋ACES 調色），全新黑金高對比介面、實體反饋招式鈕與手機雙拇指觸控面板。',
-      summaryEn: '[In Development · 100× AAA Cinema & Mobile Touch] Features 6 slender 1:8 porcelain-walnut BJD marionettes inside a Nero Portoro marble Baroque theatre with 12 amplified real-time FX (procedural noise, Scharr normal/roughness/AO, volumetric cloud HDRI sky, soft shadows, liquid herringbone planar floor reflections, dual-light SSS, DoF bokeh particles, god-rays, 8-tap motion blur, separable bloom, chromatic aberration & ACES grade), paired with tactile feedback buttons and a dedicated multi-touch mobile gamepad.',
-      tags: ['待開發', '100× AAA 12 項渲染', '實體反饋按鈕', '手機雙拇指觸控'],
-      tagsEn: ['In Development', '100× AAA 12-Pass FX', 'Tactile Feedback UI', 'Mobile Gamepad'],
+      summary: '【待開發方案 · 3A 寫實光影 × 深度動作對戰】以倫勃朗明暗光影、深紅威尼斯天鵝絨包廂、發光彩繪玻璃玫瑰花窗與巴洛克雕花樂池重構 12 項即時渲染管線；6 位 1:8 古董瓷木球關節（BJD）人偶支援 7 色提線與五指 1:1 單指無段精控、18 種連擊取消招式、架勢破防終結處決、DMC 風格評級（D→SSS）、精準閃避子彈時間、吊燈結晶機關與三幕劇院連戰街機模式。',
+      summaryEn: '[In Development · Photorealistic AAA Action Duel] Rebuilt with Rembrandt chiaroscuro lighting, shadowed Venetian Opera balconies, illuminated stained-glass rose window, carved Baroque orchestra pit, and 12 real-time PBR/post FX; 6 antique 1:8 porcelain-walnut BJD marionettes feature 7 jewel-tinted silk strings, 1:1 5-finger analog control, 18 cancelable moves, Posture-Break Finishers, DMC Style Rank (D–SSS), Witch-Time dodges, stage crystal orbs, and a 3-Act Arcade Ladder.',
+      tags: ['待開發', '3A 寫實 12 項渲染', '18 招式＋五指精控', '架勢處決＆三幕街機'],
+      tagsEn: ['In Development', 'Photorealistic 12-Pass FX', '18 Moves & 5-Finger', 'Posture Finisher & Arcade'],
       highlights: [
-        '100× 強化全部 12 項電影渲染：384px 人字紋紅木與 Nero Portoro 黑金大理石程序雜訊／Scharr 法線／粗糙度／AO、體積雲 HDRI 天空＋PMREM IBL、柔和陰影、液態鏡面地板平面反射、瓷偶與蠟燭雙光源 SSS、DoF 散景粒子、GLSL 體積光束、8-Tap 動態模糊、分離式 Bloom、色差衝擊與 ACES 三段調色',
-        '全新黑金高對比工作坊介面與實體反饋按鈕系統：每顆按鈕內建 3D 壓感回饋、光波擴散、金屬機械點擊音效與手機震動回饋，舞台下方搭載 9 鍵互動招式反饋列（同步映照鍵盤與 Webcam 手勢＋冷卻蓄力條）與一鍵 AAA FX 切換鈕',
-        '完整專屬手機介面（390×844 實測零裁切）：單列精簡頂欄、零重疊高對比血條 HUD、底部多點觸控雙拇指搖桿＋圓弧速斬／蓄力／彈反／斷絲／奧義面板，以及可收合懸浮前鏡頭粒子偵測視窗'
+        '3A 寫實電影級巴洛克歌劇院：深紅天鵝絨包廂、發光彩繪玻璃玫瑰花窗、Nero Portoro 黑金大理石柱廊、液態人字紋地板平面反射、3/4 威尼斯符文護盾、巴洛克雕花樂池台緣與 12 項即時渲染（程序雜訊／法線／粗糙度／AO／HDRI／柔影／平面反射／SSS／散景粒子／體積光／動態模糊／ACES 調色）',
+        '3A 動作對戰深度玩法：搭載架勢值崩潰跪地與「⚡ 劇院終結處決」、流暢連擊取消窗口、DMC 風格評級勳章（D→SSS 絲魂加成）、精準閃避「⏱ 子彈時間」、重擊破防閃光預警、吊燈垂降絲魂／修復結晶機關與「🏆 劇院三幕連戰街機」',
+        '單隻手指 1:1 無段精控 18 種招式：21 節點粒子五指偵測＋桌面上下拖曳張力精控台（頭禮／飛踢／圓舞迴旋／銀針／劍花＋懸浮／絞絲破防／幻影替身／五指華爾滋連奏），手機版內建「✨秘技」雙頁切換與完整雙拇指觸控面板'
       ],
       highlightsEn: [
-        '100× amplified 12-pass real-time pipeline: 384px herringbone wood & Nero Portoro gold-veined marble procedural noise/normal/roughness/AO, volumetric cloud HDRI sky + PMREM IBL, soft shadows, liquid planar floor reflections, dual-light porcelain/wax/velvet SSS, DoF bokeh particles, volumetric god-rays, 8-tap motion blur, separable bloom, chromatic aberration, and ACES color grade',
-        'Redesigned luxury obsidian & champagne-gold UI with universal 3D tactile feedback buttons (light ripple bursts, brass-click synth audio, haptic vibration), a 9-key live Action Feedback Dock synced to keys & webcam gestures, and a 1-click AAA FX toggle',
-        'Full dedicated mobile interface (verified at 390×844 with zero clipping): single-row topbar, compact high-contrast HUD, multi-touch slide D-pad & arcade combat cluster, plus a collapsible floating PiP particle camera drawer'
+        'Photorealistic Baroque Venice Opera stage with shadowed velvet box balconies, illuminated stained-glass rose window, dark Nero Portoro marble colonnade, liquid herringbone planar floor reflections, 3/4 Venetian arcane rune shield, carved orchestra pit apron, and 12 real-time PBR/post-processing FX',
+        'True AAA fighting depth: Sekiro-style Posture/Stagger gauge with cinematic Execution Finishers, fluid DMC/Soulcalibur cancel windows, live D–SSS Style Rank medallion, Witch-Time perfect evades, telegraphed heavy glints, hanging crystal stage orbs, and a 3-Act Arcade Ladder mode',
+        '1:1 5-finger analog micro-string control across 18 distinct actions: 21-landmark particle hand sensor, drag-to-pull desktop 5-finger console + 4 Master Puppetry Arts (Lift, Cross-Scissor, Shadow Counter, 5-String Arpeggio), plus a 390×844 mobile gamepad with instant Page 1/2 skills toggle'
       ],
       photos: []
     },
