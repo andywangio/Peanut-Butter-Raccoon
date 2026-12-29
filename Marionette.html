@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>MARIONETTE · 懸絲決戰 3D — Andy Wang Studio</title>
-  <meta name="description" content="50× 真 3D 提線木偶對戰劇場：採用 myassetroom.com 精選 3D 骨骼模型與 PBR 實木絲絨材質，支援 Webcam 雙手／同鏡頭四手粒子偵測、物理斷絲、完美彈反、完整圖解與 6 關實戰互動教學。">
+  <meta name="description" content="AAA 電影級 3D 提線木偶對戰劇場：6 位高挑纖細 1:8 瓷木球關節（BJD）人偶，搭載程序雜訊、法線/粗糙度/AO 貼圖、HDRI 天空、柔和陰影、平面鏡面反射、次表面散射（SSS）、粒子與體積光、動態模糊與電影級調色，支援 Webcam 雙手／四手對戰。">
   <link rel="icon" type="image/gif" href="./assets/studio-tabby.gif">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -884,7 +884,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         </div>
 
         <div class="set-sec">
-          <div class="set-title">3D 木偶選角（myassetroom 骨骼模型）</div>
+          <div class="set-title">3D 纖細球關節木偶選角（BJD 高精細模型）</div>
           <div class="slot-switch">
             <button type="button" class="slot-btn active p1" id="slotP1">編輯 P1 木偶</button>
             <button type="button" class="slot-btn p2" id="slotP2">編輯 P2 木偶</button>
@@ -903,7 +903,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         </div>
 
         <div class="set-sec">
-          <div class="set-title">AI 強度 &amp; 物理微調</div>
+          <div class="set-title">AI 強度 &amp; 電影光影微調</div>
           <div class="pill-row">
             <button type="button" class="chip-pill" data-ai="apprentice">見習 AI</button>
             <button type="button" class="chip-pill" data-ai="artisan">匠師 AI</button>
@@ -915,6 +915,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
           <div class="set-title">揮擊靈敏度 <span id="setSensVal">1.0×</span></div>
           <input type="range" id="sensSlider" min="0.6" max="1.8" step="0.1" value="1.0">
           <label class="toggle-line"><input type="checkbox" id="chkSpotlight" checked> 開啟舞台聚光燈加護（站入絲魂 1.8×）</label>
+          <label class="toggle-line"><input type="checkbox" id="chkCinemaFx" checked> 電影級渲染（平面反射・動態模糊・調色・HDRI）</label>
           <label class="toggle-line"><input type="checkbox" id="chkMirror" checked> 攝影機水平鏡像翻轉</label>
         </div>
       </div>
@@ -1088,7 +1089,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
   <script src="./oneirium/vendor/three.min.js"></script>
   <script src="./oneirium/vendor/GLTFLoader.js"></script>
   <script>
-// ===== config.js =====
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Configuration, 6 Real GLB Fighters & 4 3D Stages
    All 3D models & PBR textures curated from myassetroom.com CC0 collections.
@@ -1230,12 +1230,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       nameEn: 'Venetian Grand Opera',
       bgColor: 0x11090b,
       fogColor: 0x160b0e,
-      curtainTint: 0x9c1b28,
+      curtainTint: 0x7c1420,
       keyLight: 0xffdfad,
       fillLight: 0x5c3648,
       rimP1: 0xff7058,
       rimP2: 0x56f0d8,
-      floorTint: 0x8d6748,
+      floorTint: 0x523424,
       particleColor: 0xffe4a0,
     },
     noh: {
@@ -1244,12 +1244,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       nameEn: 'Kyoto Moonlit Noh',
       bgColor: 0x0b1320,
       fogColor: 0x111d2f,
-      curtainTint: 0x263954,
+      curtainTint: 0x16263b,
       keyLight: 0xdbeeff,
       fillLight: 0x3b4e68,
       rimP1: 0xffa870,
       rimP2: 0x7ef5e8,
-      floorTint: 0xa88258,
+      floorTint: 0x5e422c,
       particleColor: 0xffc6d6,
     },
     clockwork: {
@@ -1258,12 +1258,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       nameEn: 'Clockwork Belfry',
       bgColor: 0x120e09,
       fogColor: 0x1b140d,
-      curtainTint: 0x5b3a1e,
+      curtainTint: 0x4a2e16,
       keyLight: 0xffcc78,
       fillLight: 0x523a22,
       rimP1: 0xff9d4a,
       rimP2: 0xd4f28c,
-      floorTint: 0x7c5d3f,
+      floorTint: 0x4c3622,
       particleColor: 0xffb858,
     },
     starlit: {
@@ -1272,12 +1272,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       nameEn: 'Starlit Shadow Theatre',
       bgColor: 0x071019,
       fogColor: 0x0b1826,
-      curtainTint: 0x16384d,
+      curtainTint: 0x102a3b,
       keyLight: 0xbff5ff,
       fillLight: 0x234a62,
       rimP1: 0xff8088,
       rimP2: 0x62f7e0,
-      floorTint: 0x45606e,
+      floorTint: 0x243642,
       particleColor: 0x86fff0,
     },
   };
@@ -1301,13 +1301,13 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
     stringTension: 1.0,
     sensitivity: 1.0,
     spotlightBuff: true,
+    cinemaFx: true,
     camBackdrop: 'dim',     // 'dim' | 'clear' | 'hologram'
     mirrorCam: true,
   };
 })(window);
 
 
-// ===== audio.js =====
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Procedural Web Audio Theatrical Sound Engine
    ========================================================================== */
@@ -1548,35 +1548,2188 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 })(window);
 
 
-// ===== scene3d.js =====
 /* ==========================================================================
-   MARIONETTE · 懸絲決戰 3D — 50x Real-Time Three.js Grand Puppet Theatre
-   - Real CC0 Rigged 3D GLB Fighters from myassetroom.com (Gobkit) with full
-     AnimationMixer skeletal playback (Idle, Walk, Run, Attack, Special, Hit, Death)
-   - Real 3D Verlet / Catenary Silk Marionette Strings attached directly to live
-     3D skeleton bones (Head, Chest, Left Wrist, Right Weapon Wrist, Front Foot)
-   - Real 3D Carved Walnut & Brass Crossbars with hanging 3D tassels
-   - Real 1K/512px PBR Textures (Dark Paneled Wood, Velour Velvet, Gold Metal 048A)
-   - Real 3D Crystal Chandeliers (CrystalChandelier.glb) swaying on golden chains
-   - 4 Switchable 3D Theatre Stages (Opera, Moonlit Noh, Clockwork, Starlit)
-   - Volumetric Spotlight Cones, 3D Hex Shield, 3D Slash Arcs, 3D Particles & Debris
+   MARIONETTE · 懸絲決戰 3D — AAA Cinema Rendering Pipeline (renderFx.js)
+   Implements ALL 12 requested visual systems in Three.js r128:
+   1. Seamless Tileable Procedural Noise (fBm, Ridged, Wood-Grain, Brocade, Damascus)
+   2. Tangent-Space Procedural Normal Maps (Sobel height-to-normal)
+   3. Physically Calibrated Procedural Roughness Maps
+   4. Baked + Procedural Ambient Occlusion Maps (with auto uv2 propagation)
+   5. True HDRI Sky Dome + PMREM Image-Based Lighting (scene.environment)
+   6. High-Resolution Soft Shadows (2048px PCFSoftShadowMap + contact AO)
+   7. Real-Time Mirror-Camera Planar Reflection on PBR Stage Floor
+   8. Physically-Inspired Subsurface Scattering (SSS) on Porcelain, Velvet & Wax
+   9. GPU Shader Bokeh / Dust / Ember Particle Systems
+   10. Custom GLSL Volumetric Light Shafts (3D fBm dust + Fresnel soft edges)
+   11. Temporal + Velocity-Driven Post-Processing Motion Blur
+   12. ACES Filmic Bloom + Per-Stage 3-Way Cinema Color Grading & Vignette
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const MA = (global.MA = global.MA || {});
 
-  const STAGE_LIMIT_X = 4.65;
-  const CROSSBAR_BASE_Y = 3.88;
+  /* ========================================================================
+     1. DETERMINISTIC TILEABLE PROCEDURAL NOISE ENGINE
+     ======================================================================== */
+  const NoiseLib = {
+    hash2(x, y, seed) {
+      let h = (x * 374761393 + y * 668265263 + seed * 1442695041) | 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+    },
+
+    // Seamless periodic value noise on [0..period)
+    tileNoise(x, y, period, seed) {
+      const xi = Math.floor(x);
+      const yi = Math.floor(y);
+      const xf = x - xi;
+      const yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf);
+      const v = yf * yf * (3 - 2 * yf);
+      const x0 = ((xi % period) + period) % period;
+      const y0 = ((yi % period) + period) % period;
+      const x1 = (x0 + 1) % period;
+      const y1 = (y0 + 1) % period;
+      const a = this.hash2(x0, y0, seed);
+      const b = this.hash2(x1, y0, seed);
+      const c = this.hash2(x0, y1, seed);
+      const d = this.hash2(x1, y1, seed);
+      return (a + (b - a) * u) + ((c + (d - c) * u) - (a + (b - a) * u)) * v;
+    },
+
+    fbm(u, v, basePeriod, octaves, seed) {
+      let sum = 0;
+      let amp = 0.5;
+      let norm = 0;
+      let p = basePeriod;
+      for (let o = 0; o < octaves; o++) {
+        sum += amp * this.tileNoise(u * p, v * p, p, seed + o * 31);
+        norm += amp;
+        amp *= 0.5;
+        p *= 2;
+      }
+      return sum / norm;
+    },
+
+    ridged(u, v, basePeriod, octaves, seed) {
+      let sum = 0;
+      let amp = 0.5;
+      let norm = 0;
+      let p = basePeriod;
+      for (let o = 0; o < octaves; o++) {
+        const n = 1 - Math.abs(this.tileNoise(u * p, v * p, p, seed + o * 47) * 2 - 1);
+        sum += amp * n * n;
+        norm += amp;
+        amp *= 0.5;
+        p *= 2;
+      }
+      return sum / norm;
+    },
+  };
+
+  /* ========================================================================
+     2. PROCEDURAL PBR TEXTURE SYNTHESIZER (Albedo + Normal + Roughness + AO)
+     ======================================================================== */
+  function ensureAO(geo) {
+    if (geo && geo.attributes && geo.attributes.uv && !geo.attributes.uv2) {
+      geo.setAttribute('uv2', new THREE.BufferAttribute(geo.attributes.uv.array.slice(), 2));
+    }
+    return geo;
+  }
+
+  function makeTextureFromCanvas(canvas, repeatX, repeatY, isColor) {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+    tex.anisotropy = 4;
+    if (isColor) tex.encoding = THREE.sRGBEncoding;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  /**
+   * Generates a complete matched 4-map procedural PBR set from a height/albedo kernel.
+   * Uses Sobel 3x3 height differentiation for crisp tangent-space Normal Maps,
+   * multi-radius height difference for Ambient Occlusion, and micro-noise Roughness.
+   */
+  function generatePBRSet(size, repeatX, repeatY, normalStrength, kernel) {
+    const hBuf = new Float32Array(size * size);
+    const albC = document.createElement('canvas');
+    const rghC = document.createElement('canvas');
+    const aoC  = document.createElement('canvas');
+    const nrmC = document.createElement('canvas');
+    albC.width = rghC.width = aoC.width = nrmC.width = size;
+    albC.height = rghC.height = aoC.height = nrmC.height = size;
+
+    const albCtx = albC.getContext('2d');
+    const rghCtx = rghC.getContext('2d');
+    const aoCtx  = aoC.getContext('2d');
+    const nrmCtx = nrmC.getContext('2d');
+
+    const albImg = albCtx.createImageData(size, size);
+    const rghImg = rghCtx.createImageData(size, size);
+    const aoImg  = aoCtx.createImageData(size, size);
+    const nrmImg = nrmCtx.createImageData(size, size);
+
+    const out = { r: 200, g: 200, b: 200, h: 0.5, rough: 0.5, ao: 1.0 };
+
+    for (let y = 0; y < size; y++) {
+      const v = y / size;
+      for (let x = 0; x < size; x++) {
+        const u = x / size;
+        kernel(u, v, out);
+        const idx = y * size + x;
+        const p4 = idx * 4;
+        hBuf[idx] = out.h;
+
+        albImg.data[p4]     = Math.max(0, Math.min(255, out.r | 0));
+        albImg.data[p4 + 1] = Math.max(0, Math.min(255, out.g | 0));
+        albImg.data[p4 + 2] = Math.max(0, Math.min(255, out.b | 0));
+        albImg.data[p4 + 3] = 255;
+
+        const rg = Math.max(0, Math.min(255, (out.rough * 255) | 0));
+        rghImg.data[p4] = rghImg.data[p4 + 1] = rghImg.data[p4 + 2] = rg;
+        rghImg.data[p4 + 3] = 255;
+
+        const av = Math.max(0, Math.min(255, (out.ao * 255) | 0));
+        aoImg.data[p4] = aoImg.data[p4 + 1] = aoImg.data[p4 + 2] = av;
+        aoImg.data[p4 + 3] = 255;
+      }
+    }
+
+    // Sobel 3x3 height -> tangent-space normal + cavity AO refinement
+    const sampleH = (xx, yy) => hBuf[((yy + size) % size) * size + ((xx + size) % size)];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const tl = sampleH(x - 1, y - 1), tc = sampleH(x, y - 1), tr = sampleH(x + 1, y - 1);
+        const ml = sampleH(x - 1, y),     mc = sampleH(x, y),     mr = sampleH(x + 1, y);
+        const bl = sampleH(x - 1, y + 1), bc = sampleH(x, y + 1), br = sampleH(x + 1, y + 1);
+
+        const dX = (tr + 2 * mr + br) - (tl + 2 * ml + bl);
+        const dY = (bl + 2 * bc + br) - (tl + 2 * tc + tr);
+        let nx = -dX * normalStrength;
+        let ny = -dY * normalStrength;
+        let nz = 1.0;
+        const inv = 1 / Math.hypot(nx, ny, nz);
+        nx *= inv; ny *= inv; nz *= inv;
+
+        const p4 = (y * size + x) * 4;
+        nrmImg.data[p4]     = ((nx * 0.5 + 0.5) * 255) | 0;
+        nrmImg.data[p4 + 1] = ((ny * 0.5 + 0.5) * 255) | 0;
+        nrmImg.data[p4 + 2] = ((nz * 0.5 + 0.5) * 255) | 0;
+        nrmImg.data[p4 + 3] = 255;
+
+        // Subtle local concavity AO darkening from surrounding height neighborhood
+        const avgNbr = (tl + tc + tr + ml + mr + bl + bc + br) * 0.125;
+        const cavity = Math.max(0, Math.min(1, 1 - Math.max(0, avgNbr - mc) * 3.8));
+        const curAo = aoImg.data[p4] / 255;
+        const finalAo = Math.max(25, Math.min(255, (curAo * (0.68 + 0.32 * cavity) * 255) | 0));
+        aoImg.data[p4] = aoImg.data[p4 + 1] = aoImg.data[p4 + 2] = finalAo;
+      }
+    }
+
+    albCtx.putImageData(albImg, 0, 0);
+    rghCtx.putImageData(rghImg, 0, 0);
+    aoCtx.putImageData(aoImg, 0, 0);
+    nrmCtx.putImageData(nrmImg, 0, 0);
+
+    return {
+      map:          makeTextureFromCanvas(albC, repeatX, repeatY, true),
+      normalMap:    makeTextureFromCanvas(nrmC, repeatX, repeatY, false),
+      roughnessMap: makeTextureFromCanvas(rghC, repeatX, repeatY, false),
+      aoMap:        makeTextureFromCanvas(aoC,  repeatX, repeatY, false),
+    };
+  }
+
+  function buildProceduralPBRAtlas() {
+    // 1. Hand-Waxed Parquet Walnut Stage Floor (256px crisp procedural noise + plank bevels)
+    const wood = generatePBRSet(256, 5, 3, 2.8, (u, v, o) => {
+      const cols = 4, rows = 8;
+      const gx = u * cols;
+      const gy = v * rows + (Math.floor(gx) % 2) * 0.5;
+      const fx = gx - Math.floor(gx);
+      const fy = gy - Math.floor(gy);
+      const seamX = Math.min(fx, 1 - fx);
+      const seamY = Math.min(fy, 1 - fy);
+      const seam = Math.min(1, Math.min(seamX * 26, seamY * 34));
+      const plankSeed = Math.floor(gx) * 19 + Math.floor(gy) * 53;
+      const plankTint = 0.86 + NoiseLib.hash2(Math.floor(gx), Math.floor(gy), 7) * 0.28;
+      const grainN = NoiseLib.fbm(u * 2, v * 0.5, 6, 4, 11 + (plankSeed % 17));
+      const rings = 0.5 + 0.5 * Math.sin((u * 38 + grainN * 7.5) * Math.PI);
+      const fine = NoiseLib.fbm(u, v, 16, 3, 91);
+      const shade = (0.72 + rings * 0.24 + fine * 0.12) * plankTint * (0.45 + 0.55 * seam);
+      o.r = 112 * shade;
+      o.g = 74 * shade;
+      o.b = 48 * shade;
+      o.h = (0.25 + 0.55 * seam) + rings * 0.14 + fine * 0.06;
+      o.rough = 0.22 + (1 - seam) * 0.55 + (1 - rings) * 0.14 + fine * 0.08;
+      o.ao = 0.36 + 0.64 * seam;
+    });
+
+    // 2. Sculpted Bisque Porcelain (Slender BJD Puppet Skin & Masks)
+    const porcelain = generatePBRSet(256, 2, 2, 0.9, (u, v, o) => {
+      const n1 = NoiseLib.fbm(u, v, 6, 4, 201);
+      const micro = NoiseLib.fbm(u, v, 24, 3, 255);
+      const craze = NoiseLib.ridged(u, v, 5, 3, 307);
+      const glaze = 0.92 + n1 * 0.06 + micro * 0.03;
+      o.r = 248 * glaze;
+      o.g = 238 * glaze;
+      o.b = 228 * glaze;
+      o.h = 0.52 + micro * 0.12 + (craze > 0.88 ? -0.14 : 0);
+      o.rough = 0.20 + micro * 0.14 + (craze > 0.88 ? 0.22 : 0);
+      o.ao = 0.88 + 0.12 * n1;
+    });
+
+    // 3. Haute-Couture Venetian Brocade Silk Weave (Puppet Garments & Coattails)
+    const brocade = generatePBRSet(256, 4, 4, 2.2, (u, v, o) => {
+      const dx = Math.abs(((u * 8) % 1) - 0.5) * 2;
+      const dy = Math.abs(((v * 8) % 1) - 0.5) * 2;
+      const diamond = Math.max(0, 1 - (dx + dy));
+      const emboss = Math.sin(diamond * Math.PI);
+      const weave = 0.5 + 0.25 * Math.sin(u * 256 * Math.PI * 0.5) * Math.sin(v * 256 * Math.PI * 0.5);
+      const foldN = NoiseLib.fbm(u, v, 8, 4, 409);
+      const vShade = 0.78 + emboss * 0.24 + foldN * 0.12;
+      o.r = 228 * vShade;
+      o.g = 222 * vShade;
+      o.b = 216 * vShade;
+      o.h = 0.35 + emboss * 0.42 + weave * 0.15 + foldN * 0.08;
+      o.rough = 0.62 - emboss * 0.28 + foldN * 0.14;
+      o.ao = 0.68 + 0.32 * (0.5 + emboss * 0.5);
+    });
+
+    // 4. Crushed Theatre Velvet (Pleated Side Curtains & Royal Capes)
+    const velvet = generatePBRSet(256, 3, 4, 2.4, (u, v, o) => {
+      const nap = NoiseLib.fbm(u, v, 10, 4, 512);
+      const fine = NoiseLib.fbm(u, v, 28, 3, 577);
+      const pleat = 0.5 + 0.5 * Math.sin(u * Math.PI * 16 + nap * 1.4);
+      const s = 0.64 + pleat * 0.28 + fine * 0.12;
+      o.r = 218 * s;
+      o.g = 205 * s;
+      o.b = 208 * s;
+      o.h = 0.3 + pleat * 0.48 + fine * 0.22;
+      o.rough = 0.76 + (1 - pleat) * 0.16 + fine * 0.08;
+      o.ao = 0.50 + 0.50 * pleat;
+    });
+
+    // 5. Chased Antique Filigree Gold & Brass (Crossbars, Masks, Armor Trim)
+    const gold = generatePBRSet(256, 2, 2, 2.1, (u, v, o) => {
+      const hammer = NoiseLib.ridged(u, v, 10, 4, 619);
+      const scratch = NoiseLib.fbm(u * 4, v * 0.5, 12, 3, 661);
+      const patina = NoiseLib.fbm(u, v, 6, 3, 701);
+      const s = 0.80 + hammer * 0.22 - (1 - patina) * 0.14;
+      o.r = 248 * s;
+      o.g = 214 * s;
+      o.b = 132 * s;
+      o.h = 0.4 + hammer * 0.38 + scratch * 0.14;
+      o.rough = 0.18 + (1 - hammer) * 0.24 + (1 - patina) * 0.22;
+      o.ao = 0.65 + 0.35 * hammer;
+    });
+
+    // 6. Folded Damascus Blade Steel (Rapiers, Sabers, Halberd, Scythe)
+    const steel = generatePBRSet(256, 2, 6, 1.9, (u, v, o) => {
+      const warp = NoiseLib.fbm(u, v, 6, 4, 809);
+      const wave = 0.5 + 0.5 * Math.sin((u * 18 + warp * 5.2) * Math.PI);
+      const brush = NoiseLib.fbm(u * 0.5, v * 4, 16, 2, 853);
+      const s = 0.72 + wave * 0.22 + brush * 0.08;
+      o.r = 224 * s;
+      o.g = 232 * s;
+      o.b = 242 * s;
+      o.h = 0.45 + wave * 0.25 + brush * 0.12;
+      o.rough = 0.14 + (1 - wave) * 0.20 + brush * 0.08;
+      o.ao = 0.78 + 0.22 * wave;
+    });
+
+    return { wood, porcelain, brocade, velvet, gold, steel };
+  }
+
+  /* ========================================================================
+     3. PHYSICALLY-INSPIRED SUBSURFACE SCATTERING (SSS) INJECTION
+     ======================================================================== */
+  function applySubsurfaceScattering(mat, { color = 0xffb8a0, power = 3.2, scale = 0.58, distortion = 0.42, ambient = 0.16 } = {}) {
+    const sssCol = new THREE.Color(color);
+    mat.userData.sss = { color: sssCol, power, scale, distortion, ambient };
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uSssColor = { value: sssCol };
+      shader.uniforms.uSssParams = { value: new THREE.Vector4(power, scale, distortion, ambient) };
+      shader.fragmentShader =
+        `uniform vec3 uSssColor;\nuniform vec4 uSssParams;\n` +
+        shader.fragmentShader.replace(
+          '#include <lights_fragment_end>',
+          `#include <lights_fragment_end>
+          {
+            // Subsurface Scattering (SSS): wrap diffuse + backlit translucent scatter + warm rim bleed
+            vec3 sssView = normalize(vViewPosition);
+            vec3 sssN = normalize(normal);
+            float rimTrans = pow(1.0 - max(dot(sssN, sssView), 0.0), 2.4);
+            vec3 keyDirView = normalize(vec3(0.28, 0.72, 0.62));
+            vec3 backH = normalize(keyDirView + sssN * uSssParams.z);
+            float backScatter = pow(clamp(dot(sssView, -backH), 0.0, 1.0), uSssParams.x) * uSssParams.y;
+            float wrapDiff = max(0.0, (dot(sssN, keyDirView) + 0.55) / 1.55);
+            vec3 sssTerm = uSssColor * (backScatter + rimTrans * 0.42 * uSssParams.y + wrapDiff * uSssParams.w);
+            reflectedLight.directDiffuse += sssTerm * diffuseColor.rgb;
+          }`
+        );
+    };
+    mat.customProgramCacheKey = () => `sss_${sssCol.getHexString()}_${power}_${scale}`;
+    return mat;
+  }
+
+  /* ========================================================================
+     4. PROCEDURAL HDRI SKY ENVIRONMENT (PMREM IBL + VISIBLE SKY VAULT DOME)
+     ======================================================================== */
+  const HDRI_PALETTES = {
+    opera: {
+      zenith: 0x0b0510, horizon: 0x5c241c, nadir: 0x160908,
+      sunCol: 0xffc872, sunDir: [0.22, 0.34, -0.91],
+      cloudCol: 0x9c4632, glowA: 0xff9e58, glowB: 0x58c4d8,
+      stars: 0.35,
+    },
+    noh: {
+      zenith: 0x04091a, horizon: 0x1c345c, nadir: 0x080f1c,
+      sunCol: 0xfff0cc, sunDir: [0.0, 0.38, -0.92],
+      cloudCol: 0x3b5c8c, glowA: 0xdbeeff, glowB: 0xff9c72,
+      stars: 0.95,
+    },
+    clockwork: {
+      zenith: 0x0e0a06, horizon: 0x6b4319, nadir: 0x181109,
+      sunCol: 0xffcf6a, sunDir: [-0.28, 0.36, -0.89],
+      cloudCol: 0x9c682c, glowA: 0xffb852, glowB: 0xd4f28c,
+      stars: 0.25,
+    },
+    starlit: {
+      zenith: 0x030714, horizon: 0x0e334a, nadir: 0x050d16,
+      sunCol: 0x8af7eb, sunDir: [0.14, 0.42, -0.89],
+      cloudCol: 0x1e6078, glowA: 0x62f7e0, glowB: 0xd4f28c,
+      stars: 1.0,
+    },
+  };
+
+  class HDRISkyManager {
+    constructor(renderer, scene) {
+      this.renderer = renderer;
+      this.scene = scene;
+      this.pmrem = new THREE.PMREMGenerator(renderer);
+      this.pmrem.compileEquirectangularShader();
+      this.cache = new Map();
+
+      // Visible procedural HDRI Sky Dome rendered behind the theatre arches
+      this.skyUniforms = {
+        uTime:     { value: 0 },
+        uZenith:   { value: new THREE.Color(0x0b0510) },
+        uHorizon:  { value: new THREE.Color(0x5c241c) },
+        uNadir:    { value: new THREE.Color(0x160908) },
+        uSunCol:   { value: new THREE.Color(0xffc872) },
+        uCloudCol: { value: new THREE.Color(0x9c4632) },
+        uSunDir:   { value: new THREE.Vector3(0.22, 0.34, -0.91).normalize() },
+        uStars:    { value: 0.35 },
+      };
+
+      this.skyDome = new THREE.Mesh(
+        new THREE.SphereGeometry(48, 36, 24),
+        new THREE.ShaderMaterial({
+          side: THREE.BackSide,
+          depthWrite: false,
+          fog: false,
+          uniforms: this.skyUniforms,
+          vertexShader: `
+            varying vec3 vWorldDir;
+            void main() {
+              vWorldDir = normalize(position);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uZenith;
+            uniform vec3 uHorizon;
+            uniform vec3 uNadir;
+            uniform vec3 uSunCol;
+            uniform vec3 uCloudCol;
+            uniform vec3 uSunDir;
+            uniform float uStars;
+            varying vec3 vWorldDir;
+
+            float hash(vec2 p) {
+              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+            }
+            float vnoise(vec2 p) {
+              vec2 i = floor(p), f = fract(p);
+              vec2 u = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                u.y
+              );
+            }
+            float fbm(vec2 p) {
+              float s = 0.0, a = 0.5;
+              for (int i = 0; i < 4; i++) { s += a * vnoise(p); p *= 2.04; a *= 0.5; }
+              return s;
+            }
+
+            void main() {
+              vec3 d = normalize(vWorldDir);
+              float h = d.y;
+              vec3 col = h >= 0.0
+                ? mix(uHorizon, uZenith, pow(clamp(h, 0.0, 1.0), 0.58))
+                : mix(uHorizon, uNadir, pow(clamp(-h * 2.2, 0.0, 1.0), 0.65));
+
+              // Atmospheric Mie scattering halo around celestial key
+              float sunDot = max(dot(d, normalize(uSunDir)), 0.0);
+              col += uSunCol * (pow(sunDot, 10.0) * 0.42 + pow(sunDot, 96.0) * 1.15);
+
+              // Animated procedural fBm clouds across upper HDRI sky vault
+              if (h > -0.05) {
+                vec2 uv = d.xz / (max(0.14, h + 0.28)) * 1.35 + vec2(uTime * 0.018, uTime * 0.006);
+                float c = fbm(uv);
+                float cloudMask = smoothstep(0.42, 0.78, c) * smoothstep(-0.04, 0.25, h) * (1.0 - smoothstep(0.65, 0.98, h));
+                vec3 litCloud = mix(uCloudCol, uSunCol * 1.15, pow(sunDot, 3.0) * 0.65);
+                col = mix(col, litCloud, cloudMask * 0.55);
+              }
+
+              // Fine HDRI starfield
+              if (uStars > 0.05 && h > 0.02) {
+                vec2 suv = floor(d.xz / (h + 0.35) * 165.0);
+                float st = hash(suv);
+                if (st > 0.992) {
+                  float tw = 0.55 + 0.45 * sin(uTime * 2.4 + st * 90.0);
+                  col += vec3(1.0, 0.96, 0.88) * tw * uStars * smoothstep(0.02, 0.24, h);
+                }
+              }
+
+              // Balanced linear-space HDRI sky vault (atmospheric backdrop so front-lit porcelain puppets pop!)
+              vec3 linCol = pow(max(col, vec3(0.0)), vec3(2.2)) * 0.34;
+              gl_FragColor = vec4(linCol, 1.0);
+            }
+          `,
+        })
+      );
+      this.scene.add(this.skyDome);
+    }
+
+    _buildEquirectangularHDRI(pal) {
+      // Synthesize a 512x256 equirectangular HDRI panorama (sky vault + clouds + theatrical studio softboxes)
+      // Safe for Three.js r128 PMREMGenerator.fromEquirectangular (clean sRGB -> linear -> RGBE encoding, zero NaN!)
+      const w = 512, h = 256;
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const g = c.getContext('2d');
+
+      const zCol = new THREE.Color(pal.zenith);
+      const hCol = new THREE.Color(pal.horizon);
+      const nCol = new THREE.Color(pal.nadir);
+      const sCol = new THREE.Color(pal.sunCol);
+      const aCol = new THREE.Color(pal.glowA);
+      const bCol = new THREE.Color(pal.glowB);
+
+      // Base theatrical sky dome vertical gradient (lifted for rich IBL ambient bounce)
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0.00, '#' + zCol.clone().lerp(hCol, 0.35).getHexString());
+      grad.addColorStop(0.42, '#' + hCol.clone().lerp(new THREE.Color(0xffffff), 0.16).getHexString());
+      grad.addColorStop(0.55, '#' + hCol.clone().lerp(nCol, 0.45).getHexString());
+      grad.addColorStop(1.00, '#' + nCol.clone().lerp(hCol, 0.22).getHexString());
+      g.fillStyle = grad;
+      g.fillRect(0, 0, w, h);
+
+      const addSoftbox = (cx, cy, rx, ry, colHex, alpha) => {
+        g.save();
+        g.translate(cx, cy);
+        g.scale(1, ry / rx);
+        const rg = g.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
+        const col = new THREE.Color(colHex);
+        const r = Math.round(col.r * 255), gr = Math.round(col.g * 255), bl = Math.round(col.b * 255);
+        rg.addColorStop(0.0, `rgba(${r},${gr},${bl},${alpha})`);
+        rg.addColorStop(0.45, `rgba(${r},${gr},${bl},${alpha * 0.55})`);
+        rg.addColorStop(1.0, `rgba(${r},${gr},${bl},0)`);
+        g.fillStyle = rg;
+        g.beginPath();
+        g.arc(0, 0, rx, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      };
+
+      // Hero Front-Upper Theatrical Key Softbox (+Z hemisphere -> u ≈ 0.25/0.75 depending on convention; place strong bright wraps)
+      addSoftbox(w * 0.25, h * 0.28, 125, 72, 0xfff4df, 0.95);
+      addSoftbox(w * 0.75, h * 0.30, 120, 70, 0xfff0d2, 0.92);
+      // Overhead Grand Chandelier Warm Specular Strip
+      addSoftbox(w * 0.50, h * 0.14, 180, 48, 0xffe4aa, 0.85);
+      // Celestial Sun/Moon Key Halo
+      addSoftbox(w * 0.52, h * 0.36, 95, 55, '#' + sCol.getHexString(), 0.90);
+      // P1 Warm Stage Wing Rim & P2 Cool Stage Wing Rim
+      addSoftbox(w * 0.12, h * 0.46, 80, 56, '#' + aCol.getHexString(), 0.78);
+      addSoftbox(w * 0.88, h * 0.46, 80, 56, '#' + bCol.getHexString(), 0.78);
+      // Warm Polished Stage Footlight Bounce from below
+      addSoftbox(w * 0.50, h * 0.78, 220, 52, 0xffd28e, 0.52);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.encoding = THREE.sRGBEncoding;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    applyTheme(stageId) {
+      const pal = HDRI_PALETTES[stageId] || HDRI_PALETTES.opera;
+      this.skyUniforms.uZenith.value.setHex(pal.zenith);
+      this.skyUniforms.uHorizon.value.setHex(pal.horizon);
+      this.skyUniforms.uNadir.value.setHex(pal.nadir);
+      this.skyUniforms.uSunCol.value.setHex(pal.sunCol);
+      this.skyUniforms.uCloudCol.value.setHex(pal.cloudCol);
+      this.skyUniforms.uSunDir.value.set(pal.sunDir[0], pal.sunDir[1], pal.sunDir[2]).normalize();
+      this.skyUniforms.uStars.value = pal.stars;
+
+      let envTex = this.cache.get(stageId);
+      if (!envTex) {
+        const eqTex = this._buildEquirectangularHDRI(pal);
+        const rt = this.pmrem.fromEquirectangular(eqTex);
+        envTex = rt.texture;
+        eqTex.dispose();
+        this.cache.set(stageId, envTex);
+      }
+      this.scene.environment = envTex;
+    }
+
+    update(time) {
+      this.skyUniforms.uTime.value = time;
+    }
+  }
+
+  /* ========================================================================
+     5. REAL-TIME PLANAR REFLECTION FLOOR (Mirror Camera + Fresnel PBR Parquet)
+     ======================================================================== */
+  class PlanarReflectionSystem {
+    constructor(renderer, scene, floorMaterial) {
+      this.renderer = renderer;
+      this.scene = scene;
+      this.enabled = true;
+      this.rt = new THREE.WebGLRenderTarget(384, 384, {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        format: THREE.RGBAFormat,
+      });
+      this.mirrorCamera = new THREE.PerspectiveCamera();
+      this.textureMatrix = new THREE.Matrix4();
+      this.biasMatrix = new THREE.Matrix4().set(
+        0.5, 0.0, 0.0, 0.5,
+        0.0, 0.5, 0.0, 0.5,
+        0.0, 0.0, 0.5, 0.5,
+        0.0, 0.0, 0.0, 1.0
+      );
+      this.reflectStrength = { value: 0.70 };
+      this._injectIntoFloorMaterial(floorMaterial);
+    }
+
+    _injectIntoFloorMaterial(mat) {
+      const mirrorTex = this.rt.texture;
+      const texMat = this.textureMatrix;
+      const reflStr = this.reflectStrength;
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.uPlanarTex = { value: mirrorTex };
+        shader.uniforms.uPlanarMatrix = { value: texMat };
+        shader.uniforms.uPlanarStrength = reflStr;
+
+        shader.vertexShader =
+          `uniform mat4 uPlanarMatrix;\nvarying vec4 vPlanarUv;\n` +
+          shader.vertexShader.replace(
+            '#include <project_vertex>',
+            `#include <project_vertex>
+             vec4 wpPlanar = modelMatrix * vec4(transformed, 1.0);
+             vPlanarUv = uPlanarMatrix * wpPlanar;`
+          );
+
+        shader.fragmentShader =
+          `uniform sampler2D uPlanarTex;\nuniform float uPlanarStrength;\nvarying vec4 vPlanarUv;\n` +
+          shader.fragmentShader.replace(
+            '#include <dithering_fragment>',
+            `{
+               // Real-Time Linear Planar Reflection perturbed by PBR wood normal & Fresnel
+               vec2 ruv = vPlanarUv.xy / max(0.0001, vPlanarUv.w);
+               vec3 nV = normalize(normal);
+               vec3 vV = normalize(vViewPosition);
+               vec2 distort = nV.xz * 0.012;
+               vec2 uv0 = clamp(ruv + distort, 0.002, 0.998);
+               vec2 off = vec2(0.0022, 0.0030) * (0.35 + roughnessFactor);
+               vec3 refl = texture2D(uPlanarTex, uv0).rgb * 0.44
+                 + texture2D(uPlanarTex, clamp(uv0 + vec2(off.x, 0.0), 0.002, 0.998)).rgb * 0.14
+                 + texture2D(uPlanarTex, clamp(uv0 - vec2(off.x, 0.0), 0.002, 0.998)).rgb * 0.14
+                 + texture2D(uPlanarTex, clamp(uv0 + vec2(0.0, off.y), 0.002, 0.998)).rgb * 0.14
+                 + texture2D(uPlanarTex, clamp(uv0 - vec2(0.0, off.y), 0.002, 0.998)).rgb * 0.14;
+               float fresnel = 0.30 + 0.70 * pow(1.0 - max(dot(nV, vV), 0.0), 2.2);
+               float smoothMask = clamp(1.0 - roughnessFactor * 0.78, 0.24, 1.0);
+               float edgeFade = smoothstep(0.0, 0.06, uv0.x) * smoothstep(1.0, 0.94, uv0.x) * smoothstep(0.0, 0.06, uv0.y) * smoothstep(1.0, 0.94, uv0.y);
+               float blend = clamp(fresnel * smoothMask * uPlanarStrength * edgeFade, 0.0, 0.68);
+               gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * 0.42 + refl * 1.05, blend);
+             }
+             #include <dithering_fragment>`
+          );
+      };
+      mat.customProgramCacheKey = () => 'planar_reflection_pbr_floor_v3';
+    }
+
+    render(mainCamera, lookTarget, hiddenObjects) {
+      if (!this.enabled) {
+        this.reflectStrength.value = 0;
+        return;
+      }
+      this.reflectStrength.value = 0.70;
+
+      this.mirrorCamera.fov = mainCamera.fov;
+      this.mirrorCamera.aspect = mainCamera.aspect;
+      this.mirrorCamera.near = mainCamera.near;
+      this.mirrorCamera.far = mainCamera.far;
+      this.mirrorCamera.position.set(mainCamera.position.x, -mainCamera.position.y, mainCamera.position.z);
+      this.mirrorCamera.up.set(0, -1, 0);
+      this.mirrorCamera.lookAt(lookTarget.x, -lookTarget.y, lookTarget.z);
+      this.mirrorCamera.updateMatrixWorld(true);
+      this.mirrorCamera.updateProjectionMatrix();
+
+      this.textureMatrix.copy(this.biasMatrix);
+      this.textureMatrix.multiply(this.mirrorCamera.projectionMatrix);
+      this.textureMatrix.multiply(this.mirrorCamera.matrixWorldInverse);
+
+      const prevVis = hiddenObjects.map((o) => o.visible);
+      hiddenObjects.forEach((o) => { o.visible = false; });
+
+      const prevTarget = this.renderer.getRenderTarget();
+      const prevShadow = this.renderer.shadowMap.autoUpdate;
+      this.renderer.shadowMap.autoUpdate = false;
+      this.renderer.setRenderTarget(this.rt);
+      this.renderer.clear();
+      this.renderer.render(this.scene, this.mirrorCamera);
+      this.renderer.setRenderTarget(prevTarget);
+      this.renderer.shadowMap.autoUpdate = prevShadow;
+
+      hiddenObjects.forEach((o, i) => { o.visible = prevVis[i]; });
+    }
+  }
+
+  /* ========================================================================
+     6. TRUE CUSTOM GLSL VOLUMETRIC LIGHT SHAFTS (3D fBm Dust + Soft Fresnel)
+     ======================================================================== */
+  function createVolumetricBeamMaterial(colorHex, opacity = 0.12) {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uColor:   { value: new THREE.Color(colorHex) },
+        uOpacity: { value: opacity },
+        uTime:    { value: 0 },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        varying vec3 vWorldPos;
+        void main() {
+          vUv = uv;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormalV = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        uniform float uTime;
+        varying vec2 vUv;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        varying vec3 vWorldPos;
+
+        float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vn(vec2 p){
+          vec2 i = floor(p), f = fract(p), u = f*f*(3.0-2.0*f);
+          return mix(mix(h2(i), h2(i+vec2(1.,0.)), u.x), mix(h2(i+vec2(0.,1.)), h2(i+vec2(1.,1.)), u.x), u.y);
+        }
+
+        void main() {
+          float ndv = abs(dot(normalize(vNormalV), normalize(vViewDir)));
+          float edgeSoft = pow(clamp(ndv, 0.0, 1.0), 2.3);
+          float vert = smoothstep(0.0, 0.24, vUv.y) * smoothstep(1.0, 0.45, vUv.y);
+          float topBoost = 0.55 + 0.70 * vUv.y;
+          float n1 = vn(vWorldPos.xy * 1.15 + vec2(uTime * 0.14, -uTime * 0.22));
+          float n2 = vn(vWorldPos.xy * 2.6 - vec2(uTime * 0.18, uTime * 0.12));
+          float dust = 0.72 + 0.36 * (n1 * 0.65 + n2 * 0.35);
+          float alpha = edgeSoft * vert * topBoost * dust * uOpacity;
+          vec3 linCol = pow(uColor, vec3(2.0));
+          gl_FragColor = vec4(linCol * (0.85 + 0.35 * vUv.y), alpha);
+        }
+      `,
+    });
+  }
+
+  /* ========================================================================
+     7. GPU BOKEH & ATMOSPHERIC DUST PARTICLE SYSTEM (Delicate Theatre Motes)
+     ======================================================================== */
+  function createBokehDustSystem(count = 150) {
+    const pos = new Float32Array(count * 3);
+    const sizes = new Float32Array(count);
+    const phases = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3]     = (Math.random() - 0.5) * 11.5;
+      pos[i * 3 + 1] = 0.25 + Math.random() * 5.2;
+      pos[i * 3 + 2] = -3.0 + Math.random() * 5.0;
+      sizes[i] = 2.4 + Math.random() * 4.8;
+      phases[i] = Math.random() * Math.PI * 2;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+
+    const mat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime:  { value: 0 },
+        uColor: { value: new THREE.Color(0xffe4a0) },
+      },
+      vertexShader: `
+        attribute float aSize;
+        attribute float aPhase;
+        uniform float uTime;
+        varying float vAlpha;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          float tw = 0.38 + 0.62 * sin(uTime * 2.1 + aPhase);
+          vAlpha = tw * clamp(1.0 - abs(position.z) * 0.14, 0.25, 1.0);
+          gl_PointSize = aSize * (10.0 / max(2.5, -mv.z));
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        varying float vAlpha;
+        void main() {
+          vec2 c = gl_PointCoord - 0.5;
+          float r = length(c);
+          if (r > 0.5) discard;
+          float core = smoothstep(0.42, 0.0, r);
+          float bokehRing = smoothstep(0.5, 0.34, r) * 0.32;
+          vec3 col = mix(pow(uColor, vec3(2.0)), vec3(1.0), core * 0.55);
+          gl_FragColor = vec4(col, (core * 0.55 + bokehRing) * vAlpha * 0.52);
+        }
+      `,
+    });
+    return new THREE.Points(geo, mat);
+  }
+
+  /* ========================================================================
+     8. POST-PROCESSING PIPELINE: MOTION BLUR + SPECULAR BLOOM + COLOR GRADE
+        (Operates in Linear HDR -> ACES Filmic -> Linear-to-sRGB Gamma -> Grade!)
+     ======================================================================== */
+  const COLOR_GRADES = {
+    opera:     { lift: [0.008, 0.002, 0.004], gain: [1.05, 1.00, 0.94], contrast: 1.05, sat: 1.12, vig: 0.24 },
+    noh:       { lift: [0.000, 0.005, 0.015], gain: [0.96, 1.01, 1.07], contrast: 1.05, sat: 1.08, vig: 0.22 },
+    clockwork: { lift: [0.012, 0.006, 0.000], gain: [1.08, 1.01, 0.90], contrast: 1.06, sat: 1.10, vig: 0.24 },
+    starlit:   { lift: [0.000, 0.008, 0.016], gain: [0.95, 1.04, 1.07], contrast: 1.06, sat: 1.14, vig: 0.22 },
+  };
+
+  class PostProcessPipeline {
+    constructor(renderer) {
+      this.renderer = renderer;
+      this.enabled = true;
+      this.width = 1;
+      this.height = 1;
+
+      const rtOpts = {
+        minFilter: THREE.LinearFilter,
+        magFilter: THREE.LinearFilter,
+        format: THREE.RGBAFormat,
+      };
+      this.sceneRT = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+      this.accumA  = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+      this.accumB  = new THREE.WebGLRenderTarget(2, 2, rtOpts);
+      this.ping = true;
+      this.firstFrame = true;
+
+      this.fsScene = new THREE.Scene();
+      this.fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      this.accumMat = new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: {
+          uCurTex:  { value: null },
+          uPrevTex: { value: null },
+          uBlend:   { value: 0.0 },
+        },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: `
+          uniform sampler2D uCurTex;
+          uniform sampler2D uPrevTex;
+          uniform float uBlend;
+          varying vec2 vUv;
+          void main() {
+            vec4 cur = texture2D(uCurTex, vUv);
+            vec4 prv = texture2D(uPrevTex, vUv);
+            gl_FragColor = mix(cur, prv, uBlend);
+          }
+        `,
+      });
+
+      this.gradeMat = new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: {
+          tDiffuse:    { value: null },
+          uTexel:      { value: new THREE.Vector2(1 / 1024, 1 / 768) },
+          uMotionVec:  { value: new THREE.Vector2(0, 0) },
+          uRadialBlur: { value: 0.0 },
+          uLift:       { value: new THREE.Vector3(0.008, 0.002, 0.004) },
+          uGain:       { value: new THREE.Vector3(1.05, 1.00, 0.94) },
+          uContrast:   { value: 1.05 },
+          uSat:        { value: 1.12 },
+          uVig:        { value: 0.24 },
+          uTime:       { value: 0 },
+        },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: `
+          uniform sampler2D tDiffuse;
+          uniform vec2 uTexel;
+          uniform vec2 uMotionVec;
+          uniform float uRadialBlur;
+          uniform vec3 uLift;
+          uniform vec3 uGain;
+          uniform float uContrast;
+          uniform float uSat;
+          uniform float uVig;
+          uniform float uTime;
+          varying vec2 vUv;
+
+          vec3 acesFilmic(vec3 x) {
+            return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+          }
+
+          void main() {
+            // 1. Directional & Radial Velocity Motion Blur (5-tap cinema shutter in Linear Space)
+            vec2 dir = uMotionVec + (vUv - 0.5) * uRadialBlur;
+            vec3 col = texture2D(tDiffuse, vUv).rgb * 0.40;
+            col += texture2D(tDiffuse, clamp(vUv + dir * 0.5,  0.001, 0.999)).rgb * 0.21;
+            col += texture2D(tDiffuse, clamp(vUv - dir * 0.5,  0.001, 0.999)).rgb * 0.21;
+            col += texture2D(tDiffuse, clamp(vUv + dir * 1.15, 0.001, 0.999)).rgb * 0.09;
+            col += texture2D(tDiffuse, clamp(vUv - dir * 1.15, 0.001, 0.999)).rgb * 0.09;
+
+            // 2. Soft Specular Cinema Bloom (extracts bright linear highlights)
+            vec2 bOff = uTexel * 3.5;
+            vec3 s1 = texture2D(tDiffuse, clamp(vUv + vec2( bOff.x,  bOff.y), 0.001, 0.999)).rgb;
+            vec3 s2 = texture2D(tDiffuse, clamp(vUv + vec2(-bOff.x,  bOff.y), 0.001, 0.999)).rgb;
+            vec3 s3 = texture2D(tDiffuse, clamp(vUv + vec2( bOff.x, -bOff.y), 0.001, 0.999)).rgb;
+            vec3 s4 = texture2D(tDiffuse, clamp(vUv + vec2(-bOff.x, -bOff.y), 0.001, 0.999)).rgb;
+            vec3 s5 = texture2D(tDiffuse, clamp(vUv + vec2( bOff.x * 2.2, 0.0), 0.001, 0.999)).rgb;
+            vec3 s6 = texture2D(tDiffuse, clamp(vUv + vec2(-bOff.x * 2.2, 0.0), 0.001, 0.999)).rgb;
+            vec3 bAvg = (s1 + s2 + s3 + s4 + s5 + s6) / 6.0;
+            float bLum = dot(bAvg, vec3(0.2126, 0.7152, 0.0722));
+            vec3 bloom = max(bAvg - vec3(0.55), vec3(0.0)) * smoothstep(0.45, 1.0, bLum) * 0.42;
+            col += bloom;
+
+            // 3. Linear Exposure + ACES Filmic Tone Mapping -> TRUE Linear-to-sRGB Gamma Encoding!
+            col = acesFilmic(max(vec3(0.0), col * 0.94 * uGain));
+            col = pow(col, vec3(1.0 / 2.2));
+
+            // 4. 3-Way Cinema Color Grade (Lift / S-Curve Contrast / Vibrance / Split-Toning)
+            col = clamp(col + uLift, 0.0, 1.0);
+            col = mix(col, col * col * (3.0 - 2.0 * col), clamp((uContrast - 1.0) * 1.3, 0.0, 0.32));
+            float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+            col = mix(vec3(lum), col, uSat);
+            col += mix(vec3(-0.006, 0.004, 0.012), vec3(0.014, 0.007, -0.006), smoothstep(0.2, 0.85, lum)) * 0.32;
+
+            // 5. Delicate Optical Vignette + Organic 35mm Film Grain
+            vec2 vc = vUv * 2.0 - 1.0;
+            float vig = 1.0 - dot(vc * vec2(0.82, 0.96), vc * vec2(0.82, 0.96)) * uVig;
+            col *= clamp(vig, 0.56, 1.0);
+            float grain = (fract(sin(dot(vUv * 512.0 + fract(uTime * 13.7), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.014;
+            col = clamp(col + grain, 0.0, 1.0);
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `,
+      });
+
+      this.fsQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.gradeMat);
+      this.fsScene.add(this.fsQuad);
+    }
+
+    setSize(w, h) {
+      const dpr = Math.min(this.renderer.getPixelRatio(), 1.5);
+      const rw = Math.max(2, Math.round(w * dpr));
+      const rh = Math.max(2, Math.round(h * dpr));
+      if (rw === this.width && rh === this.height) return;
+      this.width = rw;
+      this.height = rh;
+      this.sceneRT.setSize(rw, rh);
+      this.accumA.setSize(rw, rh);
+      this.accumB.setSize(rw, rh);
+      this.gradeMat.uniforms.uTexel.value.set(1 / rw, 1 / rh);
+      this.firstFrame = true;
+    }
+
+    applyGrade(stageId) {
+      const g = COLOR_GRADES[stageId] || COLOR_GRADES.opera;
+      this.gradeMat.uniforms.uLift.value.set(g.lift[0], g.lift[1], g.lift[2]);
+      this.gradeMat.uniforms.uGain.value.set(g.gain[0], g.gain[1], g.gain[2]);
+      this.gradeMat.uniforms.uContrast.value = g.contrast;
+      this.gradeMat.uniforms.uSat.value = g.sat;
+      this.gradeMat.uniforms.uVig.value = g.vig;
+    }
+
+    render(scene, camera, { motionX = 0, motionY = 0, radial = 0, temporal = 0.06, time = 0 } = {}) {
+      if (!this.enabled) {
+        this.renderer.setRenderTarget(null);
+        this.renderer.render(scene, camera);
+        return;
+      }
+
+      this.renderer.setRenderTarget(this.sceneRT);
+      this.renderer.clear();
+      this.renderer.render(scene, camera);
+
+      const readPrev = this.ping ? this.accumA : this.accumB;
+      const writeCur = this.ping ? this.accumB : this.accumA;
+      this.ping = !this.ping;
+
+      this.accumMat.uniforms.uCurTex.value = this.sceneRT.texture;
+      this.accumMat.uniforms.uPrevTex.value = readPrev.texture;
+      this.accumMat.uniforms.uBlend.value = this.firstFrame ? 0.0 : Math.max(0, Math.min(0.42, temporal));
+      this.firstFrame = false;
+
+      this.fsQuad.material = this.accumMat;
+      this.renderer.setRenderTarget(writeCur);
+      this.renderer.render(this.fsScene, this.fsCam);
+
+      this.gradeMat.uniforms.tDiffuse.value = writeCur.texture;
+      this.gradeMat.uniforms.uMotionVec.value.set(motionX, motionY);
+      this.gradeMat.uniforms.uRadialBlur.value = radial;
+      this.gradeMat.uniforms.uTime.value = time;
+
+      this.fsQuad.material = this.gradeMat;
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.fsScene, this.fsCam);
+    }
+  }
+
+  MA.NoiseLib = NoiseLib;
+  MA.ensureAO = ensureAO;
+  MA.buildProceduralPBRAtlas = buildProceduralPBRAtlas;
+  MA.applySubsurfaceScattering = applySubsurfaceScattering;
+  MA.HDRISkyManager = HDRISkyManager;
+  MA.PlanarReflectionSystem = PlanarReflectionSystem;
+  MA.createVolumetricBeamMaterial = createVolumetricBeamMaterial;
+  MA.createBokehDustSystem = createBokehDustSystem;
+  MA.PostProcessPipeline = PostProcessPipeline;
+})(window);
+
+
+/* ==========================================================================
+   MARIONETTE · 懸絲決戰 3D — Sculpted Slender BJD Marionette Craft (puppetArt.js)
+   - 6 Bespoke High-Fashion Slender Porcelain & Walnut Ball-Jointed Marionettes
+     (1:8.2 tall graceful proportions, narrow cinched waist, elongated limbs,
+      carved BJD ball-joints, sculpted oval porcelain faces with painted irises,
+      Subsurface Scattering porcelain & velvet, procedural brocade/Damascus PBR,
+      physics-driven coattails/capes/ribbons, and 18-joint fencing choreography)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const MA = (global.MA = global.MA || {});
+
+  const FIGHTER_PALETTES = {
+    ladyKnight: {
+      porcelain: 0xfff3ec, sss: 0xffb3a0,
+      primary: 0xf2e9df, secondary: 0x9e1b32, trim: 0xf2ca74,
+      hair: 0xe6d6dc, eye: '#59a6ff', lip: '#c85060',
+      mask: 'tiara', cape: 'split-tails', weapon: 'rapier-buckler',
+      jointWood: 0xc29268, boot: 0x2a1a20,
+    },
+    courtJester: {
+      porcelain: 0xfcf2eb, sss: 0xffb0b8,
+      primary: 0x261724, secondary: 0xd1386c, trim: 0xf4cf76,
+      hair: 0x2b1d2e, eye: '#ff70a6', lip: '#b8254c',
+      mask: 'harlequin', cape: 'diamond-tails', weapon: 'shears',
+      jointWood: 0x9e6a4a, boot: 0x1e121c,
+    },
+    halberdier: {
+      porcelain: 0xf8efe7, sss: 0xffbca8,
+      primary: 0x153942, secondary: 0x286b72, trim: 0xeec978,
+      hair: 0x2e2824, eye: '#56f0d8', lip: '#b85c60',
+      mask: 'sallet-plume', cape: 'shoulder-mantle', weapon: 'halberd',
+      jointWood: 0x8b6242, boot: 0x122226,
+    },
+    countess: {
+      porcelain: 0xfbf4f2, sss: 0xffa6b0,
+      primary: 0x2c0d18, secondary: 0x8c142c, trim: 0xdce4ee,
+      hair: 0x141016, eye: '#ff4264', lip: '#9e1028',
+      mask: 'diadem', cape: 'gothic-train', weapon: 'candelabra',
+      jointWood: 0x705458, boot: 0x180a10,
+    },
+    bloodiron: {
+      porcelain: 0xf0e4de, sss: 0xff9d88,
+      primary: 0x1e1c22, secondary: 0x7c1c18, trim: 0xd98448,
+      hair: 0x1a1518, eye: '#ff8a36', lip: '#8a3230',
+      mask: 'horned-crown', cape: 'tattered-mantle', weapon: 'scythe-glaive',
+      jointWood: 0x5c3e32, boot: 0x151214,
+    },
+    captain: {
+      porcelain: 0xfff4eb, sss: 0xffbfa4,
+      primary: 0xece9de, secondary: 0x204032, trim: 0xe6cb74,
+      hair: 0xd8c38c, eye: '#d4f28c', lip: '#c06064',
+      mask: 'lion-halfmask', cape: 'royal-cloak', weapon: 'saber',
+      jointWood: 0xb68a5c, boot: 0x1b241e,
+    },
+  };
+
+  /* ========================================================================
+     SHARED HIGH-SUBDIVISION SLENDER BJD GEOMETRIES (Sculpted Lathe & Curves)
+     ======================================================================== */
+  let _sharedGeo = null;
+  function getSharedGeo() {
+    if (_sharedGeo) return _sharedGeo;
+    const AO = MA.ensureAO;
+
+    // 1. Sculpted Slender Oval Porcelain Head (Tapered V-chin, high cheekbones, smooth cranium)
+    const headPts = [
+      new THREE.Vector2(0.002, -0.132), // delicate chin tip
+      new THREE.Vector2(0.032, -0.120), // lower jaw taper
+      new THREE.Vector2(0.064, -0.090), // jawline
+      new THREE.Vector2(0.084, -0.045), // lower cheek
+      new THREE.Vector2(0.096,  0.000), // cheekbone width
+      new THREE.Vector2(0.098,  0.048), // temple
+      new THREE.Vector2(0.092,  0.094), // forehead
+      new THREE.Vector2(0.068,  0.128), // upper crown
+      new THREE.Vector2(0.028,  0.144),
+      new THREE.Vector2(0.001,  0.148),
+    ];
+    const head = AO(new THREE.LatheGeometry(headPts, 32));
+    head.scale(0.88, 1.0, 0.96);
+
+    // 2. Sculpted Slender Ribcage / Corseted Upper Torso (Hourglass/V-taper, flattened Z!)
+    const chestPts = [
+      new THREE.Vector2(0.066, 0.00), // narrow cinched waist
+      new THREE.Vector2(0.078, 0.08),
+      new THREE.Vector2(0.118, 0.21), // sculpted ribcage
+      new THREE.Vector2(0.144, 0.34), // slender upper bust / chest
+      new THREE.Vector2(0.152, 0.42), // shoulder line
+      new THREE.Vector2(0.082, 0.46), // trapezius taper
+      new THREE.Vector2(0.042, 0.48), // neck collar base
+    ];
+    const chest = AO(new THREE.LatheGeometry(chestPts, 28));
+    chest.scale(1.06, 1.0, 0.66);
+
+    // 3. Sculpted Slender Pelvis / Hip Corset Base
+    const pelvisPts = [
+      new THREE.Vector2(0.056, -0.10),
+      new THREE.Vector2(0.114, -0.03),
+      new THREE.Vector2(0.120,  0.03),
+      new THREE.Vector2(0.096,  0.09),
+      new THREE.Vector2(0.064,  0.13),
+    ];
+    const pelvis = AO(new THREE.LatheGeometry(pelvisPts, 24));
+    pelvis.scale(1.05, 1.0, 0.72);
+
+    // 4. Slender Sculpted Upper Arm (origin at shoulder = 0, extends downward to -0.31)
+    const uArmPts = [
+      new THREE.Vector2(0.022, -0.31),
+      new THREE.Vector2(0.028, -0.22),
+      new THREE.Vector2(0.035, -0.10),
+      new THREE.Vector2(0.038, -0.02),
+      new THREE.Vector2(0.028,  0.00),
+    ];
+    const upperArm = AO(new THREE.LatheGeometry(uArmPts, 20));
+
+    // 5. Slender Sculpted Forearm with Delicate Wrist Taper (origin at elbow = 0, extends to -0.30)
+    const fArmPts = [
+      new THREE.Vector2(0.017, -0.30),
+      new THREE.Vector2(0.021, -0.20),
+      new THREE.Vector2(0.029, -0.09),
+      new THREE.Vector2(0.028, -0.02),
+      new THREE.Vector2(0.022,  0.00),
+    ];
+    const foreArm = AO(new THREE.LatheGeometry(fArmPts, 20));
+
+    // 6. Elongated Slender Thigh (origin at hip = 0, extends to -0.46)
+    const thighPts = [
+      new THREE.Vector2(0.034, -0.46),
+      new THREE.Vector2(0.044, -0.32),
+      new THREE.Vector2(0.056, -0.16),
+      new THREE.Vector2(0.060, -0.05),
+      new THREE.Vector2(0.046,  0.00),
+    ];
+    const thigh = AO(new THREE.LatheGeometry(thighPts, 22));
+
+    // 7. Elongated Graceful Calf (origin at knee = 0, extends to -0.46)
+    const calfPts = [
+      new THREE.Vector2(0.021, -0.46),
+      new THREE.Vector2(0.026, -0.34),
+      new THREE.Vector2(0.043, -0.17), // organic calf curve
+      new THREE.Vector2(0.040, -0.06),
+      new THREE.Vector2(0.034,  0.00),
+    ];
+    const calf = AO(new THREE.LatheGeometry(calfPts, 22));
+
+    // 8. Sleek Pointed Baroque Heeled Boot (origin at ankle = 0)
+    const bootShaft = AO(new THREE.CylinderGeometry(0.026, 0.024, 0.14, 16));
+    const bootToe   = AO(new THREE.ConeGeometry(0.032, 0.17, 16));
+    const bootHeel  = AO(new THREE.CylinderGeometry(0.015, 0.009, 0.085, 10));
+
+    // 9. Articulated BJD Ball Joints & Neck
+    const neck   = AO(new THREE.CylinderGeometry(0.030, 0.036, 0.15, 18));
+    const ballLg = AO(new THREE.SphereGeometry(0.058, 18, 16));
+    const ballMd = AO(new THREE.SphereGeometry(0.038, 16, 14));
+    const ballSm = AO(new THREE.SphereGeometry(0.025, 14, 12));
+    const palm   = AO(new THREE.BoxGeometry(0.034, 0.072, 0.018));
+    const finger = AO(new THREE.CylinderGeometry(0.0045, 0.0032, 0.062, 8));
+
+    // 10. Curved Couture Coattail / Skirt / Cape Panel (origin at top hinge y = 0)
+    const panel = new THREE.PlaneGeometry(0.24, 0.78, 8, 14);
+    const pp = panel.attributes.position;
+    for (let i = 0; i < pp.count; i++) {
+      const px = pp.getX(i);
+      const py = pp.getY(i);
+      const vFrac = (0.39 - py) / 0.78; // 0 at top -> 1 at hem
+      // Flare gracefully outward + soft pleated ripple along hem
+      const flare = 0.52 + vFrac * 0.88;
+      const archZ = -Math.pow(vFrac, 1.55) * 0.14 + Math.cos(px * 22) * 0.018 * vFrac;
+      pp.setXYZ(i, px * flare, py - 0.39, archZ);
+    }
+    panel.computeVertexNormals();
+    AO(panel);
+
+    _sharedGeo = {
+      head, chest, pelvis, upperArm, foreArm, thigh, calf,
+      bootShaft, bootToe, bootHeel, neck, ballLg, ballMd, ballSm, palm, finger, panel,
+    };
+    return _sharedGeo;
+  }
+
+  /* ========================================================================
+     HAND-PAINTED HIGH-RES PORCELAIN FACE TEXTURE (Expressive BJD Eyes & Lips)
+     ======================================================================== */
+  const _faceTexCache = new Map();
+  function getFaceTexture(fighterId, pal) {
+    if (_faceTexCache.has(fighterId)) return _faceTexCache.get(fighterId);
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    const g = c.getContext('2d');
+
+    // Warm translucent bisque porcelain base
+    const baseCol = new THREE.Color(pal.porcelain);
+    g.fillStyle = '#' + baseCol.getHexString();
+    g.fillRect(0, 0, 512, 256);
+
+    // LatheGeometry U=0.25 (+Z front face when facing +Z in local space! Wait: Lathe phi=0 is +X, phi=PI/2 is +Z? Let's check!)
+    // In Three.js LatheGeometry: x = r * sin(phi), z = r * cos(phi), uv.x = phi / (2*PI).
+    // So phi = 0 -> (0, y, +r) = +Z front!! That means u = 0 and u = 1 is +Z front!
+    // Wait: to avoid UV seam right on the nose, we rotate headMesh.rotation.y = Math.PI so u = 0.5 is +Z front!
+    const cx = 256;
+    const eyeY = 122;
+
+    // Subtle porcelain peach cheek blush
+    const drawBlush = (bx, by) => {
+      const gr = g.createRadialGradient(bx, by, 4, bx, by, 28);
+      gr.addColorStop(0, 'rgba(225, 118, 128, 0.28)');
+      gr.addColorStop(1, 'rgba(225, 118, 128, 0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(bx, by, 28, 0, Math.PI * 2); g.fill();
+    };
+    drawBlush(cx - 42, eyeY + 26);
+    drawBlush(cx + 42, eyeY + 26);
+
+    // Delicate painted BJD almond eyes
+    [-1, 1].forEach((side) => {
+      const ex = cx + side * 31;
+      // Sclera almond
+      g.fillStyle = '#fffaf6';
+      g.beginPath();
+      g.ellipse(ex, eyeY, 15, 9.5, side * -0.08, 0, Math.PI * 2);
+      g.fill();
+
+      // Luminous layered iris
+      const ig = g.createRadialGradient(ex, eyeY + 1, 2, ex, eyeY, 9.5);
+      ig.addColorStop(0, '#121018');
+      ig.addColorStop(0.36, pal.eye);
+      ig.addColorStop(0.82, '#1d2438');
+      ig.addColorStop(1, '#0b0a10');
+      g.fillStyle = ig;
+      g.beginPath(); g.arc(ex, eyeY, 8.6, 0, Math.PI * 2); g.fill();
+
+      // Pupil + twin glass-eye catchlights
+      g.fillStyle = '#08070c';
+      g.beginPath(); g.arc(ex, eyeY, 3.8, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff';
+      g.beginPath(); g.arc(ex - 2.6, eyeY - 2.8, 2.2, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(ex + 2.8, eyeY + 2.4, 1.1, 0, Math.PI * 2); g.fill();
+
+      // Sweeping dark upper eyelash & fine arched brow
+      g.strokeStyle = '#1c1518';
+      g.lineWidth = 3.2;
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(ex - side * 16, eyeY + 1);
+      g.quadraticCurveTo(ex, eyeY - 12.5, ex + side * 17, eyeY - 2);
+      g.stroke();
+
+      g.lineWidth = 1.8;
+      g.strokeStyle = 'rgba(40, 28, 30, 0.72)';
+      g.beginPath();
+      g.moveTo(ex - side * 14, eyeY - 16);
+      g.quadraticCurveTo(ex, eyeY - 22, ex + side * 16, eyeY - 17);
+      g.stroke();
+    });
+
+    // Subtle nose bridge highlight & shadow
+    g.strokeStyle = 'rgba(130, 92, 86, 0.28)';
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(cx, eyeY + 4);
+    g.lineTo(cx, eyeY + 24);
+    g.stroke();
+
+    // Sculpted Cupid's-bow painted porcelain lips
+    const ly = eyeY + 44;
+    g.fillStyle = pal.lip;
+    g.beginPath();
+    g.moveTo(cx - 14, ly);
+    g.quadraticCurveTo(cx - 6, ly - 6, cx, ly - 2.5);
+    g.quadraticCurveTo(cx + 6, ly - 6, cx + 14, ly);
+    g.quadraticCurveTo(cx, ly + 8.5, cx - 14, ly);
+    g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.45)';
+    g.beginPath(); g.ellipse(cx - 3, ly + 2, 3.5, 1.2, 0, 0, Math.PI * 2); g.fill();
+
+    // Subtle Venetian marionette articulated chin-seam filigree lines
+    g.strokeStyle = 'rgba(92, 66, 56, 0.22)';
+    g.lineWidth = 1.2;
+    [-1, 1].forEach((side) => {
+      g.beginPath();
+      g.moveTo(cx + side * 13, ly + 5);
+      g.lineTo(cx + side * 15, ly + 30);
+      g.stroke();
+    });
+
+    // Jester teardrop beauty mark
+    if (fighterId === 'courtJester') {
+      g.fillStyle = '#d4af5a';
+      g.beginPath();
+      g.moveTo(cx + 32, eyeY + 13);
+      g.lineTo(cx + 36, eyeY + 21);
+      g.lineTo(cx + 28, eyeY + 21);
+      g.closePath(); g.fill();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = 4;
+    _faceTexCache.set(fighterId, tex);
+    return tex;
+  }
+
+  /* ========================================================================
+     BESPOKE SLENDER COUTURE HAIR, MASKS, WEAPONS & CAPES
+     ======================================================================== */
+  function buildHairAndHeadpiece(fighterId, pal, mats) {
+    const grp = new THREE.Group();
+    const AO = MA.ensureAO;
+
+    // Sweeping sculpted hair crown & slender strands (TubeGeometry locks!)
+    const cap = new THREE.Mesh(AO(new THREE.SphereGeometry(0.099, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.58)), mats.hair);
+    cap.scale.set(0.92, 1.05, 1.02);
+    cap.position.set(0, 0.022, -0.008);
+    cap.castShadow = true;
+    grp.add(cap);
+
+    // Sculpted side framing strands & flowing back hair ribbons
+    const addLock = (pts, rTop, rBot, mat = mats.hair) => {
+      const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+      const geo = AO(new THREE.TubeGeometry(curve, 14, rTop, 8, false));
+      // Taper tip gracefully
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const ring = Math.floor(i / 9);
+        const t = ring / 14;
+        const center = curve.getPointAt(Math.min(1, t));
+        const scale = 1 - t * (1 - rBot / Math.max(0.001, rTop));
+        pos.setXYZ(
+          i,
+          center.x + (pos.getX(i) - center.x) * scale,
+          center.y + (pos.getY(i) - center.y) * scale,
+          center.z + (pos.getZ(i) - center.z) * scale
+        );
+      }
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, mat);
+      m.castShadow = true;
+      grp.add(m);
+      return m;
+    };
+
+    // Delicate framing bangs & side tendrils
+    [-1, 1].forEach((s) => {
+      addLock([[s * 0.04, 0.11, 0.05], [s * 0.095, 0.03, 0.045], [s * 0.088, -0.09, 0.015], [s * 0.075, -0.22, -0.03]], 0.020, 0.004);
+    });
+
+    if (fighterId === 'ladyKnight') {
+      // Cascading silver-rose back tresses + gilded filigree tiara + scarlet silk plume
+      for (let i = -2; i <= 2; i++) {
+        addLock([[i * 0.028, 0.09, -0.05], [i * 0.042, -0.06, -0.10], [i * 0.052, -0.24, -0.12], [i * 0.045, -0.40, -0.08]], 0.022, 0.005);
+      }
+      const tiara = new THREE.Mesh(AO(new THREE.TorusGeometry(0.092, 0.009, 10, 32, Math.PI * 1.15)), mats.trim);
+      tiara.rotation.set(0.32, 0, Math.PI * -0.08);
+      tiara.position.set(0, 0.085, 0.012);
+      grp.add(tiara);
+      const crest = new THREE.Mesh(AO(new THREE.ConeGeometry(0.022, 0.10, 6)), mats.trim);
+      crest.position.set(0, 0.145, 0.055);
+      crest.rotation.x = 0.25;
+      grp.add(crest);
+      // Flowing crimson cavalry plume sweeping back
+      addLock([[0, 0.15, 0.02], [0, 0.25, -0.08], [0, 0.20, -0.24], [0, 0.04, -0.34]], 0.028, 0.005, mats.secondary);
+    } else if (fighterId === 'courtJester') {
+      // Slender twin-curved Venetian Harlequin horns with golden bells & asymmetric half-mask!
+      [-1, 1].forEach((s) => {
+        addLock([[s * 0.04, 0.11, 0], [s * 0.14, 0.24, -0.04], [s * 0.24, 0.20, -0.12], [s * 0.28, 0.06, -0.10]], 0.032, 0.008, s < 0 ? mats.secondary : mats.primary);
+        const bell = new THREE.Mesh(AO(new THREE.SphereGeometry(0.022, 12, 12)), mats.trim);
+        bell.position.set(s * 0.28, 0.05, -0.10);
+        grp.add(bell);
+      });
+      // Sculpted gilded domino masquerade mask across brow
+      const mask = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.092, 0.090, 0.048, 24, 1, true, -0.85, 1.7)), mats.trim);
+      mask.scale.set(0.92, 1, 1.02);
+      mask.position.set(0, 0.015, 0.004);
+      grp.add(mask);
+    } else if (fighterId === 'halberdier') {
+      // Sleek high Baroque plumed sallet helm crest + emerald silk feather
+      const brow = new THREE.Mesh(AO(new THREE.TorusGeometry(0.096, 0.012, 10, 28)), mats.trim);
+      brow.rotation.x = Math.PI * 0.5 + 0.15;
+      brow.position.set(0, 0.075, 0);
+      grp.add(brow);
+      const fin = new THREE.Mesh(AO(new THREE.BoxGeometry(0.016, 0.15, 0.22)), mats.trim);
+      fin.position.set(0, 0.17, -0.02);
+      grp.add(fin);
+      addLock([[0, 0.22, -0.04], [0, 0.28, -0.16], [0, 0.16, -0.32], [0, -0.04, -0.36]], 0.026, 0.004, mats.secondary);
+    } else if (fighterId === 'countess') {
+      // Sculpted Victorian obsidian chignon updo + ruby filigree gothic diadem + lace veil ribbons
+      const bun = new THREE.Mesh(AO(new THREE.SphereGeometry(0.072, 18, 16)), mats.hair);
+      bun.position.set(0, 0.08, -0.095);
+      grp.add(bun);
+      for (let i = -2; i <= 2; i++) {
+        const sp = new THREE.Mesh(AO(new THREE.ConeGeometry(0.009, 0.095 - Math.abs(i) * 0.018, 6)), mats.trim);
+        sp.position.set(i * 0.026, 0.145 - Math.abs(i) * 0.01, 0.048 - Math.abs(i) * 0.012);
+        sp.rotation.z = -i * 0.14;
+        grp.add(sp);
+      }
+      const ruby = new THREE.Mesh(AO(new THREE.OctahedronGeometry(0.018, 0)), new THREE.MeshBasicMaterial({ color: 0xff2848 }));
+      ruby.position.set(0, 0.12, 0.068);
+      grp.add(ruby);
+      [-1, 1].forEach((s) => {
+        addLock([[s * 0.04, 0.07, -0.11], [s * 0.08, -0.10, -0.15], [s * 0.06, -0.32, -0.14]], 0.018, 0.005);
+      });
+    } else if (fighterId === 'bloodiron') {
+      // Tall razor-sharp swept obsidian iron horns + glowing ember visor slit
+      [-1, 1].forEach((s) => {
+        addLock([[s * 0.06, 0.08, 0.03], [s * 0.15, 0.19, -0.02], [s * 0.19, 0.34, -0.10]], 0.020, 0.003, mats.steel);
+      });
+      const visor = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.095, 0.092, 0.056, 20, 1, true, -0.95, 1.9)), mats.primary);
+      visor.scale.set(0.92, 1, 1.04);
+      visor.position.set(0, 0.016, 0.006);
+      grp.add(visor);
+      [-1, 1].forEach((s) => {
+        const ember = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff8c36 }));
+        ember.position.set(s * 0.032, 0.012, 0.098);
+        grp.add(ember);
+      });
+    } else {
+      // Captain: Sculpted golden swept hair + gilded sovereign laurel crown + eye half-mask
+      for (let i = -2; i <= 2; i++) {
+        addLock([[i * 0.026, 0.09, -0.04], [i * 0.038, -0.04, -0.10], [i * 0.034, -0.18, -0.10]], 0.021, 0.005);
+      }
+      const crown = new THREE.Mesh(AO(new THREE.TorusGeometry(0.095, 0.011, 10, 32)), mats.trim);
+      crown.rotation.x = Math.PI * 0.5 + 0.12;
+      crown.position.set(0, 0.095, -0.004);
+      grp.add(crown);
+      const mask = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.093, 0.091, 0.042, 24, 1, true, -0.82, 1.64)), mats.trim);
+      mask.scale.set(0.92, 1, 1.02);
+      mask.position.set(0, 0.015, 0.005);
+      grp.add(mask);
+    }
+
+    return grp;
+  }
+
+  function buildBespokeWeapon(fighterId, pal, mats, accentHex) {
+    const grp = new THREE.Group();
+    const AO = MA.ensureAO;
+    const glowMat = new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: 0.92 });
+
+    if (fighterId === 'ladyKnight') {
+      // Slender Swept-Hilt Damascus Rapier (1.24m long)
+      const grip = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.013, 0.015, 0.22, 12)), mats.secondary);
+      grip.rotation.x = Math.PI * 0.5;
+      grp.add(grip);
+      const guard = new THREE.Mesh(AO(new THREE.TorusGeometry(0.068, 0.009, 10, 24)), mats.trim);
+      guard.position.z = 0.11;
+      grp.add(guard);
+      const cross = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.008, 0.008, 0.24, 8)), mats.trim);
+      cross.position.z = 0.11;
+      grp.add(cross);
+      const blade = new THREE.Mesh(AO(new THREE.ConeGeometry(0.022, 1.18, 4)), mats.steel);
+      blade.rotation.x = Math.PI * 0.5;
+      blade.scale.set(0.45, 1, 1.25);
+      blade.position.z = 0.70;
+      blade.castShadow = true;
+      grp.add(blade);
+      const fuller = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.001, 0.92, 6), glowMat);
+      fuller.rotation.x = Math.PI * 0.5;
+      fuller.position.z = 0.62;
+      grp.add(fuller);
+    } else if (fighterId === 'courtJester') {
+      // Ornate Gilded Tailor's Shears (Twin crossed razor blades!)
+      const pivot = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.018, 0.018, 0.026, 12)), mats.trim);
+      pivot.position.z = 0.16;
+      grp.add(pivot);
+      const blades = [];
+      [-1, 1].forEach((s) => {
+        const half = new THREE.Group();
+        half.position.z = 0.16;
+        const ring = new THREE.Mesh(AO(new THREE.TorusGeometry(0.044, 0.009, 8, 20)), mats.trim);
+        ring.position.set(s * 0.036, 0, -0.17);
+        ring.rotation.x = Math.PI * 0.5;
+        half.add(ring);
+        const bl = new THREE.Mesh(AO(new THREE.ConeGeometry(0.028, 0.94, 4)), mats.steel);
+        bl.rotation.x = Math.PI * 0.5;
+        bl.scale.set(0.32, 1, 1.4);
+        bl.position.set(s * 0.012, 0, 0.44);
+        bl.castShadow = true;
+        half.add(bl);
+        half.rotation.y = s * 0.16;
+        grp.add(half);
+        blades.push(half);
+      });
+      grp.userData.shearBlades = blades;
+    } else if (fighterId === 'halberdier') {
+      // 1.92m Imperial Crescent Halberd
+      const shaft = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.015, 0.017, 1.88, 12)), mats.wood);
+      shaft.rotation.x = Math.PI * 0.5;
+      shaft.position.z = 0.44;
+      shaft.castShadow = true;
+      grp.add(shaft);
+      const spear = new THREE.Mesh(AO(new THREE.ConeGeometry(0.026, 0.44, 4)), mats.steel);
+      spear.rotation.x = Math.PI * 0.5;
+      spear.position.z = 1.54;
+      grp.add(spear);
+      const axe = new THREE.Mesh(AO(new THREE.TorusGeometry(0.18, 0.036, 6, 18, Math.PI * 0.95)), mats.steel);
+      axe.scale.set(1.0, 1.0, 0.25);
+      axe.rotation.y = Math.PI * 0.5;
+      axe.rotation.z = -Math.PI * 0.45;
+      axe.position.set(0, -0.05, 1.24);
+      axe.castShadow = true;
+      grp.add(axe);
+      const tassel = new THREE.Mesh(AO(new THREE.ConeGeometry(0.042, 0.24, 10)), mats.secondary);
+      tassel.position.set(0, -0.14, 1.02);
+      grp.add(tassel);
+    } else if (fighterId === 'countess') {
+      // Gothic Silver Candelabra-Rapier with 3 SSS Wax Candles & Glowing Flames!
+      const stem = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.014, 0.012, 1.28, 12)), mats.steel);
+      stem.rotation.x = Math.PI * 0.5;
+      stem.position.z = 0.52;
+      grp.add(stem);
+      const branch = new THREE.Mesh(AO(new THREE.TorusGeometry(0.14, 0.011, 8, 22, Math.PI)), mats.steel);
+      branch.rotation.x = Math.PI;
+      branch.position.set(0, 0.08, 1.12);
+      grp.add(branch);
+      const flames = [];
+      [-0.14, 0, 0.14].forEach((cx, i) => {
+        const candle = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.016, 0.018, 0.14 + (i === 1 ? 0.05 : 0), 10)), mats.porcelain);
+        candle.position.set(cx, 0.14 + (i === 1 ? 0.04 : 0), 1.12);
+        grp.add(candle);
+        const fl = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.085, 8), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
+        fl.position.set(cx, 0.24 + (i === 1 ? 0.06 : 0), 1.12);
+        grp.add(fl);
+        flames.push(fl);
+      });
+      grp.userData.flames = flames;
+    } else if (fighterId === 'bloodiron') {
+      // Slender Executioner's Crescent Scythe-Glaive with Molten Vein
+      const haft = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.016, 0.018, 1.85, 12)), mats.primary);
+      haft.rotation.x = Math.PI * 0.5;
+      haft.position.z = 0.42;
+      haft.castShadow = true;
+      grp.add(haft);
+      const scytheCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.02, 1.24),
+        new THREE.Vector3(0, -0.22, 1.38),
+        new THREE.Vector3(0, -0.46, 1.18),
+        new THREE.Vector3(0, -0.58, 0.86),
+      ]);
+      const blade = new THREE.Mesh(AO(new THREE.TubeGeometry(scytheCurve, 22, 0.036, 6, false)), mats.steel);
+      blade.scale.set(0.28, 1.0, 1.0);
+      blade.castShadow = true;
+      grp.add(blade);
+      const vein = new THREE.Mesh(new THREE.TubeGeometry(scytheCurve, 22, 0.012, 6, false), glowMat);
+      vein.scale.set(0.32, 0.94, 0.94);
+      grp.add(vein);
+    } else {
+      // Captain: Gilded Royal Cavalry Saber
+      const grip = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.014, 0.015, 0.20, 10)), mats.secondary);
+      grip.rotation.x = Math.PI * 0.5;
+      grp.add(grip);
+      const bow = new THREE.Mesh(AO(new THREE.TorusGeometry(0.075, 0.009, 8, 22, Math.PI)), mats.trim);
+      bow.rotation.y = Math.PI * 0.5;
+      bow.position.set(0, -0.02, 0.04);
+      grp.add(bow);
+      const saberCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0.10),
+        new THREE.Vector3(0, 0.02, 0.55),
+        new THREE.Vector3(0, 0.08, 1.02),
+        new THREE.Vector3(0, 0.16, 1.26),
+      ]);
+      const blade = new THREE.Mesh(AO(new THREE.TubeGeometry(saberCurve, 20, 0.022, 4, false)), mats.steel);
+      blade.scale.set(0.32, 1.2, 1.0);
+      blade.castShadow = true;
+      grp.add(blade);
+      const glow = new THREE.Mesh(new THREE.TubeGeometry(saberCurve, 20, 0.006, 4, false), glowMat);
+      grp.add(glow);
+    }
+
+    return grp;
+  }
+
+  /* ========================================================================
+     ASSEMBLE COMPLETE 18-JOINT SLENDER BJD MARIONETTE RIG
+     ======================================================================== */
+  function createSlenderMarionette(fighterId, pbrAtlas, accentHex) {
+    const pal = FIGHTER_PALETTES[fighterId] || FIGHTER_PALETTES.ladyKnight;
+    const g = getSharedGeo();
+    const AO = MA.ensureAO;
+
+    // 6 Physically-Based Materials per fighter — ALL wired to procedural noise/normal/roughness/AO + SSS!
+    const porcelainMat = MA.applySubsurfaceScattering(
+      new THREE.MeshPhysicalMaterial({
+        color: pal.porcelain,
+        map: pbrAtlas.porcelain.map,
+        normalMap: pbrAtlas.porcelain.normalMap,
+        normalScale: new THREE.Vector2(0.35, 0.35),
+        roughnessMap: pbrAtlas.porcelain.roughnessMap,
+        roughness: 0.28,
+        metalness: 0.02,
+        clearcoat: 0.65,
+        clearcoatRoughness: 0.18,
+        aoMap: pbrAtlas.porcelain.aoMap,
+        aoMapIntensity: 0.55,
+      }),
+      { color: pal.sss, power: 3.0, scale: 0.62, distortion: 0.45, ambient: 0.20 }
+    );
+
+    const faceMat = MA.applySubsurfaceScattering(
+      new THREE.MeshPhysicalMaterial({
+        map: getFaceTexture(fighterId, pal),
+        normalMap: pbrAtlas.porcelain.normalMap,
+        normalScale: new THREE.Vector2(0.22, 0.22),
+        roughnessMap: pbrAtlas.porcelain.roughnessMap,
+        roughness: 0.26,
+        metalness: 0.02,
+        clearcoat: 0.58,
+        clearcoatRoughness: 0.22,
+        aoMap: pbrAtlas.porcelain.aoMap,
+        aoMapIntensity: 0.35,
+      }),
+      { color: pal.sss, power: 3.0, scale: 0.55, distortion: 0.42, ambient: 0.18 }
+    );
+
+    const primaryMat = new THREE.MeshPhysicalMaterial({
+      color: pal.primary,
+      map: pbrAtlas.brocade.map,
+      normalMap: pbrAtlas.brocade.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: pbrAtlas.brocade.roughnessMap,
+      roughness: 0.52,
+      metalness: fighterId === 'bloodiron' ? 0.62 : 0.12,
+      clearcoat: fighterId === 'ladyKnight' || fighterId === 'captain' ? 0.35 : 0.08,
+      aoMap: pbrAtlas.brocade.aoMap,
+      aoMapIntensity: 0.72,
+      side: THREE.DoubleSide,
+    });
+
+    const secondaryMat = MA.applySubsurfaceScattering(
+      new THREE.MeshPhysicalMaterial({
+        color: pal.secondary,
+        map: pbrAtlas.velvet.map,
+        normalMap: pbrAtlas.velvet.normalMap,
+        normalScale: new THREE.Vector2(0.95, 0.95),
+        roughnessMap: pbrAtlas.velvet.roughnessMap,
+        roughness: 0.74,
+        metalness: 0.06,
+        aoMap: pbrAtlas.velvet.aoMap,
+        aoMapIntensity: 0.80,
+        side: THREE.DoubleSide,
+      }),
+      { color: pal.secondary, power: 2.6, scale: 0.48, distortion: 0.55, ambient: 0.14 }
+    );
+
+    const trimMat = new THREE.MeshPhysicalMaterial({
+      color: pal.trim,
+      map: pbrAtlas.gold.map,
+      normalMap: pbrAtlas.gold.normalMap,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: pbrAtlas.gold.roughnessMap,
+      roughness: 0.24,
+      metalness: 0.78,
+      clearcoat: 0.35,
+      aoMap: pbrAtlas.gold.aoMap,
+      aoMapIntensity: 0.60,
+      envMapIntensity: 1.5,
+    });
+
+    const steelMat = new THREE.MeshPhysicalMaterial({
+      color: 0xecf3fc,
+      map: pbrAtlas.steel.map,
+      normalMap: pbrAtlas.steel.normalMap,
+      normalScale: new THREE.Vector2(0.65, 0.65),
+      roughnessMap: pbrAtlas.steel.roughnessMap,
+      roughness: 0.18,
+      metalness: 0.84,
+      clearcoat: 0.45,
+      aoMap: pbrAtlas.steel.aoMap,
+      aoMapIntensity: 0.48,
+      envMapIntensity: 1.65,
+    });
+
+    const woodMat = new THREE.MeshStandardMaterial({
+      color: pal.jointWood,
+      map: pbrAtlas.wood.map,
+      normalMap: pbrAtlas.wood.normalMap,
+      roughnessMap: pbrAtlas.wood.roughnessMap,
+      roughness: 0.42,
+      metalness: 0.10,
+      aoMap: pbrAtlas.wood.aoMap,
+      aoMapIntensity: 0.75,
+    });
+
+    const hairMat = new THREE.MeshPhysicalMaterial({
+      color: pal.hair,
+      normalMap: pbrAtlas.steel.normalMap,
+      normalScale: new THREE.Vector2(0.35, 0.85),
+      roughness: 0.36,
+      metalness: 0.08,
+      clearcoat: 0.35,
+    });
+
+    const bootMat = new THREE.MeshStandardMaterial({
+      color: pal.boot,
+      normalMap: pbrAtlas.brocade.normalMap,
+      roughness: 0.34,
+      metalness: 0.16,
+      aoMap: pbrAtlas.brocade.aoMap,
+      aoMapIntensity: 0.7,
+    });
+
+    const mats = { porcelain: porcelainMat, face: faceMat, primary: primaryMat, secondary: secondaryMat, trim: trimMat, steel: steelMat, wood: woodMat, hair: hairMat, boot: bootMat };
+
+    const root = new THREE.Group();
+    const hipRoot = new THREE.Group();
+    hipRoot.position.y = 1.04; // Elegant tall hip height (legs = 1.04m)
+    root.add(hipRoot);
+
+    // 1. Pelvis + Cinched Waist Ball Joint + Tailored Upper Torso
+    const pelvisMesh = new THREE.Mesh(g.pelvis, primaryMat);
+    pelvisMesh.castShadow = true; pelvisMesh.receiveShadow = true;
+    hipRoot.add(pelvisMesh);
+
+    const waistBelt = new THREE.Mesh(AO(new THREE.TorusGeometry(0.088, 0.014, 10, 28)), trimMat);
+    waistBelt.rotation.x = Math.PI * 0.5;
+    waistBelt.scale.set(1.06, 0.74, 1);
+    waistBelt.position.y = 0.095;
+    hipRoot.add(waistBelt);
+
+    // Visible BJD carved walnut waist ball-joint
+    const waistJoint = new THREE.Group();
+    waistJoint.position.y = 0.13;
+    hipRoot.add(waistJoint);
+    const waistBall = new THREE.Mesh(g.ballLg, woodMat);
+    waistBall.scale.set(1.02, 0.88, 0.76);
+    waistJoint.add(waistBall);
+
+    const chestJoint = new THREE.Group();
+    chestJoint.position.y = 0.03;
+    waistJoint.add(chestJoint);
+    const chestMesh = new THREE.Mesh(g.chest, primaryMat);
+    chestMesh.castShadow = true; chestMesh.receiveShadow = true;
+    chestJoint.add(chestMesh);
+
+    // Corset V-Filigree & Ornate High Collar / Lace Jabot
+    const sternumTrim = new THREE.Mesh(AO(new THREE.BoxGeometry(0.022, 0.34, 0.024)), trimMat);
+    sternumTrim.position.set(0, 0.24, 0.092);
+    chestJoint.add(sternumTrim);
+
+    const collar = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.082, 0.056, 0.11, 20, 1, true, -2.4, 4.8)), secondaryMat);
+    collar.position.set(0, 0.49, -0.008);
+    chestJoint.add(collar);
+
+    const collarRim = new THREE.Mesh(AO(new THREE.TorusGeometry(0.072, 0.008, 8, 24)), trimMat);
+    collarRim.rotation.x = Math.PI * 0.5;
+    collarRim.position.set(0, 0.46, 0);
+    chestJoint.add(collarRim);
+
+    // Dynamic Physics-Driven Couture Coattails & Flowing Cloak Panels!
+    const clothPanels = [];
+    const tailAngles = [Math.PI, Math.PI * 0.76, Math.PI * 1.24, Math.PI * 0.56, Math.PI * 1.44];
+    tailAngles.forEach((ang, idx) => {
+      const hinge = new THREE.Group();
+      hinge.position.set(Math.sin(ang) * 0.105, 0.06, Math.cos(ang) * 0.082);
+      hinge.rotation.y = ang + Math.PI;
+      const m = new THREE.Mesh(g.panel, idx === 0 ? secondaryMat : primaryMat);
+      m.scale.set(idx === 0 ? 1.22 : 0.85, idx === 0 ? 1.18 : 0.96, 1);
+      m.castShadow = true;
+      hinge.add(m);
+      // Gold hem piping along bottom edge
+      const hem = new THREE.Mesh(AO(new THREE.BoxGeometry(0.28 * (idx === 0 ? 1.2 : 0.84), 0.016, 0.012)), trimMat);
+      hem.position.set(0, -0.77 * (idx === 0 ? 1.18 : 0.96), -0.13);
+      hinge.add(hem);
+      hipRoot.add(hinge);
+      clothPanels.push({ hinge, basePitch: 0.12 + (idx === 0 ? 0.06 : 0.02), phase: idx * 0.9 });
+    });
+
+    // Dramatic Flowing Shoulder Cape
+    const capeHinge = new THREE.Group();
+    capeHinge.position.set(0, 0.43, -0.085);
+    const capeMesh = new THREE.Mesh(g.panel, secondaryMat);
+    capeMesh.scale.set(1.95, 1.55, 1.1);
+    capeMesh.castShadow = true;
+    capeHinge.add(capeMesh);
+    chestJoint.add(capeHinge);
+    clothPanels.push({ hinge: capeHinge, basePitch: 0.18, phase: 2.4, isCape: true });
+
+    // 2. Graceful Slender Neck + Sculpted SSS Porcelain Head + Bespoke Hair/Mask
+    const neckJoint = new THREE.Group();
+    neckJoint.position.y = 0.48;
+    chestJoint.add(neckJoint);
+    const neckMesh = new THREE.Mesh(g.neck, porcelainMat);
+    neckMesh.position.y = 0.065;
+    neckJoint.add(neckMesh);
+
+    const headJoint = new THREE.Group();
+    headJoint.position.y = 0.195;
+    neckJoint.add(headJoint);
+
+    // Rotate head mesh by PI so UV u=0.5 (painted eyes & lips) faces +Z cleanly with zero nose seam!
+    const headMesh = new THREE.Mesh(g.head, faceMat);
+    headMesh.rotation.y = Math.PI;
+    headMesh.castShadow = true;
+    headJoint.add(headMesh);
+
+    // Delicate sculpted nose ridge
+    const nose = new THREE.Mesh(AO(new THREE.ConeGeometry(0.011, 0.036, 8)), porcelainMat);
+    nose.position.set(0, -0.014, 0.092);
+    nose.rotation.x = 0.35;
+    headJoint.add(nose);
+
+    headJoint.add(buildHairAndHeadpiece(fighterId, pal, mats));
+
+    // 3. Articulated Slender Arms (Shoulders -> Upper -> Elbows -> Forearms -> Wrists -> Hands + Weapon/Shield)
+    const buildArm = (side) => {
+      const sh = new THREE.Group();
+      sh.position.set(side * 0.195, 0.415, 0);
+      chestJoint.add(sh);
+
+      const shBall = new THREE.Mesh(g.ballMd, trimMat);
+      sh.add(shBall);
+
+      // Sculpted layered couture pauldron / puff sleeve cap
+      const pauldron = new THREE.Mesh(AO(new THREE.SphereGeometry(0.068, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.56)), side > 0 ? trimMat : secondaryMat);
+      pauldron.scale.set(1.15, 0.85, 0.95);
+      pauldron.position.set(side * 0.015, 0.025, 0);
+      pauldron.castShadow = true;
+      sh.add(pauldron);
+
+      const uArm = new THREE.Mesh(g.upperArm, side > 0 ? primaryMat : secondaryMat);
+      uArm.castShadow = true;
+      sh.add(uArm);
+
+      const elb = new THREE.Group();
+      elb.position.y = -0.31;
+      sh.add(elb);
+      const elbBall = new THREE.Mesh(g.ballSm, woodMat);
+      elb.add(elbBall);
+
+      const fArm = new THREE.Mesh(g.foreArm, porcelainMat);
+      fArm.castShadow = true;
+      elb.add(fArm);
+
+      // Ornate wrist lace/gauntlet cuff
+      const cuff = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.032, 0.025, 0.085, 16)), trimMat);
+      cuff.position.y = -0.23;
+      elb.add(cuff);
+
+      const wrist = new THREE.Group();
+      wrist.position.y = -0.30;
+      elb.add(wrist);
+      const wBall = new THREE.Mesh(g.ballSm, woodMat);
+      wBall.scale.setScalar(0.76);
+      wrist.add(wBall);
+
+      // Delicate porcelain hand with slender sculpted fingers
+      const handPalm = new THREE.Mesh(g.palm, porcelainMat);
+      handPalm.position.y = -0.04;
+      wrist.add(handPalm);
+      [-0.011, 0, 0.011].forEach((fx, fi) => {
+        const fg = new THREE.Mesh(g.finger, porcelainMat);
+        fg.position.set(fx, -0.095, 0.005);
+        fg.rotation.x = 0.22 + fi * 0.04;
+        wrist.add(fg);
+      });
+
+      const anchor = new THREE.Object3D();
+      anchor.position.set(0, -0.03, 0);
+      wrist.add(anchor);
+
+      return { shoulder: sh, elbow: elb, wrist, anchor };
+    };
+
+    const leftArm  = buildArm(-1);
+    const rightArm = buildArm(1);
+
+    // Mount bespoke Damascus & Gold weapon in right hand!
+    const weaponObj = buildBespokeWeapon(fighterId, pal, mats, accentHex);
+    weaponObj.position.set(0, -0.055, 0.02);
+    rightArm.wrist.add(weaponObj);
+
+    // Lady Knight & Captain carry sculpted teardrop gilded buckler on off-hand
+    if (fighterId === 'ladyKnight' || fighterId === 'captain') {
+      const buckler = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.19, 0.16, 0.024, 24)), trimMat);
+      buckler.rotation.z = Math.PI * 0.5;
+      buckler.scale.set(1.25, 1, 0.85);
+      buckler.position.set(-0.04, -0.02, 0.02);
+      buckler.castShadow = true;
+      leftArm.wrist.add(buckler);
+    }
+
+    // 4. Articulated Elongated Legs (Hips -> Tailored Thighs/Porcelain Garters -> Knees -> Calves -> Baroque Heeled Boots)
+    const armoredHose = fighterId === 'bloodiron' || fighterId === 'halberdier' || fighterId === 'captain';
+    const buildLeg = (side) => {
+      const hip = new THREE.Group();
+      hip.position.set(side * 0.088, -0.05, 0);
+      hipRoot.add(hip);
+      const hBall = new THREE.Mesh(g.ballMd, woodMat);
+      hip.add(hBall);
+
+      const th = new THREE.Mesh(g.thigh, armoredHose ? primaryMat : porcelainMat);
+      th.castShadow = true;
+      hip.add(th);
+
+      // Tailored gilded garter / thigh tasset trim band
+      const garter = new THREE.Mesh(AO(new THREE.TorusGeometry(0.052, 0.008, 8, 20)), trimMat);
+      garter.rotation.x = Math.PI * 0.5;
+      garter.position.y = -0.18;
+      hip.add(garter);
+
+      const knee = new THREE.Group();
+      knee.position.y = -0.46;
+      hip.add(knee);
+      const kBall = new THREE.Mesh(g.ballMd, woodMat);
+      kBall.scale.setScalar(0.86);
+      knee.add(kBall);
+      const kBand = new THREE.Mesh(AO(new THREE.TorusGeometry(0.038, 0.007, 8, 18)), trimMat);
+      kBand.rotation.x = Math.PI * 0.5;
+      knee.add(kBand);
+
+      const cf = new THREE.Mesh(g.calf, bootMat);
+      cf.castShadow = true;
+      knee.add(cf);
+
+      const ankle = new THREE.Group();
+      ankle.position.y = -0.46;
+      knee.add(ankle);
+      const aBall = new THREE.Mesh(g.ballSm, trimMat);
+      aBall.scale.setScalar(0.88);
+      ankle.add(aBall);
+
+      const bShaft = new THREE.Mesh(g.bootShaft, bootMat);
+      bShaft.position.y = -0.04;
+      ankle.add(bShaft);
+      const bToe = new THREE.Mesh(g.bootToe, bootMat);
+      bToe.rotation.x = Math.PI * 0.46;
+      bToe.position.set(0, -0.082, 0.072);
+      bToe.castShadow = true;
+      ankle.add(bToe);
+      const bHeel = new THREE.Mesh(g.bootHeel, trimMat);
+      bHeel.position.set(0, -0.075, -0.022);
+      ankle.add(bHeel);
+
+      const anchor = new THREE.Object3D();
+      anchor.position.set(0, 0.04, 0.02);
+      ankle.add(anchor);
+
+      return { hip, knee, ankle, anchor };
+    };
+
+    const leftLeg  = buildLeg(-1);
+    const rightLeg = buildLeg(1);
+
+    // 5. Exact Live World Anchor Nodes for the 5 3D Marionette Silk Strings!
+    const headAnchor = new THREE.Object3D();
+    headAnchor.position.set(0, 0.145, 0);
+    headJoint.add(headAnchor);
+
+    const chestAnchor = new THREE.Object3D();
+    chestAnchor.position.set(0, 0.36, -0.02);
+    chestJoint.add(chestAnchor);
+
+    // Collect emissive-capable materials for crisp hit-flash / Ultimate aura glow
+    const allMats = [porcelainMat, faceMat, primaryMat, secondaryMat, trimMat, steelMat, woodMat, hairMat, bootMat];
+
+    return {
+      root,
+      weaponObj,
+      allMats,
+      clothPanels,
+      joints: {
+        hipRoot, waistJoint, chestJoint, neckJoint, headJoint,
+        leftArm, rightArm, leftLeg, rightLeg,
+      },
+      anchors: {
+        head: headAnchor,
+        chest: chestAnchor,
+        leftHand: leftArm.anchor,
+        weaponHand: rightArm.anchor,
+        frontLeg: rightLeg.anchor,
+      },
+    };
+  }
+
+  /* ========================================================================
+     18-JOINT PROCEDURAL BJD MARIONETTE CHOREOGRAPHY (60FPS Smooth Fencing!)
+     ======================================================================== */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function updateSlenderPuppetPose(rig, actor, dt, time) {
+    if (!rig) return;
+    const j = rig.joints;
+    const k = Math.min(1, dt * 14);
+    const spd = Math.abs(actor.vx);
+    const act = actor.action;
+    const prog = actor.actionDuration > 0 ? Math.max(0, Math.min(1, 1 - actor.actionTimer / actor.actionDuration)) : 0;
+
+    // Default elegant aristocratic en-garde stance
+    let hipY = 1.04 + Math.sin(time * 2.8 + actor.player) * 0.022;
+    let hipRoll = 0, hipPitch = 0, hipYaw = 0;
+    let chestPitch = 0.04, chestYaw = -0.22; // sleek ¾ fencing profile!
+    let headPitch = 0.02, headYaw = 0.22;    // looks intently at opponent!
+
+    let lShX = -0.35, lShZ = -0.22, lElbX = -0.78;
+    let rShX = -0.58, rShZ = 0.16,  rElbX = -0.68, rWrX = 0.15;
+    let lHipX = 0.14, lKneeX = 0.18;
+    let rHipX = -0.22, rKneeX = 0.24;
+
+    if (act === 'KO') {
+      // Dramatic marionette ragdoll collapse onto stage deck as strings snap!
+      hipY = 0.26;
+      hipPitch = 1.28;
+      hipRoll = 0.35 * actor.facing;
+      chestPitch = 0.42;
+      headPitch = 0.55;
+      lShX = 0.8; lShZ = -0.75; lElbX = -0.25;
+      rShX = 0.9; rShZ = 0.72;  rElbX = -0.22;
+      lHipX = -0.35; lKneeX = 0.85;
+      rHipX = -0.15; rKneeX = 0.65;
+    } else if (act === 'VICTORY') {
+      // Classical Venetian theatre curtain bow!
+      hipY = 0.98;
+      chestPitch = 0.52;
+      headPitch = 0.32;
+      lShX = -0.65; lShZ = 0.48; lElbX = -1.25; // hand gracefully over heart
+      rShX = 0.22;  rShZ = 0.85; rElbX = -0.35; // sweeping flourish outward
+      rHipX = -0.36; rKneeX = 0.42;
+      lHipX = 0.32;  lKneeX = 0.12;
+    } else if (act === 'ULTIMATE') {
+      // Grand Finale Levitation on taut luminous golden strings!
+      hipY = 1.18 + Math.sin(time * 8) * 0.05;
+      chestPitch = -0.26;
+      headPitch = -0.28;
+      chestYaw = Math.sin(time * 4) * 0.25;
+      lShX = -1.35; lShZ = -0.78; lElbX = -0.22;
+      rShX = -1.55; rShZ = 0.68;  rElbX = -0.18; rWrX = -0.4;
+      lHipX = 0.26; lKneeX = 0.55;
+      rHipX = -0.14; rKneeX = 0.32;
+    } else if (actor.hitstun > 0) {
+      // Whiplash marionette recoil
+      hipY = 1.00;
+      chestPitch = -0.42;
+      headPitch = -0.48;
+      lShX = -0.85; lShZ = -0.65; lElbX = -0.35;
+      rShX = -0.75; rShZ = 0.62;  rElbX = -0.30;
+      lHipX = -0.18; lKneeX = 0.45;
+      rHipX = 0.25;  rKneeX = 0.35;
+    } else if (act === 'STRIKE') {
+      // High-velocity fencing lunge & whip slash!
+      const swing = Math.sin(prog * Math.PI);
+      const follow = Math.sin(Math.min(1, prog * 1.45) * Math.PI);
+      hipY = 0.96;
+      chestPitch = 0.28 * swing;
+      chestYaw = lerp(-0.65, 0.72, prog);
+      headYaw = -chestYaw * 0.7;
+      rShX = lerp(-1.85, -0.35, prog);
+      rShZ = lerp(0.58, -0.22, prog);
+      rElbX = lerp(-1.15, -0.12, follow);
+      rWrX = 0.55 * follow;
+      lShX = 0.48 * swing; lShZ = -0.45; lElbX = -0.45;
+      rHipX = -0.58 * swing; rKneeX = 0.62 * swing;
+      lHipX = 0.46 * swing;  lKneeX = 0.14;
+    } else if (act === 'HEAVY') {
+      // Charged Special Release: sweeping aristocratic thrust/cast!
+      const s = Math.sin(prog * Math.PI);
+      hipY = 0.98 + s * 0.08;
+      chestPitch = lerp(-0.28, 0.34, prog);
+      chestYaw = lerp(-0.78, 0.68, prog);
+      rShX = lerp(-2.15, -1.25, prog);
+      rShZ = lerp(0.45, -0.10, prog);
+      rElbX = -0.12;
+      lShX = -0.95; lShZ = -0.48; lElbX = -0.32;
+      rHipX = -0.45 * s; rKneeX = 0.48 * s;
+    } else if (act === 'SEVER') {
+      // Scissor String-Cut Lunge!
+      const s = Math.sin(prog * Math.PI);
+      hipY = 1.02 + s * 0.10;
+      chestPitch = 0.24 * s;
+      chestYaw = 0.42 * s;
+      rShX = -1.68 + s * 0.42; rShZ = -0.15; rElbX = -0.16;
+      lShX = -1.42 + s * 0.35; lShZ = 0.25;  lElbX = -0.22;
+      rHipX = -0.48 * s; rKneeX = 0.52 * s;
+    } else if (actor.isGuarding && !actor.guardSevered) {
+      // Crisp defensive fencing parry stance
+      hipY = 0.97;
+      chestPitch = 0.10;
+      chestYaw = -0.48;
+      headYaw = 0.45;
+      lShX = -1.18; lShZ = 0.38; lElbX = -1.05;
+      rShX = -1.05; rShZ = -0.28; rElbX = -1.15;
+      rHipX = -0.34; rKneeX = 0.44;
+      lHipX = 0.26;  lKneeX = 0.26;
+    } else if (actor.isCharging) {
+      // Pinch Charge Levitation Stance
+      hipY = 1.08 + Math.sin(time * 12) * 0.03;
+      chestPitch = -0.12;
+      chestYaw = -0.58;
+      headYaw = 0.55;
+      rShX = -1.55; rShZ = 0.42; rElbX = -0.45;
+      lShX = -0.78; lShZ = -0.35; lElbX = -0.82;
+    } else if (!actor.grounded) {
+      // Graceful aerial marionette leap!
+      hipY = 1.06;
+      chestPitch = 0.12;
+      lShX = -0.95; lShZ = -0.52; lElbX = -0.42;
+      rShX = -1.10; rShZ = 0.45;  rElbX = -0.38;
+      rHipX = -0.62; rKneeX = 0.95;
+      lHipX = 0.32;  lKneeX = 0.48;
+    } else if (spd > 0.55) {
+      // Smooth rhythmic marionette stride cycle
+      const freq = spd > 3.2 ? 12.5 : 8.5;
+      const stride = Math.sin(time * freq);
+      const lift = Math.abs(Math.cos(time * freq));
+      const amp = Math.min(1, spd / 4.2);
+      hipY = 1.02 + lift * 0.045 * amp;
+      chestPitch = 0.12 * amp;
+      chestYaw = -0.18 + stride * 0.16 * amp;
+      rHipX = stride * 0.58 * amp;
+      lHipX = -stride * 0.58 * amp;
+      rKneeX = Math.max(0.08, -stride * 0.55 * amp + 0.18);
+      lKneeX = Math.max(0.08,  stride * 0.55 * amp + 0.18);
+      lShX = -0.25 + stride * 0.42 * amp;
+      rShX = -0.55 - stride * 0.25 * amp;
+    }
+
+    // Apply limp penalty when individual silk strings are severed!
+    if (actor.weaponSevered && act !== 'KO') {
+      rShX = 0.12; rElbX = -0.15;
+    }
+    if (actor.guardSevered && act !== 'KO') {
+      lShX = 0.15; lElbX = -0.12;
+    }
+
+    // Smoothly interpolate all 18 articulated BJD joints
+    j.hipRoot.position.y     = lerp(j.hipRoot.position.y, hipY, k);
+    j.hipRoot.rotation.x     = lerp(j.hipRoot.rotation.x, hipPitch, k);
+    j.hipRoot.rotation.z     = lerp(j.hipRoot.rotation.z, hipRoll, k);
+    j.hipRoot.rotation.y     = lerp(j.hipRoot.rotation.y, hipYaw, k);
+    j.chestJoint.rotation.x  = lerp(j.chestJoint.rotation.x, chestPitch, k);
+    j.chestJoint.rotation.y  = lerp(j.chestJoint.rotation.y, chestYaw, k);
+    j.headJoint.rotation.x   = lerp(j.headJoint.rotation.x, headPitch, k);
+    j.headJoint.rotation.y   = lerp(j.headJoint.rotation.y, headYaw, k);
+
+    j.leftArm.shoulder.rotation.x  = lerp(j.leftArm.shoulder.rotation.x, lShX, k);
+    j.leftArm.shoulder.rotation.z  = lerp(j.leftArm.shoulder.rotation.z, lShZ, k);
+    j.leftArm.elbow.rotation.x     = lerp(j.leftArm.elbow.rotation.x, lElbX, k);
+    j.rightArm.shoulder.rotation.x = lerp(j.rightArm.shoulder.rotation.x, rShX, k);
+    j.rightArm.shoulder.rotation.z = lerp(j.rightArm.shoulder.rotation.z, rShZ, k);
+    j.rightArm.elbow.rotation.x    = lerp(j.rightArm.elbow.rotation.x, rElbX, k);
+    j.rightArm.wrist.rotation.x    = lerp(j.rightArm.wrist.rotation.x, rWrX, k);
+
+    j.leftLeg.hip.rotation.x   = lerp(j.leftLeg.hip.rotation.x, lHipX, k);
+    j.leftLeg.knee.rotation.x  = lerp(j.leftLeg.knee.rotation.x, lKneeX, k);
+    j.rightLeg.hip.rotation.x  = lerp(j.rightLeg.hip.rotation.x, rHipX, k);
+    j.rightLeg.knee.rotation.x = lerp(j.rightLeg.knee.rotation.x, rKneeX, k);
+
+    // Animate physics-driven trailing coattails & flowing cloak panels!
+    const velBillow = Math.min(0.68, Math.abs(actor.vx) * 0.085 + (actor.vy > 0.5 ? 0.25 : 0));
+    rig.clothPanels.forEach((cp) => {
+      const wave = Math.sin(time * (3.2 + spd * 1.4) + cp.phase) * (0.045 + velBillow * 0.14);
+      const targetPitch = cp.basePitch + velBillow * (cp.isCape ? 0.85 : 0.55) + wave;
+      cp.hinge.rotation.x = lerp(cp.hinge.rotation.x, targetPitch, Math.min(1, dt * 10));
+    });
+
+    // Weapon-specific micro-animations (Jester shears snipping! Countess candles flickering!)
+    if (rig.weaponObj && rig.weaponObj.userData.shearBlades) {
+      const snip = (act === 'SEVER' || act === 'STRIKE') ? (0.04 + Math.abs(Math.sin(prog * Math.PI * 2)) * 0.34) : (0.14 + Math.sin(time * 3.5) * 0.04);
+      rig.weaponObj.userData.shearBlades[0].rotation.y = -snip;
+      rig.weaponObj.userData.shearBlades[1].rotation.y =  snip;
+    }
+    if (rig.weaponObj && rig.weaponObj.userData.flames) {
+      rig.weaponObj.userData.flames.forEach((fl, i) => {
+        const sc = 0.85 + Math.sin(time * 16 + i * 2.1) * 0.22;
+        fl.scale.set(0.95, sc, 0.95);
+      });
+    }
+  }
+
+  MA.createSlenderMarionette = createSlenderMarionette;
+  MA.updateSlenderPuppetPose = updateSlenderPuppetPose;
+})(window);
+
+
+/* ==========================================================================
+   MARIONETTE · 懸絲決戰 3D — AAA Cinema Grand Puppet Theatre (scene3d.js)
+   Unites:
+   - 6 Bespoke Slender 1:8 BJD Articulated Porcelain & Walnut Marionettes
+   - Procedural Noise PBR Atlas (Albedo + Normal + Roughness + Ambient Occlusion)
+   - True HDRI Sky Vault + PMREM Image-Based Lighting (scene.environment)
+   - 2048px PCFSoftShadowMap Soft Shadows + Contact Ground AO Shadows
+   - Real-Time Mirror-Camera Planar Reflection on Waxed Parquet Stage Floor
+   - Subsurface Scattering (SSS) on Porcelain Faces, Velvet Curtains & Wax
+   - Custom GLSL Volumetric Light Shafts (3D fBm Dust + Fresnel Soft Edges)
+   - GPU Bokeh Particles, 3D Sparks, Wood Splinters & Luminous Slash Arcs
+   - Post-Processing Temporal + Shutter Motion Blur, Specular Bloom & Color Grade
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const MA = (global.MA = global.MA || {});
+
+  const STAGE_LIMIT_X = 4.55;
+  const CROSSBAR_BASE_Y = 4.42;
   MA.STAGE_LIMIT_X = STAGE_LIMIT_X;
 
   const _UP_VEC = new THREE.Vector3(0, 1, 0);
   const _TMP_DIR = new THREE.Vector3();
   const _TMP_MID = new THREE.Vector3();
+  const _LOOK_VEC = new THREE.Vector3();
 
   /* ========================================================================
-     3D SILK CONTROL STRING (Connects Overhead 3D Crossbar -> Live GLB Bone!)
-     Upgraded to real 3D luminous silk fiber + catenary shimmer + bone knot!
+     3D SILK CONTROL STRING (Overhead Crossbar -> Live Articulated BJD Joint)
      ======================================================================== */
   class SilkString3D {
     constructor(name, colorHex, scene) {
@@ -1585,10 +3738,8 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.segments = 10;
       this.severedTimer = 0;
       this.severedMax = 3.6;
-      this.tension = 0.5;
 
-      // 1. Sleek 3D physical silk fiber cylinder (clearly readable at every resolution!)
-      this.fiberGeo = new THREE.CylinderGeometry(0.011, 0.009, 1, 6, 1, true);
+      this.fiberGeo = new THREE.CylinderGeometry(0.0085, 0.007, 1, 6, 1, true);
       this.fiberMat = new THREE.MeshBasicMaterial({
         color: colorHex,
         transparent: true,
@@ -1601,14 +3752,13 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.fiber.frustumCulled = false;
       scene.add(this.fiber);
 
-      // 2. Curved catenary silk shimmer line
       const positions = new Float32Array((this.segments + 1) * 3);
       this.geo = new THREE.BufferGeometry();
       this.geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       this.mat = new THREE.LineBasicMaterial({
         color: 0xfff8e2,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.65,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
@@ -1616,16 +3766,16 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.line.frustumCulled = false;
       scene.add(this.line);
 
-      // 3. Tiny gilded brass attachment knot sitting right on the live GLB bone!
+      // Tiny gilded brass attachment knot at the exact live joint anchor
       this.knot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.034, 8, 8),
-        new THREE.MeshBasicMaterial({ color: 0xffe4a0, transparent: true, opacity: 0.88 })
+        new THREE.SphereGeometry(0.024, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffe4a0, transparent: true, opacity: 0.9 })
       );
       scene.add(this.knot);
 
-      // 4. Glowing 3D Golden Reweave Bobbin visible when string is severed!
+      // Glowing 3D Golden Reweave Bobbin visible when string is severed!
       this.bobbin = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.088, 0),
+        new THREE.OctahedronGeometry(0.082, 0),
         new THREE.MeshBasicMaterial({ color: 0xd4f28c, transparent: true, opacity: 0.96 })
       );
       this.bobbin.visible = false;
@@ -1661,14 +3811,10 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
     }
 
     update(dt, anchor, target, time, tensionMult = 1.0, activeGlow = false) {
-      if (this.severedTimer > 0) {
-        this.severedTimer = Math.max(0, this.severedTimer - dt);
-      }
+      if (this.severedTimer > 0) this.severedTimer = Math.max(0, this.severedTimer - dt);
 
       const pos = this.geo.attributes.position.array;
-      const severed = this.isSevered;
-
-      if (severed) {
+      if (this.isSevered) {
         const prog = Math.max(0, Math.min(1, 1 - this.severedTimer / this.severedMax));
         const endX = anchor.x + Math.sin(time * 10 + anchor.x) * 0.24;
         const endY = anchor.y - (0.55 + prog * Math.max(0.2, anchor.y - target.y - 0.55));
@@ -1676,7 +3822,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 
         for (let i = 0; i <= this.segments; i++) {
           const t = i / this.segments;
-          const wave = Math.sin(t * Math.PI * 2 + time * 15) * 0.075 * (1 - prog);
+          const wave = Math.sin(t * Math.PI * 2 + time * 15) * 0.07 * (1 - prog);
           pos[i * 3]     = anchor.x + (endX - anchor.x) * t + wave;
           pos[i * 3 + 1] = anchor.y + (endY - anchor.y) * t;
           pos[i * 3 + 2] = anchor.z + (endZ - anchor.z) * t;
@@ -1696,8 +3842,8 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         this.bobbin.visible = false;
         this.knot.visible = true;
         this.knot.position.copy(target);
-        const sag = (activeGlow ? 0.025 : 0.09) / Math.max(0.5, tensionMult);
-        const vib = activeGlow ? Math.sin(time * 38) * 0.018 : 0;
+        const sag = (activeGlow ? 0.02 : 0.08) / Math.max(0.5, tensionMult);
+        const vib = activeGlow ? Math.sin(time * 38) * 0.014 : 0;
 
         for (let i = 0; i <= this.segments; i++) {
           const t = i / this.segments;
@@ -1707,9 +3853,9 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
           pos[i * 3 + 2] = anchor.z + (target.z - anchor.z) * t + sag * 0.35 * arch;
         }
         this.fiberMat.color.setHex(activeGlow ? 0xd4f28c : this.baseHex);
-        this.fiberMat.opacity = activeGlow ? 0.88 : 0.56;
+        this.fiberMat.opacity = activeGlow ? 0.86 : 0.56;
         this.mat.color.setHex(activeGlow ? 0xf6ffcf : 0xfff4d6);
-        this.mat.opacity = activeGlow ? 0.92 : 0.45;
+        this.mat.opacity = activeGlow ? 0.90 : 0.44;
         this._orientFiber(anchor, target);
         this.midPoint.set(
           (anchor.x + target.x) * 0.5,
@@ -1733,7 +3879,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
   }
 
   /* ========================================================================
-     3D RIGGED GLB MARIONETTE ACTOR (Gobkit GLB + Crossbar + 5 Bone Strings!)
+     3D SLENDER BJD MARIONETTE ACTOR (Sculpted Rig + Crossbar + 5 Strings + AO)
      ======================================================================== */
   class Marionette3DActor {
     constructor(playerIndex, fighterId, scene3d) {
@@ -1741,29 +3887,37 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.scene3d = scene3d;
       this.scene = scene3d.scene;
 
-      // Root transform group placed on stage floor (y = 0)
       this.root = new THREE.Group();
       this.scene.add(this.root);
 
-      // Inner tilt/jump pivot so animations + puppeteer lean combine cleanly
       this.modelPivot = new THREE.Group();
       this.root.add(this.modelPivot);
 
-      // Overhead Carved 3D Walnut & Gold Crossbar (十字提線木架)
+      // Soft Radial Contact Ambient Occlusion Shadow beneath boots!
+      this.contactAO = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.35, 1.35),
+        new THREE.MeshBasicMaterial({
+          map: scene3d.contactAoTex,
+          transparent: true,
+          opacity: 0.72,
+          depthWrite: false,
+        })
+      );
+      this.contactAO.rotation.x = -Math.PI * 0.5;
+      this.contactAO.position.set(playerIndex === 1 ? -2.4 : 2.4, 0.014, 0);
+      this.scene.add(this.contactAO);
+
       this.crossbar = this._buildCrossbar(playerIndex);
       this.scene.add(this.crossbar);
 
-      // 3D Translucent Hexagonal Guard Shield
       this.shieldMesh = this._buildGuardShield(playerIndex);
       this.root.add(this.shieldMesh);
 
-      // 3D Pinch Charge Plasma Orb
       this.chargeOrb = this._buildChargeOrb(playerIndex);
       this.root.add(this.chargeOrb);
 
-      // 3D Full-Silk Golden Aura Halo Ring
       this.silkHalo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.05, 0.032, 10, 48),
+        new THREE.TorusGeometry(0.95, 0.028, 10, 48),
         new THREE.MeshBasicMaterial({
           color: 0xd4f28c,
           transparent: true,
@@ -1772,11 +3926,10 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         })
       );
       this.silkHalo.rotation.x = Math.PI * 0.5;
-      this.silkHalo.position.y = 0.08;
+      this.silkHalo.position.y = 0.06;
       this.silkHalo.visible = false;
       this.root.add(this.silkHalo);
 
-      // 5 Live 3D Silk Strings attached to actual GLB bones!
       this.strings = {
         head:       new SilkString3D('head', 0xffe094, this.scene),
         chest:      new SilkString3D('chest', 0xffe094, this.scene),
@@ -1785,12 +3938,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         frontLeg:   new SilkString3D('frontLeg', 0xffe094, this.scene),
       };
 
-      // Skeleton & animation state
-      this.gltfRoot = null;
-      this.mixer = null;
-      this.actions = {};
-      this.currentAnim = null;
-      this.bones = [];
+      this.rig = null;
       this.boneTargets = {
         head: new THREE.Vector3(),
         chest: new THREE.Vector3(),
@@ -1807,15 +3955,13 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       };
 
       // Gameplay & physics state
-      this.x = playerIndex === 1 ? -2.7 : 2.7;
+      this.x = playerIndex === 1 ? -2.4 : 2.4;
       this.y = 0;
       this.vx = 0;
       this.vy = 0;
       this.facing = playerIndex === 1 ? 1 : -1;
       this.lean = 0;
       this.grounded = true;
-      this.weaponBiasX = 0;
-      this.weaponBiasY = 0;
 
       this.maxHp = 200;
       this.hp = 200;
@@ -1834,7 +3980,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.severCooldown = 0;
       this.inSpotlight = false;
 
-      this.action = 'IDLE'; // IDLE | STRIKE | HEAVY | SLAM | SEVER | ULTIMATE | VICTORY | KO
+      this.action = 'IDLE';
       this.actionTimer = 0;
       this.actionDuration = 0;
       this.actionHitDealt = false;
@@ -1844,46 +3990,50 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.koSnapQueue = [];
       this.matchStats = { damageDealt: 0, maxCombo: 0, parries: 0, stringsSevered: 0, ultimatesUsed: 0 };
 
-      this.loadToken = 0;
       this.setFighter(fighterId);
     }
 
     _buildCrossbar(pIdx) {
       const grp = new THREE.Group();
+      const AO = MA.ensureAO;
       const woodMat = this.scene3d.materials.crossbarWood;
       const goldMat = this.scene3d.materials.gold;
       const accentHex = pIdx === 1 ? 0xff6b6b : 0x58f0d8;
 
-      // Main longitudinal walnut bar + transverse control cross
-      const mainBar = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.11, 0.14), woodMat);
+      const mainBar = new THREE.Mesh(AO(new THREE.BoxGeometry(1.85, 0.09, 0.11)), woodMat);
       mainBar.castShadow = true;
       grp.add(mainBar);
 
-      const crossBar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.10, 1.35), woodMat);
-      crossBar.position.y = 0.04;
+      const crossBar = new THREE.Mesh(AO(new THREE.BoxGeometry(0.11, 0.08, 1.15)), woodMat);
+      crossBar.position.y = 0.035;
       grp.add(crossBar);
 
-      // Center brass pivot finial + glowing player gem
-      const finial = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 0.24, 12), goldMat);
-      finial.position.y = 0.14;
+      // Carved golden end-caps
+      [-0.93, 0.93].forEach((ex) => {
+        const cap = new THREE.Mesh(AO(new THREE.SphereGeometry(0.068, 12, 10)), goldMat);
+        cap.position.x = ex;
+        grp.add(cap);
+      });
+
+      const finial = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.075, 0.11, 0.22, 14)), goldMat);
+      finial.position.y = 0.13;
       grp.add(finial);
 
       const gem = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.11, 0),
+        new THREE.OctahedronGeometry(0.095, 0),
         new THREE.MeshBasicMaterial({ color: accentHex })
       );
-      gem.position.y = 0.34;
+      gem.position.y = 0.31;
       grp.add(gem);
 
-      // Brass eyelets + hanging silk tassels at bar ends
-      const eyeletGeo = new THREE.TorusGeometry(0.055, 0.016, 8, 16);
-      const tasselMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.45, metalness: 0.2, emissive: accentHex, emissiveIntensity: 0.25 });
+      const eyeletGeo = AO(new THREE.TorusGeometry(0.045, 0.013, 8, 16));
+      const tasselMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.42, metalness: 0.22, emissive: accentHex, emissiveIntensity: 0.28 });
       const anchors = [
-        { k: 'head',       x: 0,     y: -0.06, z: 0 },
-        { k: 'chest',      x: 0,     y: -0.06, z: -0.35 },
-        { k: 'leftHand',   x: -0.92, y: -0.06, z: 0.18 },
-        { k: 'weaponHand', x: 0.92,  y: -0.06, z: 0.18 },
-        { k: 'frontLeg',   x: 0.42,  y: -0.06, z: 0.56 },
+        { k: 'head',       x: 0,     y: -0.05, z: 0 },
+        { k: 'chest',      x: 0,     y: -0.05, z: -0.28 },
+        { k: 'leftHand',   x: -0.78, y: -0.05, z: 0.16 },
+        { k: 'weaponHand', x: 0.78,  y: -0.05, z: 0.16 },
+        { k: 'frontLeg',   x: 0.36,  y: -0.05, z: 0.48 },
       ];
       grp.userData.anchors = {};
       anchors.forEach((a) => {
@@ -1897,21 +4047,20 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         grp.add(ring);
       });
 
-      [-1.06, 1.06].forEach((tx) => {
-        const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.28, 10), tasselMat);
-        tassel.position.set(tx, -0.18, 0);
+      [-0.92, 0.92].forEach((tx) => {
+        const tassel = new THREE.Mesh(AO(new THREE.ConeGeometry(0.05, 0.24, 10)), tasselMat);
+        tassel.position.set(tx, -0.16, 0);
         grp.add(tassel);
       });
 
-      // Suspension cable ascending into theatre flies
       const susp = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.012, 0.012, 3.6, 6),
-        new THREE.MeshBasicMaterial({ color: 0xbda26c, transparent: true, opacity: 0.45 })
+        new THREE.CylinderGeometry(0.010, 0.010, 3.6, 6),
+        new THREE.MeshBasicMaterial({ color: 0xcab07a, transparent: true, opacity: 0.45 })
       );
       susp.position.y = 2.0;
       grp.add(susp);
 
-      grp.position.set(this.player === 1 ? -2.7 : 2.7, CROSSBAR_BASE_Y, 0);
+      grp.position.set(this.player === 1 ? -2.4 : 2.4, CROSSBAR_BASE_Y, 0);
       return grp;
     }
 
@@ -1919,11 +4068,11 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       const grp = new THREE.Group();
       const col = pIdx === 1 ? 0xffb86c : 0x62f7e0;
       const mesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.95, 0.95, 0.08, 6),
+        new THREE.CylinderGeometry(0.92, 0.92, 0.06, 6),
         new THREE.MeshBasicMaterial({
           color: col,
           transparent: true,
-          opacity: 0.26,
+          opacity: 0.24,
           blending: THREE.AdditiveBlending,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -1933,7 +4082,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       grp.add(mesh);
 
       const rim = new THREE.Mesh(
-        new THREE.TorusGeometry(0.96, 0.036, 8, 6),
+        new THREE.TorusGeometry(0.93, 0.032, 8, 6),
         new THREE.MeshBasicMaterial({
           color: 0xd4f28c,
           transparent: true,
@@ -1943,22 +4092,21 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       );
       rim.rotation.y = Math.PI * 0.5;
       grp.add(rim);
-      grp.position.set(0.9, 1.35, 0);
+      grp.position.set(0.85, 1.38, 0);
       grp.visible = false;
       grp.userData.rim = rim;
       grp.userData.core = mesh;
       return grp;
     }
 
-    _buildChargeOrb(pIdx) {
+    _buildChargeOrb() {
       const orb = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.28, 1),
+        new THREE.IcosahedronGeometry(0.24, 1),
         new THREE.MeshBasicMaterial({
           color: 0xd4f28c,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.86,
           blending: THREE.AdditiveBlending,
-          wireframe: false,
         })
       );
       orb.visible = false;
@@ -1972,48 +4120,17 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         this.strings[k].setColor(k === 'weaponHand' ? 0xd4f28c : this.spec.stringHex);
       }
 
-      const tok = ++this.loadToken;
-      this.scene3d.loadFighterInstance(this.spec.glb).then((loaded) => {
-        if (tok !== this.loadToken || !loaded) return;
-        // Remove previous 3D mesh
-        while (this.modelPivot.children.length > 0) {
-          this.modelPivot.remove(this.modelPivot.children[0]);
-        }
-        this.gltfRoot = loaded.scene;
-        this.bones = loaded.bones;
-        this.mixer = new THREE.AnimationMixer(this.gltfRoot);
-        this.actions = {};
-        for (const clip of loaded.animations) {
-          const act = this.mixer.clipAction(clip);
-          if (clip.name === 'Death') {
-            act.setLoop(THREE.LoopOnce, 1);
-            act.clampWhenFinished = true;
-          } else if (clip.name === 'Attack' || clip.name === 'Special' || clip.name === 'Hit') {
-            act.setLoop(THREE.LoopOnce, 1);
-            act.clampWhenFinished = false;
-          }
-          this.actions[clip.name] = act;
-        }
-        this.modelPivot.add(this.gltfRoot);
-        this.currentAnim = null;
-        this.playAnim('Idle', 0.05);
-      });
+      while (this.modelPivot.children.length > 0) {
+        this.modelPivot.remove(this.modelPivot.children[0]);
+      }
+
+      this.rig = MA.createSlenderMarionette(fighterId, this.scene3d.pbrAtlas, this.spec.accentHex);
+      this.rig.root.scale.setScalar(1.18);
+      this.modelPivot.add(this.rig.root);
     }
 
-    playAnim(name, fade = 0.14, timeScale = 1.0) {
-      if (!this.actions || !this.actions[name]) return;
-      if (this.currentAnim === name && (name === 'Idle' || name === 'Walk' || name === 'Run')) return;
-      const next = this.actions[name];
-      const prev = this.currentAnim ? this.actions[this.currentAnim] : null;
-      next.reset();
-      next.setEffectiveTimeScale(timeScale);
-      next.setEffectiveWeight(1);
-      if (prev && prev !== next) {
-        prev.crossFadeTo(next, fade, false);
-      }
-      next.play();
-      this.currentAnim = name;
-    }
+    // Maintained for gameCore compatibility; pose choreography reads this.action directly!
+    playAnim() {}
 
     reset(startX, facing, maxHp) {
       this.x = startX;
@@ -2048,8 +4165,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         this.strings[k].severedTimer = 0;
         this.strings[k].setColor(k === 'weaponHand' ? 0xd4f28c : this.spec.stringHex);
       }
-      this.currentAnim = null;
-      this.playAnim('Idle', 0.05);
     }
 
     get weaponSevered() { return this.strings.weaponHand.isSevered; }
@@ -2075,14 +4190,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.chargeLevel = 0;
       this.vx = knockVx;
       this.vy = 2.6;
-      this.playAnim('Death', 0.1, 1.0);
       this.koSnapQueue = Object.keys(this.strings).map((k, idx) => ({ key: k, delay: idx * 0.09 }));
     }
 
     update(dt, settings, time) {
       const tensionMult = (settings && settings.stringTension) || 1.0;
 
-      // Update timers
       if (this.hitstun > 0) this.hitstun = Math.max(0, this.hitstun - dt);
       if (this.invuln > 0) this.invuln = Math.max(0, this.invuln - dt);
       if (this.flashTimer > 0) this.flashTimer = Math.max(0, this.flashTimer - dt);
@@ -2101,7 +4214,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         this.silk = Math.min(100, this.silk + 7.5 * dt);
       }
 
-      // KO staggered string snap fireworks!
       if (this.action === 'KO') {
         for (let i = this.koSnapQueue.length - 1; i >= 0; i--) {
           this.koSnapQueue[i].delay -= dt;
@@ -2121,7 +4233,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         }
       }
 
-      // 3D stage locomotion & gravity
+      // 3D locomotion & gravity
       const grav = 19.5 / Math.sqrt(tensionMult);
       this.vy -= grav * dt;
       this.x += this.vx * dt;
@@ -2143,69 +4255,55 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       if (this.x < -STAGE_LIMIT_X) { this.x = -STAGE_LIMIT_X; this.vx = Math.max(0, this.vx); }
       if (this.x > STAGE_LIMIT_X)  { this.x = STAGE_LIMIT_X;  this.vx = Math.min(0, this.vx); }
 
-      // Choose skeletal animation seamlessly when idle/moving
-      if (this.action === 'IDLE' && this.hitstun <= 0) {
-        const spd = Math.abs(this.vx);
-        if (spd > 3.6) this.playAnim('Run', 0.12, 1.15);
-        else if (spd > 0.65) this.playAnim('Walk', 0.14, 1.1);
-        else this.playAnim('Idle', 0.18, 1.0);
-      }
+      // Update 18-joint slender BJD choreography + flowing cloth!
+      MA.updateSlenderPuppetPose(this.rig, this, dt, time);
 
-      // Advance real GLB skeleton AnimationMixer
-      if (this.mixer) this.mixer.update(dt);
-
-      // Update 3D root position, ¾ heroic theatre facing, puppet lean & theatrical bow!
-      const ultLift = this.action === 'ULTIMATE' ? 0.72 : 0;
+      // Update 3D root position & ¾ heroic theatre facing
+      const ultLift = this.action === 'ULTIMATE' ? 0.65 : 0;
       this.root.position.set(this.x, this.y + ultLift, 0);
 
-      const targetYaw = this.facing === 1 ? Math.PI * 0.43 : -Math.PI * 0.43;
+      // Contact AO shadow hugs floor beneath boots and softens with jump height!
+      const hFade = Math.max(0.18, 1 - (this.y + ultLift) * 0.28);
+      this.contactAO.position.set(this.x, 0.014, 0);
+      this.contactAO.scale.setScalar(1.0 + (this.y + ultLift) * 0.25);
+      this.contactAO.material.opacity = 0.76 * hFade;
+
+      const targetYaw = this.facing === 1 ? Math.PI * 0.44 : -Math.PI * 0.44;
       this.modelPivot.rotation.y += (targetYaw - this.modelPivot.rotation.y) * Math.min(1, dt * 14);
 
-      let pitch = 0;
-      if (this.action === 'VICTORY') pitch = 0.38; // Elegant stage bow!
-      else if (this.hitstun > 0) pitch = -0.28;
-      else if (this.action === 'STRIKE' || this.action === 'HEAVY') pitch = 0.22;
-      else pitch = this.lean * 0.2 * this.facing;
+      const pitch = this.lean * 0.14 * this.facing;
       this.modelPivot.rotation.x += (pitch - this.modelPivot.rotation.x) * Math.min(1, dt * 12);
 
-      // Hit flash emissive highlight
-      if (this.gltfRoot) {
-        const flashIntensity = this.flashTimer > 0 ? 0.85 : (this.action === 'ULTIMATE' ? 0.4 : 0);
-        this.gltfRoot.traverse((obj) => {
-          if (obj.isMesh && obj.material && obj.material.emissive) {
-            obj.material.emissive.setHex(this.flashTimer > 0 ? 0xffffff : this.spec.accentHex);
-            obj.material.emissiveIntensity = flashIntensity;
+      // Hit flash / Ultimate radiance across all PBR materials
+      if (this.rig && this.rig.allMats) {
+        const flashIntensity = this.flashTimer > 0 ? 0.78 : (this.action === 'ULTIMATE' ? 0.34 : 0);
+        for (let i = 0; i < this.rig.allMats.length; i++) {
+          const m = this.rig.allMats[i];
+          if (m.emissive) {
+            m.emissive.setHex(this.flashTimer > 0 ? 0xffffff : this.spec.accentHex);
+            m.emissiveIntensity = flashIntensity;
           }
-        });
+        }
       }
 
-      // Smoothly move 3D Wooden Crossbar above fighter, tilting with puppeteer hand input!
-      const cbTargetX = this.x + this.lean * 0.38;
-      const cbTargetY = CROSSBAR_BASE_Y + this.y * 0.48 + ultLift * 0.6 + Math.sin(time * 2.2 + this.player) * 0.06;
+      // Smoothly move 3D Carved Wooden Crossbar above puppet
+      const cbTargetX = this.x + this.lean * 0.34;
+      const cbTargetY = CROSSBAR_BASE_Y + this.y * 0.45 + ultLift * 0.55 + Math.sin(time * 2.2 + this.player) * 0.05;
       this.crossbar.position.x += (cbTargetX - this.crossbar.position.x) * Math.min(1, dt * 14);
       this.crossbar.position.y += (cbTargetY - this.crossbar.position.y) * Math.min(1, dt * 12);
-      const wantRoll = -this.lean * 0.26 + (this.action !== 'IDLE' ? this.facing * 0.16 : 0);
+      const wantRoll = -this.lean * 0.24 + (this.action !== 'IDLE' ? this.facing * 0.14 : 0);
       this.crossbar.rotation.z += (wantRoll - this.crossbar.rotation.z) * Math.min(1, dt * 12);
       this.crossbar.rotation.y = this.facing === 1 ? 0 : Math.PI;
 
-      // Update world matrices & read REAL 3D LIVE BONE WORLD POSITIONS for all 5 Silk Strings!
+      // Read exact live 3D joint world coordinates for all 5 Silk Strings!
       this.root.updateMatrixWorld(true);
       this.crossbar.updateMatrixWorld(true);
 
-      const getBonePos = (idx, fallbackY, fallbackX = 0) => {
-        if (this.bones && this.bones[idx]) {
-          const v = new THREE.Vector3();
-          this.bones[idx].getWorldPosition(v);
-          return v;
+      if (this.rig && this.rig.anchors) {
+        for (const k in this.boneTargets) {
+          this.rig.anchors[k].getWorldPosition(this.boneTargets[k]);
         }
-        return new THREE.Vector3(this.x + fallbackX * this.facing, this.y + fallbackY, 0);
-      };
-
-      this.boneTargets.head.copy(getBonePos(12, 2.25, 0));
-      this.boneTargets.chest.copy(getBonePos(6, 1.55, 0));
-      this.boneTargets.leftHand.copy(getBonePos(8, 1.45, -0.55));
-      this.boneTargets.weaponHand.copy(getBonePos(10, 1.45, 0.65));
-      this.boneTargets.frontLeg.copy(getBonePos(3, 0.55, 0.3));
+      }
 
       const isActivePull = this.action !== 'IDLE' || this.isCharging || this.isGuarding;
       for (const key in this.strings) {
@@ -2216,26 +4314,26 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
           this.boneTargets[key],
           time,
           tensionMult,
-          isActivePull || key === 'weaponHand' && this.action !== 'IDLE'
+          isActivePull
         );
       }
 
       // 3D Guard Shield visual
       this.shieldMesh.visible = this.isGuarding && !this.guardSevered;
       if (this.shieldMesh.visible) {
-        this.shieldMesh.position.set(this.facing * 0.92, 1.32, 0.15);
+        this.shieldMesh.position.set(this.facing * 0.86, 1.38, 0.14);
         this.shieldMesh.userData.rim.rotation.x = time * 2.4;
         const freshParry = (performance.now() * 0.001 - this.guardStartTime) < 0.24;
-        this.shieldMesh.userData.core.material.opacity = freshParry ? 0.48 : 0.24;
+        this.shieldMesh.userData.core.material.opacity = freshParry ? 0.48 : 0.22;
         this.shieldMesh.userData.rim.material.color.setHex(freshParry ? 0xffffff : 0xd4f28c);
       }
 
-      // 3D Pinch Charge Orb right on live Weapon Hand Bone!
+      // 3D Pinch Charge Orb right on live Weapon Wrist!
       this.chargeOrb.visible = this.isCharging && this.chargeLevel > 0.06;
       if (this.chargeOrb.visible) {
         const localWep = this.root.worldToLocal(this.boneTargets.weaponHand.clone());
         this.chargeOrb.position.copy(localWep);
-        const sc = 0.4 + this.chargeLevel * 1.15 + Math.sin(time * 28) * 0.1;
+        const sc = 0.36 + this.chargeLevel * 1.05 + Math.sin(time * 28) * 0.09;
         this.chargeOrb.scale.setScalar(sc);
         this.chargeOrb.rotation.y = time * 6;
         this.chargeOrb.rotation.x = time * 4;
@@ -2252,7 +4350,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
   }
 
   /* ========================================================================
-     50x GRAND 3D THEATRE SCENE MANAGER
+     AAA CINEMA 3D THEATRE SCENE MANAGER
      ======================================================================== */
   class TheatreScene3D {
     constructor(canvas, calloutLayer) {
@@ -2260,85 +4358,77 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.calloutLayer = calloutLayer;
       this.time = 0;
 
-      // WebGLRenderer with Filmic ACES lighting & soft shadows
+      // WebGLRenderer with 2048px PCFSoftShadowMap & Filmic Color Pipeline
       this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       this.renderer.outputEncoding = THREE.sRGBEncoding;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 1.18;
+      this.renderer.toneMappingExposure = 1.12;
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       this.scene = new THREE.Scene();
       this.scene.background = new THREE.Color(0x0c0608);
-      this.scene.fog = new THREE.FogExp2(0x10070a, 0.028);
+      this.scene.fog = new THREE.FogExp2(0x10070a, 0.022);
 
-      this.camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 80);
-      this.camera.position.set(0, 3.2, 13.8);
-      this.camera.lookAt(0, 2.45, 0);
+      this.camera = new THREE.PerspectiveCamera(39, 16 / 9, 0.1, 100);
+      this.camera.position.set(0, 3.05, 13.4);
+      this.camera.lookAt(0, 2.38, 0);
 
       this.camState = {
-        x: 0, y: 3.2, z: 13.8,
-        lookX: 0, lookY: 2.45,
+        x: 0, y: 3.05, z: 13.4,
+        prevX: 0, prevY: 3.05,
+        lookX: 0, lookY: 2.38,
         shake: 0,
         curtainSway: 0,
+        burstBlur: 0,
       };
 
-      // Cache raw GLB ArrayBuffers so P1 & P2 parse independent skeletons at 0ms!
-      this.glbBuffers = new Map();
-      this.glbPromises = new Map();
       this.loader = new THREE.GLTFLoader();
 
-      // Procedural soft textures (Volumetric Spotlight Feathering + Radial Halo + Deep Cyclorama)
-      this.spotAlphaTex = this._makeSpotlightAlphaTex();
+      // 1. Procedural Noise PBR Atlas (Albedo + Normal + Roughness + AO!)
+      this.pbrAtlas = MA.buildProceduralPBRAtlas();
       this.glowTex = this._makeRadialGlowTex();
-      this.cycloramaTextures = this._makeCycloramaTextures();
+      this.contactAoTex = this._makeContactAoTex();
 
-      // Load PBR Textures from myassetroom.com (saved locally in assets/marionette/)
+      // 2. True Procedural HDRI Sky Dome + PMREM Environment Map (scene.environment!)
+      this.hdriSky = new MA.HDRISkyManager(this.renderer, this.scene);
+
+      // 3. PBR Theatre Materials (with Subsurface Scattering on Velvet + Procedural AO/Normal/Roughness)
       this.materials = this._createPBRMaterials();
+
+      // 4. Real-Time Mirror-Camera Planar Reflection injected into the PBR Walnut Stage Floor!
+      this.planarReflection = new MA.PlanarReflectionSystem(this.renderer, this.scene, this.materials.stageFloor);
+
+      // 5. Soft Shadow Lighting Rig + Grand Open-Arch Theatre Architecture
       this.lights = this._setupLights();
       this.stageProps = this._buildGrandTheatreArchitecture();
       this.themeGroup = new THREE.Group();
       this.scene.add(this.themeGroup);
       this.currentStageId = null;
 
-      // 3D VFX Pools (Sparks, Wood Splinters, Shockwave Rings, Slash Arcs, Projectiles)
+      // 6. GPU Bokeh Particles + Volumetric God-Ray Light Shafts + Crystal Chandeliers
       this.debris = [];
       this.rings = [];
       this.slashes = [];
       this.projMeshes = new Map();
-      this.ambientDust = this._buildAmbientDust();
+      this.ambientDust = MA.createBokehDustSystem(150);
+      this.scene.add(this.ambientDust);
+
       this.chandeliers = [];
       this._loadCrystalChandeliers();
 
-      // Preload all 6 real GLB fighter models immediately in background for 0ms switching!
-      this._preloadAllFighters();
-
-      // Soft Atmospheric Spotlight Buff + P1/P2 Ground Markers & Volumetric Cones
+      this.volumetricBeams = [];
       this.buffSpot = this._buildSpotlightBuff();
       this.p1Spot = this._buildActorSpot(0xff7c68);
       this.p2Spot = this._buildActorSpot(0x58f0d8);
+      this._buildCathedralGodRays();
+
+      // 7. Post-Processing Pipeline (Temporal & Shutter Motion Blur + Specular Bloom + 3-Way Color Grade!)
+      this.postFx = new MA.PostProcessPipeline(this.renderer);
 
       this.callouts = [];
       this.resize();
-    }
-
-    _makeSpotlightAlphaTex() {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 256;
-      const g = c.getContext('2d');
-      // Soft vertical fade: zero hard top/bottom cutoff!
-      const gr = g.createLinearGradient(0, 0, 0, 256);
-      gr.addColorStop(0.0, 'rgba(255,255,255,0.0)');
-      gr.addColorStop(0.18, 'rgba(255,255,255,0.85)');
-      gr.addColorStop(0.62, 'rgba(255,255,255,0.42)');
-      gr.addColorStop(0.92, 'rgba(255,255,255,0.08)');
-      gr.addColorStop(1.0, 'rgba(255,255,255,0.0)');
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 128, 256);
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
     }
 
     _makeRadialGlowTex() {
@@ -2357,150 +4447,156 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       return tex;
     }
 
-    _makeCycloramaTextures() {
-      const palettes = {
-        opera:     ['#2c141c', '#190a10', '#090406'],
-        noh:       ['#182a45', '#0e192c', '#060a14'],
-        clockwork: ['#2e2011', '#1b1209', '#0a0704'],
-        starlit:   ['#1a1e3c', '#0f1227', '#05060e'],
-      };
-      const out = {};
-      for (const k in palettes) {
-        const c = document.createElement('canvas');
-        c.width = 512; c.height = 256;
-        const g = c.getContext('2d');
-        const gr = g.createRadialGradient(256, 138, 24, 256, 138, 280);
-        gr.addColorStop(0.0, palettes[k][0]);
-        gr.addColorStop(0.55, palettes[k][1]);
-        gr.addColorStop(1.0, palettes[k][2]);
-        g.fillStyle = gr;
-        g.fillRect(0, 0, 512, 256);
-        const tex = new THREE.CanvasTexture(c);
-        tex.encoding = THREE.sRGBEncoding;
-        out[k] = tex;
-      }
-      return out;
+    _makeContactAoTex() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const g = c.getContext('2d');
+      const gr = g.createRadialGradient(64, 64, 4, 64, 64, 60);
+      gr.addColorStop(0.0, 'rgba(0, 0, 0, 0.78)');
+      gr.addColorStop(0.45, 'rgba(0, 0, 0, 0.36)');
+      gr.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
     }
 
     _createPBRMaterials() {
-      const texLoader = new THREE.TextureLoader();
-      const loadTiled = (url, rx, ry, isColor) => {
-        const tex = texLoader.load(url);
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.RepeatWrapping;
-        tex.repeat.set(rx, ry);
-        if (isColor) tex.encoding = THREE.sRGBEncoding;
-        return tex;
-      };
+      const A = this.pbrAtlas;
+      const stageFloor = new THREE.MeshPhysicalMaterial({
+        map: A.wood.map,
+        normalMap: A.wood.normalMap,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        roughnessMap: A.wood.roughnessMap,
+        roughness: 0.24,
+        metalness: 0.16,
+        clearcoat: 0.78,
+        clearcoatRoughness: 0.16,
+        aoMap: A.wood.aoMap,
+        aoMapIntensity: 0.92,
+        envMapIntensity: 0.95,
+        color: 0x523424,
+      });
 
-      const woodColor  = loadTiled('./assets/marionette/wood_albedo.jpg', 5, 2.5, true);
-      const woodNormal = loadTiled('./assets/marionette/wood_normal.jpg', 5, 2.5, false);
-      const velColor   = loadTiled('./assets/marionette/velvet_albedo.jpg', 2, 3, true);
-      const velNormal  = loadTiled('./assets/marionette/velvet_normal.jpg', 2, 3, false);
-      const goldColor  = loadTiled('./assets/marionette/gold_albedo.jpg', 2, 2, true);
-      const goldNormal = loadTiled('./assets/marionette/gold_normal.jpg', 2, 2, false);
-
-      return {
-        stageFloor: new THREE.MeshStandardMaterial({
-          map: woodColor,
-          normalMap: woodNormal,
-          normalScale: new THREE.Vector2(0.85, 0.85),
-          color: 0x7a593f,
-          roughness: 0.28,
-          metalness: 0.14,
-        }),
-        crossbarWood: new THREE.MeshStandardMaterial({
-          map: woodColor,
-          normalMap: woodNormal,
-          color: 0xaa7344,
-          roughness: 0.38,
-          metalness: 0.14,
-        }),
-        velvet: new THREE.MeshStandardMaterial({
-          map: velColor,
-          normalMap: velNormal,
-          normalScale: new THREE.Vector2(1.05, 1.05),
-          color: 0x8a1424,
-          roughness: 0.84,
-          metalness: 0.06,
+      const velvet = MA.applySubsurfaceScattering(
+        new THREE.MeshPhysicalMaterial({
+          map: A.velvet.map,
+          normalMap: A.velvet.normalMap,
+          normalScale: new THREE.Vector2(1.1, 1.1),
+          roughnessMap: A.velvet.roughnessMap,
+          roughness: 0.86,
+          metalness: 0.04,
+          aoMap: A.velvet.aoMap,
+          aoMapIntensity: 0.92,
+          envMapIntensity: 0.75,
+          color: 0x8c1424,
           side: THREE.DoubleSide,
         }),
+        { color: 0xe62038, power: 2.6, scale: 0.42, distortion: 0.52, ambient: 0.08 }
+      );
+
+      const gold = new THREE.MeshPhysicalMaterial({
+        map: A.gold.map,
+        normalMap: A.gold.normalMap,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        roughnessMap: A.gold.roughnessMap,
+        roughness: 0.24,
+        metalness: 0.78,
+        clearcoat: 0.35,
+        aoMap: A.gold.aoMap,
+        aoMapIntensity: 0.65,
+        envMapIntensity: 1.35,
+        color: 0xf4cf7b,
+      });
+
+      return {
+        stageFloor,
+        crossbarWood: new THREE.MeshStandardMaterial({
+          map: A.wood.map,
+          normalMap: A.wood.normalMap,
+          roughnessMap: A.wood.roughnessMap,
+          aoMap: A.wood.aoMap,
+          aoMapIntensity: 0.78,
+          envMapIntensity: 0.95,
+          color: 0x9c6438,
+          roughness: 0.36,
+          metalness: 0.14,
+        }),
+        velvet,
         darkWood: new THREE.MeshStandardMaterial({
-          map: woodColor,
-          normalMap: woodNormal,
-          color: 0x2c1b15,
-          roughness: 0.56,
-          metalness: 0.12,
+          map: A.wood.map,
+          normalMap: A.wood.normalMap,
+          roughnessMap: A.wood.roughnessMap,
+          aoMap: A.wood.aoMap,
+          aoMapIntensity: 0.88,
+          envMapIntensity: 0.85,
+          color: 0x2c1812,
+          roughness: 0.48,
+          metalness: 0.14,
         }),
-        gold: new THREE.MeshStandardMaterial({
-          map: goldColor,
-          normalMap: goldNormal,
-          color: 0xf4cf7b,
-          roughness: 0.22,
-          metalness: 0.88,
-        }),
-        archStone: new THREE.MeshStandardMaterial({
-          color: 0x181211,
-          roughness: 0.72,
-          metalness: 0.22,
-        }),
-        cyclorama: new THREE.MeshBasicMaterial({
-          map: this.cycloramaTextures.opera,
-          fog: false,
-        }),
+        gold,
       };
     }
 
     _setupLights() {
-      const hemi = new THREE.HemisphereLight(0xffe7c2, 0x1b1214, 0.76);
+      const hemi = new THREE.HemisphereLight(0xffeacc, 0x24161e, 0.50);
       this.scene.add(hemi);
 
-      const key = new THREE.DirectionalLight(0xffe2b5, 1.5);
-      key.position.set(2.2, 9.8, 7.2);
+      // High-Craft Soft PCF Shadow-Casting Key Light (Front-Top 3/4 Rembrandt Angle!)
+      const key = new THREE.DirectionalLight(0xffe4b8, 1.48);
+      key.position.set(1.8, 8.8, 8.6);
       key.castShadow = true;
       key.shadow.mapSize.set(1024, 1024);
-      key.shadow.camera.left = -7.5;
-      key.shadow.camera.right = 7.5;
-      key.shadow.camera.top = 7.2;
-      key.shadow.camera.bottom = -2;
+      key.shadow.radius = 4.0;
+      key.shadow.camera.left = -6.8;
+      key.shadow.camera.right = 6.8;
+      key.shadow.camera.top = 6.4;
+      key.shadow.camera.bottom = -1.5;
       key.shadow.camera.near = 2;
-      key.shadow.camera.far = 26;
-      key.shadow.bias = -0.0005;
+      key.shadow.camera.far = 24;
+      key.shadow.bias = -0.0004;
+      key.shadow.normalBias = 0.025;
       this.scene.add(key);
 
-      // Dramatic Theatrical Colored Rim Lights (Sculpt P1 & P2 silhouettes!)
-      const rimP1 = new THREE.PointLight(0xff725c, 2.2, 14);
-      rimP1.position.set(-4.2, 3.8, -2.2);
+      // Soft Front Theatrical Follow-Spot Fill (Reveals painted eyes & filigree without flattening relief!)
+      const frontFill = new THREE.DirectionalLight(0xfff0d8, 0.56);
+      frontFill.position.set(-2.2, 3.8, 10.5);
+      this.scene.add(frontFill);
+
+      // Dramatic Back-Rim Sculpting Lights (highlights slender porcelain silhouettes & SSS!)
+      const rimP1 = new THREE.PointLight(0xff7862, 2.0, 16);
+      rimP1.position.set(-4.2, 3.8, -1.8);
       this.scene.add(rimP1);
 
-      const rimP2 = new THREE.PointLight(0x52f0d8, 2.2, 14);
-      rimP2.position.set(4.2, 3.8, -2.2);
+      const rimP2 = new THREE.PointLight(0x56f0d8, 2.0, 16);
+      rimP2.position.set(4.2, 3.8, -1.8);
       this.scene.add(rimP2);
 
-      // Warm brass footlight uplight illuminating the wooden marionettes!
-      const foot = new THREE.PointLight(0xffcf82, 1.25, 14);
-      foot.position.set(0, 0.55, 3.4);
+      // Warm stage footlights bouncing upward onto slender puppets
+      const foot = new THREE.PointLight(0xffcf82, 0.92, 16);
+      foot.position.set(0, 0.75, 4.0);
       this.scene.add(foot);
 
-      return { hemi, key, rimP1, rimP2, foot };
+      return { hemi, key, frontFill, rimP1, rimP2, foot };
     }
 
     _buildGrandTheatreArchitecture() {
       const grp = new THREE.Group();
+      const AO = MA.ensureAO;
 
-      // 1. Polished PBR Wooden Stage Deck
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(15.2, 0.8, 7.8), this.materials.stageFloor);
+      // 1. Polished Waxed Parquet Walnut Stage Deck (Planar Reflection + Normal + Roughness + AO!)
+      const floor = new THREE.Mesh(AO(new THREE.BoxGeometry(15.2, 0.8, 7.8)), this.materials.stageFloor);
       floor.position.set(0, -0.4, -0.4);
       floor.receiveShadow = true;
       grp.add(floor);
 
-      // Gilded Brass Front Molding Trim & Apron Skirt
-      const trim = new THREE.Mesh(new THREE.BoxGeometry(15.4, 0.14, 0.18), this.materials.gold);
+      const trim = new THREE.Mesh(AO(new THREE.BoxGeometry(15.4, 0.14, 0.18)), this.materials.gold);
       trim.position.set(0, 0.02, 3.46);
       grp.add(trim);
 
-      // 7 Antique Brass Footlight Shells with Warm Glowing Bulbs & Halos
-      const shellGeo = new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55);
+      // 7 Antique Brass Footlight Shells with Warm Glowing Bulbs
+      const shellGeo = AO(new THREE.SphereGeometry(0.17, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55));
       const bulbMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4 });
       for (let i = -3; i <= 3; i++) {
         const fx = i * 1.65;
@@ -2521,82 +4617,82 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         grp.add(glow);
       }
 
-      // 2. Sculpted Proscenium Arch Pillars & Overhead Cornice (Framing Viewport Edges!)
+      // 2. Sculpted Proscenium Arch Pillars
       [-6.05, 6.05].forEach((px) => {
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.44, 7.6, 16), this.materials.darkWood);
+        const col = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.38, 0.44, 7.6, 18)), this.materials.darkWood);
         col.position.set(px, 3.4, 2.15);
         grp.add(col);
-        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.28, 1.05), this.materials.gold);
+        const cap = new THREE.Mesh(AO(new THREE.BoxGeometry(1.05, 0.28, 1.05)), this.materials.gold);
         cap.position.set(px, 0.14, 2.15);
         grp.add(cap);
-        const midBand = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 8, 20), this.materials.gold);
+        const midBand = new THREE.Mesh(AO(new THREE.TorusGeometry(0.42, 0.055, 8, 22)), this.materials.gold);
         midBand.rotation.x = Math.PI * 0.5;
         midBand.position.set(px, 2.8, 2.15);
         grp.add(midBand);
       });
 
-      // 3. Real 3D Pleated Velour Velvet Side Curtains (Visibly Framing Left & Right Edges!)
+      // 3. Pleated Velour Velvet Side Curtains (SSS Velvet + Animated Sway)
       const makeCurtain = (side) => {
-        const geo = new THREE.PlaneGeometry(2.35, 7.0, 18, 14);
+        const geo = new THREE.PlaneGeometry(2.35, 7.0, 20, 14);
         const pos = geo.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           const x = pos.getX(i);
           const y = pos.getY(i);
           const fold = Math.sin(x * 8.2) * 0.17;
-          // Elegant theatrical waist cinch pulling curtain outward at mid-height
           const cinch = Math.exp(-Math.pow((y + 0.1) * 0.52, 2)) * 0.48 * side;
           pos.setX(i, x + cinch);
           pos.setZ(i, fold);
         }
         geo.computeVertexNormals();
+        AO(geo);
         const mesh = new THREE.Mesh(geo, this.materials.velvet);
         mesh.position.set(side * 5.25, 3.05, 2.05);
-        mesh.castShadow = true;
+        mesh.castShadow = false;
         return mesh;
       };
       const leftCurtain = makeCurtain(-1);
       const rightCurtain = makeCurtain(1);
       grp.add(leftCurtain, rightCurtain);
 
-      // Gilded Curtain Tie-Back Rings & Tassels visible at stage wings
       [-4.68, 4.68].forEach((tx) => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 10, 20), this.materials.gold);
+        const ring = new THREE.Mesh(AO(new THREE.TorusGeometry(0.22, 0.05, 10, 20)), this.materials.gold);
         ring.position.set(tx, 2.85, 2.25);
         ring.rotation.y = Math.PI * 0.3 * Math.sign(tx);
         grp.add(ring);
-        const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.36, 10), this.materials.gold);
+        const tassel = new THREE.Mesh(AO(new THREE.ConeGeometry(0.08, 0.36, 10)), this.materials.gold);
         tassel.position.set(tx, 2.52, 2.25);
         grp.add(tassel);
       });
 
-      // Top Scalloped Velvet Valance + Gilded Trim Cornice framing upper arch cleanly beneath HUD
-      const valance = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 13.4, 14, 1, false), this.materials.velvet);
+      // Top Scalloped Velvet Valance + Gilded Cornice
+      const valance = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.42, 0.5, 13.4, 14, 1, false)), this.materials.velvet);
       valance.rotation.z = Math.PI * 0.5;
       valance.position.set(0, 5.95, 2.05);
       grp.add(valance);
 
-      const cornice = new THREE.Mesh(new THREE.BoxGeometry(13.2, 0.12, 0.42), this.materials.gold);
+      const cornice = new THREE.Mesh(AO(new THREE.BoxGeometry(13.2, 0.12, 0.42)), this.materials.gold);
       cornice.position.set(0, 5.62, 2.22);
       grp.add(cornice);
 
-      // Deep Vignette Cyclorama Backdrop (Zero flat washed-out glare!)
-      const backWall = new THREE.Mesh(new THREE.PlaneGeometry(24, 12.5), this.materials.cyclorama);
-      backWall.position.set(0, 4.1, -4.6);
-      grp.add(backWall);
+      // Low Carved Marble/Walnut Rear Balustrade Wall (Leaves upper arches OPEN to the HDRI Sky Dome!)
+      const rearWall = new THREE.Mesh(AO(new THREE.BoxGeometry(14.8, 1.35, 0.35)), this.materials.darkWood);
+      rearWall.position.set(0, 0.65, -4.15);
+      grp.add(rearWall);
+      const rearRail = new THREE.Mesh(AO(new THREE.BoxGeometry(15.0, 0.12, 0.46)), this.materials.gold);
+      rearRail.position.set(0, 1.36, -4.15);
+      grp.add(rearRail);
 
       this.scene.add(grp);
-      return { grp, leftCurtain, rightCurtain, backWall };
+      return { grp, floor, leftCurtain, rightCurtain };
     }
 
     _loadCrystalChandeliers() {
       this.loader.load('./assets/marionette/CrystalChandelier.glb', (gltf) => {
         [-3.55, 3.55].forEach((cx) => {
           const pivot = new THREE.Group();
-          // Hang cleanly below the gilded cornice (z=-1.15, y=4.22..5.48 -> 100% unobstructed in view!)
           pivot.position.set(cx, 5.48, -1.15);
 
           const model = gltf.scene.clone(true);
-          // CrystalChandelier.glb node[2] matrix translates swing to +3.875 (top rose at y=+4.0, crystals y=2.27..3.90)
           const sc = 0.72;
           model.scale.setScalar(sc);
           model.position.y = -4.0 * sc;
@@ -2605,20 +4701,19 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
             if (o.isMesh && o.material) {
               o.material = o.material.clone();
               o.material.emissive = new THREE.Color(0xffd78c);
-              o.material.emissiveIntensity = 0.58;
+              o.material.emissiveIntensity = 0.45;
             }
           });
           pivot.add(model);
 
-          // Warm Chandelier Candlelight Halo + PointLight centered right inside the crystal tiers
           const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: this.glowTex, color: 0xffe09a, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false,
+            map: this.glowTex, color: 0xffe09a, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending, depthWrite: false,
           }));
           halo.scale.set(2.1, 2.1, 1);
           halo.position.set(0, -0.78, 0.25);
           pivot.add(halo);
 
-          const candleLight = new THREE.PointLight(0xffd288, 1.35, 12);
+          const candleLight = new THREE.PointLight(0xffd288, 1.25, 12);
           candleLight.position.set(0, -0.82, 0.45);
           pivot.add(candleLight);
 
@@ -2628,144 +4723,118 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       }, undefined, () => {});
     }
 
-    _preloadAllFighters() {
-      if (!MA.FIGHTERS) return;
-      Object.values(MA.FIGHTERS).forEach((spec) => {
-        if (spec && spec.glb) this._fetchGlbBuffer(spec.glb).catch(() => {});
+    _buildCathedralGodRays() {
+      // Diagonal atmospheric volumetric god-rays streaming from the upper grand theatre arches!
+      [-2.8, 2.8].forEach((gx) => {
+        const mat = MA.createVolumetricBeamMaterial(0xffe0a8, 0.10);
+        const mesh = new THREE.Mesh(new THREE.ConeGeometry(2.0, 8.2, 28, 1, true), mat);
+        mesh.position.set(gx * 0.65, 3.2, -2.0);
+        mesh.rotation.z = gx > 0 ? 0.34 : -0.34;
+        this.scene.add(mesh);
+        this.volumetricBeams.push(mat);
       });
-    }
-
-    _fetchGlbBuffer(url) {
-      if (this.glbBuffers.has(url)) return Promise.resolve(this.glbBuffers.get(url));
-      if (this.glbPromises.has(url)) return this.glbPromises.get(url);
-
-      const p = new Promise((resolve, reject) => {
-        const fl = new THREE.FileLoader();
-        fl.setResponseType('arraybuffer');
-        fl.load(
-          url,
-          (buf) => { this.glbBuffers.set(url, buf); resolve(buf); },
-          undefined,
-          () => {
-            // Fallback to fetch if FileLoader fails
-            fetch(url)
-              .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
-              .then((buf) => { this.glbBuffers.set(url, buf); resolve(buf); })
-              .catch((err) => { this.glbPromises.delete(url); reject(err); });
-          }
-        );
-      });
-      this.glbPromises.set(url, p);
-      return p;
     }
 
     applyStageTheme(stageId) {
       if (this.currentStageId === stageId) return;
       this.currentStageId = stageId;
       const st = MA.STAGES[stageId] || MA.STAGES.opera;
+      const AO = MA.ensureAO;
 
       this.scene.background.setHex(st.bgColor);
       this.scene.fog.color.setHex(st.fogColor);
       this.materials.velvet.color.setHex(st.curtainTint);
       this.materials.stageFloor.color.setHex(st.floorTint);
-      this.materials.cyclorama.map = this.cycloramaTextures[stageId] || this.cycloramaTextures.opera;
-      this.materials.cyclorama.needsUpdate = true;
       this.lights.key.color.setHex(st.keyLight);
       this.lights.rimP1.color.setHex(st.rimP1);
       this.lights.rimP2.color.setHex(st.rimP2);
-      this.ambientDust.material.color.setHex(st.particleColor);
+      this.ambientDust.material.uniforms.uColor.value.setHex(st.particleColor);
+
+      // Update Real HDRI Sky Dome + PMREM IBL Environment + Per-Stage Cinema Color Grading!
+      this.hdriSky.applyTheme(stageId);
+      this.postFx.applyGrade(stageId);
 
       while (this.themeGroup.children.length > 0) {
         this.themeGroup.remove(this.themeGroup.children[0]);
       }
 
       if (stageId === 'opera') {
-        // Rich Baroque Opera Boxes: Deep Walnut Pilasters + Gilded Arches + Candle Sconces!
+        // Open-Vaulted Venetian Grand Opera Colonnade (frames the glowing HDRI Twilight Sky!)
         for (let px = -5.4; px <= 5.4; px += 2.16) {
-          const pil = new THREE.Mesh(new THREE.BoxGeometry(0.24, 6.2, 0.32), this.materials.darkWood);
-          pil.position.set(px, 3.1, -4.1);
+          const pil = new THREE.Mesh(AO(new THREE.CylinderGeometry(0.16, 0.19, 5.2, 14)), this.materials.darkWood);
+          pil.position.set(px, 3.55, -4.1);
           this.themeGroup.add(pil);
+          const cap = new THREE.Mesh(AO(new THREE.BoxGeometry(0.46, 0.16, 0.46)), this.materials.gold);
+          cap.position.set(px, 1.44, -4.1);
+          this.themeGroup.add(cap);
         }
-        for (let row = 0; row < 2; row++) {
-          const y = 1.65 + row * 2.15;
-          const ledge = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.14, 0.42), this.materials.gold);
-          ledge.position.set(0, y, -3.98);
-          this.themeGroup.add(ledge);
-
-          const rail = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.44, 0.24), this.materials.velvet);
-          rail.position.set(0, y - 0.28, -4.05);
-          this.themeGroup.add(rail);
-
-          for (let bx = -4.32; bx <= 4.32; bx += 2.16) {
-            const arch = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.055, 8, 20, Math.PI), this.materials.gold);
-            arch.position.set(bx, y + 0.58, -4.02);
-            this.themeGroup.add(arch);
-
-            // Twinkling warm golden candle sconce inside each opera box!
-            const glow = new THREE.Sprite(new THREE.SpriteMaterial({
-              map: this.glowTex, color: 0xffd07a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false,
-            }));
-            glow.scale.set(0.82, 0.82, 1);
-            glow.position.set(bx, y + 0.72, -3.92);
-            this.themeGroup.add(glow);
-          }
+        const ledge = new THREE.Mesh(AO(new THREE.BoxGeometry(13.6, 0.14, 0.42)), this.materials.gold);
+        ledge.position.set(0, 3.9, -4.02);
+        this.themeGroup.add(ledge);
+        for (let bx = -4.32; bx <= 4.32; bx += 2.16) {
+          const arch = new THREE.Mesh(AO(new THREE.TorusGeometry(1.06, 0.065, 10, 24, Math.PI)), this.materials.gold);
+          arch.position.set(bx, 3.92, -4.05);
+          this.themeGroup.add(arch);
+          const sconce = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: this.glowTex, color: 0xffd07a, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false,
+          }));
+          sconce.scale.set(0.88, 0.88, 1);
+          sconce.position.set(bx, 2.55, -3.9);
+          this.themeGroup.add(sconce);
         }
-        const crest = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.05, 10, 48), this.materials.gold);
-        crest.position.set(0, 3.1, -4.15);
+        const crest = new THREE.Mesh(AO(new THREE.TorusGeometry(1.55, 0.055, 10, 48)), this.materials.gold);
+        crest.position.set(0, 3.3, -4.2);
         this.themeGroup.add(crest);
       } else if (stageId === 'noh') {
-        const moon = new THREE.Mesh(new THREE.SphereGeometry(1.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d4 }));
-        moon.position.set(0, 3.45, -4.2);
+        // Moonlit Kyoto Open-Sky Sanctuary: Luminous Full Moon + Silhouetted Torii/Timber Beams + Vermilion Lanterns
+        const moon = new THREE.Mesh(new THREE.SphereGeometry(1.48, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d4 }));
+        moon.position.set(0, 3.45, -4.8);
         this.themeGroup.add(moon);
 
         const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: this.glowTex, color: 0xffe4aa, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false,
+          map: this.glowTex, color: 0xffe4aa, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending, depthWrite: false,
         }));
         halo.scale.set(5.4, 5.4, 1);
-        halo.position.set(0, 3.45, -4.1);
+        halo.position.set(0, 3.45, -4.7);
         this.themeGroup.add(halo);
 
         [-3.8, 3.8].forEach((lx) => {
           const lGrp = new THREE.Group();
           lGrp.position.set(lx, 3.05, -2.95);
-          const body = new THREE.Mesh(
-            new THREE.SphereGeometry(0.34, 16, 14),
-            new THREE.MeshStandardMaterial({ color: 0xa81612, emissive: 0xc92214, emissiveIntensity: 0.26, roughness: 0.72 })
+          const bodyMat = MA.applySubsurfaceScattering(
+            new THREE.MeshPhysicalMaterial({ color: 0xa81612, emissive: 0xc92214, emissiveIntensity: 0.28, roughness: 0.68 }),
+            { color: 0xff5a36, power: 2.2, scale: 0.72, distortion: 0.5, ambient: 0.22 }
           );
+          const body = new THREE.Mesh(AO(new THREE.SphereGeometry(0.32, 16, 14)), bodyMat);
           body.scale.set(0.82, 1.25, 0.82);
           lGrp.add(body);
-          const capGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.08, 12);
+          const capGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.08, 12);
           const capMat = new THREE.MeshStandardMaterial({ color: 0x1a1414, roughness: 0.5 });
-          const topCap = new THREE.Mesh(capGeo, capMat); topCap.position.y = 0.42; lGrp.add(topCap);
-          const botCap = new THREE.Mesh(capGeo, capMat); botCap.position.y = -0.42; lGrp.add(botCap);
+          const topCap = new THREE.Mesh(capGeo, capMat); topCap.position.y = 0.40; lGrp.add(topCap);
+          const botCap = new THREE.Mesh(capGeo, capMat); botCap.position.y = -0.40; lGrp.add(botCap);
           const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 2.2, 6), capMat);
           cord.position.y = 1.5; lGrp.add(cord);
-          const glow = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: this.glowTex, color: 0xff4c24, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false,
-          }));
-          glow.scale.set(1.6, 1.6, 1);
-          lGrp.add(glow);
           this.themeGroup.add(lGrp);
         });
       } else if (stageId === 'clockwork') {
         const gearSpecs = [
-          { x: -3.0, y: 2.75, r: 1.75, spd: 0.32 },
-          { x: 0.25, y: 3.85, r: 1.35, spd: -0.42 },
-          { x: 3.15, y: 2.55, r: 1.95, spd: 0.26 },
+          { x: -3.0, y: 2.85, r: 1.75, spd: 0.32 },
+          { x: 0.25, y: 3.95, r: 1.35, spd: -0.42 },
+          { x: 3.15, y: 2.65, r: 1.95, spd: 0.26 },
         ];
         gearSpecs.forEach((gs) => {
           const g = new THREE.Group();
-          g.position.set(gs.x, gs.y, -4.05);
-          const rim = new THREE.Mesh(new THREE.TorusGeometry(gs.r, 0.13, 8, 32), this.materials.gold);
+          g.position.set(gs.x, gs.y, -4.1);
+          const rim = new THREE.Mesh(AO(new THREE.TorusGeometry(gs.r, 0.13, 10, 36)), this.materials.gold);
           g.add(rim);
           for (let s = 0; s < 6; s++) {
-            const spoke = new THREE.Mesh(new THREE.BoxGeometry(gs.r * 1.9, 0.1, 0.11), this.materials.gold);
+            const spoke = new THREE.Mesh(AO(new THREE.BoxGeometry(gs.r * 1.9, 0.1, 0.11)), this.materials.gold);
             spoke.rotation.z = (Math.PI / 6) * s;
             g.add(spoke);
           }
           for (let t = 0; t < 16; t++) {
             const a = (Math.PI * 2 * t) / 16;
-            const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.32, 0.15), this.materials.gold);
+            const tooth = new THREE.Mesh(AO(new THREE.BoxGeometry(0.22, 0.32, 0.15)), this.materials.gold);
             tooth.position.set(Math.cos(a) * (gs.r + 0.15), Math.sin(a) * (gs.r + 0.15), 0);
             tooth.rotation.z = a + Math.PI * 0.5;
             g.add(tooth);
@@ -2774,12 +4843,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
           this.themeGroup.add(g);
         });
       } else {
-        [1.45, 2.35, 3.2].forEach((rad, i) => {
+        [1.45, 2.35, 3.25].forEach((rad, i) => {
           const ring = new THREE.Mesh(
             new THREE.TorusGeometry(rad, 0.036, 10, 64),
-            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x62f7e0 : 0xd4f28c, transparent: true, opacity: 0.58, blending: THREE.AdditiveBlending })
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x62f7e0 : 0xd4f28c, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending })
           );
-          ring.position.set(0, 3.05, -4.1);
+          ring.position.set(0, 3.1, -4.15);
           ring.userData.spinX = (i % 2 === 0 ? 0.18 : -0.14);
           ring.userData.spinY = (i === 1 ? 0.22 : -0.15);
           this.themeGroup.add(ring);
@@ -2787,53 +4856,20 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       }
     }
 
-    _buildAmbientDust() {
-      const count = 150;
-      const pos = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        pos[i * 3]     = (Math.random() - 0.5) * 12;
-        pos[i * 3 + 1] = Math.random() * 5.6;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 5;
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const mat = new THREE.PointsMaterial({
-        color: 0xffe4a0,
-        size: 0.08,
-        transparent: true,
-        opacity: 0.52,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      const pts = new THREE.Points(geo, mat);
-      this.scene.add(pts);
-      return pts;
-    }
-
     _buildSpotlightBuff() {
       const grp = new THREE.Group();
-      // Soft atmospheric feathered volumetric beam (zero hard disc edge!)
-      const cone = new THREE.Mesh(
-        new THREE.ConeGeometry(1.55, 6.2, 28, 1, true),
-        new THREE.MeshBasicMaterial({
-          color: 0xd4f28c,
-          alphaMap: this.spotAlphaTex,
-          transparent: true,
-          opacity: 0.12,
-          blending: THREE.AdditiveBlending,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })
-      );
-      cone.position.y = 3.1;
+      const beamMat = MA.createVolumetricBeamMaterial(0xd4f28c, 0.13);
+      this.volumetricBeams.push(beamMat);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(1.42, 6.4, 28, 1, true), beamMat);
+      cone.position.set(0, 3.2, -0.55);
       grp.add(cone);
 
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(1.08, 1.24, 48),
+        new THREE.RingGeometry(1.05, 1.20, 48),
         new THREE.MeshBasicMaterial({
           color: 0xd4f28c,
           transparent: true,
-          opacity: 0.55,
+          opacity: 0.56,
           blending: THREE.AdditiveBlending,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -2844,33 +4880,23 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       grp.add(ring);
 
       this.scene.add(grp);
-      return { grp, cone, ring };
+      return { grp, beamMat, ring };
     }
 
     _buildActorSpot(hex) {
       const grp = new THREE.Group();
-      const cone = new THREE.Mesh(
-        new THREE.ConeGeometry(1.35, 6.2, 24, 1, true),
-        new THREE.MeshBasicMaterial({
-          color: hex,
-          alphaMap: this.spotAlphaTex,
-          transparent: true,
-          opacity: 0.085,
-          blending: THREE.AdditiveBlending,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })
-      );
-      cone.position.y = 3.1;
+      const beamMat = MA.createVolumetricBeamMaterial(hex, 0.10);
+      this.volumetricBeams.push(beamMat);
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(1.18, 6.4, 26, 1, true), beamMat);
+      cone.position.set(0, 3.2, -0.45);
       grp.add(cone);
 
-      // Subtle glowing P1/P2 team stage floor marker tracking beneath puppet feet!
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.68, 0.82, 40),
+        new THREE.RingGeometry(0.66, 0.78, 44),
         new THREE.MeshBasicMaterial({
           color: hex,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.44,
           blending: THREE.AdditiveBlending,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -2881,75 +4907,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       grp.add(ring);
 
       this.scene.add(grp);
-      return { grp, cone, ring };
-    }
-
-    /**
-     * Loads and parses a fresh independent GLB SkinnedMesh instance so both P1 & P2
-     * can even choose the SAME fighter with zero skeleton sharing!
-     */
-    async loadFighterInstance(url) {
-      try {
-        const buf = await this._fetchGlbBuffer(url);
-        const copy = buf.slice(0);
-        return await new Promise((resolve, reject) => {
-          this.loader.parse(copy, '', (gltf) => {
-            const root = gltf.scene;
-            let bones = [];
-            root.traverse((obj) => {
-              if (obj.isMesh) {
-                obj.castShadow = true;
-                obj.receiveShadow = true;
-                if (obj.material) {
-                  obj.material = obj.material.clone();
-                  obj.material.roughness = Math.min(0.64, (obj.material.roughness ?? 0.58));
-                }
-              }
-              if (obj.isSkinnedMesh && obj.skeleton && obj.skeleton.bones.length >= 13 && bones.length === 0) {
-                bones = obj.skeleton.bones;
-              }
-            });
-
-            // Normalize cleanly by real skeleton bone span (Head bones[12] - Foot bones[3])
-            // so long bind-pose polearms/axes (like BloodironKnight) NEVER distort scale or lift boots off floor!
-            root.updateMatrixWorld(true);
-            if (bones && bones.length >= 13) {
-              const vHead = new THREE.Vector3();
-              const vFoot = new THREE.Vector3();
-              bones[12].getWorldPosition(vHead);
-              bones[3].getWorldPosition(vFoot);
-              const spanY = Math.abs(vHead.y - vFoot.y);
-              if (spanY > 0.005) {
-                const scale = 1.32 / spanY;
-                root.scale.setScalar(scale);
-                root.position.y = 0;
-              }
-            } else {
-              const box = new THREE.Box3().setFromObject(root);
-              const size = box.getSize(new THREE.Vector3());
-              const scale = 1.95 / Math.max(0.1, size.y);
-              root.scale.setScalar(scale);
-              root.updateMatrixWorld(true);
-              const box2 = new THREE.Box3().setFromObject(root);
-              root.position.y -= box2.min.y;
-            }
-
-            resolve({ scene: root, animations: gltf.animations || [], bones });
-          }, reject);
-        });
-      } catch (err) {
-        return this._buildFallbackPuppet();
-      }
-    }
-
-    _buildFallbackPuppet() {
-      const grp = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: 0xc98c58, roughness: 0.45 });
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.9, 12), mat);
-      body.position.y = 1.05; body.castShadow = true; grp.add(body);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 16), mat);
-      head.position.y = 1.72; head.castShadow = true; grp.add(head);
-      return { scene: grp, animations: [], bones: [] };
+      return { grp, beamMat, ring };
     }
 
     /* ======================================================================
@@ -2958,12 +4916,12 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
     addShake(amount) {
       this.camState.shake = Math.min(0.65, this.camState.shake + amount * 0.045);
       this.camState.curtainSway = Math.min(1.0, this.camState.curtainSway + amount * 0.06);
+      this.camState.burstBlur = Math.min(0.026, this.camState.burstBlur + amount * 0.0018);
     }
 
     spawnBurst(pos, colorHex, count = 18, heavy = false) {
-      // Expanding 3D Shockwave Ring
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.12, 0.26, 32),
+        new THREE.RingGeometry(0.12, 0.24, 32),
         new THREE.MeshBasicMaterial({
           color: colorHex,
           transparent: true,
@@ -2975,11 +4933,10 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       );
       ring.position.copy(pos);
       this.scene.add(ring);
-      this.rings.push({ mesh: ring, life: heavy ? 0.38 : 0.25, maxLife: heavy ? 0.38 : 0.25, maxScale: heavy ? 7.5 : 4.2 });
+      this.rings.push({ mesh: ring, life: heavy ? 0.38 : 0.25, maxLife: heavy ? 0.38 : 0.25, maxScale: heavy ? 7.2 : 4.0 });
 
-      // 3D Sparks & Wooden Splinters
-      const sparkGeo = new THREE.BoxGeometry(0.08, 0.08, 0.08);
-      const chipGeo  = new THREE.BoxGeometry(0.16, 0.05, 0.06);
+      const sparkGeo = new THREE.BoxGeometry(0.075, 0.075, 0.075);
+      const chipGeo  = new THREE.BoxGeometry(0.15, 0.045, 0.055);
       for (let i = 0; i < count; i++) {
         const isChip = i % 3 === 0;
         const m = new THREE.Mesh(
@@ -3009,7 +4966,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
     }
 
     spawnDust(x, y, z, count = 6) {
-      const geo = new THREE.SphereGeometry(0.14, 8, 8);
+      const geo = new THREE.SphereGeometry(0.12, 8, 8);
       for (let i = 0; i < count; i++) {
         const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xd8c3a2, transparent: true, opacity: 0.35, depthWrite: false }));
         m.position.set(x + (Math.random() - 0.5) * 0.6, y, z + (Math.random() - 0.5) * 0.4);
@@ -3029,11 +4986,11 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 
     spawnSlash(pos, facing, colorHex, scale = 1.0) {
       const mesh = new THREE.Mesh(
-        new THREE.RingGeometry(0.7 * scale, 1.35 * scale, 24, 1, -1.15, 2.3),
+        new THREE.RingGeometry(0.68 * scale, 1.32 * scale, 28, 1, -1.15, 2.3),
         new THREE.MeshBasicMaterial({
           color: colorHex,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.92,
           blending: THREE.AdditiveBlending,
           side: THREE.DoubleSide,
           depthWrite: false,
@@ -3043,7 +5000,8 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       if (facing < 0) mesh.rotation.y = Math.PI;
       mesh.rotation.z = (Math.random() - 0.5) * 0.6;
       this.scene.add(mesh);
-      this.slashes.push({ mesh, life: 0.2, maxLife: 0.2 });
+      this.slashes.push({ mesh, life: 0.22, maxLife: 0.22 });
+      this.camState.burstBlur = Math.min(0.022, this.camState.burstBlur + 0.008);
     }
 
     spawnCallout(worldPos, text, colorCss = '#d4f28c', big = false) {
@@ -3053,12 +5011,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       el.textContent = text;
       el.style.color = colorCss;
       this.calloutLayer.appendChild(el);
-      this.callouts.push({
-        el,
-        pos: worldPos.clone(),
-        life: 0.95,
-        maxLife: 0.95,
-      });
+      this.callouts.push({ el, pos: worldPos.clone(), life: 0.95, maxLife: 0.95 });
     }
 
     syncProjectiles(projectiles) {
@@ -3068,10 +5021,10 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         let mesh = this.projMeshes.get(pr.id);
         if (!mesh) {
           const geo = pr.kind === 'tremor'
-            ? new THREE.ConeGeometry(0.42, 1.05, 6)
+            ? new THREE.ConeGeometry(0.38, 0.96, 6)
             : pr.kind === 'boomerang'
-              ? new THREE.TorusGeometry(0.42, 0.08, 8, 20)
-              : new THREE.OctahedronGeometry(0.32, 1);
+              ? new THREE.TorusGeometry(0.38, 0.07, 8, 22)
+              : new THREE.OctahedronGeometry(0.28, 1);
           mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
             color: pr.colorHex || 0xd4f28c,
             transparent: true,
@@ -3101,6 +5054,7 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         this.renderer.setSize(w, h, false);
         this.camera.aspect = w / h;
         this.camera.updateProjectionMatrix();
+        this.postFx.setSize(w, h);
       }
     }
 
@@ -3108,69 +5062,82 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       this.resize();
       this.time += dt;
       this.applyStageTheme(state.settings.stage);
+      this.hdriSky.update(this.time);
+
+      // Sync optional cinema post-fx toggle
+      const fxOn = state.settings.cinemaFx !== false;
+      this.planarReflection.enabled = fxOn;
+      this.postFx.enabled = fxOn;
 
       const p1 = state.p1;
       const p2 = state.p2;
 
-      // Dynamic 3D Grand Puppet Theatre Framing Camera!
+      // Dynamic Grand Theatre Framing Camera (showcases slender BJD detail + chandeliers + planar floor reflection!)
       const midX = (p1.x + p2.x) * 0.5;
       const sep = Math.abs(p1.x - p2.x);
       const anyUlt = p1.action === 'ULTIMATE' || p2.action === 'ULTIMATE';
-      // Keep minimum Z >= 13.4 so chandeliers, velvet proscenium curtains, crossbars & full strings stay in view!
-      const wantZ = anyUlt ? 12.2 : Math.max(13.4, Math.min(15.6, 12.3 + sep * 0.36));
-      const wantX = midX * 0.24 + (anyUlt ? Math.sin(this.time * 2.5) * 1.1 : 0);
-      const wantY = anyUlt ? 3.05 : 3.22;
+      const wantZ = anyUlt ? 10.6 : Math.max(11.4, Math.min(13.8, 10.4 + sep * 0.42));
+      const wantX = midX * 0.28 + (anyUlt ? Math.sin(this.time * 2.5) * 1.0 : 0);
+      const wantY = anyUlt ? 2.75 : 2.88;
 
+      this.camState.prevX = this.camState.x;
+      this.camState.prevY = this.camState.y;
       this.camState.x += (wantX - this.camState.x) * Math.min(1, dt * 4.5);
       this.camState.y += (wantY - this.camState.y) * Math.min(1, dt * 4.5);
       this.camState.z += (wantZ - this.camState.z) * Math.min(1, dt * 4.2);
-      this.camState.lookX += (midX * 0.28 - this.camState.lookX) * Math.min(1, dt * 5.2);
+      this.camState.lookX += (midX * 0.30 - this.camState.lookX) * Math.min(1, dt * 5.2);
       this.camState.shake *= Math.pow(0.002, dt);
       this.camState.curtainSway *= Math.pow(0.15, dt);
+      this.camState.burstBlur *= Math.pow(0.0008, dt);
 
       const sx = (Math.random() - 0.5) * this.camState.shake;
       const sy = (Math.random() - 0.5) * this.camState.shake;
       this.camera.position.set(this.camState.x + sx, this.camState.y + sy, this.camState.z);
-      this.camera.lookAt(this.camState.lookX, 2.48, 0);
+      _LOOK_VEC.set(this.camState.lookX, 2.22, 0);
+      this.camera.lookAt(_LOOK_VEC);
 
-      // Swaying 3D Crystal Chandeliers & Side Velvet Curtains
+      // Animate Chandeliers, Curtains, Clockwork Gears, Starlit Rings & Volumetric Beams
       this.chandeliers.forEach((ch, idx) => {
         ch.rotation.z = Math.sin(this.time * 1.3 + idx * 1.7) * (0.035 + this.camState.curtainSway * 0.12);
       });
       this.stageProps.leftCurtain.rotation.y = 0.08 + Math.sin(this.time * 1.4) * (0.025 + this.camState.curtainSway * 0.08);
       this.stageProps.rightCurtain.rotation.y = -0.08 - Math.sin(this.time * 1.4) * (0.025 + this.camState.curtainSway * 0.08);
 
-      // Animate Clockwork Gears / Starlit Astrolabe Rings
       for (const child of this.themeGroup.children) {
         if (child.userData.spinSpeed) child.rotation.z += child.userData.spinSpeed * dt;
         if (child.userData.spinX) child.rotation.x += child.userData.spinX * dt;
         if (child.userData.spinY) child.rotation.y += child.userData.spinY * dt;
       }
 
-      // Track soft volumetric spotlights & glowing floor markers to P1, P2, and Golden Buff Zone!
+      for (let i = 0; i < this.volumetricBeams.length; i++) {
+        this.volumetricBeams[i].uniforms.uTime.value = this.time;
+      }
+
+      // Track volumetric spotlight cones & floor rings
       this.p1Spot.grp.position.x = p1.x;
       this.p2Spot.grp.position.x = p2.x;
-      this.p1Spot.ring.material.opacity = p1.action === 'KO' ? 0.1 : 0.42;
-      this.p2Spot.ring.material.opacity = p2.action === 'KO' ? 0.1 : 0.42;
+      this.p1Spot.ring.material.opacity = p1.action === 'KO' ? 0.1 : 0.44;
+      this.p2Spot.ring.material.opacity = p2.action === 'KO' ? 0.1 : 0.44;
       this.buffSpot.grp.visible = !!state.settings.spotlightBuff;
       if (this.buffSpot.grp.visible) {
         this.buffSpot.grp.position.x = state.spotlightX;
         const lit = p1.inSpotlight || p2.inSpotlight;
-        this.buffSpot.cone.material.opacity = lit ? 0.17 : 0.095;
-        this.buffSpot.ring.material.opacity = lit ? 0.85 : 0.44;
+        this.buffSpot.beamMat.uniforms.uOpacity.value = lit ? 0.24 : 0.14;
+        this.buffSpot.ring.material.opacity = lit ? 0.88 : 0.46;
       }
 
-      // Drift ambient 3D stage dust / petals / fireflies
+      // Update GPU Bokeh Dust Particles
+      this.ambientDust.material.uniforms.uTime.value = this.time;
       const dPos = this.ambientDust.geometry.attributes.position.array;
       for (let i = 0; i < dPos.length; i += 3) {
-        dPos[i + 1] += (state.settings.stage === 'noh' ? -0.35 : 0.22) * dt;
-        dPos[i] += Math.sin(this.time + i) * 0.12 * dt;
-        if (dPos[i + 1] > 6.5) dPos[i + 1] = 0.2;
-        if (dPos[i + 1] < 0.1) dPos[i + 1] = 6.4;
+        dPos[i + 1] += (state.settings.stage === 'noh' ? -0.32 : 0.20) * dt;
+        dPos[i] += Math.sin(this.time + i) * 0.10 * dt;
+        if (dPos[i + 1] > 5.8) dPos[i + 1] = 0.2;
+        if (dPos[i + 1] < 0.1) dPos[i + 1] = 5.7;
       }
       this.ambientDust.geometry.attributes.position.needsUpdate = true;
 
-      // Update 3D Rings, Slashes & Tumbling Debris
+      // Update 3D Rings, Slashes & Debris
       for (let i = this.rings.length - 1; i >= 0; i--) {
         const r = this.rings[i];
         r.life -= dt;
@@ -3210,7 +5177,28 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 
       this.syncProjectiles(state.projectiles);
 
-      // Project floating 3D callouts to screen pixels cleanly!
+      // PASS 1: Real-Time Mirror-Camera Planar Reflection Pass on Waxed Stage Floor!
+      this.planarReflection.render(this.camera, _LOOK_VEC, [this.stageProps.floor, p1.contactAO, p2.contactAO]);
+
+      // Compute velocity-driven Motion Blur parameters (0 when poised so silk strings & porcelain stay razor-sharp; silky shutter blur on strikes, dashes, impacts & ultimates!)
+      const combatSpd = Math.min(1, (Math.abs(p1.vx) + Math.abs(p2.vx)) * 0.065);
+      const anySwing = (p1.action === 'STRIKE' || p1.action === 'HEAVY' || p1.action === 'SEVER' || p2.action === 'STRIKE' || p2.action === 'HEAVY' || p2.action === 'SEVER') ? 1 : 0;
+      const actionActive = anyUlt || anySwing || combatSpd > 0.22 || this.camState.burstBlur > 0.0012 || this.camState.shake > 0.02;
+      const camDx = actionActive ? (this.camState.x - this.camState.prevX) * 0.14 : 0;
+      const motionX = actionActive ? Math.max(-0.015, Math.min(0.015, camDx + (anySwing ? (p1.vx + p2.vx) * 0.0009 : 0))) : 0;
+      const radialBlur = actionActive ? (this.camState.burstBlur + (anyUlt ? 0.013 : 0)) : 0;
+      const temporalBlend = anyUlt ? 0.30 : (actionActive ? Math.min(0.24, combatSpd * 0.14 + anySwing * 0.14) : 0.0);
+
+      // PASS 2 & 3: Main Scene -> Temporal Motion Blur -> Shutter Blur + Specular Bloom + 3-Way Color Grade!
+      this.postFx.render(this.scene, this.camera, {
+        motionX,
+        motionY: actionActive ? sy * 0.010 : 0,
+        radial: radialBlur,
+        temporal: temporalBlend,
+        time: this.time,
+      });
+
+      // Project floating 3D callouts to screen space
       const rect = this.canvas.getBoundingClientRect();
       for (let i = this.callouts.length - 1; i >= 0; i--) {
         const c = this.callouts[i];
@@ -3227,8 +5215,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
         c.el.style.transform = `translate3d(${sx2.toFixed(1)}px, ${sy2.toFixed(1)}px, 0) translate(-50%, -50%)`;
         c.el.style.opacity = Math.min(1, (c.life / c.maxLife) * 1.6).toFixed(2);
       }
-
-      this.renderer.render(this.scene, this.camera);
     }
   }
 
@@ -3237,7 +5223,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 })(window);
 
 
-// ===== handSensor.js =====
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — 4-Hand MediaPipe Tracker & Studio Particle VFX
    ========================================================================== */
@@ -3843,7 +5828,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 })(window);
 
 
-// ===== gameCore.js =====
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Combat Engine, 6-Step Guided Bootcamp, AI & Rounds
    ========================================================================== */
@@ -4675,7 +6659,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
 })(window);
 
 
-// ===== ui.js =====
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Streamlined Studio UI, Full Tutorial & Main Loop
    ========================================================================== */
@@ -4931,6 +6914,8 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
       document.getElementById('sensSlider').value = settings.sensitivity;
       document.getElementById('setSensVal').textContent = `${Number(settings.sensitivity).toFixed(1)}×`;
       document.getElementById('chkSpotlight').checked = !!settings.spotlightBuff;
+      const chkFx = document.getElementById('chkCinemaFx');
+      if (chkFx) chkFx.checked = settings.cinemaFx !== false;
       document.getElementById('chkMirror').checked = settings.mirrorCam !== false;
 
       const bdText = { dim: '畫面：暗影', clear: '畫面：實景', hologram: '畫面：純粒子' };
@@ -5027,6 +7012,8 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
     document.getElementById('tensionSlider').addEventListener('input', (e) => { settings.stringTension = Number(e.target.value); syncAllUI(); });
     document.getElementById('sensSlider').addEventListener('input', (e) => { settings.sensitivity = Number(e.target.value); syncAllUI(); });
     document.getElementById('chkSpotlight').addEventListener('change', (e) => { settings.spotlightBuff = e.target.checked; syncAllUI(); });
+    const chkFxEl = document.getElementById('chkCinemaFx');
+    if (chkFxEl) chkFxEl.addEventListener('change', (e) => { settings.cinemaFx = e.target.checked; syncAllUI(); });
     document.getElementById('chkMirror').addEventListener('change', (e) => { settings.mirrorCam = e.target.checked; syncAllUI(); });
 
     // Hero Overlay actions
@@ -5142,7 +7129,6 @@ input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })(window);
-
 
 </script>
 </body>
