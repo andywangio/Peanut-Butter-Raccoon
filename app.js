@@ -341,23 +341,23 @@
       shortTitleEn: 'Marionette 3D (In Dev)',
       filename: 'Marionette.html',
       href: './Marionette.html',
-      size: '475 KB + 3D · 待開發',
-      sizeEn: '475 KB + 3D · In Dev',
+      size: '568 KB + 3D · 待開發',
+      sizeEn: '568 KB + 3D · In Dev',
       badgeTone: 'coral',
       emblem: '🎭',
-      summary: '【待開發方案 · 3A 寫實光影 × 深度動作對戰】以倫勃朗明暗光影、深紅威尼斯天鵝絨包廂、發光彩繪玻璃玫瑰花窗與巴洛克雕花樂池重構 12 項即時渲染管線；6 位 1:8 古董瓷木球關節（BJD）人偶支援 7 色提線與五指 1:1 單指無段精控、18 種連擊取消招式、架勢破防終結處決、DMC 風格評級（D→SSS）、精準閃避子彈時間、吊燈結晶機關與三幕劇院連戰街機模式。',
-      summaryEn: '[In Development · Photorealistic AAA Action Duel] Rebuilt with Rembrandt chiaroscuro lighting, shadowed Venetian Opera balconies, illuminated stained-glass rose window, carved Baroque orchestra pit, and 12 real-time PBR/post FX; 6 antique 1:8 porcelain-walnut BJD marionettes feature 7 jewel-tinted silk strings, 1:1 5-finger analog control, 18 cancelable moves, Posture-Break Finishers, DMC Style Rank (D–SSS), Witch-Time dodges, stage crystal orbs, and a 3-Act Arcade Ladder.',
-      tags: ['待開發', '3A 寫實 12 項渲染', '18 招式＋五指精控', '架勢處決＆三幕街機'],
-      tagsEn: ['In Development', 'Photorealistic 12-Pass FX', '18 Moves & 5-Finger', 'Posture Finisher & Arcade'],
+      summary: '【待開發方案 · 3A 惡魔法禁咒 × 彈簧物理偶戲 × 教堂級音效】以倫勃朗巴洛克歌劇院與 12 項即時渲染為舞台，搭載 4 大即時 3D GLSL 惡魔法禁咒（暴風龍捲風牽引浮空、業火煉獄火柱灼燒、分形審判雷霆感電麻痺、時空錯位黑洞重力透鏡凍結次元）、二階彈簧物理流暢人偶動作、2.35 秒教堂殘響與 FM 鍛鋼／粉紅噪聲電影音效引擎，支援 22 招式、五指 1:1 精控與三幕街機連戰。',
+      summaryEn: '[In Development · AAA Dark Magic × Spring-Physics Puppets × Cathedral Audio] Set in a Rembrandt Venetian Baroque Opera with 12 real-time render passes, featuring 4 live 3D GLSL Dark Magic spells (Storm Tornado suction juggle, Hellfire Inferno pillar & burn, fractal Abyssal Lightning stun, Spacetime Rift gravitational lensing stasis & implosion), second-order spring-damper puppet physics, cathedral-reverb FM steel & noise foley audio, 22 moves, 1:1 5-finger control, and a 3-Act Arcade Ladder.',
+      tags: ['待開發', '4 大 3D 惡魔法禁咒', '彈簧物理＋電影音效', '22 招式＆五指精控'],
+      tagsEn: ['In Development', '4 3D GLSL Dark Magic FX', 'Spring Physics & Foley', '22 Moves & 5-Finger'],
       highlights: [
-        '3A 寫實電影級巴洛克歌劇院：深紅天鵝絨包廂、發光彩繪玻璃玫瑰花窗、Nero Portoro 黑金大理石柱廊、液態人字紋地板平面反射、3/4 威尼斯符文護盾、巴洛克雕花樂池台緣與 12 項即時渲染（程序雜訊／法線／粗糙度／AO／HDRI／柔影／平面反射／SSS／散景粒子／體積光／動態模糊／ACES 調色）',
-        '3A 動作對戰深度玩法：搭載架勢值崩潰跪地與「⚡ 劇院終結處決」、流暢連擊取消窗口、DMC 風格評級勳章（D→SSS 絲魂加成）、精準閃避「⏱ 子彈時間」、重擊破防閃光預警、吊燈垂降絲魂／修復結晶機關與「🏆 劇院三幕連戰街機」',
-        '單隻手指 1:1 無段精控 18 種招式：21 節點粒子五指偵測＋桌面上下拖曳張力精控台（頭禮／飛踢／圓舞迴旋／銀針／劍花＋懸浮／絞絲破防／幻影替身／五指華爾滋連奏），手機版內建「✨秘技」雙頁切換與完整雙拇指觸控面板'
+        '4 大即時 3D GLSL 惡魔法元素禁咒（Y/U/I/O ＆ 手機「🔮 禁咒」頁）：🌪 暴風龍捲風多層螺旋氣旋與碎屑牽引浮空、🔥 業火煉獄捲舌火柱＋地板惡魔熔岩陣灼燒、⚡ 審判雷霆分形閃電與感電麻痺、🌀 時空錯位黑洞重力透鏡螢幕扭曲＋次元凍結坍縮爆裂',
+        '二階彈簧物理流暢操偶＋好萊塢級程序音效：慣性重心傾移、落地屈膝回彈、蓄勢→鞭甩→餘韻攻擊曲線、隨暴風劇烈飄揚的斗篷與髮絲，搭配 2.35 秒大教堂卷積殘響、磁帶飽和壓縮器、FM 鍛鋼劍鳴與元素魔導音效',
+        '3A 寫實 12 項即時渲染與 22 招深度對戰：架勢崩潰終結處決、DMC 風格評級（D→SSS）、子彈時間閃避、吊燈結晶機關、三幕連戰街機、21 點五指微控台與完整桌機／手機三頁式操作面板'
       ],
       highlightsEn: [
-        'Photorealistic Baroque Venice Opera stage with shadowed velvet box balconies, illuminated stained-glass rose window, dark Nero Portoro marble colonnade, liquid herringbone planar floor reflections, 3/4 Venetian arcane rune shield, carved orchestra pit apron, and 12 real-time PBR/post-processing FX',
-        'True AAA fighting depth: Sekiro-style Posture/Stagger gauge with cinematic Execution Finishers, fluid DMC/Soulcalibur cancel windows, live D–SSS Style Rank medallion, Witch-Time perfect evades, telegraphed heavy glints, hanging crystal stage orbs, and a 3-Act Arcade Ladder mode',
-        '1:1 5-finger analog micro-string control across 18 distinct actions: 21-landmark particle hand sensor, drag-to-pull desktop 5-finger console + 4 Master Puppetry Arts (Lift, Cross-Scissor, Shadow Counter, 5-String Arpeggio), plus a 390×844 mobile gamepad with instant Page 1/2 skills toggle'
+        '4 Real-Time 3D GLSL Dark Magic Spells (Y/U/I/O & Mobile Grimoire Strip): Storm Tornado vortex suction & airborne juggle, Hellfire Inferno flame pillar & floor magma sigil with Burn DoT, fractal branching Abyssal Lightning with Shock stun, and Spacetime Rift black-hole screen gravitational lensing with dimensional stasis & implosion',
+        'Fluid second-order spring-damper puppet physics (inertia lean, landing knee squash/rebound, whip-snap attack curves, storm-blown capes & hair) paired with a procedural WebAudio studio engine featuring 2.35s cathedral convolution reverb, FM Damascus steel clangs, noise foley, and full elemental spell SFX',
+        '12-pass photorealistic Baroque Venice Opera rendering (Planar Reflections, SSS, HDRI, Soft Shadows, Volumetric Rays, Bloom, Motion Blur, ACES Grade) with 22 cancelable actions, Posture Finishers, D–SSS Style Rank, Witch-Time evades, and 3-Act Arcade mode'
       ],
       photos: []
     },

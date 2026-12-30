@@ -635,9 +635,10 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   display: flex; flex-direction: column;
 }
 
+.sensor-card { flex: 0 0 auto; }
 .sensor-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 13px; border-bottom: 1px solid var(--border);
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.02);
 }
 .sensor-head-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #fff; }
@@ -647,7 +648,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fps-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gold); }
 
 .sensor-stage {
-  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  position: relative; width: 100%; aspect-ratio: 16 / 8.0; min-height: 128px; flex-shrink: 0;
   background: #08090e; overflow: hidden;
 }
 #webcamVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
@@ -676,10 +677,10 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* 5-Finger Individual Micro-String Puppeteer Console (Desktop Live Telemetry + Tactile Click/Hold) */
 .finger-deck {
-  padding: 7px 9px 8px;
+  padding: 6px 8px 7px;
   background: linear-gradient(180deg, #10131e 0%, #0b0d15 100%);
   border-top: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 6px;
+  display: flex; flex-direction: column; gap: 5px;
 }
 .fd-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -694,7 +695,7 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fd-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .f-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  gap: 2px; padding: 5px 3px 4px; min-height: 44px; border-radius: 9px;
+  gap: 2px; padding: 4px 3px 4px; min-height: 41px; border-radius: 9px;
   background: linear-gradient(180deg, #1e2334 0%, #121520 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 2px 0 #07080d;
@@ -718,39 +719,45 @@ button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .f-btn .f-top b { color: var(--fc); }
 .f-btn.is-pressed, .f-btn.active-cue, .f-btn.finger-hot,
 .mob-fbtn.is-pressed, .mob-fbtn.active-cue, .mob-fbtn.finger-hot,
-.m-art-btn.is-pressed, .m-art-btn.active-cue {
+.m-art-btn.is-pressed, .m-art-btn.active-cue,
+.d-magic-btn.is-pressed, .d-magic-btn.active-cue {
   border-color: var(--fc, var(--gold-bright)) !important;
-  box-shadow: 0 1px 0 #07080d, 0 0 16px var(--fc, rgba(242, 207, 120, 0.65)) !important;
+  box-shadow: 0 1px 0 #07080d, 0 0 18px var(--fc, rgba(242, 207, 120, 0.65)) !important;
 }
 
-/* 4 Master Puppetry Arts Mini-Row inside Desktop Console */
-.master-grid {
+/* 4 Master Puppetry Arts & 4 Forbidden Dark Magic Spells inside Desktop Console */
+.master-grid, .magic-grid {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
-  padding-top: 2px;
+  padding-top: 1px;
 }
-.m-art-btn {
+.m-art-btn, .d-magic-btn {
   display: flex; align-items: center; justify-content: center; gap: 3px;
-  height: 29px; padding: 0 4px; border-radius: 8px;
+  height: 28px; padding: 0 4px; border-radius: 8px;
   background: linear-gradient(180deg, #1c2233 0%, #101420 100%);
   border: 1px solid rgba(242, 207, 120, 0.34);
   box-shadow: 0 2px 0 #07080d;
   color: #fff; font-size: 10px; font-weight: 900; white-space: nowrap;
   touch-action: none;
 }
-.m-art-btn span:not(.act-cd) { position: relative; z-index: 2; }
-.m-art-btn kbd {
+.m-art-btn span:not(.act-cd), .d-magic-btn span:not(.act-cd) { position: relative; z-index: 2; }
+.m-art-btn kbd, .d-magic-btn kbd {
   position: relative; z-index: 2;
   font-family: var(--font-mono); font-size: 8.5px; font-weight: 800;
-  color: var(--gold-bright); opacity: 0.85;
+  color: var(--gold-bright); opacity: 0.88;
 }
 .m-art-btn.lift { --fc: #82e8ff; border-color: rgba(130, 232, 255, 0.45); }
 .m-art-btn.scissor { --fc: #ff8fa3; border-color: rgba(255, 143, 163, 0.48); }
 .m-art-btn.counter { --fc: #c69cff; border-color: rgba(198, 156, 255, 0.48); }
 .m-art-btn.arpeggio { --fc: #ffd978; border-color: rgba(255, 217, 120, 0.56); background: linear-gradient(180deg, #332714 0%, #1a1309 100%); color: var(--gold-bright); }
 
+.d-magic-btn.tornado   { --fc: #5ef6ea; border-color: rgba(94, 246, 234, 0.56); background: linear-gradient(180deg, #103238 0%, #091a1f 100%); color: #c4fffa; }
+.d-magic-btn.inferno   { --fc: #ff6e24; border-color: rgba(255, 110, 36, 0.62); background: linear-gradient(180deg, #3f1810 0%, #1e0b08 100%); color: #ffd0b0; }
+.d-magic-btn.lightning { --fc: #66d4ff; border-color: rgba(102, 212, 255, 0.60); background: linear-gradient(180deg, #102a46 0%, #081526 100%); color: #ccf2ff; }
+.d-magic-btn.rift      { --fc: #c878ff; border-color: rgba(200, 120, 255, 0.62); background: linear-gradient(180deg, #2d1448 0%, #140924 100%); color: #ebd4ff; }
+
 .sensor-foot {
   display: grid; grid-template-columns: 1.25fr 1fr; gap: 7px;
-  padding: 9px 10px; border-top: 1px solid var(--border); background: #0c0e15;
+  padding: 7px 10px; border-top: 1px solid var(--border); background: #0c0e15;
 }
 .sf-btn {
   padding: 8px 10px; border-radius: 9px;
@@ -1076,6 +1083,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     background: #1d2232; border: 1px solid var(--border);
     box-shadow: 0 2px 0 #07080d;
   }
+  .mob-mini-pill.magic-toggle {
+    border-color: rgba(200, 120, 255, 0.65);
+    background: linear-gradient(180deg, #32164c 0%, #170a26 100%);
+    color: #ebd4ff;
+  }
+  .mob-mini-pill.magic-toggle.active {
+    background: linear-gradient(180deg, #d896ff 0%, #8c3ce0 100%);
+    color: #12061e;
+    border-color: #f6e4ff;
+  }
   .mob-mini-pill.arts-toggle {
     border-color: rgba(242, 207, 120, 0.58);
     background: linear-gradient(180deg, #2d2515 0%, #17130b 100%);
@@ -1087,7 +1104,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     border-color: #fff0bd;
   }
 
-  /* 6-Pill 5-Finger Micro-String & Master Arts Toggle Strip (Zero Overflow on 390px!) */
+  /* 6-Pill 5-Finger / Master Arts / Dark Magic Toggle Strip (Zero Overflow on 390px!) */
   .mob-finger-row {
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px;
   }
@@ -1105,6 +1122,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
   .mob-fbtn.lift { --fc: #82e8ff; border-color: rgba(130, 232, 255, 0.52); }
   .mob-fbtn.scissor { --fc: #ff8fa3; border-color: rgba(255, 143, 163, 0.54); }
   .mob-fbtn.counter { --fc: #c69cff; border-color: rgba(198, 156, 255, 0.54); }
+  .mob-fbtn.tornado   { --fc: #5ef6ea; border-color: rgba(94, 246, 234, 0.60); background: linear-gradient(180deg, #103238 0%, #091a1f 100%); color: #c4fffa; }
+  .mob-fbtn.inferno   { --fc: #ff6e24; border-color: rgba(255, 110, 36, 0.65); background: linear-gradient(180deg, #3f1810 0%, #1e0b08 100%); color: #ffd0b0; }
+  .mob-fbtn.lightning { --fc: #66d4ff; border-color: rgba(102, 212, 255, 0.64); background: linear-gradient(180deg, #102a46 0%, #081526 100%); color: #ccf2ff; }
+  .mob-fbtn.rift      { --fc: #c878ff; border-color: rgba(200, 120, 255, 0.66); background: linear-gradient(180deg, #2d1448 0%, #140924 100%); color: #ebd4ff; }
 
   .mob-pad-grid {
     display: grid;
@@ -1420,6 +1441,20 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
               <span class="act-cd" id="cdArpeggio"></span><span>🎼連奏</span><kbd>B</kbd>
             </button>
           </div>
+          <div class="magic-grid" aria-label="4 大惡魔法元素禁咒（22% 絲魂）">
+            <button type="button" class="d-magic-btn tornado tactile" data-act="tornado" id="actTornado" title="🌪 暴風龍捲風：召喚 3D 螺旋氣旋牽引浮空連擊（消耗 22% 絲魂）">
+              <span class="act-cd" id="cdTornado"></span><span>🌪龍捲</span><kbd>Y</kbd>
+            </button>
+            <button type="button" class="d-magic-btn inferno tactile" data-act="inferno" id="actInferno" title="🔥 業火煉獄：烙印惡魔熔岩陣並噴發火柱灼燒（消耗 22% 絲魂）">
+              <span class="act-cd" id="cdInferno"></span><span>🔥煉獄</span><kbd>U</kbd>
+            </button>
+            <button type="button" class="d-magic-btn lightning tactile" data-act="lightning" id="actLightning" title="⚡ 審判雷霆：分形高壓雷殛貫穿舞台並感電麻痺（消耗 22% 絲魂）">
+              <span class="act-cd" id="cdLightning"></span><span>⚡雷霆</span><kbd>I</kbd>
+            </button>
+            <button type="button" class="d-magic-btn rift tactile" data-act="rift" id="actRift" title="🌀 時空錯位：撕裂重力黑洞凍結次元後延遲坍縮（消耗 22% 絲魂）">
+              <span class="act-cd" id="cdRift"></span><span>🌀時空</span><kbd>O</kbd>
+            </button>
+          </div>
         </div>
         <div class="sensor-foot">
           <button type="button" class="sf-btn primary tactile" id="btnCamSide">📷 開啟攝影機</button>
@@ -1430,7 +1465,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       <!-- Card 2: Ultra-Clear Reactive Gesture Quick-Reference (Desktop) -->
       <div class="studio-card guide-card hide-mob">
         <div class="guide-head">
-          <strong>18 招手勢＆單指速覽</strong>
+          <strong>22 招手勢＆惡魔法速覽</strong>
           <span class="guide-mode-chip" id="guideModeChip">1P 雙手完整</span>
         </div>
         <div class="cheat-list" id="cheatList"></div>
@@ -1443,13 +1478,13 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
     <!-- ====================================================================
          DEDICATED PRO MOBILE TOUCH GAMEPAD (Visible on Mobile / <= 900px!)
-         5-Finger & Master Arts Toggle Strip + Slide D-Pad + Combat Cluster
+         5-Finger / Master Arts / Dark Magic Strip + Slide D-Pad + Combat Cluster
          ==================================================================== -->
     <section class="mobile-gamepad show-mob" id="mobileGamepad" aria-label="手機雙手觸控操偶面板">
       <div class="mob-status-bar">
-        <span class="mob-live-action" id="mobPoseBadge">🎭 觸控或單指微控操偶</span>
+        <span class="mob-live-action" id="mobPoseBadge">🎭 觸控或惡魔法禁咒操偶</span>
         <div class="mob-quick-pills">
-          <button type="button" class="mob-mini-pill tactile" id="btnMobBootcamp">🎓 教學</button>
+          <button type="button" class="mob-mini-pill magic-toggle tactile" id="btnMobMagicPage">🔮 禁咒</button>
           <button type="button" class="mob-mini-pill arts-toggle tactile" id="btnMobArtsPage">✨ 秘技</button>
           <button type="button" class="mob-mini-pill tactile" id="btnMobCamPip">📷 鏡頭</button>
         </div>
@@ -1473,6 +1508,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         <button type="button" class="mob-fbtn arpeggio tactile" data-act="arpeggio" id="mobArpeggio"><span class="act-cd" id="mobCdArpeggio"></span><span>🎼連奏</span></button>
         <button type="button" class="mob-fbtn tactile" data-act="dash" id="mobDash"><span>⚡急閃</span></button>
         <button type="button" class="mob-fbtn tactile" id="btnMobStageCycle"><span>🏛換台</span></button>
+      </div>
+
+      <!-- Page 3: 4 Forbidden Dark & Elemental Magic Spells (Toggled via 🔮禁咒!) -->
+      <div class="mob-finger-row" id="mobFingerPage3" aria-label="惡魔法元素禁咒列" hidden>
+        <button type="button" class="mob-fbtn tornado tactile" data-act="tornado" id="mobTornado"><span class="act-cd" id="mobCdTornado"></span><span>🌪龍捲</span></button>
+        <button type="button" class="mob-fbtn inferno tactile" data-act="inferno" id="mobInferno"><span class="act-cd" id="mobCdInferno"></span><span>🔥煉獄</span></button>
+        <button type="button" class="mob-fbtn lightning tactile" data-act="lightning" id="mobLightning"><span class="act-cd" id="mobCdLightning"></span><span>⚡雷霆</span></button>
+        <button type="button" class="mob-fbtn rift tactile" data-act="rift" id="mobRift"><span class="act-cd" id="mobCdRift"></span><span>🌀時空</span></button>
+        <button type="button" class="mob-fbtn tactile" data-act="dash" id="mobDash3"><span>⚡急閃</span></button>
+        <button type="button" class="mob-fbtn tactile" id="btnMobStageCycle3"><span>🏛換台</span></button>
       </div>
 
       <div class="mob-pad-grid">
@@ -1700,7 +1745,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       <div class="tut-tabs" id="tutTabs">
         <button type="button" class="tut-tab active tactile" data-tut="dual">① 雙手提線圖解</button>
         <button type="button" class="tut-tab tactile" data-tut="twoplayer">② 2P 同鏡頭站位</button>
-        <button type="button" class="tut-tab tactile" data-tut="moves">③ 18 大招式＆五指精控</button>
+        <button type="button" class="tut-tab tactile" data-tut="moves">③ 22 大招式＆惡魔法禁咒</button>
       </div>
 
       <div class="tut-body">
@@ -1729,21 +1774,21 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
               <text x="390" y="186" fill="#d4f28c" font-size="11" font-weight="700" text-anchor="middle">單指微曲 ＝ 單絲關節微控</text>
 
               <rect x="526" y="22" width="230" height="186" rx="12" fill="#171922" stroke="#ff5e78" stroke-opacity="0.5"/>
-              <text x="641" y="48" fill="#ff5e78" font-size="14" font-weight="800" text-anchor="middle">右手 · 控武＆五指微控</text>
+              <text x="641" y="48" fill="#ff5e78" font-size="14" font-weight="800" text-anchor="middle">右手 · 控武＆惡魔法禁咒</text>
               <circle cx="641" cy="108" r="34" fill="#ff5e78" fill-opacity="0.14" stroke="#ff5e78" stroke-width="2"/>
               <text x="641" y="114" fill="#f7f8f5" font-size="24" text-anchor="middle">✋</text>
               <text x="641" y="166" fill="#f7f8f5" font-size="12" font-weight="700" text-anchor="middle">單指快彈 ＝ 5 大單指特技</text>
-              <text x="641" y="185" fill="#c6cec2" font-size="11" text-anchor="middle">🤘 纏縛網 ｜ 👍 急縫復原 ｜ ✌️ 斷絲</text>
+              <text x="641" y="185" fill="#c6cec2" font-size="11" text-anchor="middle">🌪龍捲(Y)｜🔥煉獄(U)｜⚡雷霆(I)｜🌀時空(O)</text>
             </svg>
           </div>
           <div class="tut-grid-2">
             <div class="tut-info-card">
-              <h3>🖐 單隻手指 1:1 提線微操</h3>
-              <p>彎曲任意<strong>單隻手指</strong>（拇/食/中/無/小）或在五指精控台上下拖曳，都會即時牽引對應顏色的 3D 絲線、十字架寶石燈與 BJD 關節，輕點更可使出專屬特技！</p>
+              <h3>🔮 4 大惡魔法元素禁咒 (Y/U/I/O)</h3>
+              <p>消耗 <strong>22% 絲魂</strong>即可召喚 3D GLSL 史詩禁咒：<strong>🌪暴風龍捲 (Y)</strong> 吸聚浮空、<strong>🔥業火煉獄 (U)</strong> 熔岩火柱灼燒、<strong>⚡審判雷霆 (I)</strong> 分形雷殛麻痺、<strong>🌀時空錯位 (O)</strong> 黑洞重力透鏡凍結次元並坍縮爆裂！</p>
             </div>
             <div class="tut-info-card">
-              <h3>🎭 4 大進階操偶秘技 (T/X/Z/B)</h3>
-              <p><strong>🪁懸浮 (T)</strong> 滯空懸吊可接空墜斬；<strong>✖絞絲 (X)</strong> 雙弧破防兼斷絲；<strong>🎭替身 (Z)</strong> 落瓣瞬移敵後；<strong>🎼五指連奏 (B)</strong> 消耗 35% 絲魂撥奏 5 絲華爾滋連擊！</p>
+              <h3>🖐 單指 1:1 提線微操＆4 大秘技</h3>
+              <p>彎曲任意<strong>單隻手指 (1–5)</strong> 即時牽引對應 3D 絲線，搭配 <strong>🪁懸浮 (T)</strong>、<strong>✖絞絲 (X)</strong>、<strong>🎭替身 (Z)</strong>、<strong>🎼五指連奏 (B)</strong> 與二階彈簧物理，操作行雲流水！</p>
             </div>
           </div>
         </div>
@@ -1771,14 +1816,19 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
               <p>並肩坐於鏡頭前約 <strong>80–120 公分</strong>，雙手各保持於中央虛線左右側，系統內建防跨越鎖定，揮擊絕不互相誤判。</p>
             </div>
             <div class="tut-info-card">
-              <h3>📱 手機也能暢玩全部 18 招</h3>
-              <p>手機自動切換<strong>專業雙拇指＋五指／秘技切換面板</strong>，點擊「✨ 秘技」即可一鍵切換懸浮、絞絲、替身與五指連奏！</p>
+              <h3>📱 手機也能暢玩全部 22 招＆禁咒</h3>
+              <p>手機自動切換<strong>專業雙拇指＋五指／秘技／禁咒三頁面板</strong>，點擊「🔮 禁咒」即可一鍵施放龍捲風、業火、雷霆與時空錯位！</p>
             </div>
           </div>
         </div>
 
         <div class="tut-pane" id="tut-moves" hidden>
           <div class="tut-grid-3">
+            <div class="tut-info-card">
+              <h3>🔮 4 大惡魔法元素禁咒</h3>
+              <p>🌪暴風龍捲 (Y) 吸聚浮空｜🔥業火煉獄 (U) 熔岩火柱灼燒｜⚡審判雷霆 (I) 分形雷殛麻痺｜🌀時空錯位 (O) 重力扭曲凍結次元並坍縮爆裂！</p>
+              <span class="kb-tag">Y 龍捲 · U 煉獄 · I 雷霆 · O 時空</span>
+            </div>
             <div class="tut-info-card">
               <h3>🖐 五指單絲專屬技 (1–5)</h3>
               <p>①拇指謝幕禮(+18%絲魂)｜②食指懸絲飛踢(擊飛)｜③中指 360° 圓舞曲無敵迴旋｜④無名指披風三銀針｜⑤小指劍花三連刺！</p>
@@ -1790,24 +1840,19 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
               <span class="kb-tag">T 懸浮 · X 絞絲 · Z 替身 · B 連奏</span>
             </div>
             <div class="tut-info-card">
-              <h3>⚔️ 動能連斬＆空墜斬</h3>
-              <p>地面揮手／F 動能斬擊；<strong>跳躍或懸浮 (T) 滯空時按 F</strong> 將俯衝施放破防「⚡ 懸絲空墜斬」！</p>
-              <span class="kb-tag">P1: 左鍵 / F (滯空下墜斬)</span>
+              <h3>⚔️ 動能連斬・空墜斬・處決</h3>
+              <p>地面揮手／F 動能斬擊；<strong>滯空按 F</strong> 施放破防「⚡ 懸絲空墜斬」；對手<strong>架勢崩潰失衡時按 F</strong> 觸發特寫處決！</p>
+              <span class="kb-tag">P1: 左鍵 / F (空墜斬・處決)</span>
             </div>
             <div class="tut-info-card">
-              <h3>🩰 後空翻・🪢 纏縛・🪡 急縫</h3>
-              <p>C 無敵後空翻；🤘/R 拋出 3D 金線網減速束縛 2.4 秒；👍/V 瞬間縫合全部斷絲並回復護盾！</p>
-              <span class="kb-tag">C 後空翻 · R 纏縛 · V 急縫</span>
-            </div>
-            <div class="tut-info-card">
-              <h3>🛡️ 彈反・蓄力・✂ 斷絲</h3>
-              <p>握拳/H 精準彈反震暈（啟動旋轉威尼斯符文護盾）；捏合👌/長按 G 蓄力絕技；剪刀✌️/Q 斷絲！</p>
-              <span class="kb-tag">彈反: H ｜ 蓄力: G ｜ 斷絲: Q</span>
+              <h3>🛡️ 彈反・蓄力・✂ 斷絲・纏縛</h3>
+              <p>握拳/H 精準彈反震暈；捏合👌/長按 G 蓄力絕技；剪刀✌️/Q 斷絲；C 後空翻觸發子彈時間；R 金線纏縛；V 急縫復原！</p>
+              <span class="kb-tag">H 彈反 · G 蓄力 · Q 斷絲 · C/R/V</span>
             </div>
             <div class="tut-info-card">
               <h3>👑 終幕奧義 (100%)</h3>
               <p>絲魂槽滿 100% 且奧義鈕金光閃耀時，雙掌高舉 👐 或按下「👑 終幕奧義」／Space 釋放終幕必殺！</p>
-              <span class="kb-tag">P1: Space / E ｜ P2: O</span>
+              <span class="kb-tag">P1: Space / E ｜ P2: M (斷絲 N)</span>
             </div>
           </div>
         </div>
@@ -1843,7 +1888,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
   <script src="./oneirium/vendor/three.min.js"></script>
   <script src="./oneirium/vendor/GLTFLoader.js"></script>
   <script>
-/* === config.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Configuration, 6 Real GLB Fighters & 4 3D Stages
    All 3D models & PBR textures curated from myassetroom.com CC0 collections.
@@ -2085,9 +2129,13 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === audio.js === */
 /* ==========================================================================
-   MARIONETTE · 懸絲決戰 3D — Procedural Web Audio Theatrical Sound Engine
+   MARIONETTE · 懸絲決戰 3D — AAA Cinematic Web Audio Foley & Dark Magic Engine
+   - Procedural 2.4s Stereo Baroque Cathedral Convolution Reverb
+   - Analog Tape Warmth Saturator + Mastering Dynamics Compressor
+   - Pink / Brown / White Noise Foley Banks + Inharmonic FM Forged Steel Clangs
+   - Hollywood Elemental Dark Magic SFX: Storm Tornado, Hellfire Inferno,
+     Abyssal Lightning & Rolling Thunder, Spacetime Rift BRAAAM & Reality Shatter!
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -2097,11 +2145,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     constructor() {
       this.ctx = null;
       this.master = null;
-      this.sfxGain = null;
+      this.comp = null;
+      this.sfxDry = null;
+      this.reverbSend = null;
+      this.convolver = null;
       this.bgmGain = null;
       this.muted = false;
       this.bgmEnabled = true;
-      this.noiseBuf = null;
+      this.whiteBuf = null;
+      this.pinkBuf = null;
+      this.brownBuf = null;
       this.bgmStep = 0;
       this.bgmTimer = null;
     }
@@ -2113,158 +2166,469 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       }
       const AC = global.AudioContext || global.webkitAudioContext;
       if (!AC) return null;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.7;
-      this.master.connect(this.ctx.destination);
+      const ctx = new AC();
+      this.ctx = ctx;
 
-      this.sfxGain = this.ctx.createGain();
-      this.sfxGain.gain.value = 0.85;
-      this.sfxGain.connect(this.master);
+      // Mastering bus: Warm soft-clipper -> DynamicsCompressor -> Master Gain -> Out
+      this.master = ctx.createGain();
+      this.master.gain.value = this.muted ? 0 : 0.78;
+      this.master.connect(ctx.destination);
 
-      this.bgmGain = this.ctx.createGain();
-      this.bgmGain.gain.value = this.bgmEnabled ? 0.18 : 0;
-      this.bgmGain.connect(this.master);
+      this.comp = ctx.createDynamicsCompressor();
+      this.comp.threshold.value = -14;
+      this.comp.knee.value = 18;
+      this.comp.ratio.value = 4.5;
+      this.comp.attack.value = 0.004;
+      this.comp.release.value = 0.16;
+      this.comp.connect(this.master);
 
-      const len = Math.floor(this.ctx.sampleRate * 1.4);
-      this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-      const ch = this.noiseBuf.getChannelData(0);
-      for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      // Gentle analog saturation curve (eliminates thin digital plastic sound!)
+      const shaper = ctx.createWaveShaper();
+      const curve = new Float32Array(256);
+      for (let i = 0; i < 256; i++) {
+        const x = (i * 2) / 256 - 1;
+        curve[i] = Math.tanh(x * 1.45);
+      }
+      shaper.curve = curve;
+      shaper.oversample = '2x';
+      shaper.connect(this.comp);
+      this.satBus = shaper;
+
+      this.sfxDry = ctx.createGain();
+      this.sfxDry.gain.value = 0.92;
+      this.sfxDry.connect(this.satBus);
+
+      // Procedural 2.3s Stereo Baroque Opera Cathedral Convolution Reverb!
+      this.convolver = ctx.createConvolver();
+      this.convolver.buffer = this._buildCathedralIR(ctx, 2.35, 3.2);
+      const revFilter = ctx.createBiquadFilter();
+      revFilter.type = 'lowpass';
+      revFilter.frequency.value = 4200;
+      this.reverbSend = ctx.createGain();
+      this.reverbSend.gain.value = 0.44;
+      this.reverbSend.connect(this.convolver);
+      this.convolver.connect(revFilter);
+      revFilter.connect(this.satBus);
+
+      this.bgmGain = ctx.createGain();
+      this.bgmGain.gain.value = this.bgmEnabled ? 0.14 : 0;
+      this.bgmGain.connect(this.comp);
+
+      // Pre-generate White, Pink (-3dB/oct), and Brown (-6dB/oct) Foley Noise Buffers!
+      const sr = ctx.sampleRate;
+      const len = Math.floor(sr * 2.5);
+      this.whiteBuf = ctx.createBuffer(2, len, sr);
+      this.pinkBuf = ctx.createBuffer(2, len, sr);
+      this.brownBuf = ctx.createBuffer(2, len, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const w = this.whiteBuf.getChannelData(ch);
+        const p = this.pinkBuf.getChannelData(ch);
+        const b = this.brownBuf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, lastB = 0;
+        for (let i = 0; i < len; i++) {
+          const rnd = Math.random() * 2 - 1;
+          w[i] = rnd;
+          // Paul Kellet pink noise
+          b0 = 0.99886 * b0 + rnd * 0.0555179;
+          b1 = 0.99332 * b1 + rnd * 0.0750759;
+          b2 = 0.96900 * b2 + rnd * 0.1538520;
+          b3 = 0.86650 * b3 + rnd * 0.3104856;
+          b4 = 0.55000 * b4 + rnd * 0.5329522;
+          b5 = -0.7616 * b5 - rnd * 0.0168980;
+          p[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + b3 + b4 + b5 + b6 + rnd * 0.5362) * 0.11));
+          b6 = rnd * 0.115926;
+          // Brown sub-rumble noise
+          lastB = (lastB + 0.024 * rnd) / 1.024;
+          b[i] = Math.max(-1, Math.min(1, lastB * 3.4));
+        }
+      }
 
       this._startBgm();
-      return this.ctx;
+      return ctx;
+    }
+
+    _buildCathedralIR(ctx, seconds = 2.3, decay = 3.2) {
+      const sr = ctx.sampleRate;
+      const len = Math.floor(sr * seconds);
+      const buf = ctx.createBuffer(2, len, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const n = i / len;
+          // Early theatre reflections + smooth lush hall tail
+          const early = (i === Math.floor(sr * 0.018) || i === Math.floor(sr * 0.037) || i === Math.floor(sr * 0.062)) ? 0.55 : 0;
+          const env = Math.pow(1 - n, decay);
+          const raw = (Math.random() * 2 - 1) * env + early * (ch === 0 ? 1 : -0.8);
+          lp = lp * 0.62 + raw * 0.38; // Warm darkened hall absorption
+          d[i] = lp * 0.65;
+        }
+      }
+      return buf;
+    }
+
+    _route(node, wet = 0.35) {
+      node.connect(this.sfxDry);
+      if (wet > 0 && this.reverbSend) {
+        const wg = this.ctx.createGain();
+        wg.gain.value = wet;
+        node.connect(wg);
+        wg.connect(this.reverbSend);
+      }
+    }
+
+    _makeNoise(buf, t, dur, filterType, fStart, fEnd, q, vol, wet = 0.35, attack = 0.01) {
+      const ctx = this.ctx;
+      const s = ctx.createBufferSource();
+      s.buffer = buf;
+      s.loop = true;
+      const f = ctx.createBiquadFilter();
+      f.type = filterType;
+      f.Q.value = q;
+      f.frequency.setValueAtTime(Math.max(25, fStart), t);
+      if (fEnd !== fStart) f.frequency.exponentialRampToValueAtTime(Math.max(25, fEnd), t + dur * 0.85);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0008, t);
+      g.gain.linearRampToValueAtTime(vol, t + Math.min(attack, dur * 0.35));
+      g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      s.connect(f); f.connect(g);
+      this._route(g, wet);
+      s.start(t, Math.random() * 0.8, dur + 0.05);
+      return { s, f, g };
+    }
+
+    _fmClang(t, carrierHz, modRatio, modIndex, dur, vol, wet = 0.55) {
+      const ctx = this.ctx;
+      const car = ctx.createOscillator();
+      const mod = ctx.createOscillator();
+      const modG = ctx.createGain();
+      const outG = ctx.createGain();
+      car.type = 'sine';
+      mod.type = 'sine';
+      car.frequency.setValueAtTime(carrierHz, t);
+      mod.frequency.setValueAtTime(carrierHz * modRatio, t);
+      modG.gain.setValueAtTime(carrierHz * modIndex, t);
+      modG.gain.exponentialRampToValueAtTime(Math.max(1, carrierHz * 0.08), t + dur * 0.65);
+      outG.gain.setValueAtTime(0.0008, t);
+      outG.gain.linearRampToValueAtTime(vol, t + 0.003);
+      outG.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      mod.connect(modG);
+      modG.connect(car.frequency);
+      car.connect(outG);
+      this._route(outG, wet);
+      car.start(t); mod.start(t);
+      car.stop(t + dur + 0.02); mod.stop(t + dur + 0.02);
     }
 
     setMuted(m) {
       this.muted = !!m;
       if (this.master && this.ctx) {
-        this.master.gain.setTargetAtTime(this.muted ? 0 : 0.7, this.ctx.currentTime, 0.03);
+        this.master.gain.setTargetAtTime(this.muted ? 0 : 0.78, this.ctx.currentTime, 0.03);
       }
     }
 
-    playWoodClack(pitch = 1, vol = 0.24) {
+    /* ======================================================================
+       HOLLYWOOD ELEMENTAL DARK-MAGIC SFX (Tornado / Inferno / Lightning / Rift)
+       ====================================================================== */
+    playTornado() {
       const ctx = this.ensure();
-      if (!ctx || this.muted) return;
+      if (!ctx || this.muted || !this.pinkBuf) return;
       const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle';
-      const f = (350 + Math.random() * 80) * pitch;
-      o.frequency.setValueAtTime(f * 1.45, t);
-      o.frequency.exponentialRampToValueAtTime(f * 0.52, t + 0.055);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.07);
-      o.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.075);
-    }
 
-    playStringTwang(freq = 300, vol = 0.22) {
-      const ctx = this.ensure();
-      if (!ctx || this.muted) return;
-      const t = ctx.currentTime;
-      const o = ctx.createOscillator(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(freq, t);
-      o.frequency.exponentialRampToValueAtTime(freq * 0.95, t + 0.24);
-      flt.type = 'bandpass';
-      flt.frequency.setValueAtTime(freq * 3, t);
-      flt.Q.value = 3.5;
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(vol, t + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.26);
-      o.connect(flt); flt.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.28);
-    }
+      // 1. Deep roaring vortex sub-column (brown noise + low resonant sweep)
+      this._makeNoise(this.brownBuf, t, 2.2, 'lowpass', 95, 240, 2.2, 0.52, 0.55, 0.16);
 
-    playWhoosh(intensity = 0.8) {
-      const ctx = this.ensure();
-      if (!ctx || this.muted || !this.noiseBuf) return;
-      const t = ctx.currentTime;
-      const s = ctx.createBufferSource(); s.buffer = this.noiseBuf;
-      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2.0;
-      f.frequency.setValueAtTime(360, t);
-      f.frequency.exponentialRampToValueAtTime(1600 + intensity * 900, t + 0.07);
-      f.frequency.exponentialRampToValueAtTime(280, t + 0.2);
+      // 2. Swirling howling hurricane wind shear (LFO-modulated bandpass pink noise!)
+      const s = ctx.createBufferSource();
+      s.buffer = this.pinkBuf;
+      s.loop = true;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 3.6;
+      bp.frequency.setValueAtTime(320, t);
+      bp.frequency.exponentialRampToValueAtTime(1180, t + 0.65);
+      bp.frequency.exponentialRampToValueAtTime(420, t + 2.15);
+
+      const lfo = ctx.createOscillator();
+      const lfoG = ctx.createGain();
+      lfo.frequency.setValueAtTime(4.8, t);
+      lfo.frequency.linearRampToValueAtTime(8.2, t + 1.1);
+      lfoG.gain.value = 260;
+      lfo.connect(lfoG);
+      lfoG.connect(bp.frequency);
+
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(Math.min(0.38, 0.14 + intensity * 0.18), t + 0.045);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-      s.connect(f); f.connect(g); g.connect(this.sfxGain);
-      s.start(t, Math.random() * 0.3, 0.24);
+      g.gain.linearRampToValueAtTime(0.46, t + 0.22);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 2.25);
+      s.connect(bp); bp.connect(g);
+      this._route(g, 0.68);
+      s.start(t, 0, 2.3); lfo.start(t); lfo.stop(t + 2.3);
+
+      // 3. Eerie high storm whistle + rattling flying splinters
+      this._makeNoise(this.whiteBuf, t + 0.08, 1.75, 'bandpass', 1400, 2600, 9.0, 0.12, 0.72, 0.24);
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => this.playWoodClack(0.75 + Math.random() * 0.7, 0.12), 180 + i * 240);
+      }
+    }
+
+    playInferno() {
+      const ctx = this.ensure();
+      if (!ctx || this.muted || !this.pinkBuf) return;
+      const t = ctx.currentTime;
+
+      // 1. Explosive Hellfire Ignition Sub-Boom (seismic chest thump!)
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(125, t);
+      sub.frequency.exponentialRampToValueAtTime(26, t + 0.52);
+      sg.gain.setValueAtTime(0.001, t);
+      sg.gain.linearRampToValueAtTime(0.78, t + 0.012);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.62);
+      sub.connect(sg);
+      this._route(sg, 0.45);
+      sub.start(t); sub.stop(t + 0.65);
+
+      // 2. Massive Roaring Furnace Flame Wall (layered brown + billowing pink fire)
+      this._makeNoise(this.brownBuf, t, 2.1, 'lowpass', 380, 140, 1.4, 0.58, 0.62, 0.05);
+      this._makeNoise(this.pinkBuf, t + 0.02, 1.95, 'bandpass', 950, 320, 1.2, 0.44, 0.58, 0.06);
+
+      // 3. Rapid incandescent ember crackle pops!
+      for (let i = 0; i < 10; i++) {
+        const dt = 0.06 + i * 0.13 + Math.random() * 0.06;
+        this._makeNoise(this.whiteBuf, t + dt, 0.045, 'highpass', 2400 + Math.random() * 2800, 1800, 1.5, 0.18, 0.3, 0.003);
+      }
+    }
+
+    playLightning() {
+      const ctx = this.ensure();
+      if (!ctx || this.muted || !this.whiteBuf) return;
+      const t = ctx.currentTime;
+
+      // 1. Blinding High-Voltage Plasma Crack Snap (12ms electric whip!)
+      this._makeNoise(this.whiteBuf, t, 0.09, 'highpass', 1800, 6200, 1.0, 0.68, 0.42, 0.002);
+      this._fmClang(t, 2850, 2.31, 4.2, 0.22, 0.36, 0.55);
+      this._fmClang(t + 0.025, 1620, 3.17, 3.5, 0.26, 0.28, 0.62);
+
+      // 2. Immediate Sub-Impact Bolt Strike
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sawtooth';
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
+      sub.frequency.setValueAtTime(140, t);
+      sub.frequency.exponentialRampToValueAtTime(28, t + 0.36);
+      sg.gain.setValueAtTime(0.66, t);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+      sub.connect(lp); lp.connect(sg);
+      this._route(sg, 0.55);
+      sub.start(t); sub.stop(t + 0.45);
+
+      // 3. Rolling Cathedral Thunderclap (2.1s crackling modulated brown rumble!)
+      const th = this._makeNoise(this.brownBuf, t + 0.06, 2.15, 'lowpass', 540, 75, 1.2, 0.64, 0.85, 0.04);
+      const lfo = ctx.createOscillator();
+      const lg = ctx.createGain();
+      lfo.frequency.setValueAtTime(9.5, t + 0.06);
+      lfo.frequency.exponentialRampToValueAtTime(2.6, t + 2.1);
+      lg.gain.value = 0.22;
+      lfo.connect(lg); lg.connect(th.g.gain);
+      lfo.start(t + 0.06); lfo.stop(t + 2.2);
+    }
+
+    playSpacetimeRift() {
+      const ctx = this.ensure();
+      if (!ctx || this.muted || !this.pinkBuf) return;
+      const t = ctx.currentTime;
+
+      // 1. Hollywood Inception/Tenet Dark Brass BRAAAM (detuned sub sawtooth chord!)
+      [55.0, 55.6, 82.41, 110.5].forEach((hz, i) => {
+        const o = ctx.createOscillator();
+        const f = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(hz, t);
+        o.frequency.exponentialRampToValueAtTime(hz * 0.92, t + 1.85);
+        f.type = 'lowpass';
+        f.Q.value = 3.2;
+        f.frequency.setValueAtTime(160, t);
+        f.frequency.exponentialRampToValueAtTime(1250, t + 0.35);
+        f.frequency.exponentialRampToValueAtTime(140, t + 1.9);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(i < 2 ? 0.26 : 0.16, t + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 2.0);
+        o.connect(f); f.connect(g);
+        this._route(g, 0.80);
+        o.start(t); o.stop(t + 2.05);
+      });
+
+      // 2. Gravity Tape-Stop Time-Warp Sweep (1200Hz -> 38Hz vacuum pull!)
+      const warp = ctx.createOscillator();
+      const wg = ctx.createGain();
+      warp.type = 'triangle';
+      warp.frequency.setValueAtTime(1180, t);
+      warp.frequency.exponentialRampToValueAtTime(38, t + 0.72);
+      wg.gain.setValueAtTime(0.001, t);
+      wg.gain.linearRampToValueAtTime(0.32, t + 0.04);
+      wg.gain.exponentialRampToValueAtTime(0.001, t + 0.78);
+      warp.connect(wg);
+      this._route(wg, 0.75);
+      warp.start(t); warp.stop(t + 0.8);
+
+      // 3. Crystalline Mirror-Glass Reality Shatter Shards!
+      [1975, 2489, 3136, 3951, 4698].forEach((fr, i) => {
+        this._fmClang(t + 0.05 + i * 0.055, fr, 2.76, 1.4, 0.75, 0.14, 0.90);
+      });
+    }
+
+    playRiftImplode() {
+      const ctx = this.ensure();
+      if (!ctx || this.muted) return;
+      const t = ctx.currentTime;
+      // Vacuum suck-in -> seismic dimensional collapse!
+      this._makeNoise(this.pinkBuf, t, 0.26, 'bandpass', 220, 2600, 2.8, 0.36, 0.65, 0.20);
+      const sub = ctx.createOscillator();
+      const sg = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(160, t + 0.16);
+      sub.frequency.exponentialRampToValueAtTime(24, t + 0.78);
+      sg.gain.setValueAtTime(0.001, t + 0.16);
+      sg.gain.linearRampToValueAtTime(0.84, t + 0.18);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.88);
+      sub.connect(sg);
+      this._route(sg, 0.72);
+      sub.start(t + 0.16); sub.stop(t + 0.90);
+      this._fmClang(t + 0.18, 1760, 2.76, 2.4, 0.9, 0.24, 0.92);
+    }
+
+    /* ======================================================================
+       REALISTIC FORGED STEEL, WOODEN JOINT, SILK & OPERA FOLEY
+       ====================================================================== */
+    playWoodClack(pitch = 1, vol = 0.26) {
+      const ctx = this.ensure();
+      if (!ctx || this.muted || !this.pinkBuf) return;
+      const t = ctx.currentTime;
+      // Dual hardwood marionette joint formants + crisp click
+      [420 * pitch, 1140 * pitch].forEach((hz, i) => {
+        this._makeNoise(this.pinkBuf, t, 0.055, 'bandpass', hz, hz * 0.72, 11, vol * (i === 0 ? 1.15 : 0.75), 0.22, 0.002);
+      });
+    }
+
+    playStringTwang(freq = 320, vol = 0.24) {
+      const ctx = this.ensure();
+      if (!ctx || this.muted) return;
+      const t = ctx.currentTime;
+      // Rich bowed/plucked violin-harp harmonic pair with cathedral tail
+      [1.0, 2.004].forEach((mult, idx) => {
+        const o = ctx.createOscillator();
+        const flt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        o.type = idx === 0 ? 'sawtooth' : 'triangle';
+        o.frequency.setValueAtTime(freq * mult, t);
+        o.frequency.exponentialRampToValueAtTime(freq * mult * 0.985, t + 0.36);
+        flt.type = 'lowpass';
+        flt.Q.value = 3.2;
+        flt.frequency.setValueAtTime(freq * 6.5, t);
+        flt.frequency.exponentialRampToValueAtTime(freq * 1.6, t + 0.34);
+        g.gain.setValueAtTime(0.0008, t);
+        g.gain.linearRampToValueAtTime(vol * (idx === 0 ? 0.75 : 0.45), t + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.40);
+        o.connect(flt); flt.connect(g);
+        this._route(g, 0.52);
+        o.start(t); o.stop(t + 0.42);
+      });
+    }
+
+    playWhoosh(intensity = 0.85) {
+      const ctx = this.ensure();
+      if (!ctx || this.muted || !this.pinkBuf) return;
+      const t = ctx.currentTime;
+      this._makeNoise(this.pinkBuf, t, 0.22, 'bandpass', 280, 1950 + intensity * 1100, 1.8, Math.min(0.42, 0.16 + intensity * 0.18), 0.38, 0.045);
+      // Subtle steel blade air-whistle
+      this._fmClang(t + 0.02, 1380 + intensity * 420, 1.5, 0.35, 0.14, 0.055, 0.45);
     }
 
     playHit(heavy = false, blocked = false) {
       const ctx = this.ensure();
-      if (!ctx || this.muted) return;
+      if (!ctx || this.muted || !this.pinkBuf) return;
+      const t = ctx.currentTime;
       if (blocked) {
-        this.playWoodClack(1.4, 0.32);
-        this.playStringTwang(520, 0.2);
+        // Forged Damascus steel shield clang!
+        this._fmClang(t, 680, 2.76, 3.2, 0.38, 0.32, 0.62);
+        this._fmClang(t, 1480, 2.12, 2.2, 0.24, 0.20, 0.58);
+        this.playWoodClack(1.3, 0.28);
         return;
       }
-      const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
+      // 1. Punchy Cinema Sub-Impact Drop
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
       o.type = 'sine';
-      o.frequency.setValueAtTime(heavy ? 180 : 140, t);
-      o.frequency.exponentialRampToValueAtTime(34, t + (heavy ? 0.22 : 0.13));
-      g.gain.setValueAtTime(heavy ? 0.55 : 0.38, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + (heavy ? 0.24 : 0.15));
-      o.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.26);
-      this.playWoodClack(heavy ? 0.78 : 1.05, heavy ? 0.4 : 0.28);
+      o.frequency.setValueAtTime(heavy ? 165 : 135, t);
+      o.frequency.exponentialRampToValueAtTime(heavy ? 28 : 36, t + (heavy ? 0.28 : 0.15));
+      g.gain.setValueAtTime(heavy ? 0.72 : 0.48, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + (heavy ? 0.32 : 0.17));
+      o.connect(g);
+      this._route(g, heavy ? 0.45 : 0.24);
+      o.start(t); o.stop(t + 0.34);
+
+      // 2. Crisp Impact Transient Crunch + Steel Blade Ring
+      this._makeNoise(this.pinkBuf, t, heavy ? 0.18 : 0.09, 'bandpass', heavy ? 900 : 1400, 320, 1.3, heavy ? 0.46 : 0.30, 0.34, 0.003);
+      this._fmClang(t, heavy ? 920 : 1240, 2.76, 2.4, heavy ? 0.36 : 0.16, heavy ? 0.22 : 0.11, 0.55);
+      this.playWoodClack(heavy ? 0.72 : 1.05, heavy ? 0.38 : 0.24);
     }
 
     playParry() {
       const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      [880, 1320, 2120, 2940].forEach((fr, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = i % 2 === 0 ? 'sine' : 'triangle';
-        o.frequency.setValueAtTime(fr, t);
-        g.gain.setValueAtTime(0.24 / (i + 1), t);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.62 - i * 0.07);
-        o.connect(g); g.connect(this.sfxGain);
-        o.start(t); o.stop(t + 0.65);
-      });
+      // Sekiro-grade Forged Steel Ringing Deflect + Cathedral Reverb + Sub Shock!
+      this._fmClang(t, 1180, 2.76, 3.8, 0.92, 0.34, 0.85);
+      this._fmClang(t + 0.008, 2340, 1.94, 2.5, 0.72, 0.22, 0.88);
+      this._fmClang(t + 0.015, 3960, 1.41, 1.2, 0.52, 0.12, 0.92);
+      const sub = ctx.createOscillator(), sg = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(145, t);
+      sub.frequency.exponentialRampToValueAtTime(34, t + 0.28);
+      sg.gain.setValueAtTime(0.58, t);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      sub.connect(sg);
+      this._route(sg, 0.45);
+      sub.start(t); sub.stop(t + 0.35);
     }
 
     playStringSever() {
       const ctx = this.ensure();
+      if (!ctx || this.muted || !this.whiteBuf) return;
+      const t = ctx.currentTime;
+      // Razor scissor snip + violent whipping wire snap!
+      this._fmClang(t, 3100, 2.1, 3.0, 0.09, 0.28, 0.5);
+      this._makeNoise(this.whiteBuf, t, 0.08, 'highpass', 3400, 1200, 2.0, 0.32, 0.35, 0.002);
+      const s = ctx.createOscillator(), flt = ctx.createBiquadFilter(), sg = ctx.createGain();
+      s.type = 'sawtooth';
+      s.frequency.setValueAtTime(480, t + 0.025);
+      s.frequency.exponentialRampToValueAtTime(1480, t + 0.12);
+      s.frequency.exponentialRampToValueAtTime(160, t + 0.38);
+      flt.type = 'bandpass'; flt.frequency.value = 1600; flt.Q.value = 2.4;
+      sg.gain.setValueAtTime(0.32, t + 0.025);
+      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+      s.connect(flt); flt.connect(sg);
+      this._route(sg, 0.62);
+      s.start(t + 0.025); s.stop(t + 0.44);
+    }
+
+    playTelegraphGlint() {
+      const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(3200, t);
-      o.frequency.exponentialRampToValueAtTime(860, t + 0.055);
-      g.gain.setValueAtTime(0.26, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-      o.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.08);
-
-      const s = ctx.createOscillator(), sg = ctx.createGain();
-      s.type = 'sawtooth';
-      s.frequency.setValueAtTime(420, t + 0.03);
-      s.frequency.exponentialRampToValueAtTime(1250, t + 0.14);
-      s.frequency.exponentialRampToValueAtTime(210, t + 0.34);
-      sg.gain.setValueAtTime(0.28, t + 0.03);
-      sg.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
-      s.connect(sg); sg.connect(this.sfxGain);
-      s.start(t + 0.03); s.stop(t + 0.38);
+      this._fmClang(t, 2450, 2.76, 1.8, 0.28, 0.20, 0.78);
     }
 
     playGong(deep = false) {
       const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      const base = deep ? 114 : 164;
-      [1, 1.52, 2.04, 2.72].forEach((m, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = i === 0 ? 'sine' : 'triangle';
-        o.frequency.setValueAtTime(base * m, t);
-        g.gain.setValueAtTime(0.3 / (i + 1), t);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + (deep ? 1.7 : 1.15));
-        o.connect(g); g.connect(this.sfxGain);
-        o.start(t); o.stop(t + 1.8);
+      const base = deep ? 88 : 132;
+      [1, 1.48, 2.03, 2.68, 3.41, 4.19].forEach((m, i) => {
+        this._fmClang(t, base * m, 1.414, 1.2 / (i + 1), deep ? 2.4 : 1.5, 0.26 / (i + 1), 0.88);
       });
     }
 
@@ -2273,17 +2637,22 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (!ctx || this.muted) return;
       this.playGong(true);
       const t = ctx.currentTime;
-      [293.66, 349.23, 440, 587.33, 880].forEach((fr, i) => {
+      // Dark Baroque D-Minor Orchestral Brass + Choir Swell!
+      [73.42, 146.83, 220.0, 293.66, 349.23, 440.0, 587.33].forEach((fr, i) => {
         const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.setValueAtTime(fr, t);
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(fr, t);
+        o.detune.value = (i % 2 === 0 ? -7 : 7);
         f.type = 'lowpass';
-        f.frequency.setValueAtTime(520, t);
-        f.frequency.exponentialRampToValueAtTime(3400, t + 0.45);
+        f.frequency.setValueAtTime(320, t);
+        f.frequency.exponentialRampToValueAtTime(3600, t + 0.45);
+        f.frequency.exponentialRampToValueAtTime(620, t + 1.45);
         g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(0.1, t + 0.12 + i * 0.03);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
-        o.connect(f); f.connect(g); g.connect(this.sfxGain);
-        o.start(t); o.stop(t + 1.2);
+        g.gain.linearRampToValueAtTime(i < 2 ? 0.16 : 0.085, t + 0.16 + i * 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 1.55);
+        o.connect(f); f.connect(g);
+        this._route(g, 0.85);
+        o.start(t); o.stop(t + 1.6);
       });
     }
 
@@ -2291,13 +2660,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      [587.33, 880, 1174.66].forEach((fr, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.setValueAtTime(fr, t + i * 0.065);
-        g.gain.setValueAtTime(0.18, t + i * 0.065);
-        g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.065 + 0.34);
-        o.connect(g); g.connect(this.sfxGain);
-        o.start(t + i * 0.065); o.stop(t + i * 0.065 + 0.36);
+      [587.33, 880, 1174.66, 1760].forEach((fr, i) => {
+        this._fmClang(t + i * 0.055, fr, 2.0, 0.45, 0.55, 0.14, 0.82);
       });
     }
 
@@ -2305,60 +2669,61 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      // Crisp mechanical brass/wood tactile snap
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle';
-      const f = accent ? 920 : 640;
-      o.frequency.setValueAtTime(f * 1.35, t);
-      o.frequency.exponentialRampToValueAtTime(f * 0.62, t + 0.032);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(accent ? 0.16 : 0.11, t + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.042);
-      o.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.046);
-      if (accent) {
-        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
-        o2.type = 'sine';
-        o2.frequency.setValueAtTime(1480, t + 0.008);
-        g2.gain.setValueAtTime(0.08, t + 0.008);
-        g2.gain.exponentialRampToValueAtTime(0.0008, t + 0.095);
-        o2.connect(g2); g2.connect(this.sfxGain);
-        o2.start(t + 0.008); o2.stop(t + 0.10);
-      }
+      this.playWoodClack(accent ? 1.65 : 1.35, accent ? 0.15 : 0.10);
+      if (accent) this._fmClang(t + 0.006, 1480, 2.0, 0.5, 0.14, 0.09, 0.55);
     }
 
     playUiToggle(on = true) {
       const ctx = this.ensure();
       if (!ctx || this.muted) return;
       const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(on ? 520 : 760, t);
-      o.frequency.exponentialRampToValueAtTime(on ? 880 : 480, t + 0.075);
-      g.gain.setValueAtTime(0.12, t);
-      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.09);
-      o.connect(g); g.connect(this.sfxGain);
-      o.start(t); o.stop(t + 0.095);
+      this._fmClang(t, on ? 740 : 520, 1.5, 0.4, 0.16, 0.11, 0.50);
     }
 
     _startBgm() {
       if (this.bgmTimer) return;
-      const scale = [146.83, 174.61, 220, 233.08, 277.18, 293.66, 349.23, 440];
-      const pat = [0, 2, 5, 3, 2, 6, 4, 2, 0, 2, 5, 7, 6, 5, 4, 2];
+      // Dark Baroque Harpsichord & Cello Ostinato in D Harmonic Minor (through cathedral reverb!)
+      const scale = [146.83, 174.61, 220.00, 233.08, 220.00, 174.61, 164.81, 138.59];
+      const bass  = [73.42, 73.42, 87.31, 87.31, 58.27, 58.27, 55.00, 69.30];
       this.bgmTimer = setInterval(() => {
         if (!this.ctx || this.muted || !this.bgmEnabled || this.ctx.state !== 'running') return;
-        if (!MA.game || (MA.game.phase !== 'FIGHTING' && MA.game.phase !== 'BOOTCAMP')) return;
         const t = this.ctx.currentTime;
-        const note = scale[pat[this.bgmStep++ % pat.length]];
-        const o = this.ctx.createOscillator(), f = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
-        o.type = 'sawtooth'; o.frequency.setValueAtTime(note, t);
-        f.type = 'lowpass'; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(380, t + 0.22);
+        const idx = this.bgmStep++ % scale.length;
+        // Plucked Harpsichord voice
+        const o = this.ctx.createOscillator();
+        const flt = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(scale[idx] * (idx % 4 === 0 ? 2 : 1), t);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(2200, t);
+        flt.frequency.exponentialRampToValueAtTime(420, t + 0.34);
         g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(0.13, t + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
-        o.connect(f); f.connect(g); g.connect(this.bgmGain);
-        o.start(t); o.stop(t + 0.26);
-      }, 250);
+        g.gain.linearRampToValueAtTime(0.075, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+        o.connect(flt); flt.connect(g);
+        g.connect(this.bgmGain);
+        if (this.reverbSend) {
+          const rg = this.ctx.createGain(); rg.gain.value = 0.06;
+          g.connect(rg); rg.connect(this.reverbSend);
+        }
+        o.start(t); o.stop(t + 0.40);
+
+        // Deep Cello Bass Pulse on every 2nd beat
+        if (idx % 2 === 0) {
+          const bo = this.ctx.createOscillator();
+          const bf = this.ctx.createBiquadFilter();
+          const bg = this.ctx.createGain();
+          bo.type = 'sawtooth';
+          bo.frequency.setValueAtTime(bass[idx], t);
+          bf.type = 'lowpass'; bf.frequency.value = 260;
+          bg.gain.setValueAtTime(0.001, t);
+          bg.gain.linearRampToValueAtTime(0.16, t + 0.04);
+          bg.gain.exponentialRampToValueAtTime(0.001, t + 0.68);
+          bo.connect(bf); bf.connect(bg); bg.connect(this.bgmGain);
+          bo.start(t); bo.stop(t + 0.72);
+        }
+      }, 310);
     }
   }
 
@@ -2366,7 +2731,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === renderFx.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — 100× AAA Cinema Rendering Engine (renderFx.js)
    All 12 Requested Rendering Pillars Engineered for Dramatic Visual Impact:
@@ -3346,29 +3710,34 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         `,
       });
 
-      // Pass 4: Final Cinema Composite (8-Tap Motion Blur + Chromatic Aberration + Bloom + ACES + 3-Way Color Grade!)
+      // Pass 4: Final Cinema Composite (Spacetime Gravitational Lensing + Heat Shimmer + 8-Tap Motion Blur + Chromatic Aberration + Bloom + ACES + 3-Way Color Grade!)
       this.gradeMat = new THREE.ShaderMaterial({
         depthTest: false, depthWrite: false,
         uniforms: {
-          tDiffuse:    { value: null },
-          tBloom:      { value: null },
-          uMotionVec:  { value: new THREE.Vector2(0, 0) },
-          uRadialBlur: { value: 0.0 },
-          uChroma:     { value: 0.0012 },
-          uLift:       { value: new THREE.Vector3(0.010, 0.002, 0.006) },
-          uGamma:      { value: new THREE.Vector3(1.02, 0.99, 0.96) },
-          uGain:       { value: new THREE.Vector3(1.08, 1.00, 0.92) },
-          uContrast:   { value: 1.12 },
-          uSat:        { value: 1.16 },
-          uVig:        { value: 0.30 },
-          uTime:       { value: 0 },
+          tDiffuse:      { value: null },
+          tBloom:        { value: null },
+          uMotionVec:    { value: new THREE.Vector2(0, 0) },
+          uRadialBlur:   { value: 0.0 },
+          uChroma:       { value: 0.0008 },
+          uRiftCenter:   { value: new THREE.Vector2(0.5, 0.5) },
+          uRiftStrength: { value: 0.0 },
+          uHeatWarp:     { value: 0.0 },
+          uFlashTint:    { value: new THREE.Vector4(0, 0, 0, 0) },
+          uLift:         { value: new THREE.Vector3(0.002, 0.004, 0.012) },
+          uGamma:        { value: new THREE.Vector3(1.01, 0.99, 0.99) },
+          uGain:         { value: new THREE.Vector3(1.06, 1.00, 0.96) },
+          uContrast:     { value: 1.16 },
+          uSat:          { value: 1.16 },
+          uVig:          { value: 0.34 },
+          uTime:         { value: 0 },
         },
         vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
         fragmentShader: `
           uniform sampler2D tDiffuse, tBloom;
-          uniform vec2 uMotionVec;
-          uniform float uRadialBlur, uChroma, uContrast, uSat, uVig, uTime;
+          uniform vec2 uMotionVec, uRiftCenter;
+          uniform float uRadialBlur, uChroma, uRiftStrength, uHeatWarp, uContrast, uSat, uVig, uTime;
           uniform vec3 uLift, uGamma, uGain;
+          uniform vec4 uFlashTint;
           varying vec2 vUv;
 
           vec3 acesFilmic(vec3 x) {
@@ -3376,34 +3745,64 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
           }
 
           void main() {
-            vec2 centerVec = vUv - 0.5;
+            vec2 uv = vUv;
+            float riftRingGlow = 0.0;
+
+            // 0A. Real-Time SPACETIME RIFT Gravitational Lensing + Temporal Reality Slice!
+            if (uRiftStrength > 0.005) {
+              vec2 dR = uv - uRiftCenter;
+              float r = length(dR);
+              float swirl = uRiftStrength * exp(-r * 5.6) * 1.18;
+              float cs = cos(swirl), sn = sin(swirl);
+              vec2 rotD = vec2(dR.x * cs - dR.y * sn, dR.x * sn + dR.y * cs);
+              // Focused Einstein-ring lensing around the Event Horizon + localized reality-glitch shear slices!
+              float lens = 1.0 - uRiftStrength * 0.20 * exp(-pow((r - 0.14) * 10.5, 2.0));
+              float sliceMask = exp(-r * 3.8);
+              float slice = step(0.86, fract(sin(floor(uv.y * 32.0) * 43.1 + floor(uTime * 14.0)) * 913.7));
+              float shearX = (slice * (sin(uTime * 42.0 + uv.y * 90.0) * 0.014)) * uRiftStrength * sliceMask;
+              uv = clamp(uRiftCenter + rotD * lens + vec2(shearX, 0.0), 0.002, 0.998);
+              riftRingGlow = exp(-pow((r - 0.15) * 20.0, 2.0)) * uRiftStrength;
+            }
+
+            // 0B. Hellfire / Tornado Atmospheric Heat-Haze & Wind Shimmer!
+            if (uHeatWarp > 0.005) {
+              uv.x = clamp(uv.x + sin(uv.y * 38.0 - uTime * 16.0) * 0.0038 * uHeatWarp, 0.002, 0.998);
+              uv.y = clamp(uv.y + cos(uv.x * 26.0 - uTime * 13.0) * 0.0024 * uHeatWarp, 0.002, 0.998);
+            }
+
+            vec2 centerVec = uv - 0.5;
             float distEdge = length(centerVec);
 
             // 1. 8-Tap Cinema Velocity & Radial Impact Motion Blur (fast-path single fetch when poised!)
             vec2 dir = uMotionVec + centerVec * uRadialBlur;
-            vec3 col = texture2D(tDiffuse, vUv).rgb;
+            vec3 col = texture2D(tDiffuse, uv).rgb;
             if (dot(dir, dir) > 0.0000004) {
               col *= 0.30;
-              col += texture2D(tDiffuse, clamp(vUv + dir * 0.35, 0.001, 0.999)).rgb * 0.16;
-              col += texture2D(tDiffuse, clamp(vUv - dir * 0.35, 0.001, 0.999)).rgb * 0.16;
-              col += texture2D(tDiffuse, clamp(vUv + dir * 0.75, 0.001, 0.999)).rgb * 0.11;
-              col += texture2D(tDiffuse, clamp(vUv - dir * 0.75, 0.001, 0.999)).rgb * 0.11;
-              col += texture2D(tDiffuse, clamp(vUv + dir * 1.25, 0.001, 0.999)).rgb * 0.055;
-              col += texture2D(tDiffuse, clamp(vUv - dir * 1.25, 0.001, 0.999)).rgb * 0.055;
-              col += texture2D(tDiffuse, clamp(vUv + dir * 1.75, 0.001, 0.999)).rgb * 0.025;
-              col += texture2D(tDiffuse, clamp(vUv - dir * 1.75, 0.001, 0.999)).rgb * 0.025;
+              col += texture2D(tDiffuse, clamp(uv + dir * 0.35, 0.001, 0.999)).rgb * 0.16;
+              col += texture2D(tDiffuse, clamp(uv - dir * 0.35, 0.001, 0.999)).rgb * 0.16;
+              col += texture2D(tDiffuse, clamp(uv + dir * 0.75, 0.001, 0.999)).rgb * 0.11;
+              col += texture2D(tDiffuse, clamp(uv - dir * 0.75, 0.001, 0.999)).rgb * 0.11;
+              col += texture2D(tDiffuse, clamp(uv + dir * 1.25, 0.001, 0.999)).rgb * 0.055;
+              col += texture2D(tDiffuse, clamp(uv - dir * 1.25, 0.001, 0.999)).rgb * 0.055;
+              col += texture2D(tDiffuse, clamp(uv + dir * 1.75, 0.001, 0.999)).rgb * 0.025;
+              col += texture2D(tDiffuse, clamp(uv - dir * 1.75, 0.001, 0.999)).rgb * 0.025;
             }
 
-            // 2. Optical Anamorphic Lens Chromatic Aberration (subtle at edges, surges on heavy hits/parries!)
-            vec2 caOff = centerVec * (uChroma * (0.65 + distEdge * 1.65));
-            col.r = mix(col.r, texture2D(tDiffuse, clamp(vUv + caOff, 0.001, 0.999)).r, 0.55);
-            col.b = mix(col.b, texture2D(tDiffuse, clamp(vUv - caOff, 0.001, 0.999)).b, 0.55);
+            // 2. Optical Anamorphic Lens Chromatic Aberration (amplified during Spacetime Rift!)
+            float caAmt = uChroma + uRiftStrength * 0.011;
+            vec2 caOff = centerVec * (caAmt * (0.65 + distEdge * 1.65));
+            col.r = mix(col.r, texture2D(tDiffuse, clamp(uv + caOff, 0.001, 0.999)).r, 0.58);
+            col.b = mix(col.b, texture2D(tDiffuse, clamp(uv - caOff, 0.001, 0.999)).b, 0.58);
 
             // 3. True Multi-Pass Separable Quarter-Res Cinema Bloom + Subtle Horizontal Anamorphic Flare!
-            vec3 bloom = texture2D(tBloom, vUv).rgb;
-            vec3 anam = (texture2D(tBloom, clamp(vUv + vec2(0.036, 0.0), 0.002, 0.998)).rgb
-                       + texture2D(tBloom, clamp(vUv - vec2(0.036, 0.0), 0.002, 0.998)).rgb) * 0.5;
-            col += bloom * 0.28 + anam * vec3(1.12, 0.98, 0.86) * 0.10;
+            vec3 bloom = texture2D(tBloom, uv).rgb;
+            vec3 anam = (texture2D(tBloom, clamp(uv + vec2(0.036, 0.0), 0.002, 0.998)).rgb
+                       + texture2D(tBloom, clamp(uv - vec2(0.036, 0.0), 0.002, 0.998)).rgb) * 0.5;
+            col += bloom * 0.30 + anam * vec3(1.12, 0.98, 0.86) * 0.11;
+            col += vec3(0.68, 0.22, 1.0) * riftRingGlow * 0.55;
+            if (uFlashTint.a > 0.005) {
+              col = mix(col, col + uFlashTint.rgb * 0.55, uFlashTint.a);
+            }
 
             // 4. Linear Exposure + ACES Filmic Tone Mapping -> True Linear-to-sRGB Gamma!
             col = acesFilmic(max(vec3(0.0), col * 1.02 * uGain));
@@ -3414,12 +3813,17 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
             col = mix(col, col * col * (3.0 - 2.0 * col), clamp((uContrast - 1.0) * 1.5, 0.0, 0.36));
             float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
             col = mix(vec3(lum), col, uSat);
+            // Subtle cool-violet dimensional color shift during Spacetime Rift!
+            if (uRiftStrength > 0.01) {
+              vec3 riftGrade = vec3(col.r * 0.92 + 0.06, col.g * 0.84, col.b * 1.18 + 0.08);
+              col = mix(col, riftGrade, uRiftStrength * 0.32);
+            }
             col += mix(vec3(-0.010, 0.006, 0.018), vec3(0.018, 0.009, -0.008), smoothstep(0.18, 0.85, lum)) * 0.42;
 
             // 6. Optical Lens Vignette + Organic 35mm Cinema Grain
             vec2 vc = centerVec * 2.0;
-            float vig = 1.0 - dot(vc * vec2(0.84, 0.98), vc * vec2(0.84, 0.98)) * uVig;
-            col *= clamp(vig, 0.46, 1.0);
+            float vig = 1.0 - dot(vc * vec2(0.84, 0.98), vc * vec2(0.84, 0.98)) * (uVig + uRiftStrength * 0.22);
+            col *= clamp(vig, 0.42, 1.0);
             float grain = (fract(sin(dot(vUv * 540.0 + fract(uTime * 17.3), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.015;
             col = clamp(col + grain, 0.0, 1.0);
 
@@ -3465,7 +3869,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.gradeMat.uniforms.uVig.value = g.vig;
     }
 
-    render(scene, camera, { motionX = 0, motionY = 0, radial = 0, temporal = 0.0, chroma = 0.0012, time = 0 } = {}) {
+    render(scene, camera, { motionX = 0, motionY = 0, radial = 0, temporal = 0.0, chroma = 0.0008, riftStrength = 0, riftX = 0.5, riftY = 0.5, heatWarp = 0, flashR = 0, flashG = 0, flashB = 0, flashA = 0, time = 0 } = {}) {
       if (!this.enabled) {
         this.renderer.setRenderTarget(null);
         this.renderer.render(scene, camera);
@@ -3512,12 +3916,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.renderer.setRenderTarget(this.bloomA);
       this.renderer.render(this.fsScene, this.fsCam);
 
-      // 4. Final Composite: 8-Tap Shutter Motion Blur + Chromatic Aberration + Bloom + ACES + 3-Way Color Grade!
+      // 4. Final Composite: Spacetime Lensing + Heat Warp + Motion Blur + Chromatic Aberration + Bloom + ACES + Color Grade!
       this.gradeMat.uniforms.tDiffuse.value = sourceTex;
       this.gradeMat.uniforms.tBloom.value = this.bloomA.texture;
       this.gradeMat.uniforms.uMotionVec.value.set(motionX, motionY);
       this.gradeMat.uniforms.uRadialBlur.value = radial;
       this.gradeMat.uniforms.uChroma.value = chroma;
+      this.gradeMat.uniforms.uRiftCenter.value.set(riftX, riftY);
+      this.gradeMat.uniforms.uRiftStrength.value = riftStrength;
+      this.gradeMat.uniforms.uHeatWarp.value = heatWarp;
+      this.gradeMat.uniforms.uFlashTint.value.set(flashR, flashG, flashB, flashA);
       this.gradeMat.uniforms.uTime.value = time;
 
       this.fsQuad.material = this.gradeMat;
@@ -3540,7 +3948,1063 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === puppetArt.js === */
+/* ==========================================================================
+   MARIONETTE · 懸絲決戰 3D — AAA Dark & Elemental Magic 3D GLSL VFX (magicFx.js)
+   4 Real-Time Procedural 3D Magic Systems with Pooled Dynamic Point Lights:
+     1. STORM_TORNADO    (🌪 暴風龍捲風): 3-layer GLSL swirling cyclone funnel +
+        suction floor ring + 26 orbiting 3D debris/petals + stage wind vector!
+     2. HELLFIRE_INFERNO (🔥 業火煉獄): Towering multi-shell GLSL animated fire
+        pillar + rotating 512px demonic magma floor sigil + 30 embers + heat shimmer!
+     3. ABYSSAL_LIGHTNING(⚡ 審判雷霆): Midpoint-displacement fractal branching
+        3D quad-ribbon lightning bolts (regenerated every 42ms) + ground plasma
+        crater + strobe PointLight + screen flash!
+     4. SPACETIME_RIFT   (🌀 時空錯位): GLSL black-hole singularity + Einstein-ring
+        accretion disk + 18 orbiting mirror reality shards + live screen-space
+        gravitational lensing & reality-glitch slice projection!
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const MA = (global.MA = global.MA || {});
+
+  /* ========================================================================
+     1. PROCEDURAL 512px DEMONIC MAGMA SIGIL & CYCLONE FLOOR VORTEX TEXTURES
+     ======================================================================== */
+  let _magmaSigilTex = null;
+  function getMagmaSigilTex() {
+    if (_magmaSigilTex) return _magmaSigilTex;
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 512);
+    g.translate(256, 256);
+
+    // Molten glowing demonic magma crater glow
+    const bg = g.createRadialGradient(0, 0, 10, 0, 0, 246);
+    bg.addColorStop(0.0, 'rgba(255, 245, 195, 0.96)');
+    bg.addColorStop(0.28, 'rgba(255, 118, 22, 0.72)');
+    bg.addColorStop(0.65, 'rgba(180, 18, 12, 0.42)');
+    bg.addColorStop(0.92, 'rgba(255, 72, 18, 0.28)');
+    bg.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, 246, 0, Math.PI * 2); g.fill();
+
+    // Concentric incandescent occult rings
+    [234, 212, 158, 146, 78].forEach((r, idx) => {
+      g.strokeStyle = idx % 2 === 0 ? 'rgba(255, 222, 128, 0.96)' : 'rgba(255, 86, 26, 0.88)';
+      g.lineWidth = idx === 0 ? 6 : 3.2;
+      g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke();
+    });
+
+    // Interlaced Abyssal 6-Point Occult Star + Flame Runes
+    for (let k = 0; k < 2; k++) {
+      g.strokeStyle = k === 0 ? 'rgba(255, 238, 168, 0.94)' : 'rgba(255, 112, 34, 0.88)';
+      g.lineWidth = 4.2;
+      g.beginPath();
+      for (let i = 0; i <= 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + k * (Math.PI / 3);
+        const x = Math.cos(a) * 208, y = Math.sin(a) * 208;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+
+    // 18 radial demonic sigil ticks between outer rings
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      g.save();
+      g.rotate(a);
+      g.strokeStyle = 'rgba(255, 214, 122, 0.90)';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(164, 0); g.lineTo(206, 0);
+      g.moveTo(180, -8); g.lineTo(196, 8);
+      g.stroke();
+      g.restore();
+    }
+
+    _magmaSigilTex = new THREE.CanvasTexture(c);
+    _magmaSigilTex.encoding = THREE.sRGBEncoding;
+    return _magmaSigilTex;
+  }
+
+  let _cycloneFloorTex = null;
+  function getCycloneFloorTex() {
+    if (_cycloneFloorTex) return _cycloneFloorTex;
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 512, 512);
+    g.translate(256, 256);
+
+    const bg = g.createRadialGradient(0, 0, 8, 0, 0, 240);
+    bg.addColorStop(0.0, 'rgba(180, 255, 244, 0.85)');
+    bg.addColorStop(0.36, 'rgba(66, 232, 224, 0.45)');
+    bg.addColorStop(0.74, 'rgba(128, 72, 255, 0.26)');
+    bg.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+    g.fillStyle = bg;
+    g.beginPath(); g.arc(0, 0, 240, 0, Math.PI * 2); g.fill();
+
+    // Logarithmic spiral cyclone wind arms
+    for (let arm = 0; arm < 6; arm++) {
+      const baseA = (arm / 6) * Math.PI * 2;
+      g.strokeStyle = arm % 2 === 0 ? 'rgba(195, 255, 248, 0.88)' : 'rgba(168, 122, 255, 0.72)';
+      g.lineWidth = 5;
+      g.lineCap = 'round';
+      g.beginPath();
+      for (let t = 0; t <= 40; t++) {
+        const u = t / 40;
+        const r = 18 + u * 212;
+        const a = baseA + u * 3.8;
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        if (t === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+
+    _cycloneFloorTex = new THREE.CanvasTexture(c);
+    _cycloneFloorTex.encoding = THREE.sRGBEncoding;
+    return _cycloneFloorTex;
+  }
+
+  /* ========================================================================
+     2. CUSTOM GLSL SHADERS (Tornado Funnel, Hellfire Pillar, Singularity/Disk)
+     ======================================================================== */
+  function createTornadoFunnelMaterial(colorA, colorB, speed, opacity, twistAmp) {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.FrontSide,
+      uniforms: {
+        uTime:    { value: 0 },
+        uFade:    { value: 1 },
+        uColA:    { value: new THREE.Color(colorA) },
+        uColB:    { value: new THREE.Color(colorB) },
+        uSpeed:   { value: speed },
+        uOpacity: { value: opacity },
+        uTwist:   { value: twistAmp },
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform float uSpeed;
+        uniform float uTwist;
+        varying vec2 vUv;
+        varying float vH;
+        void main() {
+          vUv = uv;
+          vH = uv.y;
+          vec3 p = position;
+          // Organic tornado funnel S-curve bend + pulsing radial turbulence
+          float bendX = sin(uv.y * 4.2 - uTime * (uSpeed * 0.75)) * uTwist * (0.15 + uv.y * 0.85);
+          float bendZ = cos(uv.y * 3.6 - uTime * (uSpeed * 0.65)) * uTwist * (0.15 + uv.y * 0.85);
+          float radialWave = 1.0 + sin(uv.y * 10.0 - uTime * uSpeed * 1.4) * 0.09;
+          p.x = p.x * radialWave + bendX;
+          p.z = p.z * radialWave + bendZ;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uFade;
+        uniform vec3 uColA;
+        uniform vec3 uColB;
+        uniform float uSpeed;
+        uniform float uOpacity;
+        varying vec2 vUv;
+        varying float vH;
+
+        float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vn(vec2 p){
+          vec2 i = floor(p), f = fract(p), u = f*f*(3.0-2.0*f);
+          return mix(mix(h2(i), h2(i+vec2(1.,0.)), u.x), mix(h2(i+vec2(0.,1.)), h2(i+vec2(1.,1.)), u.x), u.y);
+        }
+        float fbm3(vec2 p){
+          return vn(p)*0.55 + vn(p*2.13 + vec2(4.1, 1.7))*0.30 + vn(p*4.41 - vec2(1.3, 6.2))*0.15;
+        }
+
+        void main() {
+          // Seamless helical spiral coordinates wrapping around funnel
+          float ang = vUv.x * 6.28318;
+          vec2 swirlUv = vec2(vUv.x * 5.0 + vH * 3.2 - uTime * uSpeed * 0.55, vH * 4.2 - uTime * uSpeed * 0.85);
+          float n1 = fbm3(swirlUv);
+          float streak = pow(clamp(sin(ang * 4.0 + vH * 14.0 - uTime * uSpeed * 2.1 + n1 * 4.2) * 0.5 + 0.5, 0.0, 1.0), 2.2);
+          float wisps = smoothstep(0.32, 0.84, n1 * 0.62 + streak * 0.58);
+
+          float endFade = smoothstep(0.0, 0.14, vH) * smoothstep(1.0, 0.68, vH);
+          vec3 col = mix(uColB, uColA, clamp(streak * 0.68 + (1.0 - vH) * 0.30, 0.0, 1.0)) * 0.78;
+          col += vec3(0.65, 0.98, 0.96) * pow(streak, 4.5) * 0.32;
+          float alpha = wisps * endFade * uOpacity * uFade;
+          if (alpha < 0.01) discard;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+  }
+
+  function createHellfireMaterial(isCore) {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: isCore ? THREE.AdditiveBlending : THREE.NormalBlending,
+      side: THREE.FrontSide,
+      uniforms: {
+        uTime:  { value: 0 },
+        uFade:  { value: 1 },
+        uCore:  { value: isCore ? 1.0 : 0.0 },
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform float uCore;
+        varying vec2 vUv;
+        varying float vH;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vH = uv.y;
+          vec3 p = position;
+          float ang = atan(p.z, p.x);
+          // Roaring jagged flame tongues tapering naturally like real fire!
+          float taper = mix(1.0, 0.52, pow(uv.y, 1.35));
+          float lick = sin(ang * 5.0 + uv.y * 8.5 - uTime * 13.0) * 0.16
+                     + cos(ang * 3.0 - uv.y * 12.0 + uTime * 16.0) * 0.11;
+          float flare = taper * (1.0 + lick * (0.28 + uv.y * 0.90) * (1.15 - uCore * 0.35));
+          p.x *= flare;
+          p.z *= flare;
+          p.x += sin(uv.y * 5.5 - uTime * 9.5) * 0.14 * uv.y;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          vNormalV = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uFade;
+        uniform float uCore;
+        varying vec2 vUv;
+        varying float vH;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+
+        float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vn(vec2 p){
+          vec2 i = floor(p), f = fract(p), u = f*f*(3.0-2.0*f);
+          return mix(mix(h2(i), h2(i+vec2(1.,0.)), u.x), mix(h2(i+vec2(0.,1.)), h2(i+vec2(1.,1.)), u.x), u.y);
+        }
+        float fbm3(vec2 p){
+          return vn(p)*0.55 + vn(p*2.2 + vec2(3.1, 2.4))*0.30 + vn(p*4.5 - vec2(1.8, 5.1))*0.15;
+        }
+
+        void main() {
+          float ndv = abs(dot(normalize(vNormalV), normalize(vViewDir)));
+          float cylSoft = smoothstep(0.05, 0.38, ndv);
+          vec2 fUv = vec2(vUv.x * 7.0 + sin(vH * 6.0 - uTime * 7.2) * 0.36, vH * 3.8 - uTime * 4.6);
+          float n1 = fbm3(fUv);
+          float n2 = fbm3(fUv * 2.1 + vec2(1.7, -uTime * 3.2));
+          // Tall curling flame tongues reaching full pillar height with crisp dark gaps & zero white blowout!
+          float tongue = (n1 * 0.72 + n2 * 0.64) - vH * (0.64 - uCore * 0.08);
+          float mask = smoothstep(0.14, 0.44, tongue) * smoothstep(0.0, 0.08, vH) * smoothstep(1.0, 0.74, vH) * cylSoft;
+          if (mask < 0.02) discard;
+
+          // Rich Saturated Blackbody Hellfire Ramp: Abyssal Crimson -> Blaze Red -> Molten Orange -> Golden Flame Tips
+          float heat = clamp((tongue - 0.12) * 1.55 + (1.0 - vH) * 0.25, 0.0, 1.0);
+          vec3 darkAsh = vec3(0.32, 0.02, 0.02);
+          vec3 crimson = vec3(0.95, 0.12, 0.03);
+          vec3 orange  = vec3(1.00, 0.46, 0.05);
+          vec3 gold    = vec3(1.00, 0.86, 0.32);
+          vec3 col = mix(darkAsh, crimson, smoothstep(0.0, 0.30, heat));
+          col = mix(col, orange, smoothstep(0.26, 0.66, heat));
+          col = mix(col, gold, smoothstep(0.66, 1.0, heat));
+          if (uCore > 0.5) {
+            col = mix(orange, vec3(1.0, 0.92, 0.52), smoothstep(0.35, 0.95, heat)) * 0.72;
+          }
+          float alpha = mask * (uCore > 0.5 ? 0.64 : 0.88) * uFade;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+  }
+
+  function createRiftSingularityMaterial() {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: true,
+      uniforms: { uTime: { value: 0 }, uFade: { value: 1 } },
+      vertexShader: `
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vNormalV = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mv.xyz);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uFade;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        void main() {
+          float ndv = clamp(dot(normalize(vNormalV), normalize(vViewDir)), 0.0, 1.0);
+          float rim = pow(1.0 - ndv, 3.2);
+          float pulse = 0.88 + 0.12 * sin(uTime * 11.0);
+          // Pitch-black Abyssal Event Horizon ringed by crisp Violet & Champagne-Gold Photon Ring!
+          vec3 core = vec3(0.006, 0.002, 0.018);
+          vec3 photon = mix(vec3(0.58, 0.18, 1.0), vec3(1.0, 0.86, 0.48), pow(rim, 1.8));
+          vec3 col = mix(core, photon * 1.45 * pulse, rim);
+          gl_FragColor = vec4(col, clamp((0.97 + rim * 0.03) * uFade, 0.0, 1.0));
+        }
+      `,
+    });
+  }
+
+  function createRiftDiskMaterial() {
+    return new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      uniforms: { uTime: { value: 0 }, uFade: { value: 1 } },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uFade;
+        varying vec2 vUv;
+        void main() {
+          vec2 c = (vUv - 0.5) * 2.0;
+          float r = length(c);
+          if (r > 1.0 || r < 0.26) discard;
+          float ang = atan(c.y, c.x);
+          // Relativistic spiral accretion arms + crisp Einstein photon rings
+          float spiral1 = sin(ang * 4.0 - r * 12.0 + uTime * 7.5) * 0.5 + 0.5;
+          float spiral2 = cos(ang * 7.0 + r * 16.0 - uTime * 10.5) * 0.5 + 0.5;
+          float ring = exp(-pow((r - 0.36) * 11.0, 2.0)) * 1.05 + exp(-pow((r - 0.72) * 8.0, 2.0)) * 0.48;
+          float radialFade = smoothstep(0.26, 0.36, r) * smoothstep(1.0, 0.48, r);
+          vec3 colA = vec3(0.54, 0.16, 0.98);
+          vec3 colB = vec3(0.24, 0.86, 0.96);
+          vec3 colC = vec3(1.00, 0.82, 0.44);
+          vec3 col = mix(colA, colB, spiral2 * 0.58);
+          col = mix(col, colC, clamp(ring * 0.62 + pow(spiral1, 3.0) * 0.38, 0.0, 1.0));
+          float alpha = clamp((spiral1 * 0.48 + spiral2 * 0.24 + ring * 0.68) * radialFade, 0.0, 1.0) * 0.76 * uFade;
+          gl_FragColor = vec4(col * 0.92, alpha);
+        }
+      `,
+    });
+  }
+
+  /* ========================================================================
+     3. PROCEDURAL 3D QUAD-RIBBON FRACTAL LIGHTNING BOLT BUILDER
+        (Thick blazing white core + electric-blue outer halo — immune to 1px WebGL line clamp!)
+     ======================================================================== */
+  function buildLightningMesh(maxQuads, colorHex, opacity) {
+    const pos = new Float32Array(maxQuads * 6 * 3);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.MeshBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    return mesh;
+  }
+
+  function _subdivideBolt(a, b, depth, jitter, outSegs) {
+    if (depth <= 0) {
+      outSegs.push([a, b]);
+      return;
+    }
+    const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+    mid.x += (Math.random() - 0.5) * jitter;
+    mid.y += (Math.random() - 0.5) * jitter * 0.35;
+    mid.z += (Math.random() - 0.5) * jitter * 0.45;
+    _subdivideBolt(a, mid, depth - 1, jitter * 0.54, outSegs);
+    _subdivideBolt(mid, b, depth - 1, jitter * 0.54, outSegs);
+  }
+
+  function writeBoltQuads(mesh, segs, halfWidth) {
+    const arr = mesh.geometry.attributes.position.array;
+    let ptr = 0;
+    const maxLen = arr.length;
+    for (let i = 0; i < segs.length && ptr + 18 <= maxLen; i++) {
+      const a = segs[i][0];
+      const b = segs[i][1];
+      const w = halfWidth * (segs[i][2] || 1.0);
+      // Camera faces along +Z, so perpendicular ribbon direction in XY plane gives crisp volumetric width!
+      let dx = b.x - a.x;
+      let dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 0.001;
+      const nx = (-dy / len) * w;
+      const ny = (dx / len) * w;
+
+      // Quad = 2 triangles (a-n, a+n, b+n) & (a-n, b+n, b-n)
+      arr[ptr++] = a.x - nx; arr[ptr++] = a.y - ny; arr[ptr++] = a.z;
+      arr[ptr++] = a.x + nx; arr[ptr++] = a.y + ny; arr[ptr++] = a.z;
+      arr[ptr++] = b.x + nx; arr[ptr++] = b.y + ny; arr[ptr++] = b.z;
+
+      arr[ptr++] = a.x - nx; arr[ptr++] = a.y - ny; arr[ptr++] = a.z;
+      arr[ptr++] = b.x + nx; arr[ptr++] = b.y + ny; arr[ptr++] = b.z;
+      arr[ptr++] = b.x - nx; arr[ptr++] = b.y - ny; arr[ptr++] = b.z;
+    }
+    mesh.geometry.setDrawRange(0, ptr / 3);
+    mesh.geometry.attributes.position.needsUpdate = true;
+  }
+
+  /* ========================================================================
+     4. DARK MAGIC SYSTEM MANAGER (Pooled Dynamic Lights + 4 Elemental Spells)
+     ======================================================================== */
+  class DarkMagicSystem {
+    constructor(scene, glowTex) {
+      this.scene = scene;
+      this.glowTex = glowTex;
+      this.effects = [];
+      this.time = 0;
+      this._projVec = new THREE.Vector3();
+
+      // 2 Permanent Pooled Dynamic Magic PointLights (zero shader recompilation at runtime!)
+      this.lightA = new THREE.PointLight(0xff6622, 0, 14);
+      this.lightA.position.set(0, 2.2, 1.4);
+      scene.add(this.lightA);
+
+      this.lightB = new THREE.PointLight(0x66ccff, 0, 14);
+      this.lightB.position.set(0, 2.4, 1.4);
+      scene.add(this.lightB);
+
+      // Shared lightweight geometries for orbiting debris & reality shards
+      this.debrisGeo = new THREE.OctahedronGeometry(0.068, 0);
+      this.shardGeo  = new THREE.TetrahedronGeometry(0.14, 0);
+      this.emberGeo  = new THREE.OctahedronGeometry(0.052, 0);
+    }
+
+    clear() {
+      for (const fx of this.effects) {
+        this.scene.remove(fx.group);
+      }
+      this.effects.length = 0;
+      this.lightA.intensity = 0;
+      this.lightB.intensity = 0;
+    }
+
+    spawn(kind, opts = {}) {
+      if (kind === 'tornado')   return this._spawnTornado(opts);
+      if (kind === 'inferno')   return this._spawnInferno(opts);
+      if (kind === 'lightning') return this._spawnLightning(opts);
+      if (kind === 'rift')      return this._spawnRift(opts);
+      return null;
+    }
+
+    /* ----- 1. 🌪 STORM TORNADO ----- */
+    _spawnTornado({ x = 0, facing = 1, duration = 2.6, speed = 2.35 } = {}) {
+      const grp = new THREE.Group();
+      grp.position.set(x, 0, 0.05);
+
+      // 3 Concentric GLSL Vortex Funnel Shells (Outer Misty Wind -> Mid Teal Cyclone -> Inner Violet-White Core)
+      const outerGeo = new THREE.CylinderGeometry(1.42, 0.24, 4.35, 28, 16, true);
+      outerGeo.translate(0, 2.18, 0);
+      const outerMat = createTornadoFunnelMaterial(0x52ebd8, 0x5c38c8, 3.6, 0.44, 0.22);
+      const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+      grp.add(outerMesh);
+
+      const midGeo = new THREE.CylinderGeometry(0.98, 0.14, 4.15, 24, 14, true);
+      midGeo.translate(0, 2.08, 0);
+      const midMat = createTornadoFunnelMaterial(0x8af8ee, 0x389ee0, 5.2, 0.52, 0.16);
+      const midMesh = new THREE.Mesh(midGeo, midMat);
+      grp.add(midMesh);
+
+      const coreGeo = new THREE.CylinderGeometry(0.46, 0.07, 3.95, 18, 12, true);
+      coreGeo.translate(0, 1.98, 0);
+      const coreMat = createTornadoFunnelMaterial(0xdcfef8, 0x8656ff, 7.2, 0.62, 0.10);
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      grp.add(coreMesh);
+
+      // Ground Cyclone Suction Ring (reflected in planar parquet mirror!)
+      const floorRing = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.5, 3.5),
+        new THREE.MeshBasicMaterial({
+          map: getCycloneFloorTex(),
+          transparent: true,
+          opacity: 0.88,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      floorRing.rotation.x = -Math.PI * 0.5;
+      floorRing.position.y = 0.04;
+      grp.add(floorRing);
+
+      // 26 Orbiting 3D Storm Debris & Glowing Wind Shards!
+      const debris = [];
+      const debMatA = new THREE.MeshBasicMaterial({ color: 0xaefcf4, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending });
+      const debMatB = new THREE.MeshBasicMaterial({ color: 0xb288ff, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+      for (let i = 0; i < 26; i++) {
+        const m = new THREE.Mesh(this.debrisGeo, i % 3 === 0 ? debMatB : debMatA);
+        const hFrac = Math.random();
+        m.scale.set(0.6 + Math.random() * 1.4, 0.4 + Math.random() * 0.9, 0.6 + Math.random() * 1.2);
+        grp.add(m);
+        debris.push({
+          mesh: m,
+          angle: Math.random() * Math.PI * 2,
+          hFrac,
+          angSpd: (6.5 + Math.random() * 5.5) * (i % 2 === 0 ? 1 : 0.85),
+          vSpd: 0.35 + Math.random() * 0.45,
+          rOff: 0.85 + Math.random() * 0.45,
+        });
+      }
+
+      this.scene.add(grp);
+      const fx = {
+        kind: 'tornado',
+        group: grp,
+        x,
+        y: 1.6,
+        facing,
+        speed,
+        age: 0,
+        duration,
+        mats: [outerMat, midMat, coreMat],
+        floorRing,
+        debris,
+        lightColor: 0x5af4e8,
+        lightIntensity: 4.2,
+      };
+      this.effects.push(fx);
+      return fx;
+    }
+
+    /* ----- 2. 🔥 HELLFIRE INFERNO ----- */
+    _spawnInferno({ x = 0, duration = 2.35 } = {}) {
+      const grp = new THREE.Group();
+      grp.position.set(x, 0, 0.08);
+
+      // Glowing Demonic Magma Occult Sigil on Floor (reflected in mirror!)
+      const sigil = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.4, 3.4),
+        new THREE.MeshBasicMaterial({
+          map: getMagmaSigilTex(),
+          transparent: true,
+          opacity: 0.92,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      sigil.rotation.x = -Math.PI * 0.5;
+      sigil.position.y = 0.036;
+      grp.add(sigil);
+
+      // Multi-Shell Towering GLSL Volumetric Hellfire Pillar (Rich Crimson-Orange Flame Tongues — Zero White Blowout!)
+      const outerGeo = new THREE.CylinderGeometry(1.06, 0.92, 3.85, 28, 16, true);
+      outerGeo.translate(0, 1.92, 0);
+      const outerMat = createHellfireMaterial(false);
+      const outerFlame = new THREE.Mesh(outerGeo, outerMat);
+      grp.add(outerFlame);
+
+      const coreGeo = new THREE.CylinderGeometry(0.62, 0.56, 3.4, 22, 14, true);
+      coreGeo.translate(0, 1.70, 0);
+      const coreMat = createHellfireMaterial(true);
+      const coreFlame = new THREE.Mesh(coreGeo, coreMat);
+      grp.add(coreFlame);
+
+      // Controlled Furnace Ground Ember Glow (never blows out highlights!)
+      const glowSp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color: 0xff4610,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }));
+      glowSp.position.set(0, 0.72, 0.16);
+      glowSp.scale.set(2.5, 2.2, 1);
+      grp.add(glowSp);
+
+      // 30 Rising Swirling Molten Embers!
+      const embers = [];
+      const emMatA = new THREE.MeshBasicMaterial({ color: 0xffc852, transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending });
+      const emMatB = new THREE.MeshBasicMaterial({ color: 0xff3b10, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending });
+      for (let i = 0; i < 30; i++) {
+        const m = new THREE.Mesh(this.emberGeo, i % 2 === 0 ? emMatA : emMatB);
+        grp.add(m);
+        embers.push({
+          mesh: m,
+          angle: Math.random() * Math.PI * 2,
+          radius: 0.28 + Math.random() * 1.15,
+          y: Math.random() * 3.8,
+          vy: 2.8 + Math.random() * 3.4,
+          spin: (Math.random() - 0.5) * 6.0,
+        });
+      }
+
+      this.scene.add(grp);
+      const fx = {
+        kind: 'inferno',
+        group: grp,
+        x,
+        y: 1.5,
+        age: 0,
+        duration,
+        sigil,
+        mats: [outerMat, coreMat],
+        outerFlame,
+        coreFlame,
+        glowSp,
+        embers,
+        lightColor: 0xff4e14,
+        lightIntensity: 4.8,
+      };
+      this.effects.push(fx);
+      return fx;
+    }
+
+    /* ----- 3. ⚡ ABYSSAL LIGHTNING ----- */
+    _spawnLightning({ x = 0, duration = 0.72 } = {}) {
+      const grp = new THREE.Group();
+      grp.position.set(x, 0, 0.14);
+
+      // Dual-Layer Quad-Ribbon Fractal Lightning Bolts (White-Hot Core + Wide Electric Cyan-Violet Aura!)
+      const haloBolt = buildLightningMesh(110, 0x56b8ff, 0.88);
+      const coreBolt = buildLightningMesh(110, 0xf2fbff, 0.98);
+      grp.add(haloBolt, coreBolt);
+
+      // Overhead Dark Storm Cloud Flash Sprite + Impact Core Flash Sprite
+      const skyFlash = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color: 0x8ad8ff,
+        transparent: true,
+        opacity: 0.72,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }));
+      skyFlash.position.set(0, 5.4, -0.2);
+      skyFlash.scale.set(4.2, 2.0, 1);
+      grp.add(skyFlash);
+
+      const impactFlash = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color: 0x9ce8ff,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }));
+      impactFlash.position.set(0, 0.85, 0.25);
+      impactFlash.scale.set(2.4, 2.4, 1);
+      grp.add(impactFlash);
+
+      // Twin Ground Plasma Crater Shockwave Rings
+      const ringA = new THREE.Mesh(
+        new THREE.RingGeometry(0.32, 0.56, 36),
+        new THREE.MeshBasicMaterial({ color: 0xa6ecff, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ringA.rotation.x = -Math.PI * 0.5;
+      ringA.position.y = 0.045;
+      grp.add(ringA);
+
+      const ringB = new THREE.Mesh(
+        new THREE.RingGeometry(0.18, 0.34, 36),
+        new THREE.MeshBasicMaterial({ color: 0x9b68ff, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+      );
+      ringB.rotation.x = -Math.PI * 0.5;
+      ringB.position.y = 0.05;
+      grp.add(ringB);
+
+      this.scene.add(grp);
+      const fx = {
+        kind: 'lightning',
+        group: grp,
+        x,
+        y: 1.8,
+        age: 0,
+        duration,
+        regenTimer: 0,
+        haloBolt,
+        coreBolt,
+        skyFlash,
+        impactFlash,
+        ringA,
+        ringB,
+        lightColor: 0x70d0ff,
+        lightIntensity: 7.2,
+      };
+      this._regenerateLightning(fx);
+      this.effects.push(fx);
+      return fx;
+    }
+
+    _regenerateLightning(fx) {
+      const segs = [];
+      const top = new THREE.Vector3((Math.random() - 0.5) * 0.65, 6.2, -0.1);
+      const bot = new THREE.Vector3((Math.random() - 0.5) * 0.22, 0.06, 0.08);
+      const mainRaw = [];
+      _subdivideBolt(top, bot, 4, 1.15, mainRaw);
+      for (const s of mainRaw) segs.push([s[0], s[1], 1.0]);
+
+      // Secondary parallel fork bolt for ultra-dense AAA storm feel!
+      const forkTop = new THREE.Vector3(top.x + (Math.random() - 0.5) * 0.5, 5.8, 0.0);
+      const forkBot = new THREE.Vector3((Math.random() - 0.5) * 0.8, 0.12, 0.12);
+      const forkRaw = [];
+      _subdivideBolt(forkTop, forkBot, 3, 1.35, forkRaw);
+      for (const s of forkRaw) segs.push([s[0], s[1], 0.58]);
+
+      // 4 Jagged Fractal Branches sprouting off mid-air main-bolt vertices!
+      for (let b = 0; b < 4; b++) {
+        const pick = mainRaw[Math.min(mainRaw.length - 1, 2 + b * 3)];
+        if (!pick) continue;
+        const start = pick[0].clone();
+        const dirX = (b % 2 === 0 ? 1 : -1) * (0.9 + Math.random() * 1.1);
+        const end = new THREE.Vector3(start.x + dirX, Math.max(0.2, start.y - 1.2 - Math.random() * 1.1), start.z + (Math.random() - 0.5) * 0.4);
+        const brRaw = [];
+        _subdivideBolt(start, end, 2, 0.65, brRaw);
+        for (const s of brRaw) segs.push([s[0], s[1], 0.44]);
+      }
+
+      writeBoltQuads(fx.haloBolt, segs, 0.145);
+      writeBoltQuads(fx.coreBolt, segs, 0.048);
+    }
+
+    /* ----- 4. 🌀 SPACETIME RIFT ----- */
+    _spawnRift({ x = 0, y = 1.68, duration = 2.65 } = {}) {
+      const grp = new THREE.Group();
+      grp.position.set(x, y, 0.12);
+
+      // Pitch-black Event Horizon Singularity Sphere with Violet-Gold Photon Rim!
+      const singMat = createRiftSingularityMaterial();
+      const singularity = new THREE.Mesh(new THREE.SphereGeometry(0.56, 28, 24), singMat);
+      singularity.renderOrder = 16;
+      grp.add(singularity);
+
+      // Dual Tilted Relativistic Accretion Disks (Einstein-Ring Halo!)
+      const diskMatA = createRiftDiskMaterial();
+      const diskA = new THREE.Mesh(new THREE.PlaneGeometry(3.35, 3.35), diskMatA);
+      diskA.rotation.set(0.32, -0.22, 0);
+      grp.add(diskA);
+
+      const diskMatB = createRiftDiskMaterial();
+      const diskB = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 2.65), diskMatB);
+      diskB.rotation.set(-0.68, 0.45, 0.8);
+      grp.add(diskB);
+
+      // Outer Dimensional Tear Ring
+      const tearRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.18, 0.024, 10, 48),
+        new THREE.MeshBasicMaterial({
+          color: 0xd0a2ff,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+        })
+      );
+      grp.add(tearRing);
+
+      // 18 Orbiting Faceted Mirror-Glass Reality Shards!
+      const shards = [];
+      const shardMatA = new THREE.MeshPhysicalMaterial({
+        color: 0xc8a4ff,
+        emissive: 0x7030e8,
+        emissiveIntensity: 0.75,
+        metalness: 0.85,
+        roughness: 0.08,
+        clearcoat: 1.0,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const shardMatB = new THREE.MeshBasicMaterial({
+        color: 0x62f4ff,
+        transparent: true,
+        opacity: 0.88,
+        blending: THREE.AdditiveBlending,
+      });
+      for (let i = 0; i < 18; i++) {
+        const m = new THREE.Mesh(this.shardGeo, i % 3 === 0 ? shardMatB : shardMatA);
+        m.scale.set(0.55 + Math.random() * 0.95, 1.15 + Math.random() * 1.1, 0.22);
+        grp.add(m);
+        shards.push({
+          mesh: m,
+          angle: (i / 18) * Math.PI * 2 + Math.random() * 0.4,
+          incl: (Math.random() - 0.5) * 1.25,
+          baseR: 0.92 + Math.random() * 0.95,
+          spd: (1.8 + Math.random() * 2.4) * (i % 2 === 0 ? 1 : -1),
+          rx: (Math.random() - 0.5) * 6,
+          ry: (Math.random() - 0.5) * 6,
+        });
+      }
+
+      this.scene.add(grp);
+      const fx = {
+        kind: 'rift',
+        group: grp,
+        x,
+        y,
+        age: 0,
+        duration,
+        singMat,
+        diskMatA,
+        diskMatB,
+        singularity,
+        diskA,
+        diskB,
+        tearRing,
+        shards,
+        imploding: false,
+        lightColor: 0x9c52ff,
+        lightIntensity: 4.5,
+      };
+      this.effects.push(fx);
+      return fx;
+    }
+
+    spawnImplosion(x, y) {
+      // Dramatic collapse shockwave when Spacetime Rift detonates!
+      const grp = new THREE.Group();
+      grp.position.set(x, y, 0.22);
+      const sphereMat = new THREE.MeshBasicMaterial({
+        color: 0xdcb4ff,
+        transparent: true,
+        opacity: 0.72,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.55, 24, 20), sphereMat);
+      grp.add(sphere);
+
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x62f4ff,
+        transparent: true,
+        opacity: 0.92,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.72, 40), ringMat);
+      grp.add(ring);
+
+      this.scene.add(grp);
+      this.effects.push({
+        kind: 'implosion',
+        group: grp,
+        x, y,
+        age: 0,
+        duration: 0.52,
+        sphere, sphereMat, ring, ringMat,
+        lightColor: 0xb672ff,
+        lightIntensity: 6.5,
+      });
+    }
+
+    /* ======================================================================
+       PER-FRAME UPDATE: Animates all 3D Magic Meshes, Pooled Dynamic Lights,
+       Stage Wind Vector & Screen-Space Post-Processing Distortion Telemetry!
+       ====================================================================== */
+    update(dt, camera) {
+      this.time += dt;
+      const out = {
+        riftStrength: 0,
+        riftX: 0.5,
+        riftY: 0.5,
+        heatWarp: 0,
+        flashR: 0,
+        flashG: 0,
+        flashB: 0,
+        flashA: 0,
+        windX: 0,
+        windForce: 0,
+      };
+
+      const activeLights = [];
+
+      for (let i = this.effects.length - 1; i >= 0; i--) {
+        const fx = this.effects[i];
+        fx.age += dt;
+        if (fx.age >= fx.duration) {
+          this.scene.remove(fx.group);
+          this.effects.splice(i, 1);
+          continue;
+        }
+        const prog = fx.age / fx.duration;
+        const fadeIn = Math.min(1, fx.age / 0.16);
+        const fadeOut = Math.min(1, (fx.duration - fx.age) / 0.34);
+        const env = Math.min(fadeIn, fadeOut);
+
+        if (fx.kind === 'tornado') {
+          fx.x += fx.facing * fx.speed * dt;
+          if (fx.x < -4.4) fx.x = -4.4;
+          if (fx.x > 4.4)  fx.x = 4.4;
+          fx.group.position.x = fx.x;
+          const sc = 0.45 + Math.min(1, fx.age * 4.5) * 0.55;
+          fx.group.scale.set(sc * (0.85 + 0.15 * fadeOut), 0.72 + sc * 0.28, sc);
+
+          for (const m of fx.mats) {
+            m.uniforms.uTime.value = this.time;
+            m.uniforms.uFade.value = env;
+          }
+          fx.floorRing.rotation.z -= dt * 7.8;
+          fx.floorRing.material.opacity = 0.85 * env;
+
+          for (const d of fx.debris) {
+            d.angle += d.angSpd * dt;
+            d.hFrac = (d.hFrac + d.vSpd * dt) % 1.0;
+            const r = (0.26 + d.hFrac * 1.25) * d.rOff;
+            d.mesh.position.set(Math.cos(d.angle) * r, 0.15 + d.hFrac * 4.0, Math.sin(d.angle) * r);
+            d.mesh.rotation.x += dt * 9;
+            d.mesh.rotation.y += dt * 11;
+            d.mesh.visible = env > 0.08;
+          }
+
+          out.heatWarp = Math.max(out.heatWarp, 0.30 * env);
+          out.windX = fx.x;
+          out.windForce = Math.max(out.windForce, 1.35 * env);
+          activeLights.push({ x: fx.x, y: 2.0, z: 1.1, col: fx.lightColor, intensity: fx.lightIntensity * env });
+        } else if (fx.kind === 'inferno') {
+          const erupt = Math.min(1, fx.age / 0.18);
+          const tall = 0.3 + erupt * 0.7;
+          fx.outerFlame.scale.set(0.85 + erupt * 0.22, tall, 0.85 + erupt * 0.22);
+          fx.coreFlame.scale.set(0.82 + erupt * 0.18, tall, 0.82 + erupt * 0.18);
+          fx.sigil.rotation.z += dt * 1.65;
+          fx.sigil.scale.setScalar(0.5 + erupt * 0.55);
+          fx.sigil.material.opacity = 0.92 * env;
+
+          for (const m of fx.mats) {
+            m.uniforms.uTime.value = this.time;
+            m.uniforms.uFade.value = env;
+          }
+          const flicker = 0.82 + Math.sin(this.time * 34) * 0.14 + Math.cos(this.time * 51) * 0.08;
+          fx.glowSp.material.opacity = 0.28 * env * flicker;
+
+          for (const em of fx.embers) {
+            em.y += em.vy * dt;
+            em.angle += em.spin * dt;
+            if (em.y > 4.2) em.y = 0.1;
+            const rr = em.radius * (0.7 + em.y * 0.16);
+            em.mesh.position.set(Math.cos(em.angle) * rr, em.y, Math.sin(em.angle) * rr);
+            em.mesh.rotation.x += dt * 8;
+            em.mesh.rotation.z += dt * 6;
+            em.mesh.scale.setScalar(Math.max(0.15, (1 - em.y / 4.3) * 1.15) * env);
+          }
+
+          out.heatWarp = Math.max(out.heatWarp, 0.55 * env);
+          if (fx.age < 0.18) {
+            const fa = (1 - fx.age / 0.18) * 0.32;
+            if (fa > out.flashA) { out.flashR = 1.0; out.flashG = 0.38; out.flashB = 0.10; out.flashA = fa; }
+          }
+          out.windX = fx.x;
+          out.windForce = Math.max(out.windForce, 0.75 * env);
+          activeLights.push({ x: fx.x, y: 1.8, z: 1.25, col: fx.lightColor, intensity: fx.lightIntensity * env * flicker });
+        } else if (fx.kind === 'lightning') {
+          fx.regenTimer -= dt;
+          if (fx.regenTimer <= 0) {
+            fx.regenTimer = 0.042;
+            this._regenerateLightning(fx);
+          }
+          const strobe = 0.65 + 0.35 * Math.sin(this.time * 95);
+          const lEnv = Math.pow(1 - prog, 0.65);
+          fx.haloBolt.material.opacity = 0.90 * lEnv * strobe;
+          fx.coreBolt.material.opacity = 0.98 * lEnv;
+          fx.skyFlash.material.opacity = 0.68 * lEnv * strobe;
+          fx.impactFlash.material.opacity = 0.62 * lEnv;
+          fx.impactFlash.scale.setScalar(2.0 + prog * 1.8);
+
+          fx.ringA.scale.setScalar(0.6 + prog * 4.4);
+          fx.ringA.material.opacity = (1 - prog) * 0.95;
+          fx.ringB.scale.setScalar(0.4 + prog * 3.2);
+          fx.ringB.material.opacity = (1 - prog) * 0.88;
+
+          if (fx.age < 0.22) {
+            const fa = (1 - fx.age / 0.22) * 0.42 * strobe;
+            if (fa > out.flashA) { out.flashR = 0.48; out.flashG = 0.84; out.flashB = 1.0; out.flashA = fa; }
+          }
+          out.windX = fx.x;
+          out.windForce = Math.max(out.windForce, 1.05 * lEnv);
+          activeLights.push({ x: fx.x, y: 2.2, z: 1.4, col: fx.lightColor, intensity: fx.lightIntensity * lEnv * strobe });
+        } else if (fx.kind === 'rift') {
+          const openScale = Math.min(1, fx.age / 0.24);
+          // Dramatic gravitational pinch right before final implosion!
+          const collapse = prog > 0.86 ? (1.0 - (prog - 0.86) / 0.14 * 0.72) : 1.0;
+          const sc = openScale * collapse;
+          fx.singularity.scale.setScalar(sc * (1.0 + Math.sin(this.time * 12) * 0.06));
+          fx.diskA.scale.setScalar(sc);
+          fx.diskB.scale.setScalar(sc);
+          fx.diskA.rotation.z += dt * 1.4;
+          fx.diskB.rotation.z -= dt * 1.8;
+          fx.tearRing.scale.setScalar(sc * (1.0 + Math.sin(this.time * 8) * 0.05));
+          fx.tearRing.rotation.x += dt * 1.6;
+          fx.tearRing.rotation.y += dt * 2.1;
+
+          fx.singMat.uniforms.uTime.value = this.time;
+          fx.singMat.uniforms.uFade.value = env;
+          fx.diskMatA.uniforms.uTime.value = this.time;
+          fx.diskMatA.uniforms.uFade.value = env;
+          fx.diskMatB.uniforms.uTime.value = this.time;
+          fx.diskMatB.uniforms.uFade.value = env;
+
+          for (const sh of fx.shards) {
+            sh.angle += sh.spd * dt;
+            const pullR = sh.baseR * (1.0 - prog * 0.48) * sc;
+            sh.mesh.position.set(
+              Math.cos(sh.angle) * pullR,
+              Math.sin(sh.angle) * pullR * Math.cos(sh.incl),
+              Math.sin(sh.angle) * pullR * Math.sin(sh.incl)
+            );
+            sh.mesh.rotation.x += sh.rx * dt;
+            sh.mesh.rotation.y += sh.ry * dt;
+          }
+
+          // Project 3D Singularity to exact screen UV for focused gravitational lensing warp!
+          if (camera) {
+            this._projVec.set(fx.x, fx.y, 0.12).project(camera);
+            out.riftX = Math.max(0.08, Math.min(0.92, this._projVec.x * 0.5 + 0.5));
+            out.riftY = Math.max(0.08, Math.min(0.92, this._projVec.y * 0.5 + 0.5));
+            out.riftStrength = Math.max(out.riftStrength, 0.58 * env);
+          }
+          activeLights.push({ x: fx.x, y: fx.y, z: 1.4, col: fx.lightColor, intensity: fx.lightIntensity * env });
+        } else if (fx.kind === 'implosion') {
+          const expand = 1.0 + prog * 5.2;
+          fx.sphere.scale.setScalar(expand);
+          fx.sphereMat.opacity = (1 - prog) * 0.72;
+          fx.ring.scale.setScalar(0.8 + prog * 6.5);
+          fx.ringMat.opacity = (1 - prog) * 0.92;
+          if (fx.age < 0.22) {
+            const fa = (1 - fx.age / 0.22) * 0.45;
+            if (fa > out.flashA) { out.flashR = 0.72; out.flashG = 0.36; out.flashB = 1.0; out.flashA = fa; }
+          }
+          out.riftStrength = Math.max(out.riftStrength, (1 - prog) * 0.75);
+          activeLights.push({ x: fx.x, y: fx.y, z: 1.6, col: fx.lightColor, intensity: fx.lightIntensity * (1 - prog) });
+        }
+      }
+
+      // Drive the 2 pooled dynamic magic lights cleanly (strongest 2 active magic sources!)
+      activeLights.sort((a, b) => b.intensity - a.intensity);
+      if (activeLights[0]) {
+        this.lightA.position.set(activeLights[0].x, activeLights[0].y, activeLights[0].z);
+        this.lightA.color.setHex(activeLights[0].col);
+        this.lightA.intensity = activeLights[0].intensity;
+      } else {
+        this.lightA.intensity = 0;
+      }
+      if (activeLights[1]) {
+        this.lightB.position.set(activeLights[1].x, activeLights[1].y, activeLights[1].z);
+        this.lightB.color.setHex(activeLights[1].col);
+        this.lightB.intensity = activeLights[1].intensity;
+      } else {
+        this.lightB.intensity = 0;
+      }
+
+      return out;
+    }
+  }
+
+  MA.DarkMagicSystem = DarkMagicSystem;
+})(window);
+
+
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Sculpted Slender BJD Marionette Craft (puppetArt.js)
    - 6 Bespoke High-Fashion Slender Porcelain & Walnut Ball-Jointed Marionettes
@@ -4529,7 +5993,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       headJoint.add(pearl);
     });
 
-    headJoint.add(buildHairAndHeadpiece(fighterId, pal, mats));
+    const hairGroup = buildHairAndHeadpiece(fighterId, pal, mats);
+    headJoint.add(hairGroup);
 
     // 3. Articulated Slender Arms (Shoulders + Epaulette Tassels -> Elbows -> Wrists -> 5 Articulated Fingers!)
     const buildArm = (side) => {
@@ -4731,8 +6196,16 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     return {
       root,
       weaponObj,
+      hairGroup,
       allMats,
       clothPanels,
+      phys: {
+        lean: 0, leanV: 0,
+        squash: 0, squashV: 0,
+        windBend: 0, windBendV: 0,
+        prevVx: 0,
+        wasGrounded: true,
+      },
       joints: {
         hipRoot, waistJoint, chestJoint, neckJoint, headJoint,
         leftArm, rightArm, leftLeg, rightLeg,
@@ -4752,7 +6225,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
   }
 
   /* ========================================================================
-     18-JOINT + 10-FINGER BJD MARIONETTE CHOREOGRAPHY (14 Actions + 1:1 5-Finger Pull!)
+     18-JOINT + 10-FINGER BJD MARIONETTE CHOREOGRAPHY
+     - Second-order spring-damper inertia (lean, landing squash, wind billow)
+     - Anticipation -> Whip-Snap -> Overshoot Follow-Through curves
+     - Organic living fencer breathing, weight-shift & 4 Dark Magic Invocations!
      ======================================================================== */
   function lerp(a, b, t) { return a + (b - a) * t; }
   function wrapAngle(a) {
@@ -4760,27 +6236,95 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     while (a < -Math.PI) a += Math.PI * 2;
     return a;
   }
+  // Cinematic 3-Phase Anticipation (0..0.24) -> Explosive Whip-Snap (0.24..0.54) -> Elastic Overshoot (0.54..1.0)
+  function whipEnvelope(p) {
+    if (p < 0.24) {
+      const u = p / 0.24;
+      return -0.26 * Math.sin(u * Math.PI * 0.5); // crisp coiled wind-up anticipation
+    }
+    if (p < 0.56) {
+      const u = (p - 0.24) / 0.32;
+      const ease = 1 - Math.pow(1 - u, 3);
+      return -0.26 + 1.44 * ease; // explosive strike release past 1.0 (1.18 peak!)
+    }
+    const u = (p - 0.56) / 0.44;
+    return 1.18 - 0.18 * (1 - Math.cos(u * Math.PI) * Math.exp(-u * 2.2)); // damped elastic settle
+  }
 
   function updateSlenderPuppetPose(rig, actor, dt, time) {
     if (!rig) return;
     const j = rig.joints;
-    const k = Math.min(1, dt * 15);
+    const safeDt = Math.min(0.05, Math.max(0.0005, dt));
+    const phys = rig.phys || (rig.phys = { lean: 0, leanV: 0, squash: 0, squashV: 0, windBend: 0, windBendV: 0, prevVx: 0, wasGrounded: true });
+
+    // Dimensional Stasis Freeze (🌀 SPACETIME_RIFT): lock pose mid-air with eerie crystalline tremor!
+    if (actor.riftFreezeTimer > 0 && actor.action !== 'KO') {
+      const vib = Math.sin(time * 58) * 0.018;
+      j.chestJoint.rotation.z = vib;
+      j.headJoint.rotation.z += (vib * 1.4 - j.headJoint.rotation.z) * 0.3;
+      return;
+    }
+
+    // Second-Order Damped Spring-Damper Physics (Organic Weight Transfer, Landing Squash & Wind!)
+    const accelX = Math.max(-28, Math.min(28, (actor.vx - phys.prevVx) / safeDt));
+    phys.prevVx = actor.vx;
+
+    // 1. Torso inertia lean spring
+    const targetLean = Math.max(-0.34, Math.min(0.34, (-accelX * 0.014 + actor.vx * 0.036) * actor.facing));
+    phys.leanV += ((targetLean - phys.lean) * 92 - phys.leanV * 11.5) * safeDt;
+    phys.lean = Math.max(-0.42, Math.min(0.42, phys.lean + phys.leanV * safeDt));
+
+    // 2. Elastic landing knee squash & spring rebound
+    if (actor.grounded && !phys.wasGrounded) {
+      phys.squashV -= 4.2; // crisp impact squash impulse
+    }
+    phys.wasGrounded = !!actor.grounded;
+    phys.squashV += ((-phys.squash) * 145 - phys.squashV * 13.5) * safeDt;
+    phys.squash = Math.max(-0.26, Math.min(0.18, phys.squash + phys.squashV * safeDt));
+
+    // 3. Stage Magic Wind-Gust spring (Storm Tornado / Hellfire / Lightning shockwave!)
+    const envW = actor.envWind || 0;
+    phys.windBendV += ((envW - phys.windBend) * 58 - phys.windBendV * 7.8) * safeDt;
+    phys.windBend = Math.max(-1.6, Math.min(1.6, phys.windBend + phys.windBendV * safeDt));
+
+    const k = Math.min(1, safeDt * 17);
     const spd = Math.abs(actor.vx);
     const act = actor.action;
     const prog = actor.actionDuration > 0 ? Math.max(0, Math.min(1, 1 - actor.actionTimer / actor.actionDuration)) : 0;
     const fp = actor.fingerPull || [0, 0, 0, 0, 0];
 
+    // Living Fencer Breathing & Organic Figure-8 Weight Shift (NEVER stiff/static!)
+    const ph = actor.player * 1.9;
+    const breath = Math.sin(time * 2.4 + ph);
+    const weightShift = Math.sin(time * 1.45 + ph);
+    const enGarde = Math.cos(time * 2.9 + ph);
+
     // Aristocratic 3/4 theatrical portrait stance (opens BJD face, filigree cheeks & earrings toward camera!)
     const camReveal = actor.facing === 1 ? -0.44 : 0.44;
-    let hipY = 1.04 + Math.sin(time * 2.8 + actor.player) * 0.022;
-    let hipRoll = 0, hipPitch = 0, hipYaw = camReveal * 0.42;
-    let chestPitch = 0.04, chestYaw = camReveal * 0.56;
-    let headPitch = 0.01, headYaw = -camReveal * 0.16, headRoll = 0;
+    let hipY = 1.04 + breath * 0.026 + phys.squash * 0.48;
+    let hipRoll = weightShift * 0.042;
+    let hipPitch = phys.lean * 0.35 + Math.max(0, -phys.squash) * 0.45;
+    let hipYaw = camReveal * 0.42 + weightShift * 0.06;
+    let chestPitch = 0.045 + breath * 0.036 + phys.lean * 0.55;
+    let chestYaw = camReveal * 0.56 - weightShift * 0.08;
+    let chestRoll = -weightShift * 0.035 + phys.windBend * 0.14;
+    let headPitch = 0.01 - breath * 0.032 - phys.lean * 0.25;
+    let headYaw = -camReveal * 0.16 + Math.sin(time * 1.1 + ph) * 0.065;
+    let headRoll = -weightShift * 0.055;
 
-    let lShX = -0.35, lShZ = -0.22, lElbX = -0.78;
-    let rShX = -0.58, rShZ = 0.16,  rElbX = -0.68, rWrX = 0.15, rWrZ = 0;
-    let lHipX = 0.14, lKneeX = 0.18;
-    let rHipX = -0.22, rKneeX = 0.24;
+    let lShX = -0.36 + breath * 0.055;
+    let lShZ = -0.24 - breath * 0.045;
+    let lElbX = -0.78 - breath * 0.06;
+    let rShX = -0.58 + enGarde * 0.065;
+    let rShZ = 0.17 + weightShift * 0.045;
+    let rElbX = -0.68 - enGarde * 0.08;
+    let rWrX = 0.16 + Math.sin(time * 3.2 + ph) * 0.09;
+    let rWrZ = Math.cos(time * 2.4 + ph) * 0.08;
+    const sqKnee = Math.max(0, -phys.squash) * 2.2;
+    let lHipX = 0.14 + weightShift * 0.05 - sqKnee * 0.5;
+    let lKneeX = 0.19 + Math.max(0, breath * 0.05) + sqKnee;
+    let rHipX = -0.22 - weightShift * 0.05 - sqKnee * 0.5;
+    let rKneeX = 0.25 + Math.max(0, -breath * 0.05) + sqKnee;
     let capeExtra = 0;
     let directSpinYaw = false;
     let directFlipPitch = false;
@@ -4796,13 +6340,68 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = -0.35; lKneeX = 0.85;
       rHipX = -0.15; rKneeX = 0.65;
     } else if (act === 'VICTORY') {
-      hipY = 0.98;
+      hipY = 0.98 + breath * 0.018;
       chestPitch = 0.52;
       headPitch = 0.32;
       lShX = -0.65; lShZ = 0.48; lElbX = -1.25;
       rShX = 0.22;  rShZ = 0.85; rElbX = -0.35;
       rHipX = -0.36; rKneeX = 0.42;
       lHipX = 0.32;  lKneeX = 0.12;
+    } else if (act === 'CAST_TORNADO') {
+      // 🌪 Storm Sovereign Levitating Conductor Pose (sweeping helical cyclone invocation!)
+      const s = Math.sin(prog * Math.PI);
+      hipY = 1.18 + s * 0.18 + Math.sin(time * 16) * 0.03;
+      hipYaw = camReveal * 0.42 + prog * Math.PI * 2 * actor.facing;
+      directSpinYaw = true;
+      chestPitch = -0.28 * s;
+      headPitch = -0.22 * s;
+      lShX = -1.72; lShZ = -1.08; lElbX = -0.18;
+      rShX = -1.85; rShZ =  1.05; rElbX = -0.15; rWrX = Math.sin(time * 22) * 0.6;
+      rHipX = -0.45 * s; rKneeX = 0.85 * s;
+      lHipX = 0.28 * s;  lKneeX = 0.52 * s;
+      capeExtra = 1.65;
+    } else if (act === 'CAST_INFERNO') {
+      // 🔥 Abyssal Hellfire Eruption Pose (coiled gothic drop -> explosive skyward twin-palm burst!)
+      const w = whipEnvelope(prog);
+      hipY = 0.88 + Math.max(0, w) * 0.22;
+      chestPitch = lerp(0.45, -0.42, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      headPitch = lerp(0.28, -0.46, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      lShX = lerp(-0.45, -2.55, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      lShZ = lerp(0.35, -0.82, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      lElbX = -0.22;
+      rShX = lerp(-0.45, -2.65, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      rShZ = lerp(-0.35,  0.86, Math.max(0, Math.min(1, (w + 0.26) / 1.44)));
+      rElbX = -0.18; rWrX = -0.35;
+      rHipX = -0.62 * (1 - Math.max(0, w) * 0.5); rKneeX = 0.85 * (1 - Math.max(0, w) * 0.5);
+      lHipX = 0.35; lKneeX = 0.42;
+      capeExtra = 1.55;
+    } else if (act === 'CAST_LIGHTNING') {
+      // ⚡ Judgment Thunder Blade Sky-Call (weapon aimed straight at the heavens -> sharp lightning snap!)
+      const snap = prog < 0.36 ? (prog / 0.36) : 1.0;
+      const recoil = prog >= 0.36 ? Math.sin(((prog - 0.36) / 0.64) * Math.PI) : 0;
+      hipY = 1.06 + snap * 0.08 - recoil * 0.12;
+      chestPitch = -0.24 * snap + recoil * 0.38;
+      chestYaw = -0.48 * snap + recoil * 0.65;
+      headPitch = -0.42 * snap + recoil * 0.35;
+      rShX = -2.85 * snap + recoil * 1.35;
+      rShZ = 0.22; rElbX = -0.08; rWrX = -0.32 + recoil * 0.72;
+      lShX = -1.35; lShZ = -0.58; lElbX = -0.42;
+      rHipX = -0.42 * recoil - 0.18; rKneeX = 0.48 * recoil + 0.16;
+      lHipX = 0.32; lKneeX = 0.22;
+      capeExtra = 1.25;
+    } else if (act === 'CAST_RIFT') {
+      // 🌀 Dimensional Puppet-Master Tear (zero-gravity hover + outstretched reality-warping palm!)
+      const s = Math.sin(prog * Math.PI);
+      hipY = 1.16 + s * 0.16;
+      chestPitch = -0.14 * s;
+      chestYaw = 0.62 * s;
+      headYaw = -0.52 * s;
+      headRoll = 0.18 * s;
+      lShX = -1.62; lShZ = -0.18; lElbX = -0.08;
+      rShX = -1.12; rShZ = 0.92;  rElbX = -0.72; rWrX = Math.sin(time * 16) * 0.45; rWrZ = 0.55;
+      rHipX = -0.28 * s; rKneeX = 0.62 * s;
+      lHipX = 0.22 * s;  lKneeX = 0.42 * s;
+      capeExtra = 1.42;
     } else if (act === 'ULTIMATE') {
       hipY = 1.18 + Math.sin(time * 8) * 0.05;
       chestPitch = -0.26;
@@ -4814,19 +6413,33 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rHipX = -0.14; rKneeX = 0.32;
       capeExtra = 0.72;
     } else if (act === 'FINISHER') {
-      // Dramatic AAA Execution Finisher Lunge!
-      const thrust = Math.sin(Math.min(1, prog * 1.45) * Math.PI);
+      const w = whipEnvelope(prog);
+      const t = Math.max(0, Math.min(1.18, w));
       hipY = 0.90;
-      chestPitch = 0.34 * thrust;
-      chestYaw = -0.82 * thrust;
+      chestPitch = 0.36 * t;
+      chestYaw = -0.84 * t;
       headPitch = -0.14;
-      rShX = -1.68 * thrust - 0.15; rShZ = 0.12; rElbX = -0.05; rWrX = -0.35;
-      lShX = 0.45 * thrust; lShZ = -0.68; lElbX = -0.55;
-      rHipX = -0.78 * thrust; rKneeX = 0.84 * thrust;
-      lHipX = 0.56 * thrust;  lKneeX = 0.12;
+      rShX = -1.72 * t - 0.15; rShZ = 0.12; rElbX = -0.05; rWrX = -0.35;
+      lShX = 0.48 * t; lShZ = -0.68; lElbX = -0.55;
+      rHipX = -0.80 * t; rKneeX = 0.86 * t;
+      lHipX = 0.58 * t;  lKneeX = 0.12;
       capeExtra = 0.95;
+    } else if (actor.shockTimer > 0) {
+      // ⚡ High-Voltage Electrocution Convulsion!
+      const jolt = Math.sin(time * 68);
+      const jolt2 = Math.cos(time * 84);
+      hipY = 0.98 + Math.abs(jolt) * 0.08;
+      chestPitch = -0.32 + jolt * 0.22;
+      chestYaw = jolt2 * 0.36;
+      chestRoll = jolt * 0.24;
+      headPitch = -0.42 + jolt2 * 0.24;
+      headRoll = jolt * 0.32;
+      lShX = -1.15 + jolt * 0.45; lShZ = -0.78 + jolt2 * 0.35; lElbX = -0.85 + jolt * 0.35;
+      rShX = -1.15 - jolt * 0.45; rShZ =  0.78 - jolt2 * 0.35; rElbX = -0.85 - jolt * 0.35;
+      rHipX = -0.34 + jolt * 0.16; rKneeX = 0.55;
+      lHipX = 0.18 - jolt * 0.16;  lKneeX = 0.48;
+      capeExtra = 0.85;
     } else if (actor.staggerTimer > 0) {
-      // Sekiro / Lies-of-P Broken-Posture Kneeling Stagger (golden finisher reticle pulses on chest!)
       hipY = 0.58 + Math.sin(time * 9) * 0.018;
       hipPitch = 0.24;
       chestPitch = 0.56;
@@ -4837,15 +6450,15 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rHipX = -1.05; rKneeX = 1.65;
       lHipX = -0.32; lKneeX = 1.42;
     } else if (actor.hitstun > 0) {
-      hipY = 1.00;
-      chestPitch = -0.42;
-      headPitch = -0.48;
-      lShX = -0.85; lShZ = -0.65; lElbX = -0.35;
-      rShX = -0.75; rShZ = 0.62;  rElbX = -0.30;
-      lHipX = -0.18; lKneeX = 0.45;
-      rHipX = 0.25;  rKneeX = 0.35;
+      const recoil = Math.sin(time * 24) * 0.08;
+      hipY = 0.98;
+      chestPitch = -0.46 + recoil;
+      headPitch = -0.52;
+      lShX = -0.88; lShZ = -0.68; lElbX = -0.35;
+      rShX = -0.78; rShZ = 0.66;  rElbX = -0.30;
+      lHipX = -0.20; lKneeX = 0.48;
+      rHipX = 0.28;  rKneeX = 0.38;
     } else if (act === 'TAUNT_BOW') {
-      // ① Thumb: Grand Venetian Court Curtain Bow!
       const s = Math.sin(prog * Math.PI);
       hipY = 0.96 - s * 0.06;
       chestPitch = 0.68 * s;
@@ -4856,19 +6469,18 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = 0.38 * s;  lKneeX = 0.14;
       capeExtra = 0.55 * s;
     } else if (act === 'HIGH_KICK') {
-      // ② Index: High Balletic Suspended Marionette Kick!
-      const s = Math.sin(prog * Math.PI);
-      hipY = 1.08 + s * 0.06;
-      chestPitch = -0.36 * s;
-      chestYaw = -0.45 * s;
+      const w = whipEnvelope(prog);
+      const s = Math.max(0, w);
+      hipY = 1.08 + s * 0.07;
+      chestPitch = -0.38 * s;
+      chestYaw = -0.48 * s;
       headPitch = 0.18 * s;
-      rHipX = -1.62 * s; rKneeX = 0.06;
-      lHipX = 0.32 * s;  lKneeX = 0.28 * s;
+      rHipX = -1.66 * s; rKneeX = 0.05;
+      lHipX = 0.34 * s;  lKneeX = 0.28 * s;
       lShX = -0.95 * s; lShZ = -0.68 * s; lElbX = -0.42;
       rShX = 0.42 * s;  rShZ = 0.62 * s;  rElbX = -0.35;
-      capeExtra = 0.62 * s;
+      capeExtra = 0.68 * s;
     } else if (act === 'WALTZ_SPIN') {
-      // ③ Middle: Full 360° Invulnerable Baroque Pirouette Slash!
       const s = Math.sin(prog * Math.PI);
       hipY = 1.06 + s * 0.08;
       hipYaw = camReveal * 0.42 + prog * Math.PI * 2 * actor.facing;
@@ -4876,21 +6488,20 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       chestPitch = 0.14 * s;
       rShX = -1.52; rShZ = 1.12; rElbX = -0.10; rWrX = 0.35;
       lShX = -1.25; lShZ = -0.92; lElbX = -0.24;
-      rHipX = -0.78 * s; rKneeX = 1.25 * s; // ballet passé tuck
+      rHipX = -0.78 * s; rKneeX = 1.25 * s;
       lHipX = 0.08; lKneeX = 0.08;
       capeExtra = 1.15 * s;
     } else if (act === 'CLOAK_FLOURISH') {
-      // ④ Ring: Dramatic Aristocratic Cape Whip releasing 3 Silver Needles!
+      const w = whipEnvelope(prog);
       const s = Math.sin(prog * Math.PI);
       hipY = 1.04 + s * 0.05;
-      chestYaw = lerp(-0.68, 0.78, prog);
+      chestYaw = lerp(-0.72, 0.82, Math.max(0, Math.min(1.1, w)));
       headYaw = -chestYaw * 0.6;
-      lShX = lerp(-0.35, -1.62, s); lShZ = lerp(0.42, -1.18, s); lElbX = -0.15;
+      lShX = lerp(-0.35, -1.65, s); lShZ = lerp(0.45, -1.22, s); lElbX = -0.15;
       rShX = -0.82; rShZ = 0.48; rElbX = -0.58;
       rHipX = -0.32 * s; rKneeX = 0.42 * s;
-      capeExtra = 1.28 * s;
+      capeExtra = 1.32 * s;
     } else if (act === 'FLOURISH_THRUST') {
-      // ⑤ Pinky: Triple-Pulse Lightning Fencing Flourish Thrust!
       const pulse = Math.sin(prog * Math.PI * 3);
       const env = Math.sin(prog * Math.PI);
       hipY = 0.94;
@@ -4905,7 +6516,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = 0.54 * env;  lKneeX = 0.12;
       capeExtra = 0.78 * env;
     } else if (act === 'AERIAL_PLUNGE') {
-      // Airborne Meteoric Diving Strike!
       hipY = 0.96;
       hipPitch = 0.58;
       chestPitch = 0.44;
@@ -4916,7 +6526,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = 0.42;  lKneeX = 0.65;
       capeExtra = 1.35;
     } else if (act === 'BACKFLIP_EVADE') {
-      // Full 360° Backward Aerial Marionette Somersault!
       hipY = 1.06;
       hipPitch = -prog * Math.PI * 2;
       directFlipPitch = true;
@@ -4927,7 +6536,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = -0.95; lKneeX = 1.42;
       capeExtra = 1.1;
     } else if (act === 'SILK_SNARE') {
-      // 🤘 Twin-Arm Puppeteer Golden Web Cast!
       const s = Math.sin(prog * Math.PI);
       hipY = 1.02;
       chestPitch = 0.22 * s;
@@ -4936,7 +6544,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rHipX = -0.38 * s; rKneeX = 0.45 * s;
       capeExtra = 0.65 * s;
     } else if (act === 'QUICK_MEND') {
-      // 👍 Suspended Golden Thread Reweave Stance!
       const s = Math.sin(prog * Math.PI);
       hipY = 1.14 + s * 0.08;
       chestPitch = -0.24 * s;
@@ -4945,7 +6552,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rShX = -2.25 * s - 0.3; rShZ =  0.45 * s; rElbX = -0.35;
       capeExtra = 0.72 * s;
     } else if (act === 'PUPPET_LIFT') {
-      // 🪁 Taut-String Mid-Air Suspension Hover (Conducting Stance!)
       hipY = 1.14 + Math.sin(time * 9) * 0.06;
       chestPitch = -0.22;
       headPitch = 0.14;
@@ -4955,19 +6561,17 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = 0.18;  lKneeX = 0.35;
       capeExtra = 1.25;
     } else if (act === 'CROSS_SCISSOR') {
-      // ✖ Twin-Arm Cross-String X-Slash (Breaks Guard & Severs!)
-      const wind = Math.min(1, prog * 2.4);
-      const slash = Math.max(0, (prog - 0.35) / 0.65);
-      hipY = 0.98 + Math.sin(prog * Math.PI) * 0.10;
-      chestPitch = lerp(-0.34, 0.42, slash);
-      chestYaw = lerp(-0.55, 0.55, slash);
-      lShX = lerp(-2.25, -0.35, slash); lShZ = lerp(0.55, -1.15, slash); lElbX = -0.14;
-      rShX = lerp(-2.25, -0.35, slash); rShZ = lerp(-0.55, 1.15, slash); rElbX = -0.14; rWrX = 0.6 * slash;
-      rHipX = -0.58 * wind; rKneeX = 0.62 * wind;
-      lHipX = 0.44 * slash; lKneeX = 0.14;
-      capeExtra = 0.95 * Math.sin(prog * Math.PI);
+      const w = whipEnvelope(prog);
+      const t = Math.max(0, Math.min(1.15, (w + 0.26) / 1.44));
+      hipY = 0.96 + Math.sin(prog * Math.PI) * 0.10;
+      chestPitch = lerp(-0.38, 0.46, t);
+      chestYaw = lerp(-0.62, 0.62, t);
+      lShX = lerp(-2.32, -0.28, t); lShZ = lerp(0.58, -1.22, t); lElbX = -0.12;
+      rShX = lerp(-2.32, -0.28, t); rShZ = lerp(-0.58, 1.22, t); rElbX = -0.12; rWrX = 0.65 * t;
+      rHipX = -0.62 * Math.sin(prog * Math.PI); rKneeX = 0.66 * Math.sin(prog * Math.PI);
+      lHipX = 0.48 * t; lKneeX = 0.14;
+      capeExtra = 1.05 * Math.sin(prog * Math.PI);
     } else if (act === 'MARIONETTE_COUNTER') {
-      // 🎭 Theatrical Phantom Substitution Vanish Spin!
       hipY = 0.92;
       hipYaw = camReveal * 0.42 + prog * Math.PI * 2 * actor.facing;
       directSpinYaw = true;
@@ -4978,7 +6582,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       lHipX = 0.32;  lKneeX = 0.55;
       capeExtra = 1.45;
     } else if (act === 'FINALE_BOW_DANCE') {
-      // 🎼 5-Finger Symphonic Arpeggio Dance (Cycles all 5 finger poses in rapid balletic cadence!)
       const beat = Math.floor(prog * 5);
       const sub = (prog * 5) - beat;
       const env = Math.sin(sub * Math.PI);
@@ -4992,84 +6595,93 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rShX = -1.65 * env - 0.35; rShZ =  0.75 * env; rElbX = -0.14; rWrX = Math.sin(prog * Math.PI * 10) * 0.75;
       capeExtra = 1.38;
     } else if (act === 'STRIKE') {
-      const swing = Math.sin(prog * Math.PI);
-      const follow = Math.sin(Math.min(1, prog * 1.45) * Math.PI);
-      hipY = 0.96;
-      chestPitch = 0.28 * swing;
-      chestYaw = lerp(-0.65, 0.72, prog);
-      headYaw = -chestYaw * 0.7;
-      rShX = lerp(-1.85, -0.35, prog);
-      rShZ = lerp(0.58, -0.22, prog);
-      rElbX = lerp(-1.15, -0.12, follow);
-      rWrX = 0.55 * follow;
-      lShX = 0.48 * swing; lShZ = -0.45; lElbX = -0.45;
-      rHipX = -0.58 * swing; rKneeX = 0.62 * swing;
-      lHipX = 0.46 * swing;  lKneeX = 0.14;
+      // Fluid Anticipation -> Whip-Snap -> Elastic Overshoot Fencing Slash!
+      const w = whipEnvelope(prog);
+      const t = Math.max(-0.22, Math.min(1.18, w));
+      const lunge = Math.sin(Math.min(1, prog * 1.15) * Math.PI);
+      hipY = 0.94 - lunge * 0.04;
+      chestPitch = lerp(-0.18, 0.36, t);
+      chestYaw = lerp(-0.78, 0.82, t);
+      headYaw = -chestYaw * 0.68;
+      rShX = lerp(-2.05, -0.25, t);
+      rShZ = lerp(0.68, -0.32, t);
+      rElbX = lerp(-1.25, -0.08, Math.max(0, t));
+      rWrX = lerp(-0.35, 0.72, Math.max(0, t));
+      lShX = 0.52 * lunge; lShZ = -0.52; lElbX = -0.42;
+      rHipX = -0.64 * lunge; rKneeX = 0.68 * lunge;
+      lHipX = 0.50 * lunge;  lKneeX = 0.12;
+      capeExtra = 0.52 * lunge;
     } else if (act === 'HEAVY') {
+      const w = whipEnvelope(prog);
+      const t = Math.max(-0.25, Math.min(1.18, w));
       const s = Math.sin(prog * Math.PI);
-      hipY = 0.98 + s * 0.08;
-      chestPitch = lerp(-0.28, 0.34, prog);
-      chestYaw = lerp(-0.78, 0.68, prog);
-      rShX = lerp(-2.15, -1.25, prog);
-      rShZ = lerp(0.45, -0.10, prog);
-      rElbX = -0.12;
+      hipY = 0.96 + s * 0.09;
+      chestPitch = lerp(-0.36, 0.42, t);
+      chestYaw = lerp(-0.88, 0.78, t);
+      rShX = lerp(-2.35, -1.10, t);
+      rShZ = lerp(0.55, -0.18, t);
+      rElbX = lerp(-0.85, -0.08, Math.max(0, t));
+      rWrX = 0.55 * Math.max(0, t);
       lShX = -0.95; lShZ = -0.48; lElbX = -0.32;
-      rHipX = -0.45 * s; rKneeX = 0.48 * s;
+      rHipX = -0.52 * s; rKneeX = 0.56 * s;
+      capeExtra = 0.75 * s;
     } else if (act === 'SEVER') {
-      const s = Math.sin(prog * Math.PI);
-      hipY = 1.02 + s * 0.10;
-      chestPitch = 0.24 * s;
-      chestYaw = 0.42 * s;
-      rShX = -1.68 + s * 0.42; rShZ = -0.15; rElbX = -0.16;
-      lShX = -1.42 + s * 0.35; lShZ = 0.25;  lElbX = -0.22;
-      rHipX = -0.48 * s; rKneeX = 0.52 * s;
+      const w = whipEnvelope(prog);
+      const s = Math.max(0, w);
+      hipY = 1.02 + Math.sin(prog * Math.PI) * 0.11;
+      chestPitch = 0.28 * s;
+      chestYaw = 0.48 * s;
+      rShX = -1.78 + s * 0.56; rShZ = -0.22; rElbX = -0.14;
+      lShX = -1.48 + s * 0.45; lShZ = 0.30;  lElbX = -0.20;
+      rHipX = -0.52 * Math.sin(prog * Math.PI); rKneeX = 0.56 * Math.sin(prog * Math.PI);
+      capeExtra = 0.62 * Math.sin(prog * Math.PI);
     } else if (actor.isGuarding && !actor.guardSevered) {
-      hipY = 0.97;
-      chestPitch = 0.10;
+      hipY = 0.96 + breath * 0.012;
+      chestPitch = 0.12;
       chestYaw = -0.48;
       headYaw = 0.45;
       lShX = -1.18; lShZ = 0.38; lElbX = -1.05;
       rShX = -1.05; rShZ = -0.28; rElbX = -1.15;
-      rHipX = -0.34; rKneeX = 0.44;
-      lHipX = 0.26;  lKneeX = 0.26;
+      rHipX = -0.36; rKneeX = 0.46;
+      lHipX = 0.28;  lKneeX = 0.28;
     } else if (actor.isCharging) {
-      hipY = 1.08 + Math.sin(time * 12) * 0.03;
-      chestPitch = -0.12;
-      chestYaw = -0.58;
+      hipY = 1.06 + Math.sin(time * 14) * 0.032;
+      chestPitch = -0.14;
+      chestYaw = -0.62;
       headYaw = 0.55;
-      rShX = -1.55; rShZ = 0.42; rElbX = -0.45;
-      lShX = -0.78; lShZ = -0.35; lElbX = -0.82;
+      rShX = -1.62; rShZ = 0.45; rElbX = -0.42;
+      lShX = -0.82; lShZ = -0.38; lElbX = -0.82;
     } else if (!actor.grounded) {
       hipY = 1.06;
-      chestPitch = 0.12;
+      chestPitch = 0.12 + actor.vy * -0.025;
       lShX = -0.95; lShZ = -0.52; lElbX = -0.42;
       rShX = -1.10; rShZ = 0.45;  rElbX = -0.38;
-      rHipX = -0.62; rKneeX = 0.95;
-      lHipX = 0.32;  lKneeX = 0.48;
+      rHipX = -0.64; rKneeX = 0.98;
+      lHipX = 0.32;  lKneeX = 0.50;
     } else if (spd > 0.55) {
-      const freq = spd > 3.2 ? 12.5 : 8.5;
+      const freq = spd > 3.2 ? 12.8 : 8.8;
       const stride = Math.sin(time * freq);
       const lift = Math.abs(Math.cos(time * freq));
-      const amp = Math.min(1, spd / 4.2);
-      hipY = 1.02 + lift * 0.045 * amp;
-      chestPitch = 0.12 * amp;
-      chestYaw = -0.18 + stride * 0.16 * amp;
-      rHipX = stride * 0.58 * amp;
-      lHipX = -stride * 0.58 * amp;
-      rKneeX = Math.max(0.08, -stride * 0.55 * amp + 0.18);
-      lKneeX = Math.max(0.08,  stride * 0.55 * amp + 0.18);
-      lShX = -0.25 + stride * 0.42 * amp;
-      rShX = -0.55 - stride * 0.25 * amp;
+      const amp = Math.min(1, spd / 4.0);
+      hipY = 1.01 + lift * 0.055 * amp + phys.squash * 0.3;
+      hipRoll = stride * 0.075 * amp;
+      chestPitch = 0.14 * amp + phys.lean * 0.4;
+      chestYaw = -0.18 + stride * 0.20 * amp;
+      rHipX = stride * 0.64 * amp;
+      lHipX = -stride * 0.64 * amp;
+      rKneeX = Math.max(0.08, -stride * 0.62 * amp + 0.20);
+      lKneeX = Math.max(0.08,  stride * 0.62 * amp + 0.20);
+      lShX = -0.25 + stride * 0.48 * amp;
+      rShX = -0.55 - stride * 0.30 * amp;
     }
 
     // CONTINUOUS 1:1 INDIVIDUAL 5-FINGER MICRO-ARTICULATION!
-    // Moving ANY single finger immediately pulls its exact joint on the 3D BJD marionette!
-    if (act === 'IDLE' && actor.hitstun <= 0 && !actor.isGuarding) {
-      const f0 = fp[0] || 0; // Thumb -> Head bow & expressive tilt
-      const f1 = fp[1] || 0; // Index -> Front leg high marionette lift
-      const f2 = fp[2] || 0; // Middle -> Waist lean & sinuous spine twist
-      const f3 = fp[3] || 0; // Ring -> Left shield/cloak arm flourish + cape billow
-      const f4 = fp[4] || 0; // Pinky -> Weapon wrist circular fencing flourish!
+    if (act === 'IDLE' && actor.hitstun <= 0 && actor.shockTimer <= 0 && !actor.isGuarding) {
+      const f0 = fp[0] || 0;
+      const f1 = fp[1] || 0;
+      const f2 = fp[2] || 0;
+      const f3 = fp[3] || 0;
+      const f4 = fp[4] || 0;
 
       headPitch += f0 * 0.46;
       headRoll  += f0 * 0.26 * (actor.facing === 1 ? -1 : 1);
@@ -5086,30 +6698,20 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       rWrZ      += Math.cos(time * 12) * f4 * 0.55;
     }
 
-    // Apply limp penalty when individual silk strings are severed!
-    if (actor.weaponSevered && act !== 'KO') {
-      rShX = 0.12; rElbX = -0.15;
-    }
-    if (actor.guardSevered && act !== 'KO') {
-      lShX = 0.15; lElbX = -0.12;
-    }
+    if (actor.weaponSevered && act !== 'KO') { rShX = 0.12; rElbX = -0.15; }
+    if (actor.guardSevered && act !== 'KO')  { lShX = 0.15; lElbX = -0.12; }
 
-    // Smoothly interpolate all 18 articulated BJD joints (with seamless wrap for 360° spins/flips!)
+    // Smoothly interpolate all 18 articulated BJD joints
     j.hipRoot.position.y = lerp(j.hipRoot.position.y, hipY, k);
-    if (directFlipPitch) {
-      j.hipRoot.rotation.x = hipPitch;
-    } else {
-      j.hipRoot.rotation.x = lerp(wrapAngle(j.hipRoot.rotation.x), hipPitch, k);
-    }
+    if (directFlipPitch) j.hipRoot.rotation.x = hipPitch;
+    else j.hipRoot.rotation.x = lerp(wrapAngle(j.hipRoot.rotation.x), hipPitch, k);
     j.hipRoot.rotation.z = lerp(j.hipRoot.rotation.z, hipRoll, k);
-    if (directSpinYaw) {
-      j.hipRoot.rotation.y = hipYaw;
-    } else {
-      j.hipRoot.rotation.y = lerp(wrapAngle(j.hipRoot.rotation.y), hipYaw, k);
-    }
+    if (directSpinYaw) j.hipRoot.rotation.y = hipYaw;
+    else j.hipRoot.rotation.y = lerp(wrapAngle(j.hipRoot.rotation.y), hipYaw, k);
 
     j.chestJoint.rotation.x  = lerp(j.chestJoint.rotation.x, chestPitch, k);
     j.chestJoint.rotation.y  = lerp(j.chestJoint.rotation.y, chestYaw, k);
+    j.chestJoint.rotation.z  = lerp(j.chestJoint.rotation.z, chestRoll, k);
     j.headJoint.rotation.x   = lerp(j.headJoint.rotation.x, headPitch, k);
     j.headJoint.rotation.y   = lerp(j.headJoint.rotation.y, headYaw, k);
     j.headJoint.rotation.z   = lerp(j.headJoint.rotation.z, headRoll, k);
@@ -5128,7 +6730,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     j.rightLeg.hip.rotation.x  = lerp(j.rightLeg.hip.rotation.x, rHipX, k);
     j.rightLeg.knee.rotation.x = lerp(j.rightLeg.knee.rotation.x, rKneeX, k);
 
-    // Live 1:1 Puppet 5-Finger Articulation (even the doll's own tiny porcelain fingers curl individually!)
+    // Live 1:1 Puppet 5-Finger Articulation
     if (j.leftArm.fingers && j.rightArm.fingers) {
       for (let fi = 0; fi < 5; fi++) {
         const curlAngle = 0.20 + (fp[fi] || 0) * 1.15;
@@ -5137,12 +6739,25 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       }
     }
 
-    // Animate physics-driven trailing coattails & flowing cloak panels!
-    const velBillow = Math.min(0.68, Math.abs(actor.vx) * 0.085 + (actor.vy > 0.5 ? 0.25 : 0));
+    // Secondary Hair Sway reacting to inertia lean + Tornado/Hellfire wind gusts!
+    if (rig.hairGroup) {
+      const windAbs = Math.abs(phys.windBend);
+      const hairWave = Math.sin(time * (4.5 + windAbs * 8.0) + ph) * (0.025 + windAbs * 0.08);
+      rig.hairGroup.rotation.x = lerp(rig.hairGroup.rotation.x, Math.min(0.32, Math.abs(phys.lean) * 0.45 + windAbs * 0.22 + hairWave), k * 0.7);
+      rig.hairGroup.rotation.z = lerp(rig.hairGroup.rotation.z, phys.windBend * 0.16, k * 0.7);
+    }
+
+    // Physics-Driven Trailing Coattails & Flowing Cloak Panels (Whip wildly in Storm Tornado / Hellfire winds!)
+    const windMag = Math.abs(phys.windBend);
+    const velBillow = Math.min(0.85, Math.abs(actor.vx) * 0.095 + (actor.vy > 0.5 ? 0.28 : 0) + windMag * 0.55);
     rig.clothPanels.forEach((cp) => {
-      const wave = Math.sin(time * (3.2 + spd * 1.4) + cp.phase) * (0.045 + velBillow * 0.14);
-      const targetPitch = cp.basePitch + velBillow * (cp.isCape ? 0.85 : 0.55) + (cp.isCape ? capeExtra : capeExtra * 0.35) + wave;
-      cp.hinge.rotation.x = lerp(cp.hinge.rotation.x, targetPitch, Math.min(1, dt * 11));
+      const waveFreq = 3.4 + spd * 1.5 + windMag * 7.5;
+      const wave = Math.sin(time * waveFreq + cp.phase) * (0.055 + velBillow * 0.18 + windMag * 0.16);
+      const targetPitch = cp.basePitch + velBillow * (cp.isCape ? 0.92 : 0.62) + (cp.isCape ? capeExtra : capeExtra * 0.42) + wave;
+      cp.hinge.rotation.x = lerp(cp.hinge.rotation.x, targetPitch, Math.min(1, safeDt * 12));
+      if (cp.isCape) {
+        cp.hinge.rotation.z = lerp(cp.hinge.rotation.z, phys.windBend * 0.26 + Math.cos(time * waveFreq * 0.7) * windMag * 0.12, Math.min(1, safeDt * 10));
+      }
     });
 
     // Weapon-specific micro-animations (Jester shears snipping! Countess candles flickering!)
@@ -5166,7 +6781,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === scene3d.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — AAA Cinema Grand Puppet Theatre (scene3d.js)
    Unites:
@@ -5680,7 +7294,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
       this.maxHp = 200;
       this.hp = 200;
-      this.silk = 25;
+      this.silk = 50;
       this.posture = 0;
       this.staggerTimer = 0;
       this.telegraphTimer = 0;
@@ -5706,6 +7320,15 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.scissorCooldown = 0;
       this.counterCooldown = 0;
       this.arpeggioCooldown = 0;
+      this.tornadoCooldown = 0;
+      this.infernoCooldown = 0;
+      this.lightningCooldown = 0;
+      this.riftCooldown = 0;
+      this.burnTimer = 0;
+      this.burnTick = 0;
+      this.shockTimer = 0;
+      this.riftFreezeTimer = 0;
+      this.envWind = 0;
       this.liftTimer = 0;
       this.snaredTimer = 0;
       this.fingerPull = [0, 0, 0, 0, 0];
@@ -5725,6 +7348,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.root.add(this.staggerReticle);
       this.telegraphGlint = this._buildTelegraphGlint();
       this.scene.add(this.telegraphGlint);
+      this.statusAura = this._buildStatusAura();
+      this.root.add(this.statusAura);
 
       this.setFighter(fighterId);
     }
@@ -5928,6 +7553,66 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       return orb;
     }
 
+    _buildStatusAura() {
+      const grp = new THREE.Group();
+      // 1. Hellfire Burn Ring + Orbiting Flame Wisps
+      const burnGrp = new THREE.Group();
+      const burnRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.66, 0.032, 8, 32),
+        new THREE.MeshBasicMaterial({ color: 0xff6218, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+      );
+      burnRing.rotation.x = Math.PI * 0.5;
+      burnRing.position.y = 0.25;
+      burnGrp.add(burnRing);
+      const burnEmbers = [];
+      for (let i = 0; i < 6; i++) {
+        const em = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.06, 0),
+          new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xffd260 : 0xff3b14, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending })
+        );
+        burnGrp.add(em);
+        burnEmbers.push(em);
+      }
+      burnGrp.visible = false;
+      grp.add(burnGrp);
+
+      // 2. High-Voltage Electric Shock Rings
+      const shockGrp = new THREE.Group();
+      const shockRings = [];
+      [0.75, 1.38, 1.95].forEach((yPos, idx) => {
+        const sr = new THREE.Mesh(
+          new THREE.TorusGeometry(0.56 + (idx === 1 ? 0.14 : 0), 0.020, 6, 12),
+          new THREE.MeshBasicMaterial({ color: idx === 1 ? 0xe4fbff : 0x52ccff, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending })
+        );
+        sr.position.y = yPos;
+        shockGrp.add(sr);
+        shockRings.push(sr);
+      });
+      shockGrp.visible = false;
+      grp.add(shockGrp);
+
+      // 3. Dimensional Spacetime Stasis Crystal Prism Cage!
+      const stasisGrp = new THREE.Group();
+      const prism = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.18, 0),
+        new THREE.MeshBasicMaterial({ color: 0xb672ff, wireframe: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending })
+      );
+      prism.scale.set(0.76, 1.32, 0.76);
+      prism.position.y = 1.32;
+      stasisGrp.add(prism);
+      const stasisRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.022, 8, 36),
+        new THREE.MeshBasicMaterial({ color: 0x66f4ff, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending })
+      );
+      stasisRing.position.y = 1.32;
+      stasisGrp.add(stasisRing);
+      stasisGrp.visible = false;
+      grp.add(stasisGrp);
+
+      grp.userData = { burnGrp, burnEmbers, shockGrp, shockRings, stasisGrp, prism, stasisRing };
+      return grp;
+    }
+
     setFighter(fighterId) {
       this.fighterId = fighterId;
       this.spec = MA.FIGHTERS[fighterId] || MA.FIGHTERS.ladyKnight;
@@ -5961,7 +7646,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.grounded = true;
       this.maxHp = maxHp;
       this.hp = maxHp;
-      this.silk = 25;
+      this.silk = 50;
       this.posture = 0;
       this.staggerTimer = 0;
       this.telegraphTimer = 0;
@@ -5986,6 +7671,15 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.scissorCooldown = 0;
       this.counterCooldown = 0;
       this.arpeggioCooldown = 0;
+      this.tornadoCooldown = 0;
+      this.infernoCooldown = 0;
+      this.lightningCooldown = 0;
+      this.riftCooldown = 0;
+      this.burnTimer = 0;
+      this.burnTick = 0;
+      this.shockTimer = 0;
+      this.riftFreezeTimer = 0;
+      this.envWind = 0;
       this.liftTimer = 0;
       this.snaredTimer = 0;
       this.fingerPull = [0, 0, 0, 0, 0];
@@ -5999,6 +7693,11 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (this.weaponTrail) this.weaponTrail.initialized = false;
       if (this.staggerReticle) this.staggerReticle.visible = false;
       if (this.telegraphGlint) this.telegraphGlint.visible = false;
+      if (this.statusAura && this.statusAura.userData) {
+        this.statusAura.userData.burnGrp.visible = false;
+        this.statusAura.userData.shockGrp.visible = false;
+        this.statusAura.userData.stasisGrp.visible = false;
+      }
       for (const k in this.strings) {
         this.strings[k].severedTimer = 0;
         this.strings[k].setColor(STRING_JEWEL_TINTS[k] || this.spec.stringHex);
@@ -6027,6 +7726,9 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.isCharging = false;
       this.chargeLevel = 0;
       this.liftTimer = 0;
+      this.burnTimer = 0;
+      this.shockTimer = 0;
+      this.riftFreezeTimer = 0;
       this.vx = knockVx;
       this.vy = 2.6;
       this.koSnapQueue = Object.keys(this.strings).map((k, idx) => ({ key: k, delay: idx * 0.08 }));
@@ -6048,11 +7750,19 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (this.scissorCooldown > 0) this.scissorCooldown = Math.max(0, this.scissorCooldown - dt);
       if (this.counterCooldown > 0) this.counterCooldown = Math.max(0, this.counterCooldown - dt);
       if (this.arpeggioCooldown > 0) this.arpeggioCooldown = Math.max(0, this.arpeggioCooldown - dt);
+      if (this.tornadoCooldown > 0) this.tornadoCooldown = Math.max(0, this.tornadoCooldown - dt);
+      if (this.infernoCooldown > 0) this.infernoCooldown = Math.max(0, this.infernoCooldown - dt);
+      if (this.lightningCooldown > 0) this.lightningCooldown = Math.max(0, this.lightningCooldown - dt);
+      if (this.riftCooldown > 0) this.riftCooldown = Math.max(0, this.riftCooldown - dt);
+      if (this.burnTimer > 0) this.burnTimer = Math.max(0, this.burnTimer - dt);
+      if (this.shockTimer > 0) this.shockTimer = Math.max(0, this.shockTimer - dt);
+      if (this.riftFreezeTimer > 0) this.riftFreezeTimer = Math.max(0, this.riftFreezeTimer - dt);
       if (this.liftTimer > 0) this.liftTimer = Math.max(0, this.liftTimer - dt);
       if (this.snaredTimer > 0) this.snaredTimer = Math.max(0, this.snaredTimer - dt);
       if (this.staggerTimer > 0) this.staggerTimer = Math.max(0, this.staggerTimer - dt);
       if (this.telegraphTimer > 0) this.telegraphTimer = Math.max(0, this.telegraphTimer - dt);
       if (this.guardBrokenTimer > 0) this.guardBrokenTimer = Math.max(0, this.guardBrokenTimer - dt);
+
       // Passive Posture recovery & Style Rank decay
       if (this.posture > 0 && this.staggerTimer <= 0 && this.hitstun <= 0 && !this.isGuarding) {
         this.posture = Math.max(0, this.posture - 7.5 * dt);
@@ -6087,7 +7797,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
             this.koSnapQueue.splice(i, 1);
           }
         }
-      } else if (this.actionTimer > 0) {
+      } else if (this.actionTimer > 0 && this.riftFreezeTimer <= 0) {
         this.actionTimer -= dt;
         if (this.actionTimer <= 0 && this.action !== 'VICTORY') {
           this.action = 'IDLE';
@@ -6095,8 +7805,13 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         }
       }
 
-      // 3D locomotion, gravity & taut-string mid-air hover (🪁 PUPPET_LIFT)
-      if (this.liftTimer > 0 && this.action !== 'AERIAL_PLUNGE' && this.action !== 'KO') {
+      // 3D locomotion, gravity, dimensional stasis lock & taut-string mid-air hover
+      if (this.riftFreezeTimer > 0 && this.action !== 'KO') {
+        // Suspended mid-air in Spacetime Rift dimensional stasis!
+        this.vx *= Math.pow(0.01, dt);
+        this.vy = 0;
+        this.y += (Math.max(0.38, this.y) - this.y) * Math.min(1, dt * 4);
+      } else if (this.liftTimer > 0 && this.action !== 'AERIAL_PLUNGE' && this.action !== 'KO') {
         const hoverY = 1.62 + Math.sin(time * 6.5) * 0.14;
         this.y += (hoverY - this.y) * Math.min(1, dt * 8);
         this.vy = 0;
@@ -6126,11 +7841,12 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (this.x < -STAGE_LIMIT_X) { this.x = -STAGE_LIMIT_X; this.vx = Math.max(0, this.vx); }
       if (this.x > STAGE_LIMIT_X)  { this.x = STAGE_LIMIT_X;  this.vx = Math.min(0, this.vx); }
 
-      // Update 18-joint + 10-finger slender BJD choreography + flowing cloth!
+      // Update 18-joint + 10-finger slender BJD choreography + spring physics + flowing cloth!
       MA.updateSlenderPuppetPose(this.rig, this, dt, time);
 
       // Update 3D root position & ¾ heroic theatre facing
-      const ultLift = this.action === 'ULTIMATE' ? 0.65 : (this.action === 'QUICK_MEND' ? 0.24 : 0);
+      const isCastFloat = this.action === 'CAST_TORNADO' || this.action === 'CAST_RIFT';
+      const ultLift = this.action === 'ULTIMATE' ? 0.65 : (this.action === 'QUICK_MEND' || isCastFloat ? 0.28 : 0);
       this.root.position.set(this.x, this.y + ultLift, 0);
 
       // Contact AO shadow hugs floor beneath boots and softens with jump height!
@@ -6145,14 +7861,27 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const pitch = this.lean * 0.14 * this.facing;
       this.modelPivot.rotation.x += (pitch - this.modelPivot.rotation.x) * Math.min(1, dt * 12);
 
-      // Hit flash / Ultimate radiance across all PBR materials
+      // Hit flash / Elemental Status / Dark Magic / Ultimate radiance across all PBR materials
       if (this.rig && this.rig.allMats) {
-        const flashIntensity = this.flashTimer > 0 ? 0.28 : (this.action === 'ULTIMATE' || this.action === 'FINALE_BOW_DANCE' ? 0.24 : 0);
+        let emHex = this.spec.accentHex;
+        let emInt = 0;
+        if (this.flashTimer > 0) { emHex = 0xffdca0; emInt = 0.30; }
+        else if (this.shockTimer > 0) { emHex = 0x58dcff; emInt = 0.26 + Math.abs(Math.sin(time * 55)) * 0.22; }
+        else if (this.riftFreezeTimer > 0) { emHex = 0xa860ff; emInt = 0.32; }
+        else if (this.burnTimer > 0) { emHex = 0xff5418; emInt = 0.16 + Math.sin(time * 24) * 0.08; }
+        else if (this.action === 'ULTIMATE' || this.action === 'FINALE_BOW_DANCE' || this.action.startsWith('CAST_')) {
+          emHex = this.action === 'CAST_INFERNO' ? 0xff5a18
+            : this.action === 'CAST_LIGHTNING' ? 0x62dcff
+            : this.action === 'CAST_RIFT' ? 0xb464ff
+            : this.action === 'CAST_TORNADO' ? 0x56f4e4
+            : this.spec.accentHex;
+          emInt = 0.26;
+        }
         for (let i = 0; i < this.rig.allMats.length; i++) {
           const m = this.rig.allMats[i];
           if (m.emissive) {
-            m.emissive.setHex(this.flashTimer > 0 ? 0xffdca0 : this.spec.accentHex);
-            m.emissiveIntensity = flashIntensity;
+            m.emissive.setHex(emHex);
+            m.emissiveIntensity = emInt;
           }
         }
       }
@@ -6181,7 +7910,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
           const trailBoost = (
             this.action === 'STRIKE' || this.action === 'HEAVY' || this.action === 'SEVER' ||
             this.action === 'WALTZ_SPIN' || this.action === 'FLOURISH_THRUST' || this.action === 'AERIAL_PLUNGE' ||
-            this.action === 'CROSS_SCISSOR' || this.action === 'FINALE_BOW_DANCE' || this.action === 'ULTIMATE'
+            this.action === 'CROSS_SCISSOR' || this.action === 'FINALE_BOW_DANCE' || this.action === 'ULTIMATE' ||
+            this.action.startsWith('CAST_')
           ) ? 0.92 : ((this.fingerPull[4] || 0) * 0.72);
           this.weaponTrail.update(this._wBasePos, this._wTipPos, trailBoost);
         }
@@ -6204,7 +7934,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
           pullVal,
           fHex
         );
-        // Spin matching brass spool + pulse glowing gemstone tension jewel atop crossbar!
         const spool = this.crossbar.userData.spools && this.crossbar.userData.spools[key];
         if (spool) {
           spool.rotation.x += dt * (pullVal > 0.12 ? (16 * pullVal) : (isActivePull ? 2.6 : 0.35));
@@ -6218,7 +7947,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         }
       }
 
-      // 3D Arcane Filigree Rune Shield visual (translucent rotating Venetian rose-mandala tilted 3/4 toward camera!)
+      // 3D Arcane Filigree Rune Shield visual
       this.shieldMesh.visible = this.isGuarding && !this.guardSevered;
       if (this.shieldMesh.visible) {
         this.shieldMesh.position.set(this.facing * 0.82, 1.38, 0.16);
@@ -6228,6 +7957,35 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         const freshParry = (performance.now() * 0.001 - this.guardStartTime) < 0.26;
         this.shieldMesh.userData.core.material.opacity = freshParry ? 0.92 : 0.68;
         this.shieldMesh.userData.rim.material.color.setHex(freshParry ? 0xfff0b8 : 0xd4f28c);
+      }
+
+      // 3D Elemental Status Auras (Burn Flames, Electric Shock Arcs, Dimensional Stasis Cage!)
+      if (this.statusAura && this.statusAura.userData) {
+        const u = this.statusAura.userData;
+        const alive = this.action !== 'KO';
+        u.burnGrp.visible = alive && this.burnTimer > 0;
+        if (u.burnGrp.visible) {
+          u.burnEmbers.forEach((em, idx) => {
+            const a = time * 5.2 + idx * 1.05;
+            const h = ((time * 2.4 + idx * 0.38) % 2.1);
+            em.position.set(Math.cos(a) * (0.55 - h * 0.1), 0.2 + h, Math.sin(a) * (0.55 - h * 0.1));
+            em.rotation.y = time * 8;
+          });
+        }
+        u.shockGrp.visible = alive && this.shockTimer > 0;
+        if (u.shockGrp.visible) {
+          u.shockRings.forEach((sr, idx) => {
+            sr.rotation.x = Math.PI * 0.5 + Math.sin(time * 42 + idx * 2) * 0.65;
+            sr.rotation.y = time * (9 + idx * 4);
+            sr.scale.setScalar(0.92 + Math.sin(time * 65 + idx) * 0.18);
+          });
+        }
+        u.stasisGrp.visible = alive && this.riftFreezeTimer > 0;
+        if (u.stasisGrp.visible) {
+          u.prism.rotation.y = time * 1.6;
+          u.stasisRing.rotation.x = Math.PI * 0.5 + Math.sin(time * 2.4) * 0.45;
+          u.stasisRing.rotation.y = -time * 2.8;
+        }
       }
 
       // 3D Sekiro / Lies-of-P Broken-Posture Execution Target Reticle!
@@ -6324,28 +8082,28 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
       this.loader = new THREE.GLTFLoader();
 
-      // 1. Procedural Noise PBR Atlas (384px Herringbone Wood, Nero Portoro Marble, Brocade, Velvet, Gold, Steel, Porcelain!)
+      // 1. Procedural Noise PBR Atlas
       this.pbrAtlas = MA.buildProceduralPBRAtlas();
       this.glowTex = this._makeRadialGlowTex();
       this.contactAoTex = this._makeContactAoTex();
 
-      // 2. True Volumetric HDRI Sky Dome + Equirectangular PMREM IBL Environment (scene.environment!)
+      // 2. True Volumetric HDRI Sky Dome + Equirectangular PMREM IBL Environment
       this.hdriSky = new MA.HDRISkyManager(this.renderer, this.scene);
 
-      // 3. PBR Theatre Materials (Dual-Light SSS Velvet & Wax + Procedural Scharr Normals/Roughness/AO)
+      // 3. PBR Theatre Materials
       this.materials = this._createPBRMaterials();
 
-      // 4. 512px Real-Time Liquid-Lacquer Planar Reflection injected into the PBR Herringbone Stage Floor!
+      // 4. 512px Real-Time Liquid-Lacquer Planar Reflection
       this.planarReflection = new MA.PlanarReflectionSystem(this.renderer, this.scene, this.materials.stageFloor);
 
-      // 5. Tight-Frustum 2048px Soft Shadow Rig + Grand Baroque Nero Portoro Marble Theatre Architecture
+      // 5. Tight-Frustum Soft Shadow Rig + Grand Baroque Theatre Architecture
       this.lights = this._setupLights();
       this.stageProps = this._buildGrandTheatreArchitecture();
       this.themeGroup = new THREE.Group();
       this.scene.add(this.themeGroup);
       this.currentStageId = null;
 
-      // 6. Multi-Layer GPU DoF Bokeh Particles + Cathedral Volumetric Light Shafts + Crystal Chandeliers + Hanging Soul Orb
+      // 6. Multi-Layer GPU DoF Bokeh Particles + Volumetric Light Shafts + Chandeliers + Soul Orb + Dark Magic 3D GLSL System!
       this.debris = [];
       this.rings = [];
       this.slashes = [];
@@ -6364,7 +8122,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.stageOrb = this._buildStageOrb();
       this._buildCathedralGodRays();
 
-      // 7. Hollywood Post-Processing Pipeline (Temporal+Shutter Motion Blur + 3-Pass Bloom + Chromatic Aberration + ACES Color Grade!)
+      // 6B. AAA Dark & Elemental Magic 3D GLSL VFX System (Tornado, Hellfire, Lightning, Spacetime Rift!)
+      this.darkMagic = MA.DarkMagicSystem ? new MA.DarkMagicSystem(this.scene, this.glowTex) : null;
+
+      // 7. Hollywood Post-Processing Pipeline (Spacetime Lensing + Heat Warp + Motion Blur + Bloom + ACES Color Grade!)
       this.postFx = new MA.PostProcessPipeline(this.renderer);
 
       this.callouts = [];
@@ -7541,17 +9302,31 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
       this.syncProjectiles(state.projectiles);
 
+      // Update 3D GLSL Dark & Elemental Magic Systems (BEFORE Planar Reflection so Hellfire/Tornado/Rift reflect in floor!)
+      const mfx = this.darkMagic ? this.darkMagic.update(dt, this.camera) : {
+        riftStrength: 0, riftX: 0.5, riftY: 0.5, heatWarp: 0,
+        flashR: 0, flashG: 0, flashB: 0, flashA: 0, windX: 0, windForce: 0,
+      };
+      if (mfx.windForce > 0.02) {
+        p1.envWind = Math.sign(p1.x - mfx.windX || -1) * mfx.windForce * Math.max(0.35, 1 - Math.abs(p1.x - mfx.windX) * 0.14);
+        p2.envWind = Math.sign(p2.x - mfx.windX || 1) * mfx.windForce * Math.max(0.35, 1 - Math.abs(p2.x - mfx.windX) * 0.14);
+      } else {
+        p1.envWind = 0;
+        p2.envWind = 0;
+      }
+
       // PASS 1: 512px Real-Time Liquid-Lacquer Mirror-Camera Planar Reflection Pass!
       this.planarReflection.render(this.camera, _LOOK_VEC, [this.stageProps.floor, this.stageProps.floorBase, this.stageProps.inlay, p1.contactAO, p2.contactAO]);
 
-      // Compute velocity-driven Motion Blur & Chromatic Aberration (razor-sharp when poised, cinema shutter on slashes/impacts/ultimates!)
+      // Compute velocity-driven Motion Blur & Chromatic Aberration (razor-sharp when poised, cinema shutter on slashes/impacts/dark magic!)
       const combatSpd = Math.min(1, (Math.abs(p1.vx) + Math.abs(p2.vx)) * 0.068);
       const isFastAct = (a) => (
         a === 'STRIKE' || a === 'HEAVY' || a === 'SEVER' ||
         a === 'HIGH_KICK' || a === 'WALTZ_SPIN' || a === 'FLOURISH_THRUST' ||
         a === 'AERIAL_PLUNGE' || a === 'BACKFLIP_EVADE' ||
         a === 'CROSS_SCISSOR' || a === 'MARIONETTE_COUNTER' ||
-        a === 'FINALE_BOW_DANCE' || a === 'PUPPET_LIFT' || a === 'FINISHER'
+        a === 'FINALE_BOW_DANCE' || a === 'PUPPET_LIFT' || a === 'FINISHER' ||
+        a === 'CAST_TORNADO' || a === 'CAST_INFERNO' || a === 'CAST_LIGHTNING' || a === 'CAST_RIFT'
       );
       const anySwing = (isFastAct(p1.action) || isFastAct(p2.action)) ? 1 : 0;
       const actionActive = anyUlt || anySwing || combatSpd > 0.20 || this.camState.burstBlur > 0.0012 || this.camState.shake > 0.02;
@@ -7561,13 +9336,21 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const temporalBlend = anyUlt ? 0.26 : (actionActive ? Math.min(0.20, combatSpd * 0.12 + anySwing * 0.12) : 0.0);
       const chroma = 0.0006 + this.camState.chromaPulse * 0.45 + (anyUlt ? 0.0028 : 0);
 
-      // PASS 2–5: Scene -> Temporal Blur -> 3-Pass Separable Bloom -> 8-Tap Shutter Blur + Chromatic Aberration + ACES 3-Way Color Grade!
+      // PASS 2–5: Scene -> Temporal Blur -> 3-Pass Separable Bloom -> Spacetime Lensing + Heat Warp + Motion Blur + ACES Color Grade!
       this.postFx.render(this.scene, this.camera, {
         motionX,
         motionY: actionActive ? sy * 0.012 : 0,
         radial: radialBlur,
         temporal: temporalBlend,
         chroma,
+        riftStrength: mfx.riftStrength,
+        riftX: mfx.riftX,
+        riftY: mfx.riftY,
+        heatWarp: mfx.heatWarp,
+        flashR: mfx.flashR,
+        flashG: mfx.flashG,
+        flashB: mfx.flashB,
+        flashA: mfx.flashA,
         time: this.time,
       });
 
@@ -7583,7 +9366,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
           continue;
         }
         const v = c.pos.clone().project(this.camera);
-        const padX = Math.min(86, rect.width * 0.24);
+        const padX = Math.min(138, rect.width * 0.32);
         const sx2 = Math.max(padX, Math.min(rect.width - padX, (v.x * 0.5 + 0.5) * rect.width));
         const sy2 = Math.max(66, Math.min(rect.height - 64, (-v.y * 0.5 + 0.5) * rect.height));
         c.el.style.transform = `translate3d(${sx2.toFixed(1)}px, ${sy2.toFixed(1)}px, 0) translate(-50%, -50%)`;
@@ -7597,7 +9380,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === handSensor.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — 100× 5-Finger Precision MediaPipe Tracker & Particle VFX
    - Tracks all 21 hand landmarks per hand (up to 4 hands in 2P Dual!)
@@ -8389,7 +10171,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === gameCore.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Combat Engine, 6-Step Guided Bootcamp, AI & Rounds
    ========================================================================== */
@@ -8465,6 +10246,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.arcadeStage = 0;
       this.arcadeScore = 0;
       this.projectiles = [];
+      this.magicSpells = [];
       this.nextProjId = 1;
 
       this.bootcampStep = 0;
@@ -8489,7 +10271,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     }
 
     _canAct(p) {
-      if (p.hitstun > 0 || p.staggerTimer > 0 || p.action === 'KO' || p.action === 'ULTIMATE' || p.action === 'FINISHER') return false;
+      if (p.hitstun > 0 || p.staggerTimer > 0 || p.shockTimer > 0 || p.riftFreezeTimer > 0 || p.action === 'KO' || p.action === 'ULTIMATE' || p.action === 'FINISHER') return false;
       if (p.action === 'IDLE') return true;
       // Fluid AAA Cancel Window (DMC / Soulcalibur style: cancel into another move on hit confirm or after 48% animation!)
       const prog = p.actionDuration > 0 ? (1 - p.actionTimer / p.actionDuration) : 1;
@@ -8551,6 +10333,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.p1.reset(-2.2, 1, this.settings.maxHp);
       this.p2.reset(1.8, -1, this.settings.maxHp);
       this.projectiles = [];
+      this.magicSpells = [];
+      if (this.scene3d.darkMagic) this.scene3d.darkMagic.clear();
       this.stageOrb.active = false;
       this.paused = false;
       this.phase = 'BOOTCAMP';
@@ -8570,6 +10354,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this.p1.reset(-2.7, 1, this.settings.maxHp);
       this.p2.reset(2.7, -1, p2Hp);
       this.projectiles = [];
+      this.magicSpells = [];
+      if (this.scene3d.darkMagic) this.scene3d.darkMagic.clear();
       this.stageOrb = { active: false, x: 0, y: 1.55, kind: 'silk', spawnTimer: 5.5 };
       this.hitstop = 0;
       this.timeScale = 1.0;
@@ -8780,6 +10566,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       }
 
       this._updateProjectiles(simDt, activePlay);
+      this._updateMagicSpells(simDt, activePlay);
       this._updateStageOrb(simDt);
       this.scene3d.render(dt, this);
       this.onHud();
@@ -8791,7 +10578,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
        WEBCAM HAND CONTROL -> 3D MARIONETTE RIG
        ====================================================================== */
     _applyHands(p, opp, pf, mode, dt) {
-      if (p.hitstun > 0 || p.staggerTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
+      if (p.hitstun > 0 || p.staggerTimer > 0 || p.shockTimer > 0 || p.riftFreezeTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
       const sens = this.settings.sensitivity || 1.0;
       const is2P = mode === '2p-dual' || mode === '2p-single';
       const prev = this.prevPose[p.player];
@@ -8915,7 +10702,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     }
 
     _applyKbP1(p, opp, kb, dt) {
-      if (p.hitstun > 0 || p.staggerTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
+      if (p.hitstun > 0 || p.staggerTimer > 0 || p.shockTimer > 0 || p.riftFreezeTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
       const snareMult = p.snaredTimer > 0 ? 0.35 : 1.0;
       const spd = 5.8 * p.spec.moveSpeed * (p.legsSevered ? 0.62 : 1.0) * snareMult;
       let mv = 0;
@@ -8960,6 +10747,11 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (kb.just['KeyX'] && p.scissorCooldown <= 0 && canAct) { this._doCrossScissor(p); return; }
       if (kb.just['KeyZ'] && p.counterCooldown <= 0 && canAct) { this._doMarionetteCounter(p, opp); return; }
       if (kb.just['KeyB'] && p.arpeggioCooldown <= 0 && canAct) { this._doFinaleBowDance(p, opp); return; }
+      // 4 Forbidden Dark & Elemental Magic Spells (Y / U / I / O)!
+      if (kb.just['KeyY'] && p.tornadoCooldown <= 0 && canAct)   { this._doStormTornado(p, opp); return; }
+      if (kb.just['KeyU'] && p.infernoCooldown <= 0 && canAct)   { this._doHellfireInferno(p, opp); return; }
+      if (kb.just['KeyI'] && p.lightningCooldown <= 0 && canAct) { this._doAbyssalLightning(p, opp); return; }
+      if (kb.just['KeyO'] && p.riftCooldown <= 0 && canAct)      { this._doSpacetimeRift(p, opp); return; }
       if (kb.just['KeyQ'] && p.severCooldown <= 0 && canAct) { this._doSever(p); return; }
       if ((kb.just['Space'] || kb.just['KeyE']) && p.silk >= 100) { this._doUltimate(p, opp); return; }
 
@@ -8985,7 +10777,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     }
 
     _applyKbP2(p, opp, kb, dt) {
-      if (p.hitstun > 0 || p.staggerTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
+      if (p.hitstun > 0 || p.staggerTimer > 0 || p.shockTimer > 0 || p.riftFreezeTimer > 0 || p.action === 'ULTIMATE' || p.action === 'FINISHER' || p.action === 'KO') return;
       const canAct = this._canAct(p);
       const spd = 5.8 * p.spec.moveSpeed * (p.legsSevered ? 0.62 : 1.0);
       let mv = 0;
@@ -8996,9 +10788,9 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       if (kb.keys['ArrowUp'] && p.grounded) { p.vy = 8.4; p.grounded = false; }
       const guard = (kb.keys['KeyK'] || kb.keys['ArrowDown']) && p.guardBrokenTimer <= 0;
       this._setGuard(p, guard);
-      if (kb.just['KeyU'] && p.severCooldown <= 0 && canAct) this._doSever(p);
+      if (kb.just['KeyN'] && p.severCooldown <= 0 && canAct) this._doSever(p);
       if (kb.just['KeyL'] && p.attackCooldown <= 0 && canAct) { p.chargeLevel = 0.85; this._doHeavy(p, opp); }
-      if (kb.just['KeyO'] && p.silk >= 100) this._doUltimate(p, opp);
+      if (kb.just['KeyM'] && p.silk >= 100) this._doUltimate(p, opp);
       if (kb.just['KeyJ'] && !guard && p.attackCooldown <= 0 && canAct) {
         if (opp.staggerTimer > 0 && Math.abs(p.x - opp.x) < 3.4) this._doFinisher(p, opp);
         else this._doStrike(p, 1.05);
@@ -9006,7 +10798,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     }
 
     _driveAi(ai, opp, brain, dt) {
-      if (ai.hitstun > 0 || ai.staggerTimer > 0 || ai.action === 'ULTIMATE' || ai.action === 'FINISHER' || ai.action === 'KO') return;
+      if (ai.hitstun > 0 || ai.staggerTimer > 0 || ai.shockTimer > 0 || ai.riftFreezeTimer > 0 || ai.action === 'ULTIMATE' || ai.action === 'FINISHER' || ai.action === 'KO') return;
       const tier = MA.AI_LEVELS[this.settings.aiDifficulty] || MA.AI_LEVELS.artisan;
       const dx = opp.x - ai.x, dist = Math.abs(dx), dir = dx >= 0 ? 1 : -1;
       const snareMult = ai.snaredTimer > 0 ? 0.35 : 1.0;
@@ -9036,8 +10828,23 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
             const pick = [1, 2, 4][Math.floor(Math.random() * 3)];
             this._triggerFingerMove(ai, opp, pick);
           } else if (r < tier.aggr && ai.attackCooldown <= 0) this._doStrike(ai, 0.95 + Math.random() * 0.25);
-        } else if (dist >= 2.6 && dist < 6.0 && ai.action === 'IDLE') {
+        } else if (dist >= 2.6 && dist < 6.4 && ai.action === 'IDLE') {
           const r = Math.random();
+          if (ai.silk >= 38 && r < tier.aggr * 0.22) {
+            const avail = [];
+            if (ai.tornadoCooldown <= 0)   avail.push('tornado');
+            if (ai.infernoCooldown <= 0)   avail.push('inferno');
+            if (ai.lightningCooldown <= 0) avail.push('lightning');
+            if (ai.riftCooldown <= 0)      avail.push('rift');
+            if (avail.length > 0) {
+              const sp = avail[Math.floor(Math.random() * avail.length)];
+              if (sp === 'tornado') this._doStormTornado(ai, opp);
+              else if (sp === 'inferno') this._doHellfireInferno(ai, opp);
+              else if (sp === 'lightning') this._doAbyssalLightning(ai, opp);
+              else this._doSpacetimeRift(ai, opp);
+              return;
+            }
+          }
           if (r < tier.aggr * 0.14 && ai.liftCooldown <= 0) this._doPuppetLift(ai);
           else if (r < tier.aggr * 0.28 && ai.snareCooldown <= 0) this._doSilkSnare(ai, opp);
           else if (r < tier.aggr * 0.44 && ai.fingerCooldown <= 0) this._triggerFingerMove(ai, opp, 3);
@@ -9112,7 +10919,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const ch = clamp(p.chargeLevel, 0.3, 1.0);
       p.strikePower = 1.2 + ch * 0.55;
       p.playAnim('Special', 0.08, 1.55);
-      if (MA.audio) MA.audio.playStringTwang(240 + ch * 240, 0.32);
+      if (MA.audio) {
+        MA.audio.playStringTwang(240 + ch * 240, 0.32);
+        if (MA.audio.playTelegraphGlint) MA.audio.playTelegraphGlint();
+      }
       this._emitAction(p.player, 'heavy');
 
       const kind = p.spec.specialKind;
@@ -9561,9 +11371,284 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       this._emitAction(p.player, 'arpeggio');
     }
 
+    /* ======================================================================
+       4 FORBIDDEN DARK & ELEMENTAL MAGIC SPELLS (🌪 Tornado / 🔥 Inferno / ⚡ Lightning / 🌀 Rift)
+       ====================================================================== */
+    _spendDarkSilk(p, cost, label) {
+      const freePractice = this.phase === 'BOOTCAMP' || (this.settings.mode !== 'arcade' && this.settings.bestOf === 0);
+      if (freePractice) return true;
+      if (p.silk < cost) {
+        if (MA.audio) MA.audio.playStringTwang(195, 0.22);
+        this.scene3d.spawnCallout(new THREE.Vector3(p.x, p.y + 2.55, 0.2), `${label} 需 ${cost}% 絲魂`, '#c69cff', false);
+        return false;
+      }
+      p.silk = Math.max(0, p.silk - cost);
+      return true;
+    }
+
+    _doStormTornado(p, opp) {
+      if (!this._spendDarkSilk(p, 22, '🌪 暴風龍捲')) { p.tornadoCooldown = 0.45; return; }
+      p.action = 'CAST_TORNADO';
+      p.actionDuration = 0.56;
+      p.actionTimer = 0.56;
+      p.tornadoCooldown = 4.6;
+      p.actionHitDealt = true;
+      p.facing = opp.x >= p.x ? 1 : -1;
+      const startX = clamp(p.x + p.facing * 1.35, -4.1, 4.1);
+      if (MA.audio && MA.audio.playTornado) MA.audio.playTornado();
+      if (this.scene3d.darkMagic) {
+        this.scene3d.darkMagic.spawn('tornado', { x: startX, facing: p.facing, duration: 2.65, speed: 2.35 });
+      }
+      this.magicSpells.push({
+        kind: 'tornado',
+        owner: p.player,
+        x: startX,
+        facing: p.facing,
+        speed: 2.35,
+        age: 0,
+        maxAge: 2.6,
+        tickTimer: 0.08,
+      });
+      this._awardStyle(p, 'magic_tornado', 22);
+      this.scene3d.addShake(9);
+      if (this.scene3d.triggerCinemaZoom) this.scene3d.triggerCinemaZoom(1.15, 0.03);
+      this.scene3d.spawnCallout(new THREE.Vector3(p.x, p.y + 2.85, 0.25), '🌪 暴風龍捲風 STORM!!', '#5ef6ea', true);
+      this._emitAction(p.player, 'tornado');
+    }
+
+    _doHellfireInferno(p, opp) {
+      if (!this._spendDarkSilk(p, 22, '🔥 業火煉獄')) { p.infernoCooldown = 0.45; return; }
+      p.action = 'CAST_INFERNO';
+      p.actionDuration = 0.58;
+      p.actionTimer = 0.58;
+      p.infernoCooldown = 4.8;
+      p.actionHitDealt = true;
+      p.facing = opp.x >= p.x ? 1 : -1;
+      const targetX = clamp(opp.x, -4.05, 4.05);
+      if (MA.audio && MA.audio.playInferno) MA.audio.playInferno();
+      if (this.scene3d.darkMagic) {
+        this.scene3d.darkMagic.spawn('inferno', { x: targetX, duration: 2.35 });
+      }
+      this.magicSpells.push({
+        kind: 'inferno',
+        owner: p.player,
+        x: targetX,
+        age: 0,
+        maxAge: 2.25,
+        tickTimer: 0.14,
+        erupted: false,
+      });
+      this._awardStyle(p, 'magic_inferno', 24);
+      this.scene3d.addShake(11);
+      if (this.scene3d.triggerCinemaZoom) this.scene3d.triggerCinemaZoom(1.35, 0.036);
+      this.scene3d.spawnCallout(new THREE.Vector3(targetX, 2.95, 0.25), '🔥 業火煉獄 INFERNO!!', '#ff7430', true);
+      this._emitAction(p.player, 'inferno');
+    }
+
+    _doAbyssalLightning(p, opp) {
+      if (!this._spendDarkSilk(p, 22, '⚡ 審判雷霆')) { p.lightningCooldown = 0.45; return; }
+      p.action = 'CAST_LIGHTNING';
+      p.actionDuration = 0.52;
+      p.actionTimer = 0.52;
+      p.lightningCooldown = 4.5;
+      p.actionHitDealt = true;
+      p.facing = opp.x >= p.x ? 1 : -1;
+      const targetX = clamp(opp.x, -4.15, 4.15);
+      if (MA.audio && MA.audio.playLightning) MA.audio.playLightning();
+      if (this.scene3d.darkMagic) {
+        this.scene3d.darkMagic.spawn('lightning', { x: targetX, duration: 0.78 });
+      }
+      this.hitstop = 0.10;
+      this.scene3d.addShake(14);
+      if (this.scene3d.triggerCinemaZoom) this.scene3d.triggerCinemaZoom(1.65, 0.045);
+      this._awardStyle(p, 'magic_lightning', 26);
+
+      // Immediate High-Voltage Sky-Bolt Strike + Shock Stun + Heavy Posture Shock!
+      if (opp.invuln <= 0 && opp.action !== 'KO' && Math.abs(opp.x - targetX) < 1.65) {
+        const dmg = Math.round(25 * p.spec.damageScale);
+        opp.shockTimer = 1.15;
+        this._applyHit(p, opp, {
+          damage: dmg,
+          heavy: true,
+          guardBreak: true,
+          severs: false,
+          launch: false,
+          moveKey: 'magic_lightning',
+          pos: new THREE.Vector3(opp.x, opp.y + 1.5, 0.35),
+        });
+        this._addPosture(opp, 34, p);
+        this.scene3d.spawnCallout(new THREE.Vector3(opp.x, opp.y + 3.05, 0.35), '⚡ 審判雷霆·感電麻痺!!', '#7ae6ff', true);
+      } else {
+        this.scene3d.spawnCallout(new THREE.Vector3(targetX, 2.85, 0.3), '⚡ 審判雷霆 THUNDER!', '#7ae6ff', true);
+      }
+      this._emitAction(p.player, 'lightning');
+    }
+
+    _doSpacetimeRift(p, opp) {
+      if (!this._spendDarkSilk(p, 22, '🌀 時空錯位')) { p.riftCooldown = 0.45; return; }
+      p.action = 'CAST_RIFT';
+      p.actionDuration = 0.56;
+      p.actionTimer = 0.56;
+      p.riftCooldown = 6.2;
+      p.actionHitDealt = true;
+      p.facing = opp.x >= p.x ? 1 : -1;
+      const rx = clamp(opp.x, -3.95, 3.95);
+      const ry = Math.max(1.48, opp.y + 1.48);
+      if (MA.audio && MA.audio.playSpacetimeRift) MA.audio.playSpacetimeRift();
+      if (this.scene3d.darkMagic) {
+        this.scene3d.darkMagic.spawn('rift', { x: rx, y: ry, duration: 2.55 });
+      }
+      this.magicSpells.push({
+        kind: 'rift',
+        owner: p.player,
+        x: rx,
+        y: ry,
+        age: 0,
+        maxAge: 2.48,
+      });
+
+      // Trap opponent in Dimensional Stasis Freeze if within singularity horizon!
+      if (opp.invuln <= 0 && opp.action !== 'KO' && Math.abs(opp.x - rx) < 1.95) {
+        opp.riftFreezeTimer = 2.35;
+        opp.isGuarding = false;
+        opp.isCharging = false;
+        opp.chargeLevel = 0;
+        opp.vx = 0;
+        opp.vy = 0;
+        this.scene3d.spawnCallout(new THREE.Vector3(opp.x, opp.y + 3.05, 0.35), '🌀 時空錯位·次元凍結!!', '#d29eff', true);
+      } else {
+        this.scene3d.spawnCallout(new THREE.Vector3(rx, ry + 1.4, 0.3), '🌀 時空裂隙開啟!', '#d29eff', true);
+      }
+      this._awardStyle(p, 'magic_rift', 28);
+      this.scene3d.addShake(10);
+      if (this.scene3d.triggerCinemaZoom) this.scene3d.triggerCinemaZoom(1.45, 0.04);
+      this._emitAction(p.player, 'rift');
+    }
+
+    _updateMagicSpells(dt, activePlay) {
+      // Tick active 3D Dark Magic Spells (Tornado suction/juggle, Inferno flames, Spacetime Rift implosion!)
+      for (let i = this.magicSpells.length - 1; i >= 0; i--) {
+        const sp = this.magicSpells[i];
+        sp.age += dt;
+        const atk = sp.owner === 1 ? this.p1 : this.p2;
+        const def = sp.owner === 1 ? this.p2 : this.p1;
+
+        if (sp.kind === 'tornado') {
+          sp.x = clamp(sp.x + sp.facing * sp.speed * dt, -4.4, 4.4);
+          if (activePlay && def.action !== 'KO' && def.invuln <= 0) {
+            const dx = sp.x - def.x;
+            const dist = Math.abs(dx);
+            if (dist < 2.25) {
+              // Powerful vortex suction pulls opponent into funnel & juggles airborne!
+              def.vx += Math.sign(dx || 1) * (12.5 - dist * 3.5) * dt;
+              if (dist < 1.35) {
+                def.vy = Math.max(def.vy, 4.4);
+                def.grounded = false;
+              }
+              sp.tickTimer -= dt;
+              if (sp.tickTimer <= 0 && dist < 1.45) {
+                sp.tickTimer = 0.30;
+                const dmg = Math.round(6 * atk.spec.damageScale);
+                def.hp = Math.max(1, def.hp - dmg);
+                def.flashTimer = 0.09;
+                def.hitstun = Math.max(def.hitstun, 0.26);
+                atk.comboCount++;
+                atk.comboTimer = 2.2;
+                atk.matchStats.damageDealt += dmg;
+                if (atk.comboCount > atk.matchStats.maxCombo) atk.matchStats.maxCombo = atk.comboCount;
+                this._addPosture(def, 9, atk);
+                this.scene3d.spawnBurst(new THREE.Vector3(def.x, def.y + 1.35, 0.25), 0x5ef6ea, 10, false);
+                this.scene3d.spawnCallout(new THREE.Vector3(def.x, def.y + 2.45, 0.25), `🌪 -${dmg}`, '#5ef6ea', false);
+                if (MA.audio) MA.audio.playWhoosh(0.9);
+              }
+            }
+          }
+          if (sp.age >= sp.maxAge) { this.magicSpells.splice(i, 1); }
+        } else if (sp.kind === 'inferno') {
+          if (activePlay && def.action !== 'KO' && def.invuln <= 0) {
+            const dist = Math.abs(def.x - sp.x);
+            sp.tickTimer -= dt;
+            if (!sp.erupted && sp.age >= 0.14) {
+              sp.erupted = true;
+              if (dist < 1.75) {
+                def.burnTimer = 3.6;
+                def.burnTick = 0.55;
+                this._applyHit(atk, def, {
+                  damage: Math.round(18 * atk.spec.damageScale),
+                  heavy: true,
+                  guardBreak: true,
+                  severs: false,
+                  launch: true,
+                  moveKey: 'magic_inferno',
+                  pos: new THREE.Vector3(def.x, def.y + 1.3, 0.35),
+                });
+                this.scene3d.spawnCallout(new THREE.Vector3(def.x, def.y + 3.0, 0.35), '🔥 業火灼燒 BURNING!', '#ff7028', true);
+              }
+            } else if (sp.erupted && sp.tickTimer <= 0 && dist < 1.48) {
+              sp.tickTimer = 0.38;
+              def.burnTimer = Math.max(def.burnTimer, 3.2);
+              const dmg = Math.round(6 * atk.spec.damageScale);
+              def.hp = Math.max(1, def.hp - dmg);
+              def.flashTimer = 0.08;
+              atk.matchStats.damageDealt += dmg;
+              this._addPosture(def, 8, atk);
+              this.scene3d.spawnBurst(new THREE.Vector3(def.x, def.y + 1.2, 0.25), 0xff6e20, 10, false);
+              this.scene3d.spawnCallout(new THREE.Vector3(def.x, def.y + 2.4, 0.25), `🔥 -${dmg}`, '#ff9442', false);
+            }
+          }
+          if (sp.age >= sp.maxAge) { this.magicSpells.splice(i, 1); }
+        } else if (sp.kind === 'rift') {
+          // Gently pull victim toward singularity core while frozen!
+          if (activePlay && def.riftFreezeTimer > 0 && def.action !== 'KO') {
+            def.x += (sp.x - def.x) * Math.min(1, dt * 3.5);
+          }
+          if (sp.age >= sp.maxAge) {
+            // Massive Delayed Dimensional Implosion Collapse!
+            if (this.scene3d.darkMagic) this.scene3d.darkMagic.spawnImplosion(sp.x, sp.y);
+            if (MA.audio && MA.audio.playRiftImplode) MA.audio.playRiftImplode();
+            this.scene3d.addShake(15);
+            this.hitstop = 0.12;
+            if (this.scene3d.triggerCinemaZoom) this.scene3d.triggerCinemaZoom(1.8, 0.05);
+            if (activePlay && def.action !== 'KO' && Math.abs(def.x - sp.x) < 2.35) {
+              def.riftFreezeTimer = 0;
+              this._applyHit(atk, def, {
+                damage: Math.round(28 * atk.spec.damageScale),
+                heavy: true,
+                guardBreak: true,
+                severs: true,
+                launch: true,
+                moveKey: 'magic_rift_implode',
+                pos: new THREE.Vector3(def.x, def.y + 1.5, 0.4),
+              });
+              this.scene3d.spawnCallout(new THREE.Vector3(def.x, def.y + 3.05, 0.35), '💥 次元坍縮爆裂!!', '#dcb0ff', true);
+            }
+            this.magicSpells.splice(i, 1);
+          }
+        }
+      }
+
+      // Tick Hellfire Burn DoT on burning fighters
+      if (activePlay) {
+        [this.p1, this.p2].forEach((victim) => {
+          if (victim.burnTimer > 0 && victim.action !== 'KO') {
+            victim.burnTick -= dt;
+            if (victim.burnTick <= 0) {
+              victim.burnTick = 0.62;
+              const dmg = 4;
+              victim.hp = Math.max(1, victim.hp - dmg);
+              const caster = victim === this.p1 ? this.p2 : this.p1;
+              caster.matchStats.damageDealt += dmg;
+              this.scene3d.spawnBurst(new THREE.Vector3(victim.x, victim.y + 1.3, 0.2), 0xff641c, 8, false);
+              this.scene3d.spawnCallout(new THREE.Vector3(victim.x, victim.y + 2.25, 0.2), `🔥 -${dmg}`, '#ff8030', false);
+            }
+          }
+        });
+      }
+    }
+
     _checkMeleeHits() {
       const check = (atk, def) => {
-        if (atk.actionHitDealt || atk.action === 'IDLE' || atk.action === 'KO' || atk.action === 'VICTORY' || atk.action === 'ULTIMATE' || atk.action === 'FINISHER') return;
+        if (atk.actionHitDealt || atk.action === 'IDLE' || atk.action === 'KO' || atk.action === 'VICTORY' || atk.action === 'ULTIMATE' || atk.action === 'FINISHER' || atk.action.startsWith('CAST_')) return;
         const prog = 1 - atk.actionTimer / Math.max(0.01, atk.actionDuration);
         if (prog < 0.20 || prog > 0.78) return;
         if (def.invuln > 0 || def.action === 'KO') return;
@@ -9834,7 +11919,6 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 })(window);
 
 
-/* === ui.js === */
 /* ==========================================================================
    MARIONETTE · 懸絲決戰 3D — Luxury Tactile Studio UI, Feedback Engine & Mobile Gamepad
    ========================================================================== */
@@ -9844,6 +11928,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
   const MA = (global.MA = global.MA || {});
 
   const CHEAT_DUAL = [
+    { id: 'magic',    ico: '🔮', title: '4 大惡魔法禁咒',   sub: '暴風龍捲・業火煉獄・雷霆・時空錯位', key: 'Y U I O' },
     { id: 'finger',   ico: '🖐️', title: '單隻手指 1:1 微控', sub: '頭禮・飛踢・迴旋・銀針・劍花', key: '1–5' },
     { id: 'master',   ico: '🎭', title: '4 大進階操偶秘技', sub: '懸浮・絞絲破防・替身・五指連奏', key: 'T X Z B' },
     { id: 'move',     ico: '🤚', title: '左手平移／高舉',     sub: '牽絲走位・跳躍・空翻',        key: 'A D W C' },
@@ -9856,6 +11941,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
   ];
 
   const CHEAT_SINGLE = [
+    { id: 'magic',    ico: '🔮', title: '4 大惡魔法禁咒',   sub: '暴風龍捲・業火煉獄・雷霆・時空錯位', key: 'Y U I O' },
     { id: 'finger',   ico: '🖐️', title: '單隻手指微控',       sub: '頭禮・飛踢・迴旋・銀針・劍花', key: '1–5' },
     { id: 'master',   ico: '🎭', title: '4 大進階操偶秘技', sub: '懸浮・絞絲破防・替身・五指連奏', key: 'T X Z B' },
     { id: 'move',     ico: '✋', title: '掌心平移／抬高',     sub: '單手全控走位跳躍',            key: 'A D W C' },
@@ -9913,7 +11999,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const btn = e.target.closest('.tactile');
       if (!btn) return;
       spawnRipple(btn, e.clientX, e.clientY);
-      const isAccent = btn.classList.contains('cta-primary') || btn.classList.contains('gold-cta') || btn.classList.contains('strike-hero') || btn.classList.contains('ult');
+      const isAccent = btn.classList.contains('cta-primary') || btn.classList.contains('gold-cta') || btn.classList.contains('strike-hero') || btn.classList.contains('ult') || btn.classList.contains('d-magic-btn');
       if (MA.audio && MA.audio.playUiClick) MA.audio.playUiClick(isAccent);
       haptic(isAccent ? 18 : 10);
     }, { passive: true });
@@ -9977,6 +12063,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     const cueTimers = new Map();
     function pulseCheat(ev) {
       const key = ev === 'parry' ? 'guard'
+        : (ev === 'tornado' || ev === 'inferno' || ev === 'lightning' || ev === 'rift') ? 'magic'
         : (ev === 'f0' || ev === 'f1' || ev === 'f2' || ev === 'f3' || ev === 'f4') ? 'finger'
         : (ev === 'lift' || ev === 'scissor' || ev === 'counter' || ev === 'arpeggio') ? 'master'
         : (ev === 'mend' || ev === 'snare') ? 'snare'
@@ -9995,8 +12082,8 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         cueTimers.set(btn, setTimeout(() => btn.classList.remove('active-cue'), 260));
       });
       if (ev === 'parry' || ev === 'mend' || ev === 'lift' || ev === 'counter') { flashImpactVignette('parry'); haptic(25); }
-      else if (ev === 'ultimate' || ev === 'arpeggio') { flashImpactVignette('ult'); haptic(45); }
-      else if (ev === 'sever' || ev === 'heavy' || ev === 'snare' || ev === 'scissor') { flashImpactVignette('hit'); haptic(22); }
+      else if (ev === 'ultimate' || ev === 'arpeggio' || ev === 'rift' || ev === 'lightning') { flashImpactVignette('ult'); haptic(45); }
+      else if (ev === 'sever' || ev === 'heavy' || ev === 'snare' || ev === 'scissor' || ev === 'tornado' || ev === 'inferno') { flashImpactVignette('hit'); haptic(25); }
     }
 
     function updateBootcampDock(stepIdx, done) {
@@ -10010,7 +12097,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
 
       if (done) {
         document.getElementById('bcStepTag').textContent = '✦ 全部 6 關實戰教學通關！';
-        document.getElementById('bcCamHint').textContent = '你已掌握全部提線操偶、五指微控、完美彈反與終幕奧義技巧！';
+        document.getElementById('bcCamHint').textContent = '你已掌握全部提線操偶、五指微控、惡魔法禁咒與終幕奧義技巧！';
         document.getElementById('bcKbHint').textContent = '點擊「⚔ 開始正式對戰」立即上場決勝負';
         document.getElementById('btnSkipStep').hidden = true;
       } else {
@@ -10060,6 +12147,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       scissor: 'KeyX',
       counter: 'KeyZ',
       arpeggio: 'KeyB',
+      tornado: 'KeyY',
+      inferno: 'KeyU',
+      lightning: 'KeyI',
+      rift: 'KeyO',
       ultimate: 'Space',
       f0: 'Digit1',
       f1: 'Digit2',
@@ -10308,6 +12399,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       const scissorCdPct  = Math.min(100, Math.max(0, ((p1.scissorCooldown || 0) / 2.8) * 100)).toFixed(0) + '%';
       const counterCdPct  = Math.min(100, Math.max(0, ((p1.counterCooldown || 0) / 3.8) * 100)).toFixed(0) + '%';
       const arpeggioCdPct = Math.min(100, Math.max(0, ((p1.arpeggioCooldown || 0) / 4.5) * 100)).toFixed(0) + '%';
+      const tornadoCdPct  = Math.min(100, Math.max(0, ((p1.tornadoCooldown || 0) / 4.6) * 100)).toFixed(0) + '%';
+      const infernoCdPct  = Math.min(100, Math.max(0, ((p1.infernoCooldown || 0) / 4.8) * 100)).toFixed(0) + '%';
+      const lightCdPct    = Math.min(100, Math.max(0, ((p1.lightningCooldown || 0) / 4.5) * 100)).toFixed(0) + '%';
+      const riftCdPct     = Math.min(100, Math.max(0, ((p1.riftCooldown || 0) / 6.2) * 100)).toFixed(0) + '%';
       const chgPct        = Math.min(100, Math.max(0, p1.chargeLevel * 100)).toFixed(0) + '%';
       const ultPctNum     = Math.min(100, Math.floor(p1.silk));
       const ultReady      = p1.silk >= 100;
@@ -10329,6 +12424,14 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       setH('mobCdCounter', counterCdPct);
       setH('cdArpeggio', arpeggioCdPct);
       setH('mobCdArpeggio', arpeggioCdPct);
+      setH('cdTornado', tornadoCdPct);
+      setH('mobCdTornado', tornadoCdPct);
+      setH('cdInferno', infernoCdPct);
+      setH('mobCdInferno', infernoCdPct);
+      setH('cdLightning', lightCdPct);
+      setH('mobCdLightning', lightCdPct);
+      setH('cdRift', riftCdPct);
+      setH('mobCdRift', riftCdPct);
       setH('chgHeavy', chgPct);
       setH('mobChgHeavy', chgPct);
       setH('ultBtnFill', ultPctNum + '%');
@@ -10497,30 +12600,51 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
       });
     }
 
+    const setMobStripPage = (pageNum) => {
+      const p1Row = document.getElementById('mobFingerPage1');
+      const p2Row = document.getElementById('mobFingerPage2');
+      const p3Row = document.getElementById('mobFingerPage3');
+      const artsBtn = document.getElementById('btnMobArtsPage');
+      const magicBtn = document.getElementById('btnMobMagicPage');
+      if (p1Row) p1Row.hidden = pageNum !== 1;
+      if (p2Row) p2Row.hidden = pageNum !== 2;
+      if (p3Row) p3Row.hidden = pageNum !== 3;
+      if (artsBtn) {
+        artsBtn.classList.toggle('active', pageNum === 2);
+        artsBtn.textContent = pageNum === 2 ? '🖐 五指' : '✨ 秘技';
+      }
+      if (magicBtn) {
+        magicBtn.classList.toggle('active', pageNum === 3);
+        magicBtn.textContent = pageNum === 3 ? '🖐 五指' : '🔮 禁咒';
+      }
+    };
+    let mobStripPage = 1;
     const btnMobArtsPage = document.getElementById('btnMobArtsPage');
     if (btnMobArtsPage) {
       btnMobArtsPage.addEventListener('click', () => {
-        const p1Row = document.getElementById('mobFingerPage1');
-        const p2Row = document.getElementById('mobFingerPage2');
-        if (!p1Row || !p2Row) return;
-        const showMaster = p2Row.hidden;
-        p1Row.hidden = showMaster;
-        p2Row.hidden = !showMaster;
-        btnMobArtsPage.classList.toggle('active', showMaster);
-        btnMobArtsPage.textContent = showMaster ? '🖐 五指' : '✨ 秘技';
+        mobStripPage = mobStripPage === 2 ? 1 : 2;
+        setMobStripPage(mobStripPage);
+      });
+    }
+    const btnMobMagicPage = document.getElementById('btnMobMagicPage');
+    if (btnMobMagicPage) {
+      btnMobMagicPage.addEventListener('click', () => {
+        mobStripPage = mobStripPage === 3 ? 1 : 3;
+        setMobStripPage(mobStripPage);
       });
     }
 
+    const cycleMobStage = () => {
+      const idx = STAGE_ORDER.indexOf(settings.stage);
+      settings.stage = STAGE_ORDER[(idx + 1) % STAGE_ORDER.length];
+      syncAllUI();
+      const st = MA.STAGES[settings.stage];
+      if (st) showBanner('3D STAGE', st.nameZh, st.nameEn, 0.9);
+    };
     const btnMobStageCycle = document.getElementById('btnMobStageCycle');
-    if (btnMobStageCycle) {
-      btnMobStageCycle.addEventListener('click', () => {
-        const idx = STAGE_ORDER.indexOf(settings.stage);
-        settings.stage = STAGE_ORDER[(idx + 1) % STAGE_ORDER.length];
-        syncAllUI();
-        const st = MA.STAGES[settings.stage];
-        if (st) showBanner('3D STAGE', st.nameZh, st.nameEn, 0.9);
-      });
-    }
+    if (btnMobStageCycle) btnMobStageCycle.addEventListener('click', cycleMobStage);
+    const btnMobStageCycle3 = document.getElementById('btnMobStageCycle3');
+    if (btnMobStageCycle3) btnMobStageCycle3.addEventListener('click', cycleMobStage);
 
     const btnCinemaQuick = document.getElementById('btnCinemaQuick');
     if (btnCinemaQuick) {
@@ -10670,6 +12794,12 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     let vHands = [];
 
     const describeAction = (p) => {
+      if (p.action === 'CAST_TORNADO') return '🌪 禁咒·暴風龍捲風!!';
+      if (p.action === 'CAST_INFERNO') return '🔥 禁咒·業火煉獄!!';
+      if (p.action === 'CAST_LIGHTNING') return '⚡ 禁咒·審判雷霆!!';
+      if (p.action === 'CAST_RIFT') return '🌀 禁咒·時空錯位!!';
+      if (p.riftFreezeTimer > 0) return '🌀 次元凍結中!';
+      if (p.shockTimer > 0) return '⚡ 高壓感電麻痺!';
       if (p.action === 'FINISHER') return '⚡ 劇院終結處決!!';
       if (p.staggerTimer > 0) return '🔥 架勢崩潰失衡!';
       if (p.action === 'ULTIMATE') return '👑 終幕奧義引爆！';
@@ -10697,7 +12827,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
         }
       }
       if (Math.abs(p.vx) > 0.6) return '🚶 牽絲移步中';
-      return '🎭 單指微控或點擊出招';
+      return '🔮 單指微控或施放惡魔法';
     };
 
     function loop(now) {
