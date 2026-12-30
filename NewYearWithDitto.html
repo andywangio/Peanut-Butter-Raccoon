@@ -3208,30 +3208,32 @@
           const nx = -fdy / flen;
           const ny = fdx / flen;
 
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          const PARTICLE_R = 2;
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
           const armSteps = 9;
           for (let s = 1; s < armSteps; s++) {
             const frac = s / armSteps;
             const bx = ex + fdx * frac;
             const by = ey + fdy * frac;
             const halfW = (1 - frac * 0.35) * 9.5;
-            // Center + left/right crisp contour particles
+            // Center + left/right crisp contour particles (uniform size)
             ctx.beginPath();
-            ctx.arc(bx, by, 1.5, 0, Math.PI * 2);
+            ctx.arc(bx, by, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
             ctx.beginPath();
-            ctx.arc(bx + nx * halfW, by + ny * halfW, 1.4, 0, Math.PI * 2);
+            ctx.arc(bx + nx * halfW, by + ny * halfW, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
             ctx.beginPath();
-            ctx.arc(bx - nx * halfW, by - ny * halfW, 1.4, 0, Math.PI * 2);
+            ctx.arc(bx - nx * halfW, by - ny * halfW, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // Forearm joint dots (elbow, mid-forearm, wrist) — crisp solid white, no halo
+          // Forearm joint dots (elbow, mid-forearm, wrist) — same uniform size
           ctx.fillStyle = '#ffffff';
-          [[ex, ey, 3.2], [mx, my, 2.5], [wx, wy, 3.2]].forEach(([jx, jy, jr]) => {
+          [[ex, ey], [mx, my], [wx, wy]].forEach(([jx, jy]) => {
             ctx.beginPath();
-            ctx.arc(jx, jy, jr, 0, Math.PI * 2);
+            ctx.arc(jx, jy, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
           });
 
@@ -3245,25 +3247,23 @@
           }
           ctx.stroke();
 
-          // Evenly spaced crisp bone midpoint particles (instantaneous, zero trailing smoke)
+          // Evenly spaced crisp bone midpoint particles (same uniform size)
           ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
           for (const [a, b] of HAND_BONES) {
             const ax = pts[a].x * W, ay = pts[a].y * H;
             const bx = pts[b].x * W, by = pts[b].y * H;
             ctx.beginPath();
-            ctx.arc((ax + bx) * 0.5, (ay + by) * 0.5, 1.35, 0, Math.PI * 2);
+            ctx.arc((ax + bx) * 0.5, (ay + by) * 0.5, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
           }
 
-          // 21 Sharp Solid Joint & Fingertip Particles (single white color, zero radial halo)
+          // 21 Sharp Solid Joint & Fingertip Particles (single white color, uniform size, zero radial halo)
           ctx.fillStyle = '#ffffff';
           for (let i = 0; i < 21; i++) {
             const jx = pts[i].x * W;
             const jy = pts[i].y * H;
-            const isTip = FINGERTIPS.includes(i);
-            const r = isTip ? 3.2 : 2.1;
             ctx.beginPath();
-            ctx.arc(jx, jy, r, 0, Math.PI * 2);
+            ctx.arc(jx, jy, PARTICLE_R, 0, Math.PI * 2);
             ctx.fill();
           }
 
@@ -3395,14 +3395,14 @@
             ctx.stroke();
             ctx.restore();
 
-            // Sample current-frame monochrome motion dots from camera video (no lingering trail)
+            // Sample current-frame monochrome motion dots from camera video (uniform 2px size, no lingering trail)
             this.sampleArmMotionParticles(cw, ch);
             if (this.motionDots.length > 0) {
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
               for (let i = 0; i < this.motionDots.length; i++) {
                 const d = this.motionDots[i];
                 ctx.beginPath();
-                ctx.arc(d.x, d.y, 1.5, 0, Math.PI * 2);
+                ctx.arc(d.x, d.y, 2, 0, Math.PI * 2);
                 ctx.fill();
               }
             }
