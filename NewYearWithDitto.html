@@ -883,10 +883,11 @@
     }
 
     .manual-swing-btn {
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
+      line-height: 1.25;
       background: linear-gradient(180deg, #ffe278 0%, #f5b336 100%);
       color: #211200;
       border: none;
@@ -898,6 +899,331 @@
 
     .manual-swing-btn:hover { filter: brightness(1.08); }
     .manual-swing-btn:active { transform: scale(0.94); }
+
+    /* ==========================================================================
+       5. Post-67 6.7s Photo Prompt, Countdown & Polaroid Instant Camera VFX
+       ========================================================================== */
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 16px;
+      background: rgba(9, 11, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+      color: #fff9ec;
+    }
+
+    .photo-overlay[hidden] {
+      display: none;
+    }
+
+    .photo-timer-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(248, 206, 70, 0.18);
+      border: 1px solid rgba(255, 224, 146, 0.65);
+      color: #ffe48d;
+      font-size: 16px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+    }
+
+    .photo-prompt-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #fff8e8;
+      max-width: 410px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .photo-timer-track {
+      width: min(260px, 80%);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .photo-timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f8ce46, #fff2b2);
+      transition: width 0.08s linear;
+    }
+
+    .photo-btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .photo-yes-btn {
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(180deg, #ffe580 0%, #f4b234 100%);
+      color: #1d1000;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(248, 206, 70, 0.42);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .photo-yes-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .photo-yes-btn:active { transform: scale(0.95); }
+
+    .photo-no-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 248, 232, 0.88);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .photo-no-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.48);
+    }
+
+    .photo-countdown-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      pointer-events: none;
+    }
+
+    .photo-countdown-hud[hidden] {
+      display: none;
+    }
+
+    .photo-countdown-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(12, 14, 22, 0.78);
+      border: 1px solid rgba(255, 224, 146, 0.48);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff6dc;
+      backdrop-filter: blur(8px);
+    }
+
+    .photo-countdown-num {
+      font-size: clamp(46px, 8vw, 66px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #fffdf4;
+      letter-spacing: -0.02em;
+      text-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.8),
+        0 0 24px rgba(248, 206, 70, 0.55);
+      line-height: 1;
+      transition: transform 0.12s ease;
+    }
+
+    .photo-countdown-num.tick {
+      transform: scale(1.16);
+      color: #ffe484;
+    }
+
+    .photo-countdown-bottom {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .photo-countdown-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    /* Fullscreen Instant Camera Flash */
+    #camera-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #fffdf6;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #camera-flash.flash {
+      animation: shutterFlash 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shutterFlash {
+      0%   { opacity: 0; }
+      10%  { opacity: 0.96; }
+      100% { opacity: 0; }
+    }
+
+    /* Polaroid Ejection & Developing Modal */
+    #polaroid-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      background: rgba(8, 10, 18, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      pointer-events: auto;
+    }
+
+    #polaroid-modal[hidden] {
+      display: none;
+    }
+
+    .polaroid-slot-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(330px, calc(100vw - 36px), calc(58vh * 0.818));
+    }
+
+    .polaroid-camera-slot {
+      width: 106%;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2a2d38 0%, #11131a 60%, #07080d 100%);
+      border: 1.5px solid rgba(255, 224, 146, 0.32);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.7),
+        inset 0 3px 6px rgba(0, 0, 0, 0.9);
+      position: relative;
+      z-index: 3;
+    }
+
+    .polaroid-camera-slot::after {
+      content: "";
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 3px;
+      height: 4px;
+      border-radius: 999px;
+      background: #020305;
+    }
+
+    .polaroid-eject-mask {
+      width: 100%;
+      overflow: hidden;
+      margin-top: -6px;
+      padding: 8px 10px 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .polaroid-card {
+      width: 100%;
+      border-radius: 4px;
+      background: #faf7f0;
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.68),
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(210, 200, 182, 0.55);
+      transform-origin: top center;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .polaroid-card.ejecting {
+      animation: polaroidEject 0.95s cubic-bezier(0.2, 0.9, 0.25, 1.04) forwards;
+    }
+
+    @keyframes polaroidEject {
+      0% {
+        transform: translateY(-102%) scale(0.95) rotate(0deg);
+        opacity: 0.75;
+      }
+      55% {
+        transform: translateY(4%) scale(1.01) rotate(-2.2deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) scale(1) rotate(-1.35deg);
+        opacity: 1;
+      }
+    }
+
+    .polaroid-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #141218;
+    }
+
+    .polaroid-img.developing {
+      animation: polaroidDevelop 2.15s cubic-bezier(0.22, 0.72, 0.28, 1) forwards;
+    }
+
+    @keyframes polaroidDevelop {
+      0% {
+        filter: brightness(0.16) contrast(0.72) sepia(0.82) saturate(0.4) blur(3px);
+      }
+      35% {
+        filter: brightness(0.55) contrast(0.88) sepia(0.45) saturate(0.75) blur(1.2px);
+      }
+      100% {
+        filter: brightness(1) contrast(1) sepia(0) saturate(1) blur(0px);
+      }
+    }
+
+    .polaroid-status {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffe8a3;
+      letter-spacing: 0.03em;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .polaroid-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     @media (max-width: 1080px) {
       .top-hud { width: min(500px, calc(100vw - 380px)); }
@@ -949,10 +1275,16 @@
       .milestone-toast.show {
         transform: translate(-50%, 0) scale(1);
       }
-      .scanner-viewport { height: clamp(146px, 24vh, 195px); }
+      .scanner-viewport { height: clamp(160px, 26vh, 210px); }
       .cta-hint { font-size: 11.5px; padding: 4px 10px; }
       #btn-start-67 { padding: 11px 26px; font-size: 20px; }
       .scanner-foot { flex-wrap: wrap; justify-content: center; }
+      .manual-swing-btn { white-space: normal; text-align: center; }
+      .photo-prompt-text { font-size: 12.5px; }
+    }
+
+    .scanner-foot[hidden] {
+      display: none;
     }
   </style>
 </head>
@@ -1061,6 +1393,7 @@
     <div id="celebrate-wrap" class="bottom-cta-wrap" hidden>
       <div class="celebrate-bar">
         <button id="btn-fireworks" class="cele-btn primary" type="button">🎆 施放跨年煙火</button>
+        <button id="btn-photo-open" class="cele-btn secondary" type="button">📸 與角色合照</button>
         <button id="btn-replay-67" class="cele-btn secondary" type="button">🔄 再玩一次 67</button>
       </div>
       <div id="celebrate-hint" class="cta-hint">🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！</div>
@@ -1082,13 +1415,60 @@
       <div class="scanner-viewport">
         <video id="webcam-video" playsinline muted autoplay></video>
         <canvas id="cam-canvas"></canvas>
+
+        <!-- Post-67 6.7s Decision Prompt Overlay -->
+        <div id="photo-prompt-overlay" class="photo-overlay" hidden>
+          <div class="photo-timer-badge">
+            <span>⏱</span>
+            <span id="photo-ask-sec">6.7</span><span>s</span>
+          </div>
+          <div id="photo-prompt-text" class="photo-prompt-text">你還有 6.7 秒可以思考，要不要和上面的百變怪合照？</div>
+          <div class="photo-timer-track">
+            <div id="photo-ask-fill" class="photo-timer-fill"></div>
+          </div>
+          <div class="photo-btn-row">
+            <button id="btn-photo-yes" class="photo-yes-btn" type="button">📸 是，我要合照！</button>
+            <button id="btn-photo-no" class="photo-no-btn" type="button">不用了</button>
+          </div>
+        </div>
+
+        <!-- 6.7s Photo Capture Countdown Overlay -->
+        <div id="photo-countdown-overlay" class="photo-countdown-hud" hidden>
+          <div id="photo-cd-label" class="photo-countdown-top">📸 擺好姿勢！6.7 秒後與百變怪合照…</div>
+          <div id="photo-cd-num" class="photo-countdown-num">6.7</div>
+          <div class="photo-countdown-bottom">
+            <div class="photo-countdown-bar">
+              <div id="photo-cd-fill" class="photo-timer-fill"></div>
+            </div>
+            <button id="btn-photo-cancel" class="photo-no-btn" type="button">取消</button>
+          </div>
+        </div>
       </div>
 
-      <div class="scanner-foot">
+      <div id="scanner-foot" class="scanner-foot">
         <div id="foot-tip" class="foot-tip">🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）</div>
-        <button id="btn-manual-swing" class="manual-swing-btn" type="button" title="無鏡頭時也可按空白鍵或點此擺動">⚡ 手動擺動 (Space)</button>
+        <button id="btn-manual-swing" class="manual-swing-btn" type="button" title="我不想67，點擊屏幕或按電腦Space擺動">我不想67・點擊屏幕或電腦Space</button>
       </div>
     </section>
+  </div>
+
+  <!-- Instant Camera Flash & Polaroid Photo Viewer Modal -->
+  <div id="camera-flash" aria-hidden="true"></div>
+  <div id="polaroid-modal" role="dialog" aria-modal="true" aria-label="2027 拍立得合照" hidden>
+    <div class="polaroid-slot-wrap">
+      <div class="polaroid-camera-slot" aria-hidden="true"></div>
+      <div class="polaroid-eject-mask">
+        <div id="polaroid-card" class="polaroid-card">
+          <img id="polaroid-img" class="polaroid-img" alt="2027 拍立得合照">
+        </div>
+      </div>
+    </div>
+    <div id="polaroid-status" class="polaroid-status">📸 拍立得顯影中… 已自動儲存 PNG！</div>
+    <div class="polaroid-actions">
+      <button id="btn-polaroid-download" class="cele-btn primary" type="button">💾 下載 PNG 照片</button>
+      <button id="btn-polaroid-retake" class="cele-btn secondary" type="button">📸 再拍一張 (6.7s)</button>
+      <button id="btn-polaroid-close" class="photo-no-btn" type="button">✕ 完成返回</button>
+    </div>
   </div>
 
   <script>
@@ -1118,6 +1498,7 @@
           start67: '開始 67',
           ctaHint: '點擊開啟 Webcam・雙手像 67 迷因上下擺動 67 下切換 2027！',
           btnFireworks: '🎆 施放跨年煙火',
+          btnPhotoOpen: '📸 與角色合照',
           btnReplay: '🔄 再玩一次 67',
           celebrateHint: '🎊 2026 → 2027 調換完成！祝你 2027 新年快樂！',
           scannerAria: 'Webcam 67 手臂與手掌粒子掃描',
@@ -1125,14 +1506,27 @@
           statusLive: '鏡頭掃描中 · 雙手交替上下擺動 6-7！',
           statusOptical: '鏡頭光流粒子模式 · 雙手交替上下擺動！',
           statusNoCam: '無鏡頭模式 · 點畫面或按空白鍵擺動',
+          statusPhotoAsk: '📸 67 完成！要和角色拍立得合照嗎？',
+          statusPhotoCount: '📸 擺好姿勢！6.7 秒後拍照…',
           camModeDim: '微光鏡頭',
           camModeHolo: '粒子全息',
           camModeTitle: '切換鏡頭背景顯示',
           closeCam: '✕ 關閉',
           closeCamTitle: '關閉鏡頭',
           footTip: '🙌 雙手掌心朝上，左右手臂交替上下擺動（6-7 手勢）',
-          manualSwing: '⚡ 手動擺動 (Space)',
-          manualSwingTitle: '無鏡頭時也可按空白鍵或點此擺動',
+          manualSwing: '我不想67・點擊屏幕或電腦Space',
+          manualSwingTitle: '我不想67，點擊屏幕或按電腦Space擺動',
+          photoPromptText: (sec, name) => `你還有 ${sec} 秒可以思考，要不要和上面的${name}合照？`,
+          photoYes: '📸 是，我要合照！',
+          photoNo: '不用了',
+          photoCdLabel: (sec, name) => `📸 擺好姿勢！${sec} 秒後與${name}合照…`,
+          photoCancel: '取消',
+          polaroidDeveloping: '📸 喀嚓！拍立得顯影中… 已自動儲存 PNG！',
+          polaroidReady: '✨ 顯影完成！合照已存成 PNG 檔',
+          polaroidDownload: '💾 下載 PNG 照片',
+          polaroidRetake: '📸 再拍一張 (6.7s)',
+          polaroidClose: '✕ 完成返回',
+          polaroidCaption: (name) => `New Year 2027 · with ${name}`,
           canvasTipCam: '舉起雙手手臂到鏡頭前，交替上下擺動 6-7！',
           canvasTipNoCam: '點擊畫面或按空白鍵，跟著粒子雙手擺動 67 下！',
           swipeRelease: (emoji, name) => `✨ 放開切換：${emoji} ${name}`,
@@ -1168,6 +1562,7 @@
           start67: 'Start 67',
           ctaHint: 'Open Webcam · Pump both arms like the 6-7 meme 67 times for 2027!',
           btnFireworks: '🎆 Launch Fireworks',
+          btnPhotoOpen: '📸 Take Photo',
           btnReplay: '🔄 Play 67 Again',
           celebrateHint: '🎊 2026 → 2027 Swap Complete! Happy New Year 2027!',
           scannerAria: 'Webcam 67 Arm and Palm Particle Scanner',
@@ -1175,14 +1570,27 @@
           statusLive: 'Camera live · Pump arms up & down (6-7)!',
           statusOptical: 'Optical motion mode · Pump arms 6-7!',
           statusNoCam: 'No-cam mode · Tap view or press Space',
+          statusPhotoAsk: '📸 67 Done! Take a Polaroid with the mascot?',
+          statusPhotoCount: '📸 Strike a pose! Snapping in 6.7s…',
           camModeDim: 'Dim Cam',
           camModeHolo: 'Hologram',
           camModeTitle: 'Toggle camera backdrop',
           closeCam: '✕ Close',
           closeCamTitle: 'Close camera',
           footTip: '🙌 Palms up, alternate arms up & down (6-7 gesture)',
-          manualSwing: '⚡ Swing 67 (Space)',
-          manualSwingTitle: 'Tap here or press Space when no camera is available',
+          manualSwing: "Skip 67 · Tap Screen or Press Space",
+          manualSwingTitle: 'Tap screen or press Space instead of 6-7',
+          photoPromptText: (sec, name) => `You have ${sec}s to decide — take a photo with ${name} above?`,
+          photoYes: '📸 Yes, take photo!',
+          photoNo: 'No thanks',
+          photoCdLabel: (sec, name) => `📸 Strike a pose! Snapping with ${name} in ${sec}s…`,
+          photoCancel: 'Cancel',
+          polaroidDeveloping: '📸 Click! Developing Polaroid… PNG saved!',
+          polaroidReady: '✨ Developed! Your Polaroid PNG is saved',
+          polaroidDownload: '💾 Download PNG',
+          polaroidRetake: '📸 Retake (6.7s)',
+          polaroidClose: '✕ Done',
+          polaroidCaption: (name) => `New Year 2027 · with ${name}`,
           canvasTipCam: 'Raise both arms in view & pump 6-7!',
           canvasTipNoCam: 'Tap here or press Space to pump 67 times!',
           swipeRelease: (emoji, name) => `✨ Release for ${emoji} ${name}`,
@@ -1323,12 +1731,13 @@
         swapped: false,
         muted: false,
         scannerOpen: false,
+        photoPhase: 'idle', // 'idle' | 'ask' | 'counting' | 'preview'
         camBackdrop: 'dim', // 'dim' | 'hologram'
         charIndex: 0, // 0: Ditto, 1: Chubby Raccoon, 2: Studio Tabby Cat
         charSlideOffset: 0, // spring slide-in X offset in pixels
         dragOffsetX: 0, // live horizontal drag parallax offset
         dragProgress: 0, // 0..1 visual cue during horizontal swipe
-        dragDir: 0, // +1 right-swipe (next), -1 left-swipe (prev)
+        dragDir: 0, // +1 right-swipe (prev), -1 left-swipe (next)
         lastSwitchTime: 0,
         suppressSwingUntil: 0,
         dittoCenterYFrac: 0.52,
@@ -1357,11 +1766,24 @@
         return gameState.lang === 'en' ? ch.nameEn : ch.nameZh;
       }
 
+      function getCharShortName(ch) {
+        if (!ch) return gameState.lang === 'en' ? 'Ditto' : '百變怪';
+        if (gameState.lang === 'en') {
+          if (ch.id === 'ditto') return 'Ditto';
+          if (ch.id === 'raccoon') return 'the Raccoon';
+          return 'the Cat';
+        }
+        if (ch.id === 'ditto') return '百變怪';
+        if (ch.id === 'raccoon') return '浣熊';
+        return '貓';
+      }
+
       /* ======================================================================
          DOM REFERENCES
          ====================================================================== */
       const el = {
         intro: document.getElementById('studio-intro'),
+        studioTabby: document.querySelector('.studio-tabby'),
         btnLangIntro: document.getElementById('btn-lang-intro'),
         skipIntro: document.getElementById('skip-intro'),
         skipIntroLabel: document.getElementById('skip-intro-label'),
@@ -1392,9 +1814,11 @@
         ctaHint: document.getElementById('cta-hint'),
         celebrateWrap: document.getElementById('celebrate-wrap'),
         btnFireworks: document.getElementById('btn-fireworks'),
+        btnPhotoOpen: document.getElementById('btn-photo-open'),
         btnReplay67: document.getElementById('btn-replay-67'),
         celebrateHint: document.getElementById('celebrate-hint'),
         scannerDock: document.getElementById('scanner-dock'),
+        scannerFoot: document.getElementById('scanner-foot'),
         statusDot: document.getElementById('status-dot'),
         scannerStatus: document.getElementById('scanner-status'),
         btnCamMode: document.getElementById('btn-cam-mode'),
@@ -1402,7 +1826,26 @@
         footTip: document.getElementById('foot-tip'),
         btnManualSwing: document.getElementById('btn-manual-swing'),
         webcamVideo: document.getElementById('webcam-video'),
-        camCanvas: document.getElementById('cam-canvas')
+        camCanvas: document.getElementById('cam-canvas'),
+        photoPromptOverlay: document.getElementById('photo-prompt-overlay'),
+        photoAskSec: document.getElementById('photo-ask-sec'),
+        photoPromptText: document.getElementById('photo-prompt-text'),
+        photoAskFill: document.getElementById('photo-ask-fill'),
+        btnPhotoYes: document.getElementById('btn-photo-yes'),
+        btnPhotoNo: document.getElementById('btn-photo-no'),
+        photoCountdownOverlay: document.getElementById('photo-countdown-overlay'),
+        photoCdLabel: document.getElementById('photo-cd-label'),
+        photoCdNum: document.getElementById('photo-cd-num'),
+        photoCdFill: document.getElementById('photo-cd-fill'),
+        btnPhotoCancel: document.getElementById('btn-photo-cancel'),
+        cameraFlash: document.getElementById('camera-flash'),
+        polaroidModal: document.getElementById('polaroid-modal'),
+        polaroidCard: document.getElementById('polaroid-card'),
+        polaroidImg: document.getElementById('polaroid-img'),
+        polaroidStatus: document.getElementById('polaroid-status'),
+        btnPolaroidDownload: document.getElementById('btn-polaroid-download'),
+        btnPolaroidRetake: document.getElementById('btn-polaroid-retake'),
+        btnPolaroidClose: document.getElementById('btn-polaroid-close')
       };
 
       /* ======================================================================
@@ -1654,6 +2097,97 @@
           osc.start(now + i * 0.055);
           osc.stop(now + i * 0.055 + 0.24);
         });
+      }
+
+      function playCountdownBeep(isFinal = false) {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(isFinal ? 1318.5 : 880, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      // Authentic mechanical camera shutter "喀嚓!" + Polaroid instant-film ejection motor whir
+      function playCameraShutterSound() {
+        if (gameState.muted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const makeClick = (offset, filterFreq, toneFreq, vol) => {
+          // Crisp filtered white-noise mechanical blade snap
+          const dur = 0.055;
+          const len = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(filterFreq, now + offset);
+          filt.Q.setValueAtTime(1.4, now + offset);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(vol, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+          src.connect(filt);
+          filt.connect(g);
+          g.connect(ctx.destination);
+          src.start(now + offset);
+          src.stop(now + offset + dur + 0.01);
+
+          // Metallic shutter latch ping
+          const osc = ctx.createOscillator();
+          const og = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(toneFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(toneFreq * 0.36, now + offset + 0.032);
+          og.gain.setValueAtTime(vol * 0.45, now + offset);
+          og.gain.exponentialRampToValueAtTime(0.0008, now + offset + 0.036);
+          osc.connect(og);
+          og.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.042);
+        };
+
+        // Two-part mechanical "喀-嚓!" shutter release
+        makeClick(0.0, 3200, 2350, 0.42);
+        makeClick(0.062, 2200, 1620, 0.36);
+
+        // Soft Polaroid instant-film ejection motor whir (0.14s -> 0.88s)
+        const whirStart = now + 0.14;
+        const whirDur = 0.72;
+        const motor = ctx.createOscillator();
+        const motorFilter = ctx.createBiquadFilter();
+        const motorGain = ctx.createGain();
+        motor.type = 'sawtooth';
+        motor.frequency.setValueAtTime(118, whirStart);
+        motor.frequency.linearRampToValueAtTime(148, whirStart + 0.16);
+        motor.frequency.linearRampToValueAtTime(132, whirStart + whirDur);
+        motorFilter.type = 'bandpass';
+        motorFilter.frequency.setValueAtTime(520, whirStart);
+        motorFilter.Q.setValueAtTime(2.6, whirStart);
+        motorGain.gain.setValueAtTime(0.0001, whirStart);
+        motorGain.gain.linearRampToValueAtTime(0.065, whirStart + 0.06);
+        motorGain.gain.setValueAtTime(0.06, whirStart + whirDur - 0.12);
+        motorGain.gain.exponentialRampToValueAtTime(0.0005, whirStart + whirDur);
+        motor.connect(motorFilter);
+        motorFilter.connect(motorGain);
+        motorGain.connect(ctx.destination);
+        motor.start(whirStart);
+        motor.stop(whirStart + whirDur + 0.02);
       }
 
       /* ======================================================================
@@ -2624,11 +3158,9 @@
       function onSwapFinishedUI() {
         updateCounterUI(true);
         showMilestoneToast(t('toastSwapDone'));
-        if (gameState.scannerOpen) {
-          closeWebcamScanner();
-        }
         el.bottomCtaWrap.hidden = true;
-        el.celebrateWrap.hidden = false;
+        el.celebrateWrap.hidden = true;
+        startPhotoPrompt();
       }
 
       function registerSwingRep(side) {
@@ -2660,6 +3192,8 @@
       }
 
       function reset67Game() {
+        cancelPhotoFlow(false);
+        closePolaroidModal(false);
         gameState.reps = 0;
         gameState.completed = false;
         gameState.swapped = false;
@@ -3364,8 +3898,9 @@
             this.lastTime = now;
             this.clock += dt;
 
-            // Send webcam frame to MediaPipe Hands asynchronously
-            if (this.camReady && this.mpReady && this.mpHands && this.video.readyState >= 2 && !this.busyFrame) {
+            // Send webcam frame to MediaPipe Hands asynchronously (paused during photo booth mode for max FPS)
+            const inPhotoMode = gameState.photoPhase === 'ask' || gameState.photoPhase === 'counting';
+            if (!inPhotoMode && this.camReady && this.mpReady && this.mpHands && this.video.readyState >= 2 && !this.busyFrame) {
               this.busyFrame = true;
               try {
                 await this.mpHands.send({ image: this.video });
@@ -3394,6 +3929,39 @@
             const cw = rect.width;
             const ch = rect.height;
             ctx.clearRect(0, 0, cw, ch);
+
+            // PHOTO BOOTH LIVE VIEWFINDER MODE: clean bright mirrored webcam + active mascot preview!
+            if (inPhotoMode) {
+              if (this.camReady && this.video.readyState >= 2) {
+                ctx.save();
+                ctx.translate(cw, 0);
+                ctx.scale(-1, 1);
+                const vw = this.video.videoWidth || 640;
+                const vh = this.video.videoHeight || 480;
+                const sc = Math.max(cw / vw, ch / vh);
+                ctx.drawImage(this.video, (cw - vw * sc) * 0.5, (ch - vh * sc) * 0.5, vw * sc, vh * sc);
+                ctx.restore();
+              } else {
+                // Graceful no-camera live stage preview backdrop
+                ctx.save();
+                const sc = Math.max(cw / Math.max(1, el.stageCanvas.width), ch / Math.max(1, el.stageCanvas.height));
+                const dw = el.stageCanvas.width * sc;
+                const dh = el.stageCanvas.height * sc;
+                ctx.drawImage(el.stageCanvas, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+                ctx.fillStyle = 'rgba(10, 12, 22, 0.25)';
+                ctx.fillRect(0, 0, cw, ch);
+                ctx.restore();
+              }
+
+              // Preview the active pixel mascot peeking into bottom-left corner so user can align their pose!
+              if (gameState.photoPhase === 'counting') {
+                drawPhotoMascotBadge(ctx, cw, ch, 0.30);
+              }
+
+              ctx.restore();
+              this.rafId = requestAnimationFrame(loop);
+              return;
+            }
 
             // 1. Dimmed webcam backdrop or deep midnight slate (matching Christmas Tree v3 #handHud)
             if (this.camReady && this.video.readyState >= 2 && gameState.camBackdrop === 'dim') {
@@ -3468,20 +4036,393 @@
 
       const scanner = new SixSevenParticleScanner(el.webcamVideo, el.camCanvas);
 
+      /* ======================================================================
+         PHASE 4: POST-67 6.7s PHOTO BOOTH, SHUTTER VFX & POLAROID PNG EXPORTER
+         ====================================================================== */
+      const PHOTO_TIMER_SEC = 6.7;
+      let photoRafId = 0;
+      let photoDeadline = 0;
+      let photoLastWholeSec = -1;
+      let polaroidDevelopTimer = null;
+      let lastPolaroidDataUrl = '';
+      let lastPolaroidFilename = 'NewYearWithDitto-2027.png';
+
+      // Draw crisp active pixel mascot (Ditto / Raccoon / Tabby) holding 2027 in bottom-left of photo frame
+      function drawPhotoMascotBadge(ctx, frameW, frameH, widthFrac = 0.32) {
+        const ch = stage.getActiveChar();
+        const sprite = stage.getActiveSprite();
+        if (!sprite || !ch) return;
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        const targetW = frameW * widthFrac;
+        const px = targetW / ch.fw;
+        const unitPx = px * ch.unitMult;
+        const drawW = ch.fw * px;
+        const drawH = ch.fh * px;
+        const padX = frameW * 0.078;
+        const padY = frameH * 0.028;
+        const ox = Math.round(padX + unitPx * 1.4);
+        const oy = Math.round(frameH - drawH - padY);
+        const frameIdx = stage.protagonist.animationFrame % 4;
+
+        // Subtle grounded shadow
+        ctx.fillStyle = 'rgba(12, 8, 20, 0.34)';
+        ctx.beginPath();
+        ctx.ellipse(ox + drawW * 0.5, oy + drawH * 0.94, drawW * 0.44, drawH * 0.10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp pixel mascot frame
+        ctx.drawImage(sprite, frameIdx * ch.fw, 0, ch.fw, ch.fh, ox, oy, drawW, drawH);
+
+        // Digit '7' on left hand & '6' on right hand (post-swap 2027 celebration pose!)
+        const anc = ch.anchors[frameIdx];
+        const cell = px * ch.digitCellRatio * 0.88;
+        const lx = ox + anc.L.cx * px;
+        const ly = oy + anc.L.cy * px;
+        const rx = ox + anc.R.cx * px;
+        const ry = oy + anc.R.cy * px;
+        stage.drawBlockDigit(ctx, '7', lx, ly, cell, '#ffe86e', { glow: null });
+        stage.drawBlockDigit(ctx, '6', rx, ry, cell, '#d9b8ff', { glow: null });
+        ctx.restore();
+      }
+
+      function refreshPhotoOverlaysText(remSec = PHOTO_TIMER_SEC) {
+        const ch = stage.getActiveChar();
+        const shortName = getCharShortName(ch);
+        const secStr = Math.max(0, remSec).toFixed(1);
+        el.photoAskSec.textContent = secStr;
+        el.photoPromptText.textContent = t('photoPromptText', secStr, shortName);
+        el.btnPhotoYes.textContent = t('photoYes');
+        el.btnPhotoNo.textContent = t('photoNo');
+        el.photoCdNum.textContent = secStr;
+        el.photoCdLabel.textContent = t('photoCdLabel', secStr, shortName);
+        el.btnPhotoCancel.textContent = t('photoCancel');
+        el.btnPolaroidDownload.textContent = t('polaroidDownload');
+        el.btnPolaroidRetake.textContent = t('polaroidRetake');
+        el.btnPolaroidClose.textContent = t('polaroidClose');
+      }
+
+      function stopPhotoTimer() {
+        if (photoRafId) {
+          cancelAnimationFrame(photoRafId);
+          photoRafId = 0;
+        }
+      }
+
+      function cancelPhotoFlow(showCelebrate = true) {
+        stopPhotoTimer();
+        gameState.photoPhase = 'idle';
+        el.photoPromptOverlay.hidden = true;
+        el.photoCountdownOverlay.hidden = true;
+        el.scannerFoot.hidden = false;
+        if (showCelebrate && gameState.completed) {
+          closeWebcamScanner();
+          el.celebrateWrap.hidden = false;
+        }
+      }
+
+      function startPhotoPrompt() {
+        stopPhotoTimer();
+        closePolaroidModal(false);
+        gameState.photoPhase = 'ask';
+        el.bottomCtaWrap.hidden = true;
+        el.celebrateWrap.hidden = true;
+        el.scannerFoot.hidden = true;
+        el.photoCountdownOverlay.hidden = true;
+        el.photoPromptOverlay.hidden = false;
+
+        // Ensure webcam scanner dock stays open
+        if (!gameState.scannerOpen) {
+          gameState.scannerOpen = true;
+          el.scannerDock.hidden = false;
+          scanner.start();
+        }
+        scanner.setStatus('live', 'statusPhotoAsk');
+
+        photoDeadline = performance.now() + PHOTO_TIMER_SEC * 1000;
+        refreshPhotoOverlaysText(PHOTO_TIMER_SEC);
+        el.photoAskFill.style.width = '100%';
+
+        const tickAsk = (now) => {
+          if (gameState.photoPhase !== 'ask') return;
+          const rem = Math.max(0, (photoDeadline - now) / 1000);
+          const pct = Math.max(0, Math.min(100, (rem / PHOTO_TIMER_SEC) * 100));
+          refreshPhotoOverlaysText(rem);
+          el.photoAskFill.style.width = pct.toFixed(1) + '%';
+          if (rem <= 0) {
+            cancelPhotoFlow(true);
+            return;
+          }
+          photoRafId = requestAnimationFrame(tickAsk);
+        };
+        photoRafId = requestAnimationFrame(tickAsk);
+      }
+
+      function startPhotoCaptureCountdown() {
+        stopPhotoTimer();
+        closePolaroidModal(false);
+        ensureAudioCtx();
+        gameState.photoPhase = 'counting';
+        el.bottomCtaWrap.hidden = true;
+        el.celebrateWrap.hidden = true;
+        el.scannerFoot.hidden = true;
+        el.photoPromptOverlay.hidden = true;
+        el.photoCountdownOverlay.hidden = false;
+
+        if (!gameState.scannerOpen) {
+          gameState.scannerOpen = true;
+          el.scannerDock.hidden = false;
+          scanner.start();
+        }
+        scanner.setStatus('live', 'statusPhotoCount');
+
+        photoDeadline = performance.now() + PHOTO_TIMER_SEC * 1000;
+        photoLastWholeSec = Math.ceil(PHOTO_TIMER_SEC);
+        refreshPhotoOverlaysText(PHOTO_TIMER_SEC);
+        el.photoCdFill.style.width = '100%';
+
+        const tickCount = (now) => {
+          if (gameState.photoPhase !== 'counting') return;
+          const rem = Math.max(0, (photoDeadline - now) / 1000);
+          const pct = Math.max(0, Math.min(100, (rem / PHOTO_TIMER_SEC) * 100));
+          refreshPhotoOverlaysText(rem);
+          el.photoCdFill.style.width = pct.toFixed(1) + '%';
+
+          const whole = Math.ceil(rem);
+          if (whole < photoLastWholeSec && whole >= 1 && whole <= 3) {
+            photoLastWholeSec = whole;
+            playCountdownBeep(whole === 1);
+            el.photoCdNum.classList.add('tick');
+            setTimeout(() => el.photoCdNum.classList.remove('tick'), 180);
+          }
+
+          if (rem <= 0) {
+            capturePolaroidPhoto();
+            return;
+          }
+          photoRafId = requestAnimationFrame(tickCount);
+        };
+        photoRafId = requestAnimationFrame(tickCount);
+      }
+
+      // Compose hi-res 1080x1320 Polaroid PNG with mirrored webcam, active mascot + 2027,
+      // and subtle opening orange tabby cat + AWS watermark in the bottom-right corner!
+      function composePolaroidPNG() {
+        const PW = 1080;
+        const PH = 1320;
+        const PAD = 68;
+        const PHOTO_SIZE = PW - PAD * 2; // 944x944 square Polaroid frame
+
+        const out = document.createElement('canvas');
+        out.width = PW;
+        out.height = PH;
+        const ctx = out.getContext('2d');
+
+        // 1. Classic warm matte Polaroid paper card
+        const paper = ctx.createLinearGradient(0, 0, 0, PH);
+        paper.addColorStop(0, '#fcfaf4');
+        paper.addColorStop(0.65, '#f7f3e9');
+        paper.addColorStop(1, '#efe9db');
+        ctx.fillStyle = paper;
+        ctx.fillRect(0, 0, PW, PH);
+
+        // Delicate recessed inner border around photo window
+        ctx.fillStyle = '#ddd4c2';
+        ctx.fillRect(PAD - 3, PAD - 3, PHOTO_SIZE + 6, PHOTO_SIZE + 6);
+
+        // 2. Square instant-film photo window (mirrored webcam or festive stage fallback)
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(PAD, PAD, PHOTO_SIZE, PHOTO_SIZE);
+        ctx.clip();
+
+        if (scanner.camReady && el.webcamVideo.readyState >= 2 && el.webcamVideo.videoWidth > 0) {
+          const vw = el.webcamVideo.videoWidth;
+          const vh = el.webcamVideo.videoHeight;
+          const sc = Math.max(PHOTO_SIZE / vw, PHOTO_SIZE / vh);
+          const dw = vw * sc;
+          const dh = vh * sc;
+          ctx.save();
+          ctx.translate(PAD + PHOTO_SIZE, PAD);
+          ctx.scale(-1, 1);
+          ctx.drawImage(el.webcamVideo, (PHOTO_SIZE - dw) * 0.5, (PHOTO_SIZE - dh) * 0.5, dw, dh);
+          ctx.restore();
+        } else {
+          // Fallback when user has no webcam: capture crisp live Conga 2027 stage
+          const sw = Math.max(1, el.stageCanvas.width);
+          const sh = Math.max(1, el.stageCanvas.height);
+          const sc = Math.max(PHOTO_SIZE / sw, PHOTO_SIZE / sh);
+          const dw = sw * sc;
+          const dh = sh * sc;
+          ctx.drawImage(el.stageCanvas, PAD + (PHOTO_SIZE - dw) * 0.5, PAD + (PHOTO_SIZE - dh) * 0.5, dw, dh);
+        }
+
+        // Subtle warm instant-film tone + soft corner vignette
+        ctx.fillStyle = 'rgba(255, 240, 212, 0.06)';
+        ctx.fillRect(PAD, PAD, PHOTO_SIZE, PHOTO_SIZE);
+        const vig = ctx.createRadialGradient(
+          PAD + PHOTO_SIZE * 0.5, PAD + PHOTO_SIZE * 0.5, PHOTO_SIZE * 0.34,
+          PAD + PHOTO_SIZE * 0.5, PAD + PHOTO_SIZE * 0.5, PHOTO_SIZE * 0.72
+        );
+        vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        vig.addColorStop(1, 'rgba(18, 12, 22, 0.22)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(PAD, PAD, PHOTO_SIZE, PHOTO_SIZE);
+
+        // Festive top 2027 ribbon inside photo window (keeps center face completely unobstructed)
+        ctx.save();
+        ctx.font = '900 34px system-ui, "PingFang TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = 'rgba(24, 14, 36, 0.82)';
+        ctx.strokeText('✨ HAPPY NEW YEAR 2027 ✨', PAD + PHOTO_SIZE * 0.5, PAD + 48);
+        ctx.fillStyle = '#ffe985';
+        ctx.fillText('✨ HAPPY NEW YEAR 2027 ✨', PAD + PHOTO_SIZE * 0.5, PAD + 48);
+        ctx.restore();
+
+        // Active pixel mascot (Ditto / Raccoon / Tabby) holding 2027 in bottom-left of photo
+        ctx.save();
+        ctx.translate(PAD, PAD);
+        drawPhotoMascotBadge(ctx, PHOTO_SIZE, PHOTO_SIZE, 0.34);
+        ctx.restore();
+
+        ctx.restore(); // end photo window clip
+
+        // 3. Polaroid bottom chin caption (left-aligned)
+        const ch = stage.getActiveChar();
+        const chName = getCharName(ch);
+        ctx.save();
+        ctx.fillStyle = '#2d2520';
+        ctx.font = '800 36px "Noto Sans TC", "PingFang TC", system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(t('polaroidCaption', chName), PAD + 4, PAD + PHOTO_SIZE + 124);
+
+        ctx.fillStyle = 'rgba(56, 46, 38, 0.56)';
+        ctx.font = '700 22px system-ui, "PingFang TC", sans-serif';
+        ctx.fillText('2026 → 2027 · New Year With Ditto', PAD + 4, PAD + PHOTO_SIZE + 168);
+        ctx.restore();
+
+        // 4. Subtle bottom-right watermark: Opening Orange Tabby Cat + "AWS" (淺淺的就好!)
+        ctx.save();
+        const wmRight = PW - PAD;
+        const wmBottom = PH - 42;
+        ctx.font = '800 26px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = 'rgba(66, 52, 42, 0.28)';
+        const awsLabel = 'AWS';
+        const awsW = ctx.measureText(awsLabel).width;
+        ctx.fillText(awsLabel, wmRight, wmBottom - 8);
+
+        if (el.studioTabby && el.studioTabby.complete && el.studioTabby.naturalWidth > 0) {
+          const catH = 54;
+          const catW = Math.round(catH * (el.studioTabby.naturalWidth / el.studioTabby.naturalHeight));
+          ctx.globalAlpha = 0.26;
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(el.studioTabby, wmRight - awsW - catW - 10, wmBottom - catH + 2, catW, catH);
+        }
+        ctx.restore();
+
+        return out;
+      }
+
+      function triggerPolaroidDownload(dataUrl, filename) {
+        try {
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (err) {
+          console.warn('Auto PNG download skipped:', err);
+        }
+      }
+
+      function closePolaroidModal(showCelebrate = true) {
+        if (polaroidDevelopTimer) {
+          clearTimeout(polaroidDevelopTimer);
+          polaroidDevelopTimer = null;
+        }
+        el.polaroidModal.hidden = true;
+        if (gameState.photoPhase === 'preview') {
+          gameState.photoPhase = 'idle';
+        }
+        if (showCelebrate && gameState.completed) {
+          closeWebcamScanner();
+          el.celebrateWrap.hidden = false;
+        }
+      }
+
+      function capturePolaroidPhoto() {
+        stopPhotoTimer();
+        gameState.photoPhase = 'preview';
+        el.photoPromptOverlay.hidden = true;
+        el.photoCountdownOverlay.hidden = true;
+
+        // 1. Mechanical "喀嚓!" shutter sound + Polaroid motor ejection sound
+        playCameraShutterSound();
+
+        // 2. Full-screen bright instant-camera flash
+        el.cameraFlash.classList.remove('flash');
+        void el.cameraFlash.offsetWidth;
+        el.cameraFlash.classList.add('flash');
+
+        // 3. Compose crisp Polaroid PNG & auto-download immediately
+        const polaroidCanvas = composePolaroidPNG();
+        const ch = stage.getActiveChar();
+        lastPolaroidDataUrl = polaroidCanvas.toDataURL('image/png');
+        lastPolaroidFilename = `NewYearWithDitto-2027-${ch.id}.png`;
+        triggerPolaroidDownload(lastPolaroidDataUrl, lastPolaroidFilename);
+
+        // 4. Present Polaroid ejection + chemical developing animation modal
+        el.polaroidImg.src = lastPolaroidDataUrl;
+        el.polaroidStatus.textContent = t('polaroidDeveloping');
+        refreshPhotoOverlaysText(0);
+
+        el.polaroidCard.classList.remove('ejecting');
+        el.polaroidImg.classList.remove('developing');
+        el.polaroidModal.hidden = false;
+        void el.polaroidCard.offsetWidth;
+        el.polaroidCard.classList.add('ejecting');
+        el.polaroidImg.classList.add('developing');
+
+        if (polaroidDevelopTimer) clearTimeout(polaroidDevelopTimer);
+        polaroidDevelopTimer = setTimeout(() => {
+          el.polaroidStatus.textContent = t('polaroidReady');
+        }, 2200);
+      }
+
       function openWebcamScanner() {
         if (gameState.completed) return;
         gameState.scannerOpen = true;
+        gameState.photoPhase = 'idle';
+        el.photoPromptOverlay.hidden = true;
+        el.photoCountdownOverlay.hidden = true;
+        el.scannerFoot.hidden = false;
         el.bottomCtaWrap.hidden = true;
         el.scannerDock.hidden = false;
         scanner.start();
       }
 
       function closeWebcamScanner() {
+        stopPhotoTimer();
         gameState.scannerOpen = false;
+        if (gameState.photoPhase !== 'preview') {
+          gameState.photoPhase = 'idle';
+        }
+        el.photoPromptOverlay.hidden = true;
+        el.photoCountdownOverlay.hidden = true;
+        el.scannerFoot.hidden = false;
         scanner.stop();
         el.scannerDock.hidden = true;
         if (!gameState.completed) {
           el.bottomCtaWrap.hidden = false;
+        } else if (el.polaroidModal.hidden) {
+          el.celebrateWrap.hidden = false;
         }
       }
 
@@ -3509,6 +4450,7 @@
         el.btnStart67Label.textContent = t('start67');
         el.ctaHint.textContent = t('ctaHint');
         el.btnFireworks.textContent = t('btnFireworks');
+        if (el.btnPhotoOpen) el.btnPhotoOpen.textContent = t('btnPhotoOpen');
         el.btnReplay67.textContent = t('btnReplay');
         el.celebrateHint.textContent = t('celebrateHint');
 
@@ -3524,6 +4466,11 @@
         updateCharacterBadgeUI(false);
         updateCounterUI(false);
         scanner.refreshStatus();
+        refreshPhotoOverlaysText(
+          (gameState.photoPhase === 'ask' || gameState.photoPhase === 'counting')
+            ? Math.max(0, (photoDeadline - performance.now()) / 1000)
+            : PHOTO_TIMER_SEC
+        );
 
         if (showToast && gameState.started) {
           showMilestoneToast(t('toastLang'));
@@ -3552,6 +4499,9 @@
           d.style.background = i === gameState.charIndex ? ch.accent : '';
           d.style.boxShadow = i === gameState.charIndex ? `0 0 8px ${ch.accent}` : '';
         });
+        if (gameState.photoPhase === 'ask' || gameState.photoPhase === 'counting') {
+          refreshPhotoOverlaysText(Math.max(0, (photoDeadline - performance.now()) / 1000));
+        }
         if (pop) {
           el.charBadge.classList.remove('pop');
           void el.charBadge.offsetWidth;
@@ -3714,14 +4664,58 @@
         el.btnCamMode.classList.toggle('active', gameState.camBackdrop === 'hologram');
       });
 
-      // Prevent pointerdown inside scanner dock from ever bubbling to stage swipe
+      // Photo booth & Polaroid modal controls
+      el.btnPhotoYes.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startPhotoCaptureCountdown();
+      });
+
+      el.btnPhotoNo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cancelPhotoFlow(true);
+      });
+
+      el.btnPhotoCancel.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cancelPhotoFlow(true);
+      });
+
+      if (el.btnPhotoOpen) {
+        el.btnPhotoOpen.addEventListener('click', (e) => {
+          e.stopPropagation();
+          ensureAudioCtx();
+          startPhotoCaptureCountdown();
+        });
+      }
+
+      el.btnPolaroidDownload.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (lastPolaroidDataUrl) {
+          triggerPolaroidDownload(lastPolaroidDataUrl, lastPolaroidFilename);
+        }
+      });
+
+      el.btnPolaroidRetake.addEventListener('click', (e) => {
+        e.stopPropagation();
+        startPhotoCaptureCountdown();
+      });
+
+      el.btnPolaroidClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closePolaroidModal(true);
+      });
+
+      // Prevent pointerdown inside scanner dock or Polaroid modal from ever bubbling to stage swipe
       el.scannerDock.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      el.polaroidModal.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
       });
 
       el.btnManualSwing.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (performance.now() < gameState.suppressSwingUntil) return;
+        if (gameState.photoPhase !== 'idle' || performance.now() < gameState.suppressSwingUntil) return;
         ensureAudioCtx();
         scanner.triggerManualSwing();
       });
@@ -3730,6 +4724,7 @@
       const camTap = { active: false, id: null, x: 0, y: 0 };
       el.camCanvas.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
+        if (gameState.photoPhase !== 'idle') return;
         camTap.active = true;
         camTap.id = e.pointerId;
         camTap.x = e.clientX;
@@ -3740,7 +4735,7 @@
         if (!camTap.active || e.pointerId !== camTap.id) return;
         camTap.active = false;
         const dist = Math.hypot(e.clientX - camTap.x, e.clientY - camTap.y);
-        if (dist <= 20 && performance.now() >= gameState.suppressSwingUntil) {
+        if (dist <= 20 && gameState.photoPhase === 'idle' && performance.now() >= gameState.suppressSwingUntil) {
           ensureAudioCtx();
           scanner.triggerManualSwing();
         }
@@ -3751,7 +4746,7 @@
 
       // Keyboard Spacebar shortcut for manual swing when scanner is open
       window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' && gameState.started && gameState.scannerOpen && !gameState.completed) {
+        if (e.code === 'Space' && gameState.started && gameState.scannerOpen && !gameState.completed && gameState.photoPhase === 'idle') {
           e.preventDefault();
           if (performance.now() < gameState.suppressSwingUntil) return;
           ensureAudioCtx();
