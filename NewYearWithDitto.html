@@ -1503,7 +1503,7 @@
         </div>
       </div>
     </div>
-    <div id="polaroid-status" class="polaroid-status">📸 拍立得顯影中… 已自動儲存 PNG！</div>
+    <div id="polaroid-status" class="polaroid-status">📸 喀嚓！拍立得顯影中…</div>
     <div class="polaroid-actions">
       <button id="btn-polaroid-download" class="cele-btn primary" type="button">💾 下載 PNG 照片</button>
       <button id="btn-polaroid-retake" class="cele-btn secondary" type="button">📸 再拍一張 (6.7s)</button>
@@ -1546,7 +1546,7 @@
           statusLive: '鏡頭掃描中 · 雙手交替上下擺動 6-7！',
           statusOptical: '鏡頭光流粒子模式 · 雙手交替上下擺動！',
           statusNoCam: '無鏡頭模式 · 點畫面或按空白鍵擺動',
-          statusLineNoCam: 'LINE手機使用者請複製連結到其他瀏覽網頁(Google、Safari、Chrome)進行遊玩',
+          statusLineNoCam: 'LINE手機使用者請複製連結到其他瀏覽網頁(Google、Safari、Chrome)進行遊玩 ⚠️⚠️⚠️',
           copyLink: '📋 複製連結',
           copiedLink: '✅ 已複製',
           toastCopiedLink: '📋 已複製連結！請貼到 Safari / Chrome / Google 開啟',
@@ -1565,8 +1565,9 @@
           photoNo: '不用了',
           photoCdLabel: (sec, name) => `📸 擺好姿勢！${sec} 秒後與${name}合照…`,
           photoCancel: '取消',
-          polaroidDeveloping: '📸 喀嚓！拍立得顯影中… 已自動儲存 PNG！',
-          polaroidReady: '✨ 顯影完成！合照已存成 PNG 檔',
+          polaroidDeveloping: '📸 喀嚓！拍立得顯影中…',
+          polaroidReady: '✨ 顯影完成！喜歡的話請點下方按鈕下載 PNG',
+          polaroidDownloaded: '✅ 已開始下載 PNG 照片！',
           polaroidDownload: '💾 下載 PNG 照片',
           polaroidRetake: '📸 再拍一張 (6.7s)',
           polaroidClose: '✕ 完成返回',
@@ -1614,7 +1615,7 @@
           statusLive: 'Camera live · Pump arms up & down (6-7)!',
           statusOptical: 'Optical motion mode · Pump arms 6-7!',
           statusNoCam: 'No-cam mode · Tap view or press Space',
-          statusLineNoCam: 'LINE mobile users: please copy link and open in Google, Safari, or Chrome',
+          statusLineNoCam: 'LINE mobile users: please copy link and open in Google, Safari, or Chrome ⚠️⚠️⚠️',
           copyLink: '📋 Copy Link',
           copiedLink: '✅ Copied',
           toastCopiedLink: '📋 Link copied! Paste it into Safari, Chrome, or Google browser',
@@ -1633,8 +1634,9 @@
           photoNo: 'No thanks',
           photoCdLabel: (sec, name) => `📸 Strike a pose! Snapping with ${name} in ${sec}s…`,
           photoCancel: 'Cancel',
-          polaroidDeveloping: '📸 Click! Developing Polaroid… PNG saved!',
-          polaroidReady: '✨ Developed! Your Polaroid PNG is saved',
+          polaroidDeveloping: '📸 Click! Developing Polaroid…',
+          polaroidReady: '✨ Developed! Tap below to download PNG or retake',
+          polaroidDownloaded: '✅ PNG download started!',
           polaroidDownload: '💾 Download PNG',
           polaroidRetake: '📸 Retake (6.7s)',
           polaroidClose: '✕ Done',
@@ -4475,12 +4477,11 @@
         void el.cameraFlash.offsetWidth;
         el.cameraFlash.classList.add('flash');
 
-        // 3. Compose crisp Polaroid PNG & auto-download immediately
+        // 3. Compose crisp Polaroid PNG (only downloaded when player clicks Download PNG)
         const polaroidCanvas = composePolaroidPNG();
         const ch = stage.getActiveChar();
         lastPolaroidDataUrl = polaroidCanvas.toDataURL('image/png');
         lastPolaroidFilename = `NewYearWithDitto-2027-${ch.id}.png`;
-        triggerPolaroidDownload(lastPolaroidDataUrl, lastPolaroidFilename);
 
         // 4. Present Polaroid ejection + chemical developing animation modal
         el.polaroidImg.src = lastPolaroidDataUrl;
@@ -4829,6 +4830,7 @@
         e.stopPropagation();
         if (lastPolaroidDataUrl) {
           triggerPolaroidDownload(lastPolaroidDataUrl, lastPolaroidFilename);
+          el.polaroidStatus.textContent = t('polaroidDownloaded');
         }
       });
 
