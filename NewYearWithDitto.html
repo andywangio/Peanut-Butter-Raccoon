@@ -2849,7 +2849,6 @@
           this.statusKey = 'statusLoading';
 
           this.rawHands = []; // latest MediaPipe hands (mirrored screen coords)
-          this.motionDots = []; // current-frame-only motion dots (zero afterimage trails)
 
           // Deterministic golden-angle sculpted forearm particle distribution (inspired by Christmas Tree v3)
           this.armSeeds = Array.from({ length: 24 }, (_, i) => {
@@ -2931,7 +2930,6 @@
           this.rightSmoothY = null;
           this.singleHandRefY = null;
           this.singleHandDir = 0;
-          this.motionDots = [];
           this.lastTime = performance.now();
 
           this.setStatus('loading', 'statusLoading');
@@ -3151,11 +3149,10 @@
           return { wrist, midForearm, elbow: { x: prev.x, y: prev.y }, shoulderHint };
         }
 
-        // Sample crisp current-frame motion dots from moving arm/hand pixels in webcam video
-        // (and drive optical left/right arm centroids when MediaPipe WASM is unavailable!)
-        sampleArmMotionParticles(W, H) {
-          this.motionDots = [];
-          if (!this.camReady || this.video.readyState < 2) return;
+        // Optical hand-centroid fallback ONLY when MediaPipe WASM is unavailable
+        // (never emits noisy pixel-diff dots across the webcam background!)
+        sampleOpticalFallback() {
+          if (this.mpReady || !this.camReady || this.video.readyState < 2) return;
           const ow = this.offCanvas.width;
           const oh = this.offCanvas.height;
           this.offCtx.save();
@@ -3183,10 +3180,6 @@
                   const ny = y / oh;
                   if (nx < 0.48) { lSumX += nx; lSumY += ny; lCnt++; }
                   else if (nx > 0.52) { rSumX += nx; rSumY += ny; rCnt++; }
-
-                  if (this.motionDots.length < 72) {
-                    this.motionDots.push({ x: nx * W, y: ny * H });
-                  }
                 }
               }
             }
@@ -3516,16 +3509,8 @@
             // Champagne-gold grid + 4-corner reticle brackets
             this.drawScannerReticle(ctx, cw, ch);
 
-            // Sample current-frame champagne-gold motion dots (exact same uniform particle size, zero trail)
-            this.sampleArmMotionParticles(cw, ch);
-            if (this.motionDots.length > 0) {
-              ctx.save();
-              for (let i = 0; i < this.motionDots.length; i++) {
-                const d = this.motionDots[i];
-                this.drawGoldParticle(ctx, d.x, d.y, 0.72);
-              }
-              ctx.restore();
-            }
+            // Optical centroid fallback only if MediaPipe WASM is unavailable (zero background noise dots!)
+            this.sampleOpticalFallback();
 
             // 2. Draw sculpted champagne-gold arm+palm particles
             if (this.rawHands.length >= 2) {
