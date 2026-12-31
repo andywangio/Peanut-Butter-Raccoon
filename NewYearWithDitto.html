@@ -1663,44 +1663,8 @@
         return Math.floor(Math.random() * (max - min + 1)) + min;
       }
 
-      const STAGE_THEMES = {
-        ditto: {
-          outer: [15, 11, 30],
-          top:   [34, 22, 66],
-          mid:   [56, 36, 98],
-          bot:   [22, 15, 44],
-          rim:   'rgba(220, 192, 255, 0.24)',
-          glow:  [184, 128, 255]
-        },
-        raccoon: {
-          outer: [12, 16, 28],
-          top:   [22, 31, 54],
-          mid:   [36, 52, 84],
-          bot:   [16, 22, 38],
-          rim:   'rgba(196, 220, 255, 0.22)',
-          glow:  [248, 206, 120]
-        },
-        tabby: {
-          outer: [22, 14, 24],
-          top:   [44, 24, 48],
-          mid:   [68, 38, 66],
-          bot:   [26, 16, 32],
-          rim:   'rgba(255, 218, 170, 0.24)',
-          glow:  [255, 188, 112]
-        }
-      };
-
-      function rgbStr(arr, a = 1) {
-        const r = Math.round(arr[0]);
-        const g = Math.round(arr[1]);
-        const b = Math.round(arr[2]);
-        return a >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${a})`;
-      }
-
-      function lerpRgb(cur, target, t) {
-        cur[0] += (target[0] - cur[0]) * t;
-        cur[1] += (target[1] - cur[1]) * t;
-        cur[2] += (target[2] - cur[2]) * t;
+      function randHexColor() {
+        return '#' + ('00000' + Math.floor(16777215 * Math.random()).toString(16)).slice(-6);
       }
 
       function drawRoundedRectPath(ctx, x, y, w, h, r) {
@@ -1723,16 +1687,9 @@
           this.height = window.innerHeight;
           this.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-          // Zero-flicker smoothly interpolated velvet night palette
-          const initT = STAGE_THEMES.ditto;
-          this.curTheme = {
-            outer: [...initT.outer],
-            top:   [...initT.top],
-            mid:   [...initT.mid],
-            bot:   [...initT.bot],
-            glow:  [...initT.glow]
-          };
-          this.bgSpawnTimer = 0;
+          this.backgroundColor = '#000';
+          this.containerColor = '#000';
+          this.colorTimer = 0;
           this.lastTime = null;
           this.globalTime = 0;
           this.loopStarted = false;
@@ -1746,13 +1703,13 @@
             px: 12
           };
 
-          // Subtle ambient champagne-gold pixel stars (smooth gentle shimmer, never jarring)
-          this.ambientStars = Array.from({ length: 24 }, () => ({
+          // Subtle ambient retro pixel stars for extra festive polish
+          this.ambientStars = Array.from({ length: 22 }, () => ({
             nx: Math.random(),
             ny: Math.random(),
             phase: Math.random() * Math.PI * 2,
-            speed: 0.7 + Math.random() * 1.1,
-            size: 2.0 + Math.random() * 2.0
+            speed: 1.6 + Math.random() * 2.2,
+            size: 2.5 + Math.random() * 2.8
           }));
 
           // Canvas VFX pools
@@ -1832,13 +1789,13 @@
             frame: randInt(0, 3),
             frameDur: 0.085,
             time: 0,
-            speedX: randInt(180, 420) * (fromLeft ? 1 : -1),
+            speedX: randInt(360, 960) * (fromLeft ? 1 : -1),
             scale,
             w,
             h,
             x: fromLeft ? -w : this.width,
             y: randInt(0, Math.max(0, this.height - h)),
-            opacity: 0.09 + Math.random() * 0.16
+            opacity: 0.12 + Math.random() * 0.80
           };
         }
 
@@ -2043,21 +2000,14 @@
           gameState.screenShake = Math.max(0, gameState.screenShake - dt * 28);
           gameState.celebrateFlash = Math.max(0, gameState.celebrateFlash - dt * 2.2);
 
-          // Smooth zero-flicker palette crossfade toward active mascot's velvet night theme
-          const activeCharForTheme = this.getActiveChar();
-          const targetTheme = STAGE_THEMES[activeCharForTheme.id] || STAGE_THEMES.ditto;
-          const themeLerp = Math.min(1, dt * 4.5);
-          lerpRgb(this.curTheme.outer, targetTheme.outer, themeLerp);
-          lerpRgb(this.curTheme.top, targetTheme.top, themeLerp);
-          lerpRgb(this.curTheme.mid, targetTheme.mid, themeLerp);
-          lerpRgb(this.curTheme.bot, targetTheme.bot, themeLerp);
-          lerpRgb(this.curTheme.glow, targetTheme.glow, themeLerp);
-
-          // Calm background mascot spawner (zero background color flashing)
-          this.bgSpawnTimer += dt;
-          if (this.bgSpawnTimer >= 0.58) {
-            this.bgSpawnTimer = 0;
-            if (this.bgEntities.length < 18) {
+          // Exact matias.me/nsfw/ 0.4s color strobe & background mascot spawn!
+          this.colorTimer += dt;
+          const strobeInterval = gameState.swapAnim.active ? 0.16 : 0.4;
+          if (this.colorTimer >= strobeInterval) {
+            this.colorTimer = 0;
+            this.backgroundColor = randHexColor();
+            this.containerColor = randHexColor();
+            if (this.bgEntities.length < 36) {
               this.bgEntities.push(this.createBgDitto());
             }
           }
@@ -2350,59 +2300,31 @@
             ctx.translate(sx, sy);
           }
 
-          // 1. Refined zero-flicker velvet night double-frame backdrop
-          const themeDef = STAGE_THEMES[activeChar.id] || STAGE_THEMES.ditto;
+          // 1. Exact matias.me/nsfw/ double-color rounded rectangle backdrop
           ctx.globalAlpha = 1;
-          ctx.fillStyle = rgbStr(this.curTheme.outer);
+          ctx.fillStyle = this.backgroundColor;
           ctx.fillRect(-20, -20, W + 40, H + 40);
 
           const pad = W < 560 ? 14 : 32;
           if (W > pad * 2 + 8 && H > pad * 2 + 8) {
-            const innerW = W - pad * 2;
-            const innerH = H - pad * 2;
-            drawRoundedRectPath(ctx, pad, pad, innerW, innerH, 16);
-
-            const stageGrad = ctx.createLinearGradient(0, pad, 0, pad + innerH);
-            stageGrad.addColorStop(0, rgbStr(this.curTheme.top));
-            stageGrad.addColorStop(0.52, rgbStr(this.curTheme.mid));
-            stageGrad.addColorStop(1, rgbStr(this.curTheme.bot));
-            ctx.fillStyle = stageGrad;
+            drawRoundedRectPath(ctx, pad, pad, W - pad * 2, H - pad * 2, 12);
+            ctx.fillStyle = this.containerColor;
             ctx.fill();
-
-            // Gentle static-calm ambient radial stage light (no strobe)
-            ctx.save();
-            ctx.clip();
-            const breathe = 0.94 + 0.06 * Math.sin(this.globalTime * 0.65);
-            const spotX = W * 0.54;
-            const spotY = H * (gameState.scannerOpen ? 0.38 : 0.50);
-            const spotR = Math.max(innerW, innerH) * 0.58 * breathe;
-            const spotGrad = ctx.createRadialGradient(spotX, spotY, 12, spotX, spotY, spotR);
-            spotGrad.addColorStop(0, rgbStr(this.curTheme.glow, 0.24));
-            spotGrad.addColorStop(0.55, rgbStr(this.curTheme.glow, 0.07));
-            spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = spotGrad;
-            ctx.fillRect(pad, pad, innerW, innerH);
-            ctx.restore();
-
-            // Crisp hairline stage bezel
-            drawRoundedRectPath(ctx, pad + 0.5, pad + 0.5, innerW - 1, innerH - 1, 16);
-            ctx.strokeStyle = themeDef.rim;
-            ctx.lineWidth = 1.25;
-            ctx.stroke();
           }
 
-          // 1b. Gentle continuous champagne-gold pixel starlight (smooth sine alpha, zero abrupt blinking)
+          // 1b. Subtle twinkling pixel starlight sparkles inside the Conga frame
           ctx.save();
           for (let i = 0; i < this.ambientStars.length; i++) {
             const st = this.ambientStars[i];
             const tw = 0.5 + 0.5 * Math.sin(this.globalTime * st.speed + st.phase);
-            const sx = pad + 20 + st.nx * (W - pad * 2 - 40);
-            const sy = pad + 20 + st.ny * (H - pad * 2 - 40);
-            const sz = st.size * (0.85 + 0.25 * tw);
-            ctx.globalAlpha = 0.10 + tw * 0.24;
-            ctx.fillStyle = '#fff3cf';
-            ctx.fillRect(sx - sz * 0.5, sy - sz * 1.4, sz, sz * 2.8);
-            ctx.fillRect(sx - sz * 1.4, sy - sz * 0.5, sz * 2.8, sz);
+            if (tw < 0.22) continue;
+            const sx = pad + 18 + st.nx * (W - pad * 2 - 36);
+            const sy = pad + 18 + st.ny * (H - pad * 2 - 36);
+            const sz = st.size * (0.65 + 0.55 * tw);
+            ctx.globalAlpha = tw * 0.42;
+            ctx.fillStyle = '#fff9d6';
+            ctx.fillRect(sx - sz * 0.5, sy - sz * 1.5, sz, sz * 3);
+            ctx.fillRect(sx - sz * 1.5, sy - sz * 0.5, sz * 3, sz);
           }
           ctx.restore();
 
@@ -2645,11 +2567,11 @@
             ctx.restore();
           }
 
-          // 8. Soft Warm Celebration Glow on Swap Impact (no harsh strobe flash)
+          // 8. Swap Impact Screen Flash
           if (gameState.celebrateFlash > 0.01) {
             ctx.save();
-            ctx.globalAlpha = gameState.celebrateFlash * 0.22;
-            ctx.fillStyle = '#ffe9b0';
+            ctx.globalAlpha = gameState.celebrateFlash * 0.72;
+            ctx.fillStyle = '#fff9d6';
             ctx.fillRect(0, 0, W, H);
             ctx.restore();
           }
