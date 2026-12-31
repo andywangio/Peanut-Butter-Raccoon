@@ -811,6 +811,30 @@
       text-overflow: ellipsis;
     }
 
+    .scanner-head.line-warn {
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+
+    .scanner-head.line-warn .scanner-status-wrap {
+      flex: 1 1 210px;
+      align-items: flex-start;
+    }
+
+    .scanner-head.line-warn .status-dot {
+      margin-top: 4px;
+    }
+
+    #scanner-status.line-warn {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      line-height: 1.4;
+      font-size: 12px;
+      color: #ffdce4;
+    }
+
     .scanner-actions {
       display: flex;
       align-items: center;
@@ -828,6 +852,21 @@
       color: #eee2ff;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mini-btn[hidden] {
+      display: none;
+    }
+
+    .mini-btn.copy-link-btn {
+      background: rgba(255, 107, 139, 0.24);
+      border-color: rgba(255, 134, 160, 0.72);
+      color: #ffe8ee;
+    }
+
+    .mini-btn.copy-link-btn:hover {
+      background: rgba(255, 107, 139, 0.38);
+      border-color: rgba(255, 174, 192, 0.9);
     }
 
     .mini-btn:hover {
@@ -1401,19 +1440,20 @@
 
     <!-- Webcam Arm & Palm Particle Scanner Dock -->
     <section id="scanner-dock" aria-label="Webcam 67 手臂與手掌粒子掃描" hidden>
-      <div class="scanner-head">
+      <div id="scanner-head" class="scanner-head">
         <div class="scanner-status-wrap">
           <span id="status-dot" class="status-dot"></span>
           <span id="scanner-status">正在啟動鏡頭與粒子掃描…</span>
         </div>
         <div class="scanner-actions">
+          <button id="btn-copy-link" class="mini-btn copy-link-btn" type="button" hidden>📋 複製連結</button>
           <button id="btn-cam-mode" class="mini-btn" type="button" title="切換鏡頭背景顯示">微光鏡頭</button>
           <button id="btn-close-cam" class="mini-btn" type="button" title="關閉鏡頭">✕ 關閉</button>
         </div>
       </div>
 
       <div class="scanner-viewport">
-        <video id="webcam-video" playsinline muted autoplay></video>
+        <video id="webcam-video" playsinline webkit-playsinline muted autoplay></video>
         <canvas id="cam-canvas"></canvas>
 
         <!-- Post-67 6.7s Decision Prompt Overlay -->
@@ -1506,6 +1546,10 @@
           statusLive: '鏡頭掃描中 · 雙手交替上下擺動 6-7！',
           statusOptical: '鏡頭光流粒子模式 · 雙手交替上下擺動！',
           statusNoCam: '無鏡頭模式 · 點畫面或按空白鍵擺動',
+          statusLineNoCam: 'LINE手機使用者請複製連結到其他瀏覽網頁(Google、Safari、Chrome)進行遊玩',
+          copyLink: '📋 複製連結',
+          copiedLink: '✅ 已複製',
+          toastCopiedLink: '📋 已複製連結！請貼到 Safari / Chrome / Google 開啟',
           statusPhotoAsk: '📸 67 完成！要和角色拍立得合照嗎？',
           statusPhotoCount: '📸 擺好姿勢！6.7 秒後拍照…',
           camModeDim: '微光鏡頭',
@@ -1570,6 +1614,10 @@
           statusLive: 'Camera live · Pump arms up & down (6-7)!',
           statusOptical: 'Optical motion mode · Pump arms 6-7!',
           statusNoCam: 'No-cam mode · Tap view or press Space',
+          statusLineNoCam: 'LINE mobile users: please copy link and open in Google, Safari, or Chrome',
+          copyLink: '📋 Copy Link',
+          copiedLink: '✅ Copied',
+          toastCopiedLink: '📋 Link copied! Paste it into Safari, Chrome, or Google browser',
           statusPhotoAsk: '📸 67 Done! Take a Polaroid with the mascot?',
           statusPhotoCount: '📸 Strike a pose! Snapping in 6.7s…',
           camModeDim: 'Dim Cam',
@@ -1778,6 +1826,11 @@
         return '貓';
       }
 
+      function isLineInAppBrowser() {
+        const ua = navigator.userAgent || '';
+        return /\bLine\//i.test(ua);
+      }
+
       /* ======================================================================
          DOM REFERENCES
          ====================================================================== */
@@ -1818,9 +1871,11 @@
         btnReplay67: document.getElementById('btn-replay-67'),
         celebrateHint: document.getElementById('celebrate-hint'),
         scannerDock: document.getElementById('scanner-dock'),
+        scannerHead: document.getElementById('scanner-head'),
         scannerFoot: document.getElementById('scanner-foot'),
         statusDot: document.getElementById('status-dot'),
         scannerStatus: document.getElementById('scanner-status'),
+        btnCopyLink: document.getElementById('btn-copy-link'),
         btnCamMode: document.getElementById('btn-cam-mode'),
         btnCloseCam: document.getElementById('btn-close-cam'),
         footTip: document.getElementById('foot-tip'),
@@ -3341,12 +3396,53 @@
           el.statusDot.classList.remove('live', 'error');
           if (mode === 'live') el.statusDot.classList.add('live');
           if (mode === 'error') el.statusDot.classList.add('error');
+          const isLineWarn = key === 'statusLineNoCam';
+          if (el.scannerHead) el.scannerHead.classList.toggle('line-warn', isLineWarn);
+          el.scannerStatus.classList.toggle('line-warn', isLineWarn);
+          if (el.btnCopyLink) el.btnCopyLink.hidden = !isLineWarn;
         }
 
         refreshStatus() {
           if (this.statusKey) {
             el.scannerStatus.textContent = t(this.statusKey);
           }
+          if (el.btnCopyLink) {
+            el.btnCopyLink.textContent = t('copyLink');
+          }
+        }
+
+        async requestCameraStream() {
+          const attempts = [
+            { video: { facingMode: { ideal: 'user' }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false },
+            { video: { facingMode: 'user' }, audio: false },
+            { video: true, audio: false }
+          ];
+
+          if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+            let lastErr = null;
+            for (const constraints of attempts) {
+              try {
+                return await navigator.mediaDevices.getUserMedia(constraints);
+              } catch (err) {
+                lastErr = err;
+                // Stop retrying immediately if permission was explicitly denied
+                if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError' || err.name === 'SecurityError')) {
+                  throw err;
+                }
+              }
+            }
+            throw lastErr || new Error('Camera unavailable');
+          }
+
+          // Legacy WebView getUserMedia fallback (older Android/LINE WebViews)
+          const legacyGum = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+          if (typeof legacyGum === 'function') {
+            return await new Promise((resolve, reject) => {
+              legacyGum.call(navigator, { video: true, audio: false }, resolve, reject);
+            });
+          }
+
+          throw new Error('getUserMedia unsupported');
         }
 
         async ensureMediaPipeLoaded() {
@@ -3392,16 +3488,8 @@
           this.setStatus('loading', 'statusLoading');
           this.startRenderLoop();
 
-          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            this.setStatus('error', 'statusNoCam');
-            return;
-          }
-
           try {
-            const stream = await navigator.mediaDevices.getUserMedia({
-              video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
-              audio: false
-            });
+            const stream = await this.requestCameraStream();
 
             if (!this.running) {
               stream.getTracks().forEach((t) => t.stop());
@@ -3409,7 +3497,23 @@
             }
 
             this.stream = stream;
+            this.video.muted = true;
+            this.video.playsInline = true;
+            this.video.setAttribute('playsinline', '');
+            this.video.setAttribute('webkit-playsinline', '');
             this.video.srcObject = stream;
+
+            // Wait for metadata on iOS/Android WebViews before calling play()
+            if (this.video.readyState < 1) {
+              await new Promise((resolve) => {
+                const onMeta = () => {
+                  this.video.removeEventListener('loadedmetadata', onMeta);
+                  resolve();
+                };
+                this.video.addEventListener('loadedmetadata', onMeta);
+                setTimeout(resolve, 1200);
+              });
+            }
             await this.video.play();
             this.camReady = true;
             this.setStatus('live', 'statusLive');
@@ -3440,7 +3544,7 @@
           } catch (err) {
             console.warn('Webcam scanner fallback:', err);
             this.camReady = false;
-            this.setStatus('error', 'statusNoCam');
+            this.setStatus('error', isLineInAppBrowser() ? 'statusLineNoCam' : 'statusNoCam');
           }
         }
 
@@ -4656,6 +4760,39 @@
         e.stopPropagation();
         closeWebcamScanner();
       });
+
+      if (el.btnCopyLink) {
+        el.btnCopyLink.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const url = window.location.href.split('#')[0];
+          let copied = false;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(url);
+              copied = true;
+            }
+          } catch (_) {}
+          if (!copied) {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = url;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              ta.setSelectionRange(0, url.length);
+              copied = document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch (_) {}
+          }
+          el.btnCopyLink.textContent = copied ? t('copiedLink') : t('copyLink');
+          showMilestoneToast(t('toastCopiedLink'));
+          setTimeout(() => {
+            if (el.btnCopyLink) el.btnCopyLink.textContent = t('copyLink');
+          }, 2200);
+        });
+      }
 
       el.btnCamMode.addEventListener('click', (e) => {
         e.stopPropagation();
