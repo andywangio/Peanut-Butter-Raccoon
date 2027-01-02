@@ -3,25 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Golden Sunflower · ROWOOD TH002 1:1 3D 互動木質拼圖模型</title>
+  <title>Golden Sunflower · ROWOOD TH002 1:1 3D 互動木質拼圖模型 · Andy Wang Studio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233d271c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23f6ba42'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%235c3621'/%3E%3C/svg%3E" />
-  <meta name="description" content="ROWOOD (Robotime) TH002 Golden Sunflower 266 片 3D 立體木質花藝畫 1:1 復刻互動把玩模型：完整還原可旋轉抽出向日葵、2700K 柔光 LED 燈條與底座電池開關、梵谷七面花瓶、復古木車、迷你畫架、雙面手寫明信片與十步驟拆解組裝。" />
+  <meta name="description" content="ROWOOD (Robotime) TH002 Golden Sunflower 266 片 3D 立體木質花藝畫 1:1 復刻互動把玩模型：完整還原可旋轉抽出向日葵、2700K 柔光 LED 燈條與底座電池開關、梵谷七面花瓶、復古木車、迷你畫架、雙面手寫明信片、多層級立體爆破拆解與實拍製作過程。" />
   <style>
 /* ============================================================================
    ROWOOD TH002 Golden Sunflower — Warm Tactile Gallery Studio UI
+   Responsive Desktop + Mobile-First Zero-Overlap Architecture
    ============================================================================ */
 :root {
-  --bg-obsidian: rgba(18, 13, 10, 0.78);
-  --bg-panel: rgba(24, 17, 13, 0.86);
+  --bg-obsidian: rgba(18, 13, 10, 0.80);
+  --bg-panel: rgba(24, 17, 13, 0.90);
   --border-gold: rgba(232, 194, 114, 0.28);
-  --border-gold-hi: rgba(245, 212, 138, 0.68);
+  --border-gold-hi: rgba(245, 212, 138, 0.70);
   --gold: #eab95c;
   --gold-bright: #ffe09b;
   --cream: #f7eedc;
-  --muted: #bfb09a;
-  --accent-glow: rgba(246, 186, 66, 0.26);
+  --muted: #c2b39c;
+  --accent-glow: rgba(246, 186, 66, 0.28);
   --font-serif: Georgia, "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --font-sans: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,6 +43,7 @@ html, body {
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #canvas-wrap {
@@ -51,6 +57,7 @@ html, body {
   width: 100%;
   height: 100%;
   cursor: grab;
+  touch-action: none;
 }
 #stage3d:active { cursor: grabbing; }
 #stage3d.hover-interactive { cursor: pointer; }
@@ -58,9 +65,9 @@ html, body {
 /* ---------------- TOP FLOATING BAR ---------------- */
 .topbar {
   position: fixed;
-  top: 12px;
-  left: 14px;
-  right: 14px;
+  top: max(12px, var(--safe-top));
+  left: max(14px, var(--safe-left));
+  right: max(14px, var(--safe-right));
   z-index: 20;
   display: flex;
   align-items: center;
@@ -74,28 +81,29 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--bg-obsidian);
   border: 1px solid var(--border-gold);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
 }
-.back-link {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
+
+.brand-emblem {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe185 0%, #e59c24 58%, #6d3c16 100%);
+  border: 1px solid rgba(255, 224, 155, 0.65);
+  box-shadow: 0 0 10px rgba(246, 186, 66, 0.35);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding-right: 8px;
-  border-right: 1px solid var(--border-gold);
-  transition: color 0.16s ease;
-  white-space: nowrap;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
 }
-.back-link:hover { color: var(--gold-bright); }
 
 .brand-title {
   display: flex;
@@ -112,7 +120,7 @@ html, body {
 .brand-title span {
   font-size: 10.5px;
   color: var(--muted);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -130,6 +138,7 @@ html, body {
   max-width: 52vw;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .cam-bar::-webkit-scrollbar { display: none; }
 
@@ -140,11 +149,13 @@ html, body {
   font-size: 12px;
   font-weight: 600;
   padding: 5px 10px;
+  min-height: 30px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
 }
@@ -162,7 +173,7 @@ html, body {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 4px 6px;
   border-radius: 999px;
   background: var(--bg-obsidian);
@@ -170,13 +181,289 @@ html, body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+/* ---------------- TOP-LEFT MUSIC CREDIT + HINT STACK ---------------- */
+.left-hud-stack {
+  position: fixed;
+  top: calc(max(12px, var(--safe-top)) + 52px);
+  left: max(14px, var(--safe-left));
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  max-width: min(440px, calc(100vw - 260px));
+}
+
+.music-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: rgba(18, 13, 10, 0.72);
+  border: 1px solid rgba(234, 185, 92, 0.30);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream);
+  font-size: 11.5px;
+  cursor: pointer;
+  max-width: 100%;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+.music-pill:hover {
+  background: rgba(28, 20, 14, 0.88);
+  border-color: var(--border-gold-hi);
+}
+.music-pill:active { transform: scale(0.97); }
+.music-pill.needs-tap {
+  border-color: rgba(255, 210, 110, 0.78);
+  box-shadow: 0 0 14px rgba(246, 186, 66, 0.28);
+}
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  width: 11px;
+  flex-shrink: 0;
+}
+.music-eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold);
+  transition: height 0.2s ease;
+}
+.music-pill.playing .music-eq i:nth-child(1) { animation: eq-bounce 0.85s ease-in-out infinite alternate; }
+.music-pill.playing .music-eq i:nth-child(2) { animation: eq-bounce 0.62s 0.18s ease-in-out infinite alternate; }
+.music-pill.playing .music-eq i:nth-child(3) { animation: eq-bounce 0.74s 0.34s ease-in-out infinite alternate; }
+.music-pill:not(.playing) .music-eq i { opacity: 0.45; }
+@keyframes eq-bounce {
+  from { height: 3px; }
+  to { height: 11px; }
+}
+
+.music-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.music-label strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.hint-toast {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(18, 13, 10, 0.66);
+  border: 1px solid rgba(234, 185, 92, 0.20);
+  color: var(--muted);
+  font-size: 11px;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: opacity 0.25s ease;
+}
+.hint-toast strong { color: var(--gold-bright); font-weight: 600; }
+
+/* ---------------- TOP-RIGHT TRANSLUCENT MAKING-OF VIDEO CARD ---------------- */
+.making-card {
+  position: fixed;
+  top: calc(max(12px, var(--safe-top)) + 52px);
+  right: max(14px, var(--safe-right));
+  z-index: 21;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 7px 6px 13px;
+  border-radius: 14px;
+  background: rgba(20, 14, 10, 0.56);
+  border: 1px solid rgba(245, 212, 138, 0.38);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream);
+  cursor: pointer;
+  opacity: 0.80;
+  transition: opacity 0.22s ease, transform 0.18s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.making-card:hover,
+.making-card:focus-visible {
+  opacity: 1;
+  background: rgba(26, 18, 13, 0.86);
+  border-color: var(--border-gold-hi);
+  transform: translateY(-1px);
+  outline: none;
+}
+.making-card:active { transform: scale(0.97); }
+
+.making-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  line-height: 1.25;
+}
+.making-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.making-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.making-thumb {
+  position: relative;
+  width: 118px;
+  height: 66px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 224, 155, 0.42);
+  background: #140d09;
+  flex-shrink: 0;
+}
+.making-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.82;
+  transition: transform 0.28s ease, opacity 0.22s ease;
+}
+.making-card:hover .making-thumb img {
+  transform: scale(1.05);
+  opacity: 0.96;
+}
+.making-play-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(16, 10, 6, 0.10), rgba(16, 10, 6, 0.34));
+}
+.making-play-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(20, 14, 10, 0.76);
+  border: 1.5px solid var(--gold-bright);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.making-card:hover .making-play-circle {
+  transform: scale(1.1);
+  background: rgba(234, 185, 92, 0.92);
+  color: #1c1108;
+}
+.making-play-circle svg {
+  width: 12px;
+  height: 12px;
+  margin-left: 2px;
+}
+
+/* ---------------- MAKING-OF VIDEO LIGHTBOX MODAL ---------------- */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: max(16px, var(--safe-top)) max(16px, var(--safe-right)) max(16px, var(--safe-bottom)) max(16px, var(--safe-left));
+  background: rgba(10, 7, 5, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: modal-fade 0.2s ease;
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.video-dialog {
+  width: min(920px, 100%);
+  background: #17100c;
+  border: 1px solid var(--border-gold-hi);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+}
+.video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-gold);
+}
+.video-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.video-head-title strong {
+  font-size: 14px;
+  color: var(--gold-bright);
+  letter-spacing: 0.03em;
+}
+.video-head-title span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.video-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.video-close:hover { background: rgba(234, 185, 92, 0.22); border-color: var(--gold); }
+.video-body {
+  background: #000;
+  aspect-ratio: 16 / 9;
+  max-height: 76dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.video-body video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* ---------------- CONTEXTUAL PLAY INSPECTOR ---------------- */
 .inspector {
   position: fixed;
-  top: 68px;
-  right: 16px;
+  top: calc(max(12px, var(--safe-top)) + 144px);
+  right: max(14px, var(--safe-right));
   z-index: 22;
   width: 268px;
   padding: 13px 15px;
@@ -205,14 +492,14 @@ html, body {
   letter-spacing: 0.02em;
 }
 .insp-close {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 1px solid var(--border-gold);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--muted);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -238,7 +525,7 @@ input[type="range"] {
   width: 100%;
   accent-color: var(--gold);
   cursor: pointer;
-  height: 4px;
+  height: 6px;
 }
 .insp-btns {
   display: flex;
@@ -248,12 +535,13 @@ input[type="range"] {
 .insp-btn {
   flex: 1;
   min-width: 90px;
+  min-height: 34px;
   padding: 6px 9px;
   border-radius: 10px;
   border: 1px solid var(--border-gold);
   background: rgba(234, 185, 92, 0.12);
   color: var(--cream);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -267,28 +555,28 @@ input[type="range"] {
 
 .card-textarea {
   width: 100%;
-  min-height: 62px;
-  resize: none;
-  padding: 8px 10px;
-  border-radius: 10px;
+  min-height: 58px;
+  padding: 7px 9px;
+  border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: rgba(12, 8, 6, 0.72);
   color: var(--cream);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12.5px;
-  line-height: 1.4;
+  resize: none;
+  outline: none;
   user-select: text;
   -webkit-user-select: text;
 }
-.card-textarea:focus { outline: none; border-color: var(--gold-bright); }
+.card-textarea:focus { border-color: var(--gold); }
 
 /* ---------------- ASSEMBLY STEP BANNER ---------------- */
 .step-banner {
   position: fixed;
-  top: 68px;
+  top: calc(max(12px, var(--safe-top)) + 64px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 21;
+  z-index: 23;
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--bg-panel);
@@ -299,7 +587,10 @@ input[type="range"] {
   gap: 10px;
   font-size: 12.5px;
   color: var(--cream);
+  max-width: calc(100vw - 28px);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .step-badge {
   background: linear-gradient(135deg, #eab95c, #d4822a);
@@ -308,33 +599,13 @@ input[type="range"] {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
+  flex-shrink: 0;
 }
-
-/* ---------------- SUBTLE INTERACTION HINT TOAST ---------------- */
-.hint-toast {
-  position: fixed;
-  top: 64px;
-  left: 14px;
-  z-index: 18;
-  max-width: 440px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(18, 13, 10, 0.68);
-  border: 1px solid rgba(234, 185, 92, 0.22);
-  color: var(--muted);
-  font-size: 11px;
-  pointer-events: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: opacity 0.3s ease;
-}
-.hint-toast strong { color: var(--gold-bright); font-weight: 600; }
 
 /* ---------------- BOTTOM CONTROL DOCK ---------------- */
 .dock {
   position: fixed;
-  bottom: 14px;
+  bottom: max(14px, var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
@@ -348,11 +619,26 @@ input[type="range"] {
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  max-width: 96vw;
+  max-width: calc(100vw - 20px);
+}
+.dock-row-main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
-.dock::-webkit-scrollbar { display: none; }
+.dock-row-main::-webkit-scrollbar { display: none; }
+
+.dock-row-explode {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border-gold);
+  flex-shrink: 0;
+}
 
 .dock-sep {
   width: 1px;
@@ -365,38 +651,194 @@ input[type="range"] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 6px;
   font-size: 11.5px;
+  font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
 }
-.explode-wrap input[type="range"] {
-  width: 78px;
+.explode-wrap input[type="range"] { width: 82px; }
+.explode-pct {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--gold-bright);
+  min-width: 30px;
+  text-align: right;
 }
 
-/* ---------------- MOBILE ADAPTATION ---------------- */
-@media (max-width: 920px) {
+/* ============================================================================
+   RESPONSIVE MOBILE & TABLET LAYOUT (Zero Overlap, Generous Touch Targets)
+   ============================================================================ */
+@media (max-width: 1080px) {
+  .cam-bar { max-width: 44vw; }
+}
+
+@media (max-width: 860px) {
   .topbar {
+    top: max(8px, var(--safe-top));
+    left: max(10px, var(--safe-left));
+    right: max(10px, var(--safe-right));
     flex-wrap: wrap;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    gap: 6px;
+    row-gap: 6px;
+    column-gap: 6px;
   }
+  .brand-pill {
+    order: 1;
+    padding: 5px 11px;
+    gap: 7px;
+  }
+  .brand-emblem { width: 20px; height: 20px; font-size: 11px; }
+  .brand-title strong { font-size: 12.5px; }
+  .brand-title span { font-size: 9.5px; }
+
+  .top-actions {
+    order: 2;
+    padding: 3px 5px;
+    gap: 2px;
+  }
+  .top-actions .pill-btn {
+    padding: 5px 8px;
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+
   .cam-bar {
     order: 3;
+    flex-basis: 100%;
     max-width: 100%;
     width: 100%;
+    padding: 4px 6px;
+    gap: 3px;
   }
-  .brand-title span { display: none; }
+  .cam-bar .pill-btn {
+    padding: 6px 10px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+
+  /* Secondary corner row strictly below the 2-row topbar (top + ~92px) */
+  .left-hud-stack {
+    top: calc(max(8px, var(--safe-top)) + 94px);
+    left: max(10px, var(--safe-left));
+    max-width: calc(100vw - 186px);
+  }
+  .music-pill {
+    padding: 5px 10px 5px 8px;
+    font-size: 11px;
+    min-height: 32px;
+  }
+  /* Keep top center clean on mobile; show hint-toast transiently above dock when active */
+  .hint-toast {
+    display: none;
+  }
+  .hint-toast.mobile-active {
+    display: block;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(max(10px, var(--safe-bottom)) + 106px);
+    max-width: calc(100vw - 24px);
+    z-index: 24;
+    background: rgba(20, 14, 10, 0.90);
+    border-color: var(--border-gold-hi);
+  }
+
+  /* Compact translucent Making-Of thumbnail card strictly top-right */
+  .making-card {
+    top: calc(max(8px, var(--safe-top)) + 94px);
+    right: max(10px, var(--safe-right));
+    padding: 5px 6px 5px 9px;
+    gap: 7px;
+    border-radius: 12px;
+  }
+  .making-title { font-size: 11.5px; }
+  .making-sub { font-size: 9.5px; }
+  .making-thumb {
+    width: 78px;
+    height: 44px;
+    border-radius: 7px;
+  }
+  .making-play-circle {
+    width: 24px;
+    height: 24px;
+  }
+  .making-play-circle svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .step-banner {
+    top: calc(max(8px, var(--safe-top)) + 154px);
+    padding: 6px 12px;
+    font-size: 11.5px;
+  }
+
+  /* Contextual Inspector becomes a clean bottom sheet right above the dock */
   .inspector {
     top: auto;
-    bottom: 72px;
-    right: 10px;
-    left: 10px;
+    left: max(10px, var(--safe-left));
+    right: max(10px, var(--safe-right));
+    bottom: calc(max(10px, var(--safe-bottom)) + 104px);
     width: auto;
+    padding: 11px 13px;
+    border-radius: 15px;
+    gap: 8px;
   }
-  .hint-toast { display: none; }
+
+  /* Two-row ergonomic tactile dock on mobile */
+  .dock {
+    left: max(10px, var(--safe-left));
+    right: max(10px, var(--safe-right));
+    bottom: max(10px, var(--safe-bottom));
+    transform: none;
+    max-width: none;
+    border-radius: 18px;
+    padding: 7px 9px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .dock-row-main {
+    width: 100%;
+    gap: 4px;
+  }
+  .dock-row-main .pill-btn {
+    padding: 6px 10px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .dock-row-explode {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 5px;
+    border-left: none;
+    border-top: 1px solid rgba(232, 194, 114, 0.18);
+    justify-content: space-between;
+  }
+  .dock-row-explode .pill-btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .explode-wrap {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .explode-wrap input[type="range"] {
+    flex: 1;
+    min-width: 90px;
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-title span { display: none; }
+  .making-sub { display: none; }
+  .making-thumb { width: 62px; height: 35px; }
+  .making-card { padding: 4px 5px 4px 7px; gap: 5px; }
+  .making-title { font-size: 11px; }
+  .left-hud-stack { max-width: calc(100vw - 156px); }
+  .music-pill { font-size: 10px; padding: 4px 8px 4px 7px; gap: 5px; }
 }
 
   </style>
@@ -406,10 +848,13 @@ input[type="range"] {
     <canvas id="stage3d" aria-label="ROWOOD TH002 Golden Sunflower 3D Interactive Model"></canvas>
   </div>
 
-  <!-- Top Floating Navigation & Camera Bar -->
+  <!-- Background Music: Sunflower — Post Malone (loops after Andy Wang Studio intro) -->
+  <audio id="bgmAudio" src="./assets/golden-sunflower/sunflower.mp3" loop preload="auto"></audio>
+
+  <!-- Top Floating Navigation & Camera Bar (No Back-to-Gallery Link) -->
   <header class="topbar">
     <div class="brand-pill">
-      <a class="back-link" href="./index.html" title="返回 Peanut Butter Raccoon 作品館">← <span data-i18n="backGallery">作品館</span></a>
+      <span class="brand-emblem" aria-hidden="true">🌻</span>
       <div class="brand-title">
         <strong>Golden Sunflower</strong>
         <span data-i18n="brandSub">ROWOOD TH002 · 266 PCS · 165×60×215 mm</span>
@@ -427,12 +872,60 @@ input[type="range"] {
     </nav>
 
     <div class="top-actions">
-      <button id="btnSound" class="pill-btn" type="button" title="音效開關">🔊</button>
+      <button id="btnSound" class="pill-btn" type="button" title="背景音樂與音效開關">🔊</button>
       <button id="btnLang" class="pill-btn" type="button" title="Switch ZH/EN">EN</button>
       <button id="btnPhoto" class="pill-btn" type="button" title="儲存 PNG 截圖">📷</button>
       <button id="btnReset" class="pill-btn" type="button" title="重設視角與互動 (R)">↺</button>
     </div>
   </header>
+
+  <!-- Top-Left Music Credit Pill & Subtle Guide Toast -->
+  <div class="left-hud-stack">
+    <button id="musicPill" class="music-pill" type="button" title="點擊播放／暫停背景音樂">
+      <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="musicCreditText" class="music-label">Music Credit · <strong>Sunflower — Post Malone</strong></span>
+    </button>
+    <div id="hintToast" class="hint-toast"></div>
+  </div>
+
+  <!-- Top-Right Translucent Frozen-Frame Making-Of Video Card -->
+  <button id="makingCard" class="making-card" type="button" aria-label="播放實體製作過程影片">
+    <span class="making-meta">
+      <span class="making-title" data-i18n="makingTitle">製作過程</span>
+      <span class="making-sub" data-i18n="makingSub">點擊播放實拍</span>
+    </span>
+    <span class="making-thumb">
+      <img src="./assets/golden-sunflower/making-of-poster.jpg" alt="ROWOOD Golden Sunflower 製作過程定格畫面" loading="eager" />
+      <span class="making-play-badge" aria-hidden="true">
+        <span class="making-play-circle">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <!-- Making-Of Video Player Lightbox Modal -->
+  <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
+    <div class="video-dialog">
+      <div class="video-head">
+        <div class="video-head-title">
+          <strong id="videoModalTitle" data-i18n="makingModalTitle">製作過程 · ROWOOD TH002 Golden Sunflower</strong>
+          <span data-i18n="makingModalSub">266 片木質拼圖實體組裝縮時紀錄</span>
+        </div>
+        <button id="videoClose" class="video-close" type="button" aria-label="關閉影片">×</button>
+      </div>
+      <div class="video-body">
+        <video
+          id="makingVideo"
+          src="./assets/golden-sunflower/making-of.mp4"
+          poster="./assets/golden-sunflower/making-of-poster.jpg"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
+      </div>
+    </div>
+  </div>
 
   <!-- Live Assembly Step Progress Banner -->
   <div id="stepBanner" class="step-banner" hidden>
@@ -476,30 +969,35 @@ input[type="range"] {
     </div>
   </aside>
 
-  <!-- Subtle Interactive Guide Toast -->
-  <div id="hintToast" class="hint-toast"></div>
-
   <!-- Bottom Floating Tactile Dock -->
   <footer class="dock" role="toolbar" aria-label="Interactive Controls">
-    <button id="btnLed" class="pill-btn active" type="button" title="切換 2700K LED 柔光燈 (L)">💡 <span class="lbl" data-i18n="ledOn">柔光夜燈：開</span></button>
-    <div class="dock-sep"></div>
-    <button class="pill-btn active" data-mood="warm" type="button">🌅 <span data-i18n="moodWarm">黃金暖境</span></button>
-    <button class="pill-btn" data-mood="night" type="button">🌙 <span data-i18n="moodNight">深夜夜燈</span></button>
-    <button class="pill-btn" data-mood="day" type="button">☀️ <span data-i18n="moodDay">晨光書桌</span></button>
-    <div class="dock-sep"></div>
-    <button class="pill-btn active" data-display="desk" type="button">🪑 <span data-i18n="modeDesk">桌面展示</span></button>
-    <button class="pill-btn" data-display="wall" type="button">🖼️ <span data-i18n="modeWall">牆面壁掛</span></button>
-    <div class="dock-sep"></div>
-    <button id="btnAssemble" class="pill-btn" type="button">🔨 <span class="lbl" data-i18n="btnAssemble">逐層組裝</span></button>
-    <label class="explode-wrap">
-      <span data-i18n="explodeLbl">拆解透視</span>
-      <input id="explodeSlider" type="range" min="0" max="100" value="0" />
-    </label>
-    <div class="dock-sep"></div>
-    <button id="btnSpin" class="pill-btn" type="button">↻ <span data-i18n="turntable">自動旋轉</span></button>
+    <div class="dock-row-main">
+      <button id="btnLed" class="pill-btn active" type="button" title="切換 2700K LED 柔光燈 (L)">💡 <span class="lbl" data-i18n="ledOn">柔光夜燈：開</span></button>
+      <div class="dock-sep"></div>
+      <button class="pill-btn active" data-mood="warm" type="button">🌅 <span data-i18n="moodWarm">黃金暖境</span></button>
+      <button class="pill-btn" data-mood="night" type="button">🌙 <span data-i18n="moodNight">深夜夜燈</span></button>
+      <button class="pill-btn" data-mood="day" type="button">☀️ <span data-i18n="moodDay">晨光書桌</span></button>
+      <div class="dock-sep"></div>
+      <button class="pill-btn active" data-display="desk" type="button">🪑 <span data-i18n="modeDesk">桌面展示</span></button>
+      <button class="pill-btn" data-display="wall" type="button">🖼️ <span data-i18n="modeWall">牆面壁掛</span></button>
+      <div class="dock-sep"></div>
+      <button id="btnAssemble" class="pill-btn" type="button">🔨 <span class="lbl" data-i18n="btnAssemble">逐層組裝</span></button>
+      <button id="btnSpin" class="pill-btn" type="button">↻ <span data-i18n="turntable">自動旋轉</span></button>
+    </div>
+
+    <div class="dock-row-explode">
+      <button id="btnBurst" class="pill-btn" type="button" title="一鍵立體爆破／復原 (E)">💥 <span class="lbl" data-i18n="btnBurst">爆破拆解</span></button>
+      <label class="explode-wrap">
+        <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="拆解透視比例" />
+        <span id="explodePct" class="explode-pct">0%</span>
+      </label>
+    </div>
   </footer>
 
-  <!-- Inlined Three.js r128 (Zero External Dependencies) -->
+  <!-- Reusable Official Andy Wang Studio Cat Opening Animation -->
+  <script src="./assets/studio-intro/andy-wang-studio-intro.js"></script>
+
+  <!-- Inlined Three.js r128 (Zero External CDN Dependencies) -->
   <script>
 /**
  * @license
@@ -1820,17 +2318,18 @@ const ModelBuilder = (() => {
     rimCap.position.y = 8.52;
     vaseGroup.add(rimCap);
 
-    // Internal Wooden Core Ribs (B6 spine + A10..A13 ribs)
+    // Internal Wooden Core Ribs (B6 spine + A10..A13 ribs) — strictly inset from outer shell (no z-fight!)
     const coreGroup = new THREE.Group();
-    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.9, 1.5), mats.walnut);
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.28, 5.8, 1.45), mats.walnut);
     spine.position.set(0, 5.55, -1.80);
     coreGroup.add(spine);
 
+    const ribs = [];
     [
-      { y: 3.0, rx: 1.90, rz: 1.52 },
-      { y: 4.7, rx: 2.58, rz: 2.10 },
-      { y: 6.7, rx: 3.05, rz: 2.48 },
-      { y: 8.4, rx: 2.25, rz: 1.80 }
+      { y: 3.0, rx: 1.82, rz: 1.46 },
+      { y: 4.7, rx: 2.48, rz: 2.02 },
+      { y: 6.7, rx: 2.94, rz: 2.38 },
+      { y: 8.35, rx: 2.18, rz: 1.72 }
     ].forEach(({ y, rx, rz }) => {
       const rs = new THREE.Shape();
       for (let i = 0; i <= segs; i++) {
@@ -1843,10 +2342,11 @@ const ModelBuilder = (() => {
       rib.rotation.x = Math.PI / 2;
       rib.position.set(0, y, -2.18);
       coreGroup.add(rib);
+      ribs.push(rib);
     });
     vaseGroup.add(coreGroup);
 
-    return { vaseGroup, shellMesh, coreGroup };
+    return { vaseGroup, shellMesh, rimCap, coreGroup, spine, ribs };
   }
 
   // Internal Green Branching Stem Tree (C3, C6, C19, C17)
@@ -1910,24 +2410,29 @@ const ModelBuilder = (() => {
     const root = new THREE.Group();
     const head = new THREE.Group();
     root.add(head);
+    const subParts = [];
 
     const stem = new THREE.Mesh(new THREE.BoxGeometry(0.46, 2.0, 0.24), [
       mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.woodGreen, mats.woodGreen
     ]);
     stem.position.set(0, -1.1, -0.55);
     root.add(stem);
+    subParts.push({ obj: stem, vec: new THREE.Vector3(0, -1.2, -1.6) });
 
     const calyx = makeLaserMesh(bank.calyxA, mats.woodGreen, mats.charEdge, false, true);
     calyx.position.z = -0.30;
     head.add(calyx);
+    subParts.push({ obj: calyx, vec: new THREE.Vector3(0, 0, -1.15) });
 
     const diskBack = makeLaserMesh(bank.diskABack, mats.woodOrange, mats.charEdge, true, true);
     diskBack.position.z = -0.06;
     head.add(diskBack);
+    subParts.push({ obj: diskBack, vec: new THREE.Vector3(0, 0, 0.15) });
 
     const diskFront = makeLaserMesh(bank.diskAFront, mats.woodOrangeBright, mats.charEdge, false, true);
     diskFront.position.z = 0.12;
     head.add(diskFront);
+    subParts.push({ obj: diskFront, vec: new THREE.Vector3(0, 0, 1.05) });
 
     const gridGroup = new THREE.Group();
     gridGroup.position.z = 0.20;
@@ -1939,21 +2444,24 @@ const ModelBuilder = (() => {
       hBar.rotation.x = Math.PI / 2;
       hBar.position.set(0, off, 0);
       gridGroup.add(hBar);
+      subParts.push({ obj: hBar, vec: new THREE.Vector3(0, off * 0.55, 1.85 + idx * 0.22) });
 
       const vBar = makeLaserMesh(geo, mats.woodOrangeDark, mats.charEdge, false, true);
       vBar.rotation.set(Math.PI / 2, Math.PI / 2, 0);
       vBar.position.set(off, 0, 0);
       gridGroup.add(vBar);
+      subParts.push({ obj: vBar, vec: new THREE.Vector3(off * 0.55, 0, 2.55 + idx * 0.22) });
     });
     head.add(gridGroup);
 
-    return { root, head, stem };
+    return { root, head, stem, subParts };
   }
 
   function buildTypeBSunflower(mats, bank, gridRotZ = 0) {
     const root = new THREE.Group();
     const head = new THREE.Group();
     root.add(head);
+    const subParts = [];
 
     const stemGroup = new THREE.Group();
     const stemShaft = new THREE.Mesh(new THREE.BoxGeometry(0.46, 3.4, 0.24), [
@@ -1966,10 +2474,12 @@ const ModelBuilder = (() => {
     collar.position.set(0, -1.6, -0.65);
     stemGroup.add(collar);
     root.add(stemGroup);
+    subParts.push({ obj: stemGroup, vec: new THREE.Vector3(0, -1.6, -1.8) });
 
     const calyx = makeLaserMesh(bank.calyxB, mats.woodGreen, mats.charEdge, false, true);
     calyx.position.z = -0.34;
     head.add(calyx);
+    subParts.push({ obj: calyx, vec: new THREE.Vector3(0, 0, -1.35) });
 
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + 0.16;
@@ -1979,21 +2489,29 @@ const ModelBuilder = (() => {
       const pMesh = makeLaserMesh(
         isFront ? bank.petalBFront : bank.petalBBack,
         isFront ? mats.woodYellow : mats.woodYellowWarm,
-        mats.charEdge, true, true
+        mats.charEdge, true, true,
       );
       pMesh.position.set(0, 0.62, isFront ? 0.04 : -0.14);
       pMesh.rotation.x = isFront ? -0.08 : -0.04;
       pHolder.add(pMesh);
       head.add(pHolder);
+      // Radial burst + front/back layer telescoping!
+      subParts.push({
+        obj: pMesh,
+        vec: new THREE.Vector3(0, isFront ? 1.15 : 0.92, isFront ? 0.55 : -0.52),
+        rot: new THREE.Vector3(isFront ? -0.14 : 0.10, 0, 0)
+      });
     }
 
     const collarD8 = makeLaserMesh(bank.collarD8, mats.woodYellowWarm, mats.charEdge, false, true);
     collarD8.position.z = 0.20;
     head.add(collarD8);
+    subParts.push({ obj: collarD8, vec: new THREE.Vector3(0, 0, 1.20) });
 
     const brownDisk = makeLaserMesh(bank.brownDisk, mats.woodEspresso, mats.charEdge, false, true);
     brownDisk.position.z = 0.36;
     head.add(brownDisk);
+    subParts.push({ obj: brownDisk, vec: new THREE.Vector3(0, 0, 1.95) });
 
     const gridGroup = new THREE.Group();
     gridGroup.position.z = 0.44;
@@ -2004,21 +2522,24 @@ const ModelBuilder = (() => {
       hBar.rotation.x = Math.PI / 2;
       hBar.position.set(0, off, 0);
       gridGroup.add(hBar);
+      subParts.push({ obj: hBar, vec: new THREE.Vector3(0, off * 0.55, 2.75 + idx * 0.22) });
 
       const vBar = makeLaserMesh(geo, mats.woodWalnutDark, mats.charEdge, false, true);
       vBar.rotation.set(Math.PI / 2, Math.PI / 2, 0);
       vBar.position.set(off, 0, 0);
       gridGroup.add(vBar);
+      subParts.push({ obj: vBar, vec: new THREE.Vector3(off * 0.55, 0, 3.45 + idx * 0.22) });
     });
     head.add(gridGroup);
 
-    return { root, head, stem: stemGroup };
+    return { root, head, stem: stemGroup, subParts };
   }
 
   function buildTypeCSunflower(mats, bank, isGreenCenter = true, stemCurve = 0) {
     const root = new THREE.Group();
     const head = new THREE.Group();
     root.add(head);
+    const subParts = [];
 
     const stemGroup = new THREE.Group();
     const stemS = new THREE.Shape();
@@ -2036,18 +2557,22 @@ const ModelBuilder = (() => {
     collar.position.set(stemCurve * 0.25, -1.8, -0.68);
     stemGroup.add(collar);
     root.add(stemGroup);
+    subParts.push({ obj: stemGroup, vec: new THREE.Vector3(0, -1.8, -2.0) });
 
     const calyx = makeLaserMesh(bank.calyxC, mats.woodGreen, mats.charEdge, false, true);
     calyx.position.z = -0.34;
     head.add(calyx);
+    subParts.push({ obj: calyx, vec: new THREE.Vector3(0, 0, -1.45) });
 
     const ringE9 = makeLaserMesh(bank.ringE9, mats.woodOrange, mats.charEdge, false, true);
     ringE9.position.z = 0.08;
     head.add(ringE9);
+    subParts.push({ obj: ringE9, vec: new THREE.Vector3(0, 0, 1.15) });
 
     const ringD5 = makeLaserMesh(bank.ringD5, mats.woodYellowWarm, mats.charEdge, false, true);
     ringD5.position.z = 0.26;
     head.add(ringD5);
+    subParts.push({ obj: ringD5, vec: new THREE.Vector3(0, 0, 1.85) });
 
     for (let i = 0; i < 10; i++) {
       const a = (i / 10) * Math.PI * 2 + 0.31;
@@ -2058,20 +2583,29 @@ const ModelBuilder = (() => {
       const pMesh = makeLaserMesh(
         bank.petalC,
         isFront ? mats.woodYellow : mats.woodYellowWarm,
-        mats.charEdge, true, true
+        mats.charEdge, true, true,
       );
       pMesh.position.set(0, 0.86, isFront ? 0.05 : -0.16);
       pMesh.rotation.x = isFront ? -0.10 : -0.04;
       pHolder.add(pMesh);
+      subParts.push({
+        obj: pMesh,
+        vec: new THREE.Vector3(0, isFront ? 1.40 : 1.05, isFront ? 0.65 : -0.58),
+        rot: new THREE.Vector3(isFront ? -0.16 : 0.10, 0, 0)
+      });
 
       const fin = makeLaserMesh(
         isFront ? bank.finA : bank.finB,
         isFront ? mats.woodOrangeBright : mats.woodOrange,
-        mats.charEdge, false, true
+        mats.charEdge, false, true,
       );
       fin.rotation.set(Math.PI / 2, Math.PI / 2, 0);
       fin.position.set(0, 0.72, isFront ? 0.18 : 0.06);
       pHolder.add(fin);
+      subParts.push({
+        obj: fin,
+        vec: new THREE.Vector3(0, isFront ? 0.85 : 0.62, isFront ? 2.55 : 2.15)
+      });
 
       head.add(pHolder);
     }
@@ -2079,12 +2613,13 @@ const ModelBuilder = (() => {
     const centerDisk = makeLaserMesh(
       bank.centerDiskC,
       isGreenCenter ? mats.floretGreen : mats.floretGold,
-      mats.charEdge, false, true
+      mats.charEdge, false, true,
     );
     centerDisk.position.z = 0.56;
     head.add(centerDisk);
+    subParts.push({ obj: centerDisk, vec: new THREE.Vector3(0, 0, 3.35) });
 
-    return { root, head, stem: stemGroup };
+    return { root, head, stem: stemGroup, subParts };
   }
 
   // ==========================================================================
@@ -2113,20 +2648,29 @@ const ModelBuilder = (() => {
     const l2 = makeWavyLeaf(5.8, 1.05, 0.35);  l2.position.set(-5.68, 2.52, -1.52); g.add(l2);
     const l3 = makeWavyLeaf(6.2, 1.12, -0.32); l3.position.set(-4.72, 2.52, -1.72); g.add(l3);
     const rL = makeWavyLeaf(5.7, 1.55, 0.2, true); rL.position.set(6.55, 2.52, -0.82); g.add(rL);
-    return g;
+    return {
+      group: g,
+      subParts: [
+        { obj: l1, vec: new THREE.Vector3(-3.2, 0.9, -0.8), rot: new THREE.Vector3(0, 0, 0.14) },
+        { obj: l2, vec: new THREE.Vector3(-2.1, 1.8, -1.5), rot: new THREE.Vector3(0, 0, 0.08) },
+        { obj: l3, vec: new THREE.Vector3(-1.0, 2.4, -2.2), rot: new THREE.Vector3(0, 0, 0.04) },
+        { obj: rL, vec: new THREE.Vector3(3.0, 1.9, -1.2), rot: new THREE.Vector3(0, 0, -0.14) }
+      ]
+    };
   }
 
   function buildMiniFlowerbed(mats) {
     const g = new THREE.Group();
+    const subParts = [];
     const bloomGeo = createLaserGeo(makeScallopedCircleShape(0.72, 16, 0.34), 0.20, {
       curveSegments: 6, uvBox: [-1.06, 1.06, -1.06, 1.06]
     });
     const specs = [
-      { x: -5.95, y: 5.15, z: 0.55, r: 0.80, tiltX: -0.22, tiltZ: 0.14 },
-      { x: -4.25, y: 5.95, z: 0.72, r: 1.02, tiltX: -0.45, tiltZ: -0.18 },
-      { x: -2.75, y: 5.05, z: 0.86, r: 0.76, tiltX: -0.15, tiltZ: -0.08 }
+      { x: -5.95, y: 5.15, z: 0.55, r: 0.80, tiltX: -0.22, tiltZ: 0.14, ev: [-2.2, 1.4, 2.0] },
+      { x: -4.25, y: 5.95, z: 0.72, r: 1.02, tiltX: -0.45, tiltZ: -0.18, ev: [-1.0, 2.4, 2.8] },
+      { x: -2.75, y: 5.05, z: 0.86, r: 0.76, tiltX: -0.15, tiltZ: -0.08, ev: [-0.2, 1.6, 3.4] }
     ];
-    specs.forEach(({ x, y, z, r, tiltX, tiltZ }) => {
+    specs.forEach(({ x, y, z, r, tiltX, tiltZ, ev }) => {
       const fg = new THREE.Group();
       const stemH = y - 2.52;
       const stem = new THREE.Mesh(new THREE.BoxGeometry(0.18, stemH, 0.18), mats.woodGreen);
@@ -2149,8 +2693,10 @@ const ModelBuilder = (() => {
       bloom.rotation.set(tiltX, 0, tiltZ);
       fg.add(bloom);
       g.add(fg);
+      subParts.push({ obj: fg, vec: new THREE.Vector3(...ev) });
+      subParts.push({ obj: bloom, vec: new THREE.Vector3(0, 1.1, 1.2) });
     });
-    return g;
+    return { group: g, subParts };
   }
 
   function buildPicketFence(mats) {
@@ -2186,10 +2732,18 @@ const ModelBuilder = (() => {
       return sec;
     }
 
-    g.add(makeSection(-7.75, -3.70, 9, 2.30, 1.25, 1));
-    g.add(makeSection(-3.45, -0.80, 6, 1.72, 1.42, 7));
-    g.add(makeSection(-0.60, 1.85, 6, 1.65, 1.42, 13));
-    return g;
+    const s1 = makeSection(-7.75, -3.70, 9, 2.30, 1.25, 1);
+    const s2 = makeSection(-3.45, -0.80, 6, 1.72, 1.42, 7);
+    const s3 = makeSection(-0.60, 1.85, 6, 1.65, 1.42, 13);
+    g.add(s1, s2, s3);
+    return {
+      group: g,
+      subParts: [
+        { obj: s1, vec: new THREE.Vector3(-2.6, 0.6, 1.6), rot: new THREE.Vector3(0, 0.12, 0) },
+        { obj: s2, vec: new THREE.Vector3(-0.6, 0.4, 2.8) },
+        { obj: s3, vec: new THREE.Vector3(1.5, 0.6, 3.8), rot: new THREE.Vector3(0, -0.10, 0) }
+      ]
+    };
   }
 
   function buildWheatWaves(mats) {
@@ -2209,10 +2763,18 @@ const ModelBuilder = (() => {
       m.position.set(0, 2.52, zPos);
       return m;
     }
-    g.add(makeWaveStrip([[-3.5, 0.45], [-1.5, 0.95], [1.0, 0.65], [3.6, 1.05], [5.8, 0.42]], 0.55, mats.woodYellowWarm));
-    g.add(makeWaveStrip([[-8.05, 0.35], [-6.6, 0.72], [-4.8, 0.58], [-3.2, 1.18], [-1.2, 0.85], [0.8, 1.08], [2.6, 0.72], [4.5, 1.25], [5.8, 0.32]], 1.88, mats.woodYellowWarm));
-    g.add(makeWaveStrip([[-4.65, 0.12], [-3.2, 0.88], [-1.4, 0.56], [0.95, 1.32], [2.95, 0.68], [4.15, 0.82], [4.95, 0.08]], 2.28, mats.woodYellow));
-    return g;
+    const w1 = makeWaveStrip([[-3.5, 0.45], [-1.5, 0.95], [1.0, 0.65], [3.6, 1.05], [5.8, 0.42]], 0.55, mats.woodYellowWarm);
+    const w2 = makeWaveStrip([[-8.05, 0.35], [-6.6, 0.72], [-4.8, 0.58], [-3.2, 1.18], [-1.2, 0.85], [0.8, 1.08], [2.6, 0.72], [4.5, 1.25], [5.8, 0.32]], 1.88, mats.woodYellowWarm);
+    const w3 = makeWaveStrip([[-4.65, 0.12], [-3.2, 0.88], [-1.4, 0.56], [0.95, 1.32], [2.95, 0.68], [4.15, 0.82], [4.95, 0.08]], 2.28, mats.woodYellow);
+    g.add(w1, w2, w3);
+    return {
+      group: g,
+      subParts: [
+        { obj: w1, vec: new THREE.Vector3(0, 0.5, 0.4) },
+        { obj: w2, vec: new THREE.Vector3(0, 0.2, 2.8) },
+        { obj: w3, vec: new THREE.Vector3(0, -0.2, 5.2) }
+      ]
+    };
   }
 
   function buildLadder(mats) {
@@ -2320,7 +2882,16 @@ const ModelBuilder = (() => {
 
     cartGroup.position.set(5.15, 2.52, 1.25);
     cartGroup.rotation.y = -0.16;
-    return { cartGroup, wheels: [frontWheel, backWheel] };
+    return {
+      cartGroup,
+      wheels: [frontWheel, backWheel],
+      subParts: [
+        { obj: body, vec: new THREE.Vector3(0.4, 1.8, 0.2), rot: new THREE.Vector3(0, 0, 0.08) },
+        { obj: frontWheel, vec: new THREE.Vector3(0.2, -0.3, 2.4) },
+        { obj: backWheel, vec: new THREE.Vector3(-0.2, -0.3, -2.2) },
+        { obj: axle, vec: new THREE.Vector3(0, -0.7, 0) }
+      ]
+    };
   }
 
   function buildMiniEasel(mats) {
@@ -2365,6 +2936,7 @@ const ModelBuilder = (() => {
     topBar.position.set(0, 5.02, 0.20);
     frame.add(topBar);
 
+    const crestGroup = new THREE.Group();
     const clampS = new THREE.Shape();
     clampS.moveTo(-1.15, 0); clampS.lineTo(1.15, 0);
     clampS.quadraticCurveTo(1.15, 0.48, 0.45, 0.52);
@@ -2374,7 +2946,7 @@ const ModelBuilder = (() => {
     clampS.closePath();
     const clampMesh = makeLaserBoard(clampS, 0.22, mats.walnut, mats.charEdge, { curveSegments: 8, castShadow: false });
     clampMesh.position.set(0, 4.90, 0.36);
-    frame.add(clampMesh);
+    crestGroup.add(clampMesh);
 
     const tuftS = new THREE.Shape();
     tuftS.moveTo(-0.28, 0); tuftS.lineTo(0.28, 0);
@@ -2384,7 +2956,7 @@ const ModelBuilder = (() => {
     tuftS.closePath();
     const tuft = makeLaserBoard(tuftS, 0.20, mats.walnutDark, mats.charEdge, { curveSegments: 8, castShadow: false });
     tuft.position.set(-1.62, 5.12, 0.18);
-    frame.add(tuft);
+    crestGroup.add(tuft);
 
     const birdS = new THREE.Shape();
     birdS.moveTo(-0.32, 0); birdS.lineTo(0.34, 0);
@@ -2395,7 +2967,8 @@ const ModelBuilder = (() => {
     birdS.closePath();
     const bird = makeLaserBoard(birdS, 0.20, mats.walnutDark, mats.charEdge, { curveSegments: 8, castShadow: false });
     bird.position.set(1.52, 5.12, 0.18);
-    frame.add(bird);
+    crestGroup.add(bird);
+    frame.add(crestGroup);
 
     const rearLeg = new THREE.Mesh(new THREE.BoxGeometry(0.34, 5.65, 0.24), mats.walnut);
     rearLeg.position.set(0, 2.55, -1.05);
@@ -2403,7 +2976,14 @@ const ModelBuilder = (() => {
     rearLeg.castShadow = true;
     easel.add(rearLeg);
 
-    return easel;
+    return {
+      easel,
+      subParts: [
+        { obj: canvasBoard, vec: new THREE.Vector3(0, 0.4, 2.6) },
+        { obj: crestGroup, vec: new THREE.Vector3(0, 2.1, 0.8) },
+        { obj: rearLeg, vec: new THREE.Vector3(0, 0.2, -2.1), rot: new THREE.Vector3(0.24, 0, 0) }
+      ]
+    };
   }
 
   // ==========================================================================
@@ -2480,6 +3060,7 @@ const ModelBuilder = (() => {
     root.add(mainFrameRoot);
 
     const explodableParts = [];
+    const subExplodeParts = [];
     function registerPart(obj, step, explodeVec) {
       obj.userData.step = step;
       obj.userData.basePos = obj.position.clone();
@@ -2487,10 +3068,24 @@ const ModelBuilder = (() => {
       explodableParts.push(obj);
       return obj;
     }
+    function registerSub(obj, explodeVec, explodeRot = null) {
+      subExplodeParts.push({
+        obj,
+        basePos: obj.position.clone(),
+        baseRot: obj.rotation.clone(),
+        explodeVec: explodeVec.clone(),
+        explodeRot: explodeRot ? explodeRot.clone() : null
+      });
+      return obj;
+    }
+    function registerSubList(list) {
+      list.forEach((item) => registerSub(item.obj, item.vec, item.rot || null));
+    }
 
     // A. FRONT ARCHED FRAME (A1) + 3D BAROQUE FILIGREE (G1 × 2)
+    // Carefully engineered clearances so ZERO faces are coplanar with side walls or rear panels!
     const frontArchGroup = new THREE.Group();
-    const archOuterW = 16.5, archBotY = 2.52, archTopY = 21.50;
+    const archOuterW = 16.52, archBotY = 2.52, archTopY = 21.52;
     const pillarInX = 7.05, archSpringY = 13.60, archRx = 7.05, archRy = 6.95;
 
     function createArchFrameShape(includeHangHole = false, includeLowerWall = false) {
@@ -2509,11 +3104,13 @@ const ModelBuilder = (() => {
         return s;
       }
 
-      // Rear frame B1: closed outer rectangle with interior arched window hole + dark foliage silhouette
-      s.moveTo(-archOuterW / 2, archBotY);
-      s.lineTo(archOuterW / 2, archBotY);
-      s.lineTo(archOuterW / 2, archTopY);
-      s.lineTo(-archOuterW / 2, archTopY);
+      // Rear frame B1: ONE seamless full-height board (y: 0.26..21.44, x: -7.98..+7.98)
+      // Strictly inset between leftWall/rightWall (±8.00) -> ZERO Z-fighting anywhere on the back!
+      const rw = 7.98;
+      s.moveTo(-rw, 0.26);
+      s.lineTo(rw, 0.26);
+      s.lineTo(rw, 21.44);
+      s.lineTo(-rw, 21.44);
       s.closePath();
 
       const hole = new THREE.Path();
@@ -2540,7 +3137,7 @@ const ModelBuilder = (() => {
     const frontArchMesh = makeLaserBoard(createArchFrameShape(false, false), 0.28, mats.frontArch, mats.charEdge, {
       uvBox: [-archOuterW / 2, archOuterW / 2, archBotY, archTopY], curveSegments: 32
     });
-    frontArchMesh.position.z = -0.45;
+    frontArchMesh.position.z = -0.34; // Spans z ∈ [-0.48, -0.20]
     frontArchGroup.add(frontArchMesh);
 
     const filGeos = buildFiligreeGeos();
@@ -2550,119 +3147,126 @@ const ModelBuilder = (() => {
         fg.add(makeLaserMesh(geo, mats.filigreeGold, mats.charEdge, true, true));
       });
       if (side > 0) fg.scale.x = -1;
-      fg.position.set(side * 7.82, 21.14, -0.21);
+      fg.position.set(side * 7.82, 21.14, -0.07); // Strictly proud of frontArch front face (-0.20)
       frontArchGroup.add(fg);
+      registerSub(fg, new THREE.Vector3(side * 2.6, 1.8, 3.4), new THREE.Vector3(0, side * 0.14, -side * 0.10));
     }
 
-    registerPart(frontArchGroup, 8, new THREE.Vector3(0, 0, 5.2));
+    registerPart(frontArchGroup, 8, new THREE.Vector3(0, 0.5, 7.8));
     mainFrameRoot.add(frontArchGroup);
 
-    // B. REAR ARCHED WINDOW FRAME (B1) + MULLIONS + HANGING HOLE
+    // B. REAR ARCHED WINDOW FRAME (B1) + NON-COPLANAR MULLIONS + HANGING HOLE
     const rearFrameGroup = new THREE.Group();
     const rearShape = createArchFrameShape(true, true);
-    const rearGeo = createLaserGeo(rearShape, 0.14, { curveSegments: 24 });
+    const rearGeo = createLaserGeo(rearShape, 0.10, { curveSegments: 24 });
+    // Separated walnut interior & natural birch exterior -> ZERO internal coplanar contact!
     const rearFront = makeLaserMesh(rearGeo, mats.walnutDark, mats.charEdge, false, true);
-    rearFront.position.z = -2.66;
+    rearFront.position.z = -2.62; // z ∈ [-2.67, -2.57]
     rearFrameGroup.add(rearFront);
     const rearBack = makeLaserMesh(rearGeo, mats.birchBack, mats.charEdge, true, true);
-    rearBack.position.z = -2.80;
+    rearBack.position.z = -2.76; // z ∈ [-2.81, -2.71]
     rearFrameGroup.add(rearBack);
 
-    const rearSkirt = new THREE.Mesh(new THREE.BoxGeometry(archOuterW - 0.1, 2.35, 0.26), [
+    // Vertical & horizontal mullions have strictly different depths -> ZERO cross-intersection Z-fighting!
+    const vMullion = new THREE.Mesh(new THREE.BoxGeometry(0.46, 13.10, 0.18), [
       mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.walnutDark, mats.birchBack
     ]);
-    rearSkirt.position.set(0, 1.38, -2.73);
-    rearFrameGroup.add(rearSkirt);
-
-    const vMullion = new THREE.Mesh(new THREE.BoxGeometry(0.46, 13.4, 0.26), [
-      mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.walnutDark, mats.birchBack
-    ]);
-    vMullion.position.set(0, 13.85, -2.73);
+    vMullion.position.set(0, 13.94, -2.69); // z ∈ [-2.78, -2.60]
     rearFrameGroup.add(vMullion);
+    registerSub(vMullion, new THREE.Vector3(0, 1.4, 1.8));
 
-    const hMullion = new THREE.Mesh(new THREE.BoxGeometry(13.8, 0.44, 0.26), [
+    const hMullion = new THREE.Mesh(new THREE.BoxGeometry(13.90, 0.44, 0.14), [
       mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.walnutDark, mats.birchBack
     ]);
-    hMullion.position.set(0, 15.80, -2.73);
+    hMullion.position.set(0, 15.80, -2.69); // z ∈ [-2.76, -2.62]
     rearFrameGroup.add(hMullion);
+    registerSub(hMullion, new THREE.Vector3(0, -0.6, 1.1));
 
-    for (const sx of [-7.1, 7.1]) {
-      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.35, 0.42), mats.walnut);
-      clip.position.set(sx, 14.5, -2.96);
+    // Card retainer clips cleanly outside card perimeter & behind rearBack (-2.81)
+    for (const sx of [-7.32, 7.32]) {
+      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.22), mats.walnut);
+      clip.position.set(sx, 14.5, -2.95); // z ∈ [-3.06, -2.84]
       rearFrameGroup.add(clip);
     }
     for (const bx of [-4.2, 4.2]) {
-      const botClip = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.50, 0.42), mats.walnut);
-      botClip.position.set(bx, 5.15, -2.96);
+      const botClip = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.44, 0.22), mats.walnut);
+      botClip.position.set(bx, 5.02, -2.95);
       rearFrameGroup.add(botClip);
     }
 
-    registerPart(rearFrameGroup, 6, new THREE.Vector3(0, 0, -4.2));
+    registerPart(rearFrameGroup, 6, new THREE.Vector3(0, 0, -6.6));
     mainFrameRoot.add(rearFrameGroup);
 
     // C. REMOVABLE DOUBLE-SIDED VAN GOGH BACK CARD (P6)
     const backCardGroup = new THREE.Group();
-    const cardMesh = new THREE.Mesh(new THREE.BoxGeometry(14.3, 10.6, 0.08), [
+    const cardMesh = new THREE.Mesh(new THREE.BoxGeometry(14.2, 10.6, 0.08), [
       mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.backCardFront, mats.backCardBack
     ]);
-    cardMesh.position.set(0, 10.55, -2.98);
+    cardMesh.position.set(0, 10.55, -2.96); // z ∈ [-3.00, -2.92] — cleanly separated 0.11 behind rearBack!
     cardMesh.receiveShadow = true;
     cardMesh.userData.interactive = 'backCard';
     backCardGroup.add(cardMesh);
-    registerPart(backCardGroup, 9, new THREE.Vector3(0, 3.2, -6.5));
+    registerPart(backCardGroup, 9, new THREE.Vector3(0, 4.2, -10.8));
     mainFrameRoot.add(backCardGroup);
 
-    // D. L-SHAPED SIDE WALLS, TOP CAP, LED STRIP & PEDESTAL BASE
+    // D. L-SHAPED SIDE WALLS, TOP CAP, LED STRIP & PEDESTAL BASE (Each bursts apart cleanly!)
     const chassisGroup = new THREE.Group();
     const sideProfile = new THREE.Shape();
-    sideProfile.moveTo(-2.86, 0.20);
-    sideProfile.lineTo(2.86, 0.20);
-    sideProfile.lineTo(2.86, 2.52);
-    sideProfile.lineTo(-0.32, 2.52);
-    sideProfile.lineTo(-0.32, 21.50);
-    sideProfile.lineTo(-2.86, 21.50);
+    sideProfile.moveTo(-2.74, 0.22);
+    sideProfile.lineTo(2.74, 0.22);
+    sideProfile.lineTo(2.74, 2.52);
+    sideProfile.lineTo(-0.48, 2.52);
+    sideProfile.lineTo(-0.48, 21.48);
+    sideProfile.lineTo(-2.74, 21.48);
     sideProfile.closePath();
-    const sideWallGeo = createLaserGeo(sideProfile, 0.26, { curveSegments: 4 });
+    const sideWallGeo = createLaserGeo(sideProfile, 0.24, { curveSegments: 4 });
 
     const leftWall = makeLaserMesh(sideWallGeo, mats.walnut, mats.charEdge, true, true);
     leftWall.rotation.y = -Math.PI / 2;
-    leftWall.position.set(-8.12, 0, 0);
+    leftWall.position.set(-8.12, 0, 0); // x ∈ [-8.24, -8.00]
     chassisGroup.add(leftWall);
+    registerSub(leftWall, new THREE.Vector3(-5.8, 0.4, 0.2));
 
     const rightWall = makeLaserMesh(sideWallGeo, mats.walnut, mats.charEdge, true, true);
     rightWall.rotation.y = -Math.PI / 2;
-    rightWall.position.set(8.12, 0, 0);
+    rightWall.position.set(8.12, 0, 0); // x ∈ [8.00, 8.24]
     chassisGroup.add(rightWall);
+    registerSub(rightWall, new THREE.Vector3(5.8, 0.4, 0.2));
 
-    const topCap = new THREE.Mesh(new THREE.BoxGeometry(16.5, 0.26, 2.58), [
+    const topCap = new THREE.Mesh(new THREE.BoxGeometry(15.96, 0.24, 2.04), [
       mats.charEdge, mats.charEdge, mats.walnut, mats.walnutDark, mats.charEdge, mats.charEdge
     ]);
-    topCap.position.set(0, 21.38, -1.58);
+    topCap.position.set(0, 21.35, -1.52); // Strictly inside x∈[-7.98,7.98], z∈[-2.54,-0.50]
     topCap.castShadow = true;
     chassisGroup.add(topCap);
+    registerSub(topCap, new THREE.Vector3(0, 5.2, -0.4));
 
-    // Inner LED channel rails (B2, B3, B4)
-    const railL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 18.6, 0.55), mats.walnutDark);
+    // Inner LED channel rails (B2, B3, B4) + Warm LED Strip (P5)
+    const ledChannelL = new THREE.Group();
+    const ledChannelR = new THREE.Group();
+    const ledChannelT = new THREE.Group();
+    chassisGroup.add(ledChannelL, ledChannelR, ledChannelT);
+
+    const railL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 18.4, 0.55), mats.walnutDark);
     railL.position.set(-7.76, 11.9, -1.35);
-    chassisGroup.add(railL);
+    ledChannelL.add(railL);
     const railR = railL.clone();
     railR.position.x = 7.76;
-    chassisGroup.add(railR);
-    const railT = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.24, 0.55), mats.walnutDark);
-    railT.position.set(0, 21.05, -1.35);
-    chassisGroup.add(railT);
+    ledChannelR.add(railR);
+    const railT = new THREE.Mesh(new THREE.BoxGeometry(15.4, 0.24, 0.55), mats.walnutDark);
+    railT.position.set(0, 21.02, -1.35);
+    ledChannelT.add(railT);
 
-    // Warm LED Strip (P5) + Black Insulating Tape (P4-a) + Subtle Glow Sprites
     const ledStripMeshes = [];
     const ledGlowSprites = [];
     const glowTex = Textures.createGlowSpriteTexture();
 
-    function addLedRun(x0, y0, x1, y1, z, count) {
+    function addLedRun(parent, x0, y0, x1, y1, z, count) {
       const len = Math.hypot(x1 - x0, y1 - y0);
       const strip = new THREE.Mesh(new THREE.BoxGeometry(len, 0.16, 0.12), mats.ledEmit);
       strip.position.set((x0 + x1) / 2, (y0 + y1) / 2, z);
       strip.rotation.z = Math.atan2(y1 - y0, x1 - x0);
-      chassisGroup.add(strip);
+      parent.add(strip);
       ledStripMeshes.push(strip);
 
       for (let i = 0; i < count; i++) {
@@ -2674,7 +3278,7 @@ const ModelBuilder = (() => {
         const sp = new THREE.Sprite(spMat);
         sp.position.set(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z + 0.25);
         sp.scale.set(3.4, 3.4, 1);
-        chassisGroup.add(sp);
+        parent.add(sp);
         ledGlowSprites.push(sp);
       }
 
@@ -2682,12 +3286,16 @@ const ModelBuilder = (() => {
         const tape = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, 0.16), mats.insTape);
         tape.position.set(x0 + (x1 - x0) * tt, y0 + (y1 - y0) * tt, z);
         tape.rotation.z = Math.atan2(y1 - y0, x1 - x0);
-        chassisGroup.add(tape);
+        parent.add(tape);
       }
     }
-    addLedRun(-7.60, 4.0, -7.60, 20.6, -1.25, 4);
-    addLedRun(-7.20, 20.88, 7.20, 20.88, -1.25, 3);
-    addLedRun(7.60, 20.6, 7.60, 4.0, -1.25, 4);
+    addLedRun(ledChannelL, -7.60, 4.0, -7.60, 20.6, -1.25, 4);
+    addLedRun(ledChannelT, -7.20, 20.85, 7.20, 20.85, -1.25, 3);
+    addLedRun(ledChannelR, 7.60, 20.6, 7.60, 4.0, -1.25, 4);
+
+    registerSub(ledChannelL, new THREE.Vector3(-3.4, 0.4, -0.6));
+    registerSub(ledChannelR, new THREE.Vector3(3.4, 0.4, -0.6));
+    registerSub(ledChannelT, new THREE.Vector3(0, 3.4, -0.6));
 
     // 3 Carefully Placed Warm 2700K LED PointLights (fast shader cost + gorgeous warm glow!)
     const ledLights = [];
@@ -2703,35 +3311,40 @@ const ModelBuilder = (() => {
       ledLights.push(pl);
     });
 
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(16.24, 0.24, 5.56), [
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(15.96, 0.22, 5.26), [
       mats.charEdge, mats.charEdge, mats.walnut, mats.walnutDark, mats.charEdge, mats.charEdge
     ]);
-    deck.position.set(0, 2.40, 0.0);
+    deck.position.set(0, 2.38, 0.08);
     deck.castShadow = true; deck.receiveShadow = true;
     chassisGroup.add(deck);
 
     const supportA6 = new THREE.Mesh(new THREE.BoxGeometry(11.5, 1.85, 0.24), mats.walnutDark);
     supportA6.position.set(0, 1.32, 1.45);
     chassisGroup.add(supportA6);
+    registerSub(supportA6, new THREE.Vector3(0, -1.6, 1.4));
 
-    const frontPlaque = new THREE.Mesh(new THREE.BoxGeometry(16.5, 2.30, 0.26), [
+    const plaqueGroup = new THREE.Group();
+    const frontPlaque = new THREE.Mesh(new THREE.BoxGeometry(16.52, 2.32, 0.26), [
       mats.charEdge, mats.charEdge, mats.charEdge, mats.charEdge, mats.nameplate, mats.walnutDark
     ]);
-    frontPlaque.position.set(0, 1.34, 2.78);
+    frontPlaque.position.set(0, 1.36, 2.89); // Cleanly forward of sideWalls (+2.74)
     frontPlaque.castShadow = true; frontPlaque.receiveShadow = true;
-    chassisGroup.add(frontPlaque);
+    plaqueGroup.add(frontPlaque);
 
     for (const tx of [-4.6, 4.6]) {
       const tab = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.20, 0.28), mats.charEdge);
-      tab.position.set(tx, 0.24, 2.79);
-      chassisGroup.add(tab);
+      tab.position.set(tx, 0.24, 2.90);
+      plaqueGroup.add(tab);
     }
+    chassisGroup.add(plaqueGroup);
+    registerSub(plaqueGroup, new THREE.Vector3(0, -1.4, 7.6));
 
     // Underside Base Cover (A14) + 4 Silicone Feet (P3) + 2×AAA Battery Box & Clickable Switch
     const baseBottomGroup = new THREE.Group();
+    const botPlateGroup = new THREE.Group();
     const botPlateShape = new THREE.Shape();
-    botPlateShape.moveTo(-8.12, -2.84); botPlateShape.lineTo(8.12, -2.84);
-    botPlateShape.lineTo(8.12, 2.84); botPlateShape.lineTo(-8.12, 2.84);
+    botPlateShape.moveTo(-7.98, -2.54); botPlateShape.lineTo(7.98, -2.54);
+    botPlateShape.lineTo(7.98, 2.70); botPlateShape.lineTo(-7.98, 2.70);
     botPlateShape.closePath();
     const batHole = new THREE.Path();
     batHole.moveTo(-3.4, -0.45); batHole.lineTo(3.4, -0.45);
@@ -2739,61 +3352,72 @@ const ModelBuilder = (() => {
     batHole.closePath();
     botPlateShape.holes.push(batHole);
 
-    const botPlate = makeLaserBoard(botPlateShape, 0.24, mats.bottomPlate, mats.charEdge, {
-      uvBox: [-8.12, 8.12, -2.84, 2.84], curveSegments: 4, castShadow: false
+    const botPlate = makeLaserBoard(botPlateShape, 0.22, mats.bottomPlate, mats.charEdge, {
+      uvBox: [-7.98, 7.98, -2.54, 2.70], curveSegments: 4, castShadow: false
     });
     botPlate.rotation.x = Math.PI / 2;
-    botPlate.position.set(0, 0.30, 0);
-    baseBottomGroup.add(botPlate);
+    botPlate.position.set(0, 0.32, 0);
+    botPlateGroup.add(botPlate);
 
     const footGeo = new THREE.CylinderGeometry(0.46, 0.48, 0.18, 16);
-    for (const fx of [-7.1, 7.1]) {
-      for (const fz of [-1.95, 1.95]) {
+    for (const fx of [-7.0, 7.0]) {
+      for (const fz of [-1.85, 1.95]) {
         const foot = new THREE.Mesh(footGeo, mats.silicone);
         foot.position.set(fx, 0.09, fz);
-        baseBottomGroup.add(foot);
+        botPlateGroup.add(foot);
       }
     }
+    baseBottomGroup.add(botPlateGroup);
 
+    const batteryUnit = new THREE.Group();
     const batBox = new THREE.Mesh(new THREE.BoxGeometry(6.75, 1.45, 2.65), mats.plasticBlack);
     batBox.position.set(0, 1.05, 0.90);
-    baseBottomGroup.add(batBox);
+    batteryUnit.add(batBox);
 
     const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 10), mats.brass);
     screw.position.set(2.35, 0.31, 0.55);
-    baseBottomGroup.add(screw);
+    batteryUnit.add(screw);
 
     const switchHousing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.14, 0.55), mats.plasticBlack);
     switchHousing.position.set(2.25, 0.27, 1.38);
     switchHousing.userData.interactive = 'ledSwitch';
-    baseBottomGroup.add(switchHousing);
+    batteryUnit.add(switchHousing);
 
     const switchKnob = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.38), mats.brass);
     switchKnob.position.set(2.46, 0.21, 1.38);
     switchKnob.userData.interactive = 'ledSwitch';
-    baseBottomGroup.add(switchKnob);
+    batteryUnit.add(switchKnob);
 
     const ledDot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), mats.ledEmit);
     ledDot.position.set(1.45, 0.28, 1.38);
     ledDot.userData.interactive = 'ledSwitch';
-    baseBottomGroup.add(ledDot);
+    batteryUnit.add(ledDot);
+    baseBottomGroup.add(batteryUnit);
+    registerSub(batteryUnit, new THREE.Vector3(0, -2.8, 1.8));
 
-    registerPart(baseBottomGroup, 6, new THREE.Vector3(0, -3.5, 0));
+    registerPart(baseBottomGroup, 6, new THREE.Vector3(0, -3.6, 0));
     mainFrameRoot.add(baseBottomGroup);
     registerPart(chassisGroup, 6, new THREE.Vector3(0, 0, 0));
     mainFrameRoot.add(chassisGroup);
 
-    // E. FACETED VASE + STEM TREE
-    const { vaseGroup } = buildFacetedVase(mats);
+    // E. FACETED VASE (Splits painted impasto shell from internal wood ribs!) + STEM TREE
+    const vaseBuilt = buildFacetedVase(mats);
+    const vaseGroup = vaseBuilt.vaseGroup;
     vaseGroup.position.set(0.12, 0, 0.15);
-    registerPart(vaseGroup, 5, new THREE.Vector3(0, 0, 1.5));
+    registerSub(vaseBuilt.shellMesh, new THREE.Vector3(0, -0.3, 4.2));
+    registerSub(vaseBuilt.rimCap, new THREE.Vector3(0, 0.4, 4.2));
+    registerSub(vaseBuilt.spine, new THREE.Vector3(0, 0.8, -0.6));
+    vaseBuilt.ribs.forEach((rib, idx) => {
+      registerSub(rib, new THREE.Vector3(0, (idx - 1.5) * 1.15, 0.9 + idx * 0.35));
+    });
+    registerPart(vaseGroup, 5, new THREE.Vector3(0, 0, 1.4));
     mainFrameRoot.add(vaseGroup);
 
     const stemTree = buildStemTree(mats);
-    registerPart(stemTree, 7, new THREE.Vector3(0, 2.2, 0.2));
+    registerPart(stemTree, 7, new THREE.Vector3(0, 3.0, -1.2));
     mainFrameRoot.add(stemTree);
 
-    // F. ALL 7 ROTATABLE & PULL-OUT SUNFLOWERS
+    // F. ALL 7 ROTATABLE, PULL-OUT & MULTI-LAYER EXPLODING SUNFLOWERS
     const flowerBank = createFlowerGeoBank();
     const flowers = [];
     const flowerSpecs = [
@@ -2801,43 +3425,43 @@ const ModelBuilder = (() => {
         id: 'bud-left', type: 'A', step: 1,
         labelZh: '左下・橙紋花苞 (b)', labelEn: 'Lower-Left Orange Bud (b)',
         pos: [-1.62, 9.95, 1.05], rot: [0.06, -0.14, 0], tiltZ: 0.65,
-        pullDir: [-0.45, 0.55, 0.70], explode: [-2.2, -0.2, 3.8]
+        pullDir: [-0.45, 0.55, 0.70], explode: [-3.8, -0.3, 5.8]
       },
       {
         id: 'bud-right', type: 'A', step: 1,
         labelZh: '右下・橙紋花苞 (a)', labelEn: 'Lower-Right Orange Bud (a)',
         pos: [1.62, 10.10, 1.12], rot: [0.06, 0.14, 0], tiltZ: -0.65,
-        pullDir: [0.45, 0.55, 0.70], explode: [2.2, -0.2, 3.8]
+        pullDir: [0.45, 0.55, 0.70], explode: [3.8, -0.3, 5.8]
       },
       {
         id: 'waffle-center', type: 'B', step: 2,
         labelZh: '中央・深褐網格向日葵 (f)', labelEn: 'Center Brown-Grid Sunflower (f)',
         pos: [-0.05, 13.70, 0.92], rot: [-0.04, 0.02, 0], gridRotZ: 0.0,
-        pullDir: [0.0, 0.65, 0.76], explode: [0.0, 1.4, 3.4]
+        pullDir: [0.0, 0.65, 0.76], explode: [0.0, 2.2, 5.4]
       },
       {
         id: 'waffle-top-right', type: 'B', step: 2,
         labelZh: '右上・深褐網格向日葵 (f)', labelEn: 'Upper-Right Brown-Grid Sunflower (f)',
         pos: [2.62, 16.45, 0.18], rot: [-0.10, 0.16, 0], gridRotZ: -0.36,
-        pullDir: [0.35, 0.78, 0.52], explode: [3.2, 3.2, 2.2]
+        pullDir: [0.35, 0.78, 0.52], explode: [5.4, 5.2, 3.8]
       },
       {
         id: 'bloom-top-left', type: 'C', step: 3, isGreenCenter: true, stemCurve: 0.45,
         labelZh: '左上・翠心盛放向日葵 (i)', labelEn: 'Upper-Left Sage-Core Sunflower (i)',
         pos: [-2.78, 16.80, 0.40], rot: [-0.14, -0.14, 0],
-        pullDir: [-0.38, 0.76, 0.52], explode: [-3.6, 3.4, 2.6]
+        pullDir: [-0.38, 0.76, 0.52], explode: [-5.8, 5.4, 4.2]
       },
       {
         id: 'bloom-mid-left', type: 'C', step: 3, isGreenCenter: true, stemCurve: 0.65,
         labelZh: '中左・翠心盛放向日葵 (j)', labelEn: 'Middle-Left Sage-Core Sunflower (j)',
         pos: [-4.68, 12.10, 0.78], rot: [-0.05, -0.22, 0],
-        pullDir: [-0.68, 0.42, 0.60], explode: [-5.4, 0.8, 3.6]
+        pullDir: [-0.68, 0.42, 0.60], explode: [-8.2, 1.4, 5.4]
       },
       {
         id: 'bloom-mid-right', type: 'C', step: 3, isGreenCenter: false, stemCurve: -0.65,
         labelZh: '中右・金心盛放向日葵 (k)', labelEn: 'Middle-Right Gold-Core Sunflower (k)',
         pos: [4.38, 12.50, 0.78], rot: [-0.06, 0.24, 0],
-        pullDir: [0.68, 0.42, 0.60], explode: [5.4, 0.8, 3.6]
+        pullDir: [0.68, 0.42, 0.60], explode: [8.2, 1.4, 5.4]
       }
     ];
 
@@ -2859,6 +3483,7 @@ const ModelBuilder = (() => {
         }
       });
 
+      registerSubList(built.subParts);
       registerPart(wrapper, fs.step, new THREE.Vector3(...fs.explode));
       mainFrameRoot.add(wrapper);
 
@@ -2874,37 +3499,46 @@ const ModelBuilder = (() => {
     });
 
     // G. COUNTRYSIDE FOREGROUND PROPS
-    const tallLeaves = buildTallLeaves(mats);
-    registerPart(tallLeaves, 4, new THREE.Vector3(0, 1.5, -1.6));
-    mainFrameRoot.add(tallLeaves);
+    const leavesBuilt = buildTallLeaves(mats);
+    registerSubList(leavesBuilt.subParts);
+    registerPart(leavesBuilt.group, 4, new THREE.Vector3(0, 1.6, -2.2));
+    mainFrameRoot.add(leavesBuilt.group);
 
     const ladder = buildLadder(mats);
-    registerPart(ladder, 4, new THREE.Vector3(2.4, 1.4, -1.0));
+    registerPart(ladder, 4, new THREE.Vector3(4.2, 2.4, -1.8));
     mainFrameRoot.add(ladder);
 
-    const miniFlowerbed = buildMiniFlowerbed(mats);
-    registerPart(miniFlowerbed, 4, new THREE.Vector3(-2.6, 1.2, 2.2));
-    mainFrameRoot.add(miniFlowerbed);
+    const flowerbedBuilt = buildMiniFlowerbed(mats);
+    registerSubList(flowerbedBuilt.subParts);
+    registerPart(flowerbedBuilt.group, 4, new THREE.Vector3(-2.6, 1.2, 2.4));
+    mainFrameRoot.add(flowerbedBuilt.group);
 
-    const fence = buildPicketFence(mats);
-    registerPart(fence, 4, new THREE.Vector3(-1.4, 0.5, 4.0));
-    mainFrameRoot.add(fence);
+    const fenceBuilt = buildPicketFence(mats);
+    registerSubList(fenceBuilt.subParts);
+    registerPart(fenceBuilt.group, 4, new THREE.Vector3(-1.4, 0.5, 4.4));
+    mainFrameRoot.add(fenceBuilt.group);
 
-    const wheatWaves = buildWheatWaves(mats);
-    registerPart(wheatWaves, 4, new THREE.Vector3(0, 0.3, 6.2));
-    mainFrameRoot.add(wheatWaves);
+    const wheatBuilt = buildWheatWaves(mats);
+    registerSubList(wheatBuilt.subParts);
+    registerPart(wheatBuilt.group, 4, new THREE.Vector3(0, 0.3, 6.4));
+    mainFrameRoot.add(wheatBuilt.group);
 
-    const { cartGroup, wheels: cartWheels } = buildRetroCart(mats);
+    const cartBuilt = buildRetroCart(mats);
+    const cartGroup = cartBuilt.cartGroup;
+    const cartWheels = cartBuilt.wheels;
     cartGroup.traverse((ch) => { if (ch.isMesh) ch.userData.interactive = 'cart'; });
-    registerPart(cartGroup, 10, new THREE.Vector3(3.6, 0.8, 4.6));
+    registerSubList(cartBuilt.subParts);
+    registerPart(cartGroup, 10, new THREE.Vector3(5.6, 1.1, 5.4));
     mainFrameRoot.add(cartGroup);
 
     // H. STANDALONE MINIATURE EASEL
-    const miniEasel = buildMiniEasel(mats);
+    const easelBuilt = buildMiniEasel(mats);
+    const miniEasel = easelBuilt.easel;
     miniEasel.position.set(-11.2, 0.0, 1.85);
     miniEasel.rotation.y = 0.26;
     miniEasel.traverse((ch) => { if (ch.isMesh) ch.userData.interactive = 'easel'; });
-    registerPart(miniEasel, 10, new THREE.Vector3(-3.5, 0.5, 2.5));
+    registerSubList(easelBuilt.subParts);
+    registerPart(miniEasel, 10, new THREE.Vector3(-5.2, 0.9, 3.2));
     root.add(miniEasel);
 
     // I. STUDIO OAK DESK & WALL MOUNT
@@ -2939,7 +3573,7 @@ const ModelBuilder = (() => {
 
     return {
       root, mainFrameRoot, miniEasel, deskGroup, wallGroup,
-      explodableParts, flowers, cartGroup, cartWheels,
+      explodableParts, subExplodeParts, flowers, cartGroup, cartWheels,
       backCardGroup, switchKnob, ledDot, ledLights, ledStripMeshes, ledGlowSprites, mats
     };
   }
@@ -2957,7 +3591,6 @@ const ModelBuilder = (() => {
   let lang = 'zh';
   const I18N = {
     zh: {
-      backGallery: '作品館',
       brandSub: 'ROWOOD TH002 · 266 PCS · 165×60×215 mm',
       camHero: '斜角全覽',
       camFront: '正面 1:1',
@@ -2975,8 +3608,15 @@ const ModelBuilder = (() => {
       modeWall: '牆面壁掛',
       btnAssemble: '逐層組裝',
       btnAssembling: '組裝中…',
-      explodeLbl: '拆解透視',
+      btnBurst: '爆破拆解',
+      btnRestore: '還原組裝',
       turntable: '自動旋轉',
+      makingTitle: '製作過程',
+      makingSub: '點擊播放實拍',
+      makingModalTitle: '製作過程 · ROWOOD TH002 Golden Sunflower',
+      makingModalSub: '266 片木質拼圖實體組裝縮時紀錄',
+      musicCredit: 'Music: <strong>Sunflower — Post Malone</strong>',
+      musicTapHint: '▶ Music: <strong>Sunflower — Post Malone</strong>',
       hintDefault: '拖曳 360° · <strong>點擊向日葵</strong>旋轉/抽出 · <strong>點擊木車/畫架/明信片/底部開關</strong>互動',
       inspSpin: '旋轉花盤',
       inspTilt: '仰俯角度',
@@ -2994,6 +3634,8 @@ const ModelBuilder = (() => {
       toastEasel: '迷你畫架 · 梵谷《拉克羅的收穫》微縮畫作',
       toastCardOut: '已抽出背面明信片，可自由編輯手寫祝福語',
       toastCardIn: '已將風景卡片插回相框背槽',
+      toastBurstOn: '已展開 150+ 零件精細立體爆破透視！',
+      toastBurstOff: '已還原完整 1:1 組裝狀態',
       toastSnap: '已儲存高畫質 3D 展示截圖 PNG',
       steps: [
         '步驟 1/10 · 組裝底部兩朵橙紋網格花苞 (a, b)',
@@ -3009,7 +3651,6 @@ const ModelBuilder = (() => {
       ]
     },
     en: {
-      backGallery: 'Gallery',
       brandSub: 'ROWOOD TH002 · 266 PCS · 165×60×215 mm',
       camHero: '3/4 Hero',
       camFront: 'Front 1:1',
@@ -3027,8 +3668,15 @@ const ModelBuilder = (() => {
       modeWall: 'Wall Mount',
       btnAssemble: 'Build Replay',
       btnAssembling: 'Building…',
-      explodeLbl: 'Explode',
+      btnBurst: 'Explode Burst',
+      btnRestore: 'Reassemble',
       turntable: 'Spin',
+      makingTitle: 'Making Of',
+      makingSub: 'Tap to Watch',
+      makingModalTitle: 'Making Of · ROWOOD TH002 Golden Sunflower',
+      makingModalSub: 'Real-life 266-piece wooden puzzle build timelapse',
+      musicCredit: 'Music: <strong>Sunflower — Post Malone</strong>',
+      musicTapHint: '▶ Music: <strong>Sunflower — Post Malone</strong>',
       hintDefault: 'Drag 360° · <strong>Click sunflowers</strong> to spin/pull · <strong>Click cart/easel/card/switch</strong>',
       inspSpin: 'Spin Head',
       inspTilt: 'Tilt Angle',
@@ -3046,6 +3694,8 @@ const ModelBuilder = (() => {
       toastEasel: 'Mini Easel · Van Gogh "Harvest at La Crau"',
       toastCardOut: 'Postcard slid out — customize your greeting note!',
       toastCardIn: 'Postcard tucked back into rear frame slots',
+      toastBurstOn: '150+ precision wooden layers exploded!',
+      toastBurstOff: 'Reassembled back to 1:1 display state',
       toastSnap: 'Saved high-resolution 3D PNG snapshot',
       steps: [
         'Step 1/10 · Assemble lower orange waffle seed buds (a, b)',
@@ -3133,7 +3783,15 @@ const ModelBuilder = (() => {
     scene.environment = Textures.createEnvMap(renderer);
   }
 
-  const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.3, 300);
+  const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 220);
+
+  function syncCameraProjection() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    camera.aspect = aspect;
+    camera.fov = aspect < 1.0 ? Math.min(52, 36 + (1.0 - aspect) * 26) : 36;
+    camera.updateProjectionMatrix();
+  }
+  syncCameraProjection();
 
   // Studio Lighting Rig (dynamically tuned per mood!)
   const hemiLight = new THREE.HemisphereLight(0xfff1d6, 0x6b513b, 0.78);
@@ -3198,16 +3856,22 @@ const ModelBuilder = (() => {
     radius: 41.5,
     radiusGoal: 41.5,
     minRadius: 8.5,
-    maxRadius: 72.0,
+    maxRadius: 82.0,
     autoSpin: false
   };
 
+  function getPortraitRadiusScale() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    return aspect < 1.0 ? Math.min(1.62, Math.max(1.0, 1.0 / Math.pow(aspect, 0.54))) : 1.0;
+  }
+
   function updateCameraImmediate() {
+    const effRadius = orbit.radius * getPortraitRadiusScale();
     const sinP = Math.sin(orbit.phi);
     camera.position.set(
-      orbit.target.x + orbit.radius * sinP * Math.sin(orbit.theta),
-      orbit.target.y + orbit.radius * Math.cos(orbit.phi),
-      orbit.target.z + orbit.radius * sinP * Math.cos(orbit.theta)
+      orbit.target.x + effRadius * sinP * Math.sin(orbit.theta),
+      orbit.target.y + effRadius * Math.cos(orbit.phi),
+      orbit.target.z + effRadius * sinP * Math.cos(orbit.theta)
     );
     camera.lookAt(orbit.target);
   }
@@ -3592,16 +4256,170 @@ const ModelBuilder = (() => {
     Textures.drawBackCardMessage(e.target.value);
   });
 
-  // ---------------- TOAST FEEDBACK ----------------
+  // ---------------- TOAST FEEDBACK (Desktop + Transient Mobile Banner) ----------------
   const hintEl = document.getElementById('hintToast');
   let toastTimer = null;
   function showToast(msg) {
     hintEl.innerHTML = `<strong>${msg}</strong>`;
+    hintEl.classList.add('mobile-active');
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       hintEl.innerHTML = t('hintDefault');
-    }, 3400);
+      hintEl.classList.remove('mobile-active');
+    }, 3200);
   }
+
+  // ---------------- BGM (SUNFLOWER — POST MALONE) & MUSIC CREDIT ----------------
+  const bgmAudio = document.getElementById('bgmAudio');
+  const musicPill = document.getElementById('musicPill');
+  const musicCreditText = document.getElementById('musicCreditText');
+  bgmAudio.loop = true;
+  bgmAudio.volume = 0.42;
+
+  let bgmStarted = false;
+  let bgmWantsPlay = false;
+  let bgmNeedsGesture = false;
+  let bgmPausedByVideo = false;
+  let audioUnlocked = false;
+
+  function updateMusicUI() {
+    const isPlaying = !bgmAudio.paused && !muted;
+    musicPill.classList.toggle('playing', isPlaying);
+    musicPill.classList.toggle('needs-tap', bgmNeedsGesture && !isPlaying && !muted);
+    musicCreditText.innerHTML = (bgmNeedsGesture && !isPlaying && !muted)
+      ? t('musicTapHint')
+      : t('musicCredit');
+    document.getElementById('btnSound').textContent = muted ? '🔇' : '🔊';
+  }
+
+  function primeAudioOnGesture() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    ensureAudio();
+    if (bgmWantsPlay && !muted && !bgmPausedByVideo && bgmAudio.paused) {
+      startBgm();
+    }
+  }
+
+  function startBgm() {
+    bgmWantsPlay = true;
+    if (muted || bgmPausedByVideo) {
+      updateMusicUI();
+      return;
+    }
+    const p = bgmAudio.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        bgmStarted = true;
+        bgmNeedsGesture = false;
+        updateMusicUI();
+      }).catch(() => {
+        // Browser blocked unmuted autoplay before gesture — unlock cleanly on first tap/click
+        bgmNeedsGesture = true;
+        updateMusicUI();
+        const unlockOnce = () => {
+          document.removeEventListener('pointerdown', unlockOnce, true);
+          document.removeEventListener('keydown', unlockOnce, true);
+          if (bgmWantsPlay && !muted && !bgmPausedByVideo) startBgm();
+        };
+        document.addEventListener('pointerdown', unlockOnce, { capture: true, once: true });
+        document.addEventListener('keydown', unlockOnce, { capture: true, once: true });
+      });
+    }
+  }
+
+  musicPill.addEventListener('click', () => {
+    audioUnlocked = true;
+    if (muted) {
+      muted = false;
+      startBgm();
+    } else if (bgmAudio.paused) {
+      bgmPausedByVideo = false;
+      startBgm();
+    } else {
+      bgmWantsPlay = false;
+      bgmAudio.pause();
+      updateMusicUI();
+    }
+  });
+
+  // ---------------- TOP-RIGHT MAKING-OF VIDEO CARD & LIGHTBOX PLAYER ----------------
+  const makingCard = document.getElementById('makingCard');
+  const videoModal = document.getElementById('videoModal');
+  const videoClose = document.getElementById('videoClose');
+  const makingVideo = document.getElementById('makingVideo');
+
+  function openMakingVideo() {
+    videoModal.hidden = false;
+    // Duck/pause BGM smoothly while watching the Making-Of video
+    if (!bgmAudio.paused) {
+      bgmPausedByVideo = true;
+      bgmAudio.pause();
+      updateMusicUI();
+    }
+    const p = makingVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function closeMakingVideo() {
+    if (videoModal.hidden) return;
+    makingVideo.pause();
+    videoModal.hidden = true;
+    if (bgmPausedByVideo) {
+      bgmPausedByVideo = false;
+      if (!muted && bgmWantsPlay) startBgm();
+    }
+  }
+
+  makingCard.addEventListener('click', openMakingVideo);
+  videoClose.addEventListener('click', closeMakingVideo);
+  videoModal.addEventListener('click', (e) => {
+    if (e.target === videoModal) closeMakingVideo();
+  });
+  makingVideo.addEventListener('ended', () => {
+    if (bgmPausedByVideo && !muted && bgmWantsPlay) {
+      bgmPausedByVideo = false;
+      startBgm();
+    }
+  });
+
+  // ---------------- EXPLODED VIEW (150+ PIECE BURST CONTROLS) ----------------
+  const explodeSlider = document.getElementById('explodeSlider');
+  const explodePct = document.getElementById('explodePct');
+  const btnBurst = document.getElementById('btnBurst');
+
+  function syncExplodeUI(val01) {
+    const pct = Math.round(val01 * 100);
+    explodeSlider.value = String(pct);
+    explodePct.textContent = `${pct}%`;
+    const isBursted = val01 >= 0.5;
+    btnBurst.classList.toggle('active', isBursted);
+    btnBurst.querySelector('.lbl').textContent = isBursted ? t('btnRestore') : t('btnBurst');
+  }
+
+  function setExplodeTarget(val01, fromUser = false) {
+    const clamped = Math.max(0, Math.min(1, val01));
+    if (state.assembling) startAssemblyReplay();
+    state.explodeGoal = clamped;
+    syncExplodeUI(clamped);
+    if (fromUser && clamped > 0.7 && orbit.radiusGoal < 54) {
+      orbit.radiusGoal = 55.0;
+    } else if (fromUser && clamped === 0 && orbit.radiusGoal > 46) {
+      orbit.radiusGoal = 41.5;
+    }
+  }
+
+  explodeSlider.addEventListener('input', () => {
+    setExplodeTarget(Number(explodeSlider.value) / 100, false);
+  });
+
+  btnBurst.addEventListener('click', () => {
+    const next = state.explodeGoal >= 0.5 ? 0 : 1;
+    setExplodeTarget(next, true);
+    playWoodClick(next > 0 ? 640 : 340, 0.08, 0.16);
+    setTimeout(() => playWoodClick(next > 0 ? 860 : 280, 0.07, 0.12), 55);
+    showToast(next > 0 ? t('toastBurstOn') : t('toastBurstOff'));
+  });
 
   // ---------------- BUTTON BINDINGS ----------------
   document.querySelectorAll('[data-cam]').forEach((btn) => {
@@ -3628,12 +4446,6 @@ const ModelBuilder = (() => {
 
   document.getElementById('btnAssemble').addEventListener('click', () => startAssemblyReplay());
 
-  const explodeSlider = document.getElementById('explodeSlider');
-  explodeSlider.addEventListener('input', () => {
-    if (state.assembling) startAssemblyReplay(); // cancel assembly if scrubbing explode
-    state.explodeGoal = Number(explodeSlider.value) / 100;
-  });
-
   document.getElementById('btnSpin').addEventListener('click', () => {
     orbit.autoSpin = !orbit.autoSpin;
     updateAutoSpinUI();
@@ -3642,18 +4454,23 @@ const ModelBuilder = (() => {
 
   document.getElementById('btnSound').addEventListener('click', () => {
     muted = !muted;
-    document.getElementById('btnSound').textContent = muted ? '🔇' : '🔊';
+    if (muted) {
+      bgmAudio.pause();
+    } else if (bgmWantsPlay && !bgmPausedByVideo) {
+      startBgm();
+    }
+    updateMusicUI();
   });
 
   document.getElementById('btnLang').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
     applyLanguage();
+    if (window.AndyWangStudioIntro) window.AndyWangStudioIntro.setLanguage(lang);
   });
 
   document.getElementById('btnReset').addEventListener('click', () => {
     if (state.assembling) startAssemblyReplay();
-    state.explodeGoal = 0;
-    explodeSlider.value = '0';
+    setExplodeTarget(0, false);
     state.cardSlideOut = false;
     model.flowers.forEach((fl) => {
       fl.targetSpin = 0; fl.targetTiltX = 0; fl.targetTiltY = 0; fl.targetPull = 0;
@@ -3678,9 +4495,14 @@ const ModelBuilder = (() => {
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !videoModal.hidden) {
+      closeMakingVideo();
+      return;
+    }
     if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
     const k = e.key.toLowerCase();
     if (k === 'l') toggleLED();
+    else if (k === 'e') btnBurst.click();
     else if (k === 'r') document.getElementById('btnReset').click();
     else if (k === '1') flyToPreset('hero');
     else if (k === '2') flyToPreset('front');
@@ -3716,6 +4538,8 @@ const ModelBuilder = (() => {
     hintEl.innerHTML = t('hintDefault');
     updateLedUI();
     updateAssembleUI();
+    syncExplodeUI(state.explodeGoal);
+    updateMusicUI();
     if (state.selectedFlower !== null) {
       const fl = model.flowers[state.selectedFlower];
       inspTitle.textContent = lang === 'zh' ? fl.labelZh : fl.labelEn;
@@ -3730,15 +4554,7 @@ const ModelBuilder = (() => {
   // ---------------- URL DEEP-LINK PRESETS ----------------
   const params = new URLSearchParams(window.location.search);
   if (params.has('mood') && MOODS[params.get('mood')]) {
-    setMood(params.get('mood'));
-    scene.background.copy(bgTarget);
-    scene.fog.color.copy(bgTarget);
-    const mCfg = MOODS[state.mood];
-    hemiLight.intensity = mCfg.hemi;
-    keyLight.intensity = mCfg.key;
-    fillLight.intensity = mCfg.fill;
-    rimLight.intensity = mCfg.rim;
-    renderer.toneMappingExposure = mCfg.exposure;
+    setMood(params.get('mood'), true);
   }
   if (params.has('led')) {
     state.ledOn = params.get('led') !== '0';
@@ -3746,24 +4562,15 @@ const ModelBuilder = (() => {
     updateLedUI();
   }
   if (params.has('display') && (params.get('display') === 'wall' || params.get('display') === 'desk')) {
-    setDisplayMode(params.get('display'));
+    setDisplayMode(params.get('display'), true);
   }
   if (params.has('cam') && CAM_PRESETS[params.get('cam')]) {
-    const p = CAM_PRESETS[params.get('cam')];
-    orbit.theta = orbit.thetaGoal = p.theta;
-    orbit.phi = orbit.phiGoal = p.phi;
-    orbit.radius = orbit.radiusGoal = p.radius;
-    orbit.target.set(...p.target);
-    orbit.targetGoal.set(...p.target);
-    updateCameraImmediate();
-    document.querySelectorAll('[data-cam]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.cam === params.get('cam'));
-    });
+    flyToPreset(params.get('cam'), true);
   }
   if (params.has('explode')) {
     const ev = Math.max(0, Math.min(1, Number(params.get('explode')) / 100));
     state.explode = state.explodeGoal = ev;
-    explodeSlider.value = String(Math.round(ev * 100));
+    syncExplodeUI(ev);
   }
   if (params.get('card') === '1') {
     state.cardSlideOut = true;
@@ -3776,8 +4583,27 @@ const ModelBuilder = (() => {
     openFlowerInspector(idx);
   }
   if (params.get('ui') === '0') {
-    document.querySelectorAll('.topbar, .dock, .hint-toast, .inspector, .step-banner').forEach((el) => {
+    document.querySelectorAll('.topbar, .left-hud-stack, .making-card, .dock, .inspector, .step-banner').forEach((el) => {
       el.style.display = 'none';
+    });
+  }
+
+  // ---------------- OFFICIAL ANDY WANG STUDIO CAT OPENING ANIMATION ----------------
+  if (params.get('nointro') === '1' || !window.AndyWangStudioIntro) {
+    startBgm();
+  } else {
+    window.AndyWangStudioIntro.play({
+      subtitle: 'Peanut Butter Raccoon · Golden Sunflower TH002',
+      tabbySrc: './assets/studio-tabby.gif',
+      lang,
+      duration: 4800,
+      autoDismissDelay: 5000,
+      onUserGesture: () => {
+        primeAudioOnGesture();
+      },
+      onComplete: () => {
+        startBgm();
+      }
     });
   }
 
@@ -3843,6 +4669,7 @@ const ModelBuilder = (() => {
     dustPoints.position.y = Math.sin(elapsed * 0.45) * 0.35;
 
     state.explode += (state.explodeGoal - state.explode) * damp;
+    const subBurst = state.assembling ? 0 : Math.pow(state.explode, 0.88);
 
     if (state.assembling) {
       state.assemblyTime += dt;
@@ -3885,9 +4712,21 @@ const ModelBuilder = (() => {
       model.explodableParts.forEach((part) => {
         part.visible = (part !== model.miniEasel) || (state.displayMode !== 'wall');
         part.scale.setScalar(1);
-        part.position.copy(part.userData.basePos).addScaledVector(part.userData.explodeVec, state.explode);
+        part.position.copy(part.userData.basePos).addScaledVector(part.userData.explodeVec, subBurst);
       });
     }
+
+    // Precision 150+ wooden sub-layer explosion (petals, stamen fins, waffle bars, vase ribs, filigree, wheels, easel)
+    model.subExplodeParts.forEach((sp) => {
+      sp.obj.position.copy(sp.basePos).addScaledVector(sp.explodeVec, subBurst);
+      if (sp.explodeRot) {
+        sp.obj.rotation.set(
+          sp.baseRot.x + sp.explodeRot.x * subBurst,
+          sp.baseRot.y + sp.explodeRot.y * subBurst,
+          sp.baseRot.z + sp.explodeRot.z * subBurst
+        );
+      }
+    });
 
     const cardGoal = state.cardSlideOut ? 1.0 : 0.0;
     state.cardSlideVal += (cardGoal - state.cardSlideVal) * damp;
@@ -3932,12 +4771,13 @@ const ModelBuilder = (() => {
 
   // ---------------- RESPONSIVE RESIZE ----------------
   window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
+    syncCameraProjection();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    updateCameraImmediate();
   });
 
   function snapAll() {
+    syncCameraProjection();
     orbit.theta = orbit.thetaGoal;
     orbit.phi = orbit.phiGoal;
     orbit.radius = orbit.radiusGoal;
@@ -3966,13 +4806,25 @@ const ModelBuilder = (() => {
     dustMat.opacity = mCfg.dustOp * (0.25 + 0.75 * state.ledLevel);
 
     state.explode = state.explodeGoal;
+    const subBurst = state.assembling ? 0 : Math.pow(state.explode, 0.88);
     if (!state.assembling) {
       model.explodableParts.forEach((part) => {
         part.visible = (part !== model.miniEasel) || (state.displayMode !== 'wall');
         part.scale.setScalar(1);
-        part.position.copy(part.userData.basePos).addScaledVector(part.userData.explodeVec, state.explode);
+        part.position.copy(part.userData.basePos).addScaledVector(part.userData.explodeVec, subBurst);
       });
     }
+    model.subExplodeParts.forEach((sp) => {
+      sp.obj.position.copy(sp.basePos).addScaledVector(sp.explodeVec, subBurst);
+      if (sp.explodeRot) {
+        sp.obj.rotation.set(
+          sp.baseRot.x + sp.explodeRot.x * subBurst,
+          sp.baseRot.y + sp.explodeRot.y * subBurst,
+          sp.baseRot.z + sp.explodeRot.z * subBurst
+        );
+      }
+    });
+
     state.cardSlideVal = state.cardSlideOut ? 1.0 : 0.0;
     model.backCardGroup.position.y += state.cardSlideVal * 7.8;
     model.backCardGroup.position.z -= state.cardSlideVal * 0.35;
@@ -3996,10 +4848,13 @@ const ModelBuilder = (() => {
     setMood,
     toggleLED,
     setDisplayMode,
-    setExplode: (v) => { state.explodeGoal = v; explodeSlider.value = String(Math.round(v * 100)); },
+    setExplode: (v) => { setExplodeTarget(v, false); },
     pullFlower: (idx, amount) => { model.flowers[idx].targetPull = amount; openFlowerInspector(idx); },
     slideCard: (out) => { state.cardSlideOut = out; openCardInspector(); },
     closeInspector: () => { inspEl.hidden = true; state.selectedFlower = null; },
+    openVideo: openMakingVideo,
+    closeVideo: closeMakingVideo,
+    dismissIntro: () => { if (window.AndyWangStudioIntro) window.AndyWangStudioIntro.dismiss(false, true); },
     snapAll
   };
 })();

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andy Wang Studio — 獨立可重用開場貓咪動畫範本</title>
+  <link rel="icon" type="image/gif" href="../studio-tabby.gif">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 50% 25%, #24353d 0%, #101920 100%);
+      color: #f4efe4;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(760px, 100%);
+      background: rgba(19, 30, 38, 0.85);
+      border: 1px solid rgba(255, 183, 82, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    h1 em { color: #ffb752; font-style: normal; }
+    p { margin: 0 0 16px; color: #b9c5c9; line-height: 1.6; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    button {
+      border: 1px solid rgba(255, 183, 82, 0.45);
+      background: linear-gradient(135deg, rgba(255, 183, 82, 0.25), rgba(212, 126, 46, 0.2));
+      color: #fff6df;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: rgba(255, 183, 82, 0.35); }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0b1218;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e4d9c0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Andy Wang <em>Studio</em> · 獨立可重用貓咪開場動畫</h1>
+    <p>本模組已獨立封裝像素舞台、外送機車、發票動畫、胖橘貓與 C6–E6–G6–C7 開場鈴聲。日後任何新作品只需引入 <code>./assets/studio-intro/andy-wang-studio-intro.js</code> 即可一鍵套用，並在開場結束後觸發音樂或 3D 場景。</p>
+    <div class="actions">
+      <button id="btnReplay" type="button">重播開場動畫（中文）</button>
+      <button id="btnReplayEn" type="button">Replay Intro (EN)</button>
+      <button id="btnChime" type="button">試聽經典鈴聲</button>
+    </div>
+    <pre><code>&lt;script src="./assets/studio-intro/andy-wang-studio-intro.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  AndyWangStudioIntro.play({
+    subtitle: 'Peanut Butter Raccoon · My New Project',
+    tabbySrc: './assets/studio-tabby.gif',
+    onComplete: ({ skipped, userInteracted }) =&gt; {
+      // 開場動畫結束後執行（例如開始播放背景音樂）
+    }
+  });
+&lt;/script&gt;</code></pre>
+  </main>
+
+  <script src="./andy-wang-studio-intro.js"></script>
+  <script>
+    function run(lang) {
+      AndyWangStudioIntro.play({
+        subtitle: 'Peanut Butter Raccoon · Reusable Studio Bumper',
+        tabbySrc: '../studio-tabby.gif',
+        lang
+      });
+    }
+    document.getElementById('btnReplay').addEventListener('click', () => run('zh'));
+    document.getElementById('btnReplayEn').addEventListener('click', () => run('en'));
+    document.getElementById('btnChime').addEventListener('click', () => AndyWangStudioIntro.playChime());
+    run('zh');
+  </script>
+</body>
+</html>
